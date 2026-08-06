@@ -1,0 +1,14 @@
+# Pinned to what the `Speech` conda env actually resolved on 2026-08-05.
+# nibabel/nilearn were added for this project; the rest were already present and are
+# listed so a fresh environment reproduces the versions the results were produced under.
+numpy==1.26.4
+scipy==1.13.1
+pandas==2.3.3
+h5py==3.14.0
+scikit-learn==1.6.1
+scikit-image==0.24.0     # marching cubes for the MNI brain mesh
+matplotlib==3.3.4        # old: fig.supxlabel/supylabel do not exist, use fig.text
+nibabel==5.3.3
+nilearn==0.12.1
+pyarrow                  # parquet writer for the staged extract
+pytest

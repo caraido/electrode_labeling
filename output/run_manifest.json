@@ -1,0 +1,102 @@
+{
+  "cohort": {
+    "n_participants": 11,
+    "participants": [
+      "VB",
+      "CP",
+      "RB",
+      "EM",
+      "AP",
+      "MM",
+      "WBH",
+      "LH",
+      "AA",
+      "DR",
+      "KAW"
+    ],
+    "deferred": {
+      "AZ": "no ChannelMap.mat -- LeGUI electrode assignment never ran",
+      "EH": "W16/W17/W18 missing from LeGUI LabelMap (108/111 matched)"
+    },
+    "n_contacts_localised": 1406,
+    "n_contacts_surgeon_kept": 942
+  },
+  "atlas": {
+    "primary": "NMM (Neuromorphometrics, = SPM12 labels_Neuromorphometrics)",
+    "nii": "N:\\Imaging resources\\LeGUI-1.2\\LeGUI-1.2\\LeGUI\\nmm\\NMM.nii",
+    "lut": "N:\\Imaging resources\\LeGUI-1.2\\LeGUI-1.2\\LeGUI\\nmm\\NMM.txt",
+    "space": "MNI152 / SPM IXI549 -- the same space as ElecXYZMNIProj, unresampled"
+  },
+  "assignment": {
+    "rule": "argmax over grey-matter labels within a sphere; share taken among grey voxels",
+    "radius_mm": 3.0,
+    "radii_sensitivity": [
+      3.0,
+      5.0,
+      10.0
+    ],
+    "non_grey_tokens": [
+      "white matter",
+      "csf",
+      "ventricle",
+      "inf lat vent",
+      "unknown",
+      "background",
+      "vessel",
+      "cerebellum",
+      "cerebell",
+      "brain stem",
+      "brainstem",
+      "optic chiasm",
+      "ventral dc"
+    ],
+    "radius_agreement": {
+      "agreement_r3_vs_r5": 0.965,
+      "agreement_r3_vs_r10": 0.8907
+    }
+  },
+  "relocation": {
+    "rule_seeg": "constrained to the shank axis (PC1 of the shank's contacts)",
+    "rule_ecog": "nearest grey-matter voxel in 3-D",
+    "max_mm": 5.0,
+    "step_mm": 0.5,
+    "n_relocated": 77,
+    "n_unassignable_within_cap": 13,
+    "displacement_mm": {
+      "median": 2.0,
+      "p90": 4.0787967947682615,
+      "max": 5.0
+    }
+  },
+  "subdivision": {
+    "rule": "split at the centroid of the parcel's own voxels in the atlas volume",
+    "axis": "y",
+    "parcels": {
+      "Left MTG middle temporal gyrus": [
+        "pMTG",
+        "aMTG"
+      ],
+      "Left STG superior temporal gyrus": [
+        "pSTG",
+        "aSTG"
+      ],
+      "Left ITG inferior temporal gyrus": [
+        "pITG",
+        "aITG"
+      ],
+      "Left FuG fusiform gyrus": [
+        "pFus",
+        "aFus"
+      ],
+      "Left PHG parahippocampal gyrus": [
+        "pPHG",
+        "aPHG"
+      ]
+    }
+  },
+  "provenance": {
+    "git_commit": "unavailable",
+    "python": "3.9.25",
+    "pandas": "2.3.3"
+  }
+}

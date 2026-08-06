@@ -1,0 +1,1 @@
+N = 11 of 13 participants: VB, CP, RB, EM, AP, MM, WBH, LH, AA, DR, KAW. Deferred: AZ (no ChannelMap.mat -- LeGUI electrode assignment never ran); EH (W16/W17/W18 missing from LeGUI LabelMap (108/111 matched)).

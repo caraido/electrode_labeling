@@ -1,0 +1,1407 @@
+patient,contact,surgeon_kept,label_r3,label_r5,label_r10
+VB,A1,True,aITG,aITG,aITG
+VB,A2,True,aITG,aITG,aITG
+VB,A3,True,aITG,aITG,aITG
+VB,A4,True,pITG,pITG,pITG
+VB,A5,True,pMTG,pMTG,pMTG
+VB,A6,True,pMTG,pMTG,pMTG
+VB,A7,True,pMTG,pMTG,pMTG
+VB,A8,True,pMTG,pMTG,pMTG
+VB,A9,True,aMTG,aMTG,aMTG
+VB,A10,True,aMTG,aMTG,aMTG
+VB,A11,True,aMTG,aMTG,aMTG
+VB,A12,True,aMTG,aMTG,aMTG
+VB,A13,True,pMTG,pMTG,pMTG
+VB,A14,True,pMTG,pMTG,pMTG
+VB,A15,True,pMTG,pMTG,pMTG
+VB,A16,True,pMTG,pMTG,pMTG
+VB,A17,True,aMTG,aMTG,aMTG
+VB,A18,True,aMTG,aMTG,aMTG
+VB,A19,True,aMTG,aMTG,aMTG
+VB,A20,True,aSTG,aSTG,aSTG
+VB,A21,True,pSTG,pSTG,pSTG
+VB,A22,True,pSTG,pSTG,pSTG
+VB,A23,True,pSTG,pSTG,pSTG
+VB,A24,True,Left AnG angular gyrus,Left AnG angular gyrus,Left AnG angular gyrus
+VB,A25,True,Left TMP temporal pole,Left TMP temporal pole,Left TMP temporal pole
+VB,A26,True,aSTG,aSTG,aSTG
+VB,A27,True,aSTG,aSTG,aSTG
+VB,A28,True,aSTG,aSTG,aSTG
+VB,A29,True,pSTG,pSTG,pSTG
+VB,A30,True,Left SMG supramarginal gyrus,Left SMG supramarginal gyrus,Left SMG supramarginal gyrus
+VB,A31,True,Left SMG supramarginal gyrus,Left SMG supramarginal gyrus,Left SMG supramarginal gyrus
+VB,A32,True,Left SMG supramarginal gyrus,Left SMG supramarginal gyrus,Left SMG supramarginal gyrus
+VB,C1,True,Left PrG precentral gyrus,Left PrG precentral gyrus,Left PrG precentral gyrus
+VB,C2,True,Left PoG postcentral gyrus,Left PoG postcentral gyrus,Left PoG postcentral gyrus
+VB,C3,True,Left PoG postcentral gyrus,Left PoG postcentral gyrus,Left PoG postcentral gyrus
+VB,C4,True,Left SMG supramarginal gyrus,Left SMG supramarginal gyrus,Left SMG supramarginal gyrus
+VB,C5,True,Left SMG supramarginal gyrus,Left SMG supramarginal gyrus,Left SMG supramarginal gyrus
+VB,C6,True,Left SMG supramarginal gyrus,Left SMG supramarginal gyrus,Left SMG supramarginal gyrus
+VB,B1,True,pITG,pITG,pITG
+VB,B2,True,pITG,pITG,pITG
+VB,B3,True,pFus,pFus,pFus
+VB,B4,True,pFus,pFus,pFus
+VB,B5,True,Left LiG lingual gyrus,Left LiG lingual gyrus,Left LiG lingual gyrus
+VB,B6,True,Left LiG lingual gyrus,Left LiG lingual gyrus,Left LiG lingual gyrus
+VB,B7,True,pITG,pITG,pITG
+VB,B8,True,pITG,pITG,pITG
+VB,B9,True,pFus,pFus,pFus
+VB,B10,True,pFus,pFus,pFus
+VB,B11,True,Left LiG lingual gyrus,Left LiG lingual gyrus,Left LiG lingual gyrus
+VB,B12,True,Left LiG lingual gyrus,Left LiG lingual gyrus,Left LiG lingual gyrus
+VB,AM10,False,aMTG,aMTG,aMTG
+VB,AM9,False,aITG,aITG,aITG
+VB,AM8,False,aITG,aITG,aITG
+VB,AM7,False,aITG,aITG,aITG
+VB,AM6,False,aFus,aFus,aFus
+VB,AM5,False,aFus,aFus,aFus
+VB,AM4,False,Left Hippocampus,Left Hippocampus,Left Hippocampus
+VB,AM3,False,Left Hippocampus,Left Hippocampus,Left Hippocampus
+VB,AM2,False,aPHG,aPHG,Left Hippocampus
+VB,AM1,False,aPHG,aPHG,aPHG
+VB,AH9,False,aMTG,aMTG,aMTG
+VB,AH8,False,aITG,aITG,aITG
+VB,AH7,False,aITG,aITG,aITG
+VB,AH6,False,aITG,aITG,aITG
+VB,AH5,False,aFus,aFus,aFus
+VB,AH4,False,aFus,aFus,aFus
+VB,AH3,False,aPHG,aPHG,Left Hippocampus
+VB,AH2,False,aPHG,aPHG,aPHG
+VB,AH1,False,aPHG,aPHG,aPHG
+CP,O15,False,Left TrIFG triangular part of the inferior frontal gyrus,Left TrIFG triangular part of the inferior frontal gyrus,Left TrIFG triangular part of the inferior frontal gyrus
+CP,O14,False,Left TrIFG triangular part of the inferior frontal gyrus,Left TrIFG triangular part of the inferior frontal gyrus,Left TrIFG triangular part of the inferior frontal gyrus
+CP,O13,True,Left TrIFG triangular part of the inferior frontal gyrus,Left TrIFG triangular part of the inferior frontal gyrus,Left TrIFG triangular part of the inferior frontal gyrus
+CP,O12,True,Left OrIFG orbital part of the inferior frontal gyrus,Left OrIFG orbital part of the inferior frontal gyrus,Left OrIFG orbital part of the inferior frontal gyrus
+CP,O11,True,Left OrIFG orbital part of the inferior frontal gyrus,Left OrIFG orbital part of the inferior frontal gyrus,Left OrIFG orbital part of the inferior frontal gyrus
+CP,O10,True,Left LOrG lateral orbital gyrus,Left LOrG lateral orbital gyrus,Left LOrG lateral orbital gyrus
+CP,O9,True,Left LOrG lateral orbital gyrus,Left LOrG lateral orbital gyrus,Left LOrG lateral orbital gyrus
+CP,O8,True,Left LOrG lateral orbital gyrus,Left LOrG lateral orbital gyrus,Left LOrG lateral orbital gyrus
+CP,O7,True,Left POrG posterior orbital gyrus,Left POrG posterior orbital gyrus,Left POrG posterior orbital gyrus
+CP,O6,True,Left POrG posterior orbital gyrus,Left POrG posterior orbital gyrus,Left POrG posterior orbital gyrus
+CP,O5,True,Left MOrG medial orbital gyrus,Left MOrG medial orbital gyrus,Left MOrG medial orbital gyrus
+CP,O4,True,Left MOrG medial orbital gyrus,Left MOrG medial orbital gyrus,Left MOrG medial orbital gyrus
+CP,O3,False,Left MOrG medial orbital gyrus,Left MOrG medial orbital gyrus,Left MOrG medial orbital gyrus
+CP,O2,True,Left GRe gyrus rectus,Left MOrG medial orbital gyrus,Left MOrG medial orbital gyrus
+CP,O1,True,Left GRe gyrus rectus,Left GRe gyrus rectus,Left MOrG medial orbital gyrus
+CP,AC12,True,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus
+CP,AC11,True,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus
+CP,AC10,True,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus
+CP,AC9,False,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus
+CP,AC8,False,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus
+CP,AC7,False,unassigned,unassigned,Left MFG middle frontal gyrus
+CP,AC6,False,unassigned,unassigned,unassigned
+CP,AC5,False,unassigned,unassigned,Left ACgG anterior cingulate gyrus
+CP,AC4,False,unassigned,unassigned,Left ACgG anterior cingulate gyrus
+CP,AC3,False,unassigned,unassigned,Left ACgG anterior cingulate gyrus
+CP,AC2,False,Left ACgG anterior cingulate gyrus,Left ACgG anterior cingulate gyrus,Left ACgG anterior cingulate gyrus
+CP,AC1,False,Left ACgG anterior cingulate gyrus,Left ACgG anterior cingulate gyrus,Left ACgG anterior cingulate gyrus
+CP,Y18,True,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus
+CP,Y17,True,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus
+CP,Y16,True,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus
+CP,Y15,True,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus
+CP,Y14,False,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus
+CP,Y13,False,unassigned,unassigned,Left MFG middle frontal gyrus
+CP,Y12,False,unassigned,unassigned,Left MFG middle frontal gyrus
+CP,Y11,False,Left FO frontal operculum,Left FO frontal operculum,Left FO frontal operculum
+CP,Y10,False,Left FO frontal operculum,Left FO frontal operculum,Left FO frontal operculum
+CP,Y9,True,Left AIns anterior insula,Left AIns anterior insula,Left AIns anterior insula
+CP,Y8,True,Left AIns anterior insula,Left AIns anterior insula,Left AIns anterior insula
+CP,Y7,True,Left AIns anterior insula,Left AIns anterior insula,Left Putamen
+CP,Y6,False,Left Putamen,Left Putamen,Left Putamen
+CP,Y5,False,Left Putamen,Left Putamen,Left Putamen
+CP,Y4,False,Left Putamen,Left Putamen,Left Putamen
+CP,Y3,False,Left Putamen,Left Putamen,Left Putamen
+CP,Y2,False,Left Ent entorhinal area,Left Ent entorhinal area,Left Ent entorhinal area
+CP,Y1,False,Left Ent entorhinal area,Left Ent entorhinal area,Left Amygdala
+CP,J8,False,Left TMP temporal pole,Left TMP temporal pole,Left TMP temporal pole
+CP,J7,True,Left TMP temporal pole,Left TMP temporal pole,Left TMP temporal pole
+CP,J6,True,Left TMP temporal pole,Left TMP temporal pole,Left TMP temporal pole
+CP,J5,True,Left TMP temporal pole,Left TMP temporal pole,Left TMP temporal pole
+CP,J4,True,Left TMP temporal pole,Left TMP temporal pole,Left TMP temporal pole
+CP,J3,True,Left TMP temporal pole,Left TMP temporal pole,Left TMP temporal pole
+CP,J2,True,Left TMP temporal pole,Left TMP temporal pole,Left TMP temporal pole
+CP,J1,True,Left TMP temporal pole,Left TMP temporal pole,Left TMP temporal pole
+CP,A12,False,aMTG,aMTG,aMTG
+CP,A11,True,aMTG,aMTG,aMTG
+CP,A10,True,aMTG,aMTG,aMTG
+CP,A9,True,aMTG,aMTG,aMTG
+CP,A8,False,aITG,aMTG,Left TMP temporal pole
+CP,A7,False,aITG,aMTG,Left TMP temporal pole
+CP,A6,False,Left Ent entorhinal area,Left Ent entorhinal area,Left Ent entorhinal area
+CP,A5,False,Left Ent entorhinal area,Left Ent entorhinal area,Left Ent entorhinal area
+CP,A4,False,Left Ent entorhinal area,Left Ent entorhinal area,Left Ent entorhinal area
+CP,A3,True,Left Amygdala,Left Ent entorhinal area,Left Ent entorhinal area
+CP,A2,True,Left Ent entorhinal area,Left Ent entorhinal area,Left Ent entorhinal area
+CP,A1,True,Left Ent entorhinal area,Left Ent entorhinal area,Left Ent entorhinal area
+CP,B12,False,aMTG,aMTG,aMTG
+CP,B11,True,aMTG,aMTG,aMTG
+CP,B10,True,aMTG,aMTG,aMTG
+CP,B9,True,aMTG,aMTG,aMTG
+CP,B8,True,aMTG,aMTG,aITG
+CP,B7,True,aITG,aITG,aITG
+CP,B6,False,aITG,aITG,aFus
+CP,B5,True,aFus,aFus,aFus
+CP,B4,True,Left Hippocampus,Left Hippocampus,Left Hippocampus
+CP,B3,True,Left Hippocampus,Left Hippocampus,Left Hippocampus
+CP,B2,True,Left Hippocampus,Left Hippocampus,Left Hippocampus
+CP,B1,True,Left Hippocampus,Left Hippocampus,Left Hippocampus
+CP,C12,False,aITG,aITG,aITG
+CP,C11,False,aITG,aITG,aITG
+CP,C10,False,aITG,aITG,aITG
+CP,C9,True,aITG,aITG,aITG
+CP,C8,True,aITG,aITG,aITG
+CP,C7,True,aITG,aITG,aITG
+CP,C6,True,aFus,aFus,aFus
+CP,C5,True,aFus,aFus,aFus
+CP,C4,True,aFus,aFus,aFus
+CP,C3,True,aFus,aFus,aFus
+CP,C2,True,aPHG,aPHG,aPHG
+CP,C1,True,aPHG,aPHG,aPHG
+CP,D12,True,aMTG,aMTG,aMTG
+CP,D11,True,aMTG,aMTG,aMTG
+CP,D10,True,aMTG,aMTG,aMTG
+CP,D9,True,aMTG,aMTG,aMTG
+CP,D8,True,aITG,aMTG,aMTG
+CP,D7,False,aITG,aMTG,aMTG
+CP,D6,False,unassigned,aITG,aITG
+CP,D5,False,Left Hippocampus,Left Hippocampus,Left Hippocampus
+CP,D4,False,Left Hippocampus,Left Hippocampus,Left Hippocampus
+CP,D3,True,Left Hippocampus,Left Hippocampus,Left Hippocampus
+CP,D2,True,Left Hippocampus,Left Hippocampus,Left Hippocampus
+CP,D1,True,Left Hippocampus,Left Hippocampus,Left Hippocampus
+CP,L10,False,pSTG,pSTG,pSTG
+CP,L9,False,pSTG,pSTG,pSTG
+CP,L8,True,pSTG,pSTG,pSTG
+CP,L7,True,pSTG,pSTG,pSTG
+CP,L6,True,pSTG,pSTG,aMTG
+CP,L5,True,pSTG,pSTG,pSTG
+CP,L4,True,pSTG,pSTG,pSTG
+CP,L3,True,pSTG,pSTG,pSTG
+CP,L2,False,pSTG,pSTG,pSTG
+CP,L1,False,unassigned,unassigned,Left Hippocampus
+CP,W10,False,pSTG,pSTG,pSTG
+CP,W9,True,pSTG,pSTG,pSTG
+CP,W8,True,pSTG,pSTG,pSTG
+CP,W7,False,pSTG,pSTG,pSTG
+CP,W6,True,pSTG,pSTG,pSTG
+CP,W5,True,pSTG,pSTG,pSTG
+CP,W4,True,pSTG,pSTG,pSTG
+CP,W3,False,pSTG,pSTG,pSTG
+CP,W2,False,pSTG,pSTG,pSTG
+CP,W1,False,unassigned,unassigned,Left AnG angular gyrus
+CP,V10,True,pMTG,pMTG,pMTG
+CP,V9,True,pMTG,pMTG,pMTG
+CP,V8,False,pMTG,pMTG,pMTG
+CP,V7,True,pITG,pITG,pITG
+CP,V6,True,pITG,pITG,pITG
+CP,V5,False,pITG,pITG,pITG
+CP,V4,True,pITG,pFus,pFus
+CP,V3,True,pFus,pFus,pFus
+CP,V2,False,pFus,pFus,pFus
+CP,V1,True,pFus,pFus,pFus
+CP,U8,True,pMTG,pMTG,pMTG
+CP,U7,True,pMTG,pMTG,pMTG
+CP,U6,False,pMTG,pMTG,pMTG
+CP,U5,True,pMTG,pMTG,pMTG
+CP,U4,True,pMTG,pMTG,pMTG
+CP,U3,True,pMTG,pMTG,pMTG
+CP,U2,True,unassigned,unassigned,pMTG
+CP,U1,False,unassigned,unassigned,pMTG
+CP,X10,True,pITG,pITG,pITG
+CP,X9,True,pITG,pITG,pITG
+CP,X8,True,pITG,pITG,pITG
+CP,X7,False,pITG,pITG,pITG
+CP,X6,True,pITG,pITG,pITG
+CP,X5,True,pFus,pITG,pITG
+CP,X4,True,pFus,pFus,pFus
+CP,X3,False,pFus,pFus,pFus
+CP,X2,True,pFus,pFus,pFus
+CP,X1,True,pFus,pFus,pFus
+RB,O13,True,Left TrIFG triangular part of the inferior frontal gyrus,Left TrIFG triangular part of the inferior frontal gyrus,Left TrIFG triangular part of the inferior frontal gyrus
+RB,O12,True,Left TrIFG triangular part of the inferior frontal gyrus,Left TrIFG triangular part of the inferior frontal gyrus,Left TrIFG triangular part of the inferior frontal gyrus
+RB,O11,True,Left OrIFG orbital part of the inferior frontal gyrus,Left OrIFG orbital part of the inferior frontal gyrus,Left OrIFG orbital part of the inferior frontal gyrus
+RB,O10,True,Left OrIFG orbital part of the inferior frontal gyrus,Left OrIFG orbital part of the inferior frontal gyrus,Left OrIFG orbital part of the inferior frontal gyrus
+RB,O9,True,Left OrIFG orbital part of the inferior frontal gyrus,Left OrIFG orbital part of the inferior frontal gyrus,Left OrIFG orbital part of the inferior frontal gyrus
+RB,O8,True,Left OrIFG orbital part of the inferior frontal gyrus,Left OrIFG orbital part of the inferior frontal gyrus,Left OrIFG orbital part of the inferior frontal gyrus
+RB,O7,False,Left POrG posterior orbital gyrus,Left POrG posterior orbital gyrus,Left POrG posterior orbital gyrus
+RB,O6,False,Left POrG posterior orbital gyrus,Left POrG posterior orbital gyrus,Left POrG posterior orbital gyrus
+RB,O5,False,Left POrG posterior orbital gyrus,Left POrG posterior orbital gyrus,Left POrG posterior orbital gyrus
+RB,O4,False,Left POrG posterior orbital gyrus,Left POrG posterior orbital gyrus,Left POrG posterior orbital gyrus
+RB,O3,False,Left MOrG medial orbital gyrus,Left MOrG medial orbital gyrus,Left MOrG medial orbital gyrus
+RB,O2,True,Left MOrG medial orbital gyrus,Left MOrG medial orbital gyrus,Left MOrG medial orbital gyrus
+RB,O1,True,Left MOrG medial orbital gyrus,Left MOrG medial orbital gyrus,Left MOrG medial orbital gyrus
+RB,J9,True,Left TMP temporal pole,Left TMP temporal pole,Left TMP temporal pole
+RB,J8,False,Left TMP temporal pole,Left TMP temporal pole,Left TMP temporal pole
+RB,J7,False,Left TMP temporal pole,Left TMP temporal pole,Left TMP temporal pole
+RB,J6,True,Left TMP temporal pole,Left TMP temporal pole,Left TMP temporal pole
+RB,J5,True,Left TMP temporal pole,Left TMP temporal pole,Left TMP temporal pole
+RB,J4,False,Left TMP temporal pole,Left TMP temporal pole,Left TMP temporal pole
+RB,J3,True,Left TMP temporal pole,Left TMP temporal pole,Left TMP temporal pole
+RB,J2,True,Left TMP temporal pole,Left TMP temporal pole,Left TMP temporal pole
+RB,J1,True,Left TMP temporal pole,Left TMP temporal pole,Left TMP temporal pole
+RB,A12,True,aMTG,aMTG,aMTG
+RB,A11,False,aMTG,aMTG,aMTG
+RB,A10,False,aMTG,aMTG,aMTG
+RB,A9,False,aMTG,aMTG,aMTG
+RB,A8,False,aSTG,aSTG,aMTG
+RB,A7,False,aSTG,aSTG,aMTG
+RB,A6,False,unassigned,Left PP planum polare,Left PP planum polare
+RB,A5,False,Left Amygdala,Left Amygdala,Left Ent entorhinal area
+RB,A4,True,Left Amygdala,Left Amygdala,Left Ent entorhinal area
+RB,A3,True,Left Amygdala,Left Amygdala,Left Ent entorhinal area
+RB,A2,True,Left Amygdala,Left Amygdala,Left Ent entorhinal area
+RB,A1,True,Left Amygdala,Left Amygdala,Left Ent entorhinal area
+RB,B12,True,aMTG,aMTG,aMTG
+RB,B11,True,aMTG,aMTG,aMTG
+RB,B10,False,aMTG,aMTG,aMTG
+RB,B9,False,aMTG,aMTG,aMTG
+RB,B8,False,aMTG,aMTG,aMTG
+RB,B7,False,aMTG,aMTG,aMTG
+RB,B6,True,unassigned,aITG,aFus
+RB,B5,False,Left Hippocampus,Left Hippocampus,Left Hippocampus
+RB,B4,True,Left Hippocampus,Left Hippocampus,Left Hippocampus
+RB,B3,True,Left Hippocampus,Left Hippocampus,Left Hippocampus
+RB,B2,True,Left Hippocampus,Left Hippocampus,Left Hippocampus
+RB,B1,True,Left Hippocampus,Left Hippocampus,Left Hippocampus
+RB,C11,True,aMTG,aMTG,aMTG
+RB,C10,True,aMTG,aMTG,aMTG
+RB,C9,True,aMTG,aMTG,aMTG
+RB,C8,False,aMTG,aMTG,aMTG
+RB,C7,True,aMTG,aMTG,aMTG
+RB,C6,True,aMTG,aMTG,aMTG
+RB,C5,False,aMTG,aMTG,aMTG
+RB,C4,False,unassigned,unassigned,aMTG
+RB,C3,False,Left Hippocampus,Left Hippocampus,Left Hippocampus
+RB,C2,True,Left Hippocampus,Left Hippocampus,Left Hippocampus
+RB,C1,True,Left Hippocampus,Left Hippocampus,Left Hippocampus
+RB,L10,True,aSTG,aSTG,aSTG
+RB,L9,False,aSTG,aSTG,aSTG
+RB,L8,False,aSTG,aSTG,aSTG
+RB,L7,False,aSTG,aSTG,aSTG
+RB,L6,False,aSTG,aSTG,aSTG
+RB,L5,True,aSTG,aSTG,aSTG
+RB,L4,False,Left TTG transverse temporal gyrus,Left PP planum polare,Left TTG transverse temporal gyrus
+RB,L3,False,Left TTG transverse temporal gyrus,Left TTG transverse temporal gyrus,Left TTG transverse temporal gyrus
+RB,L2,True,Left PP planum polare,Left PP planum polare,Left PIns posterior insula
+RB,L1,True,Left PIns posterior insula,Left PP planum polare,Left PIns posterior insula
+RB,D12,True,pMTG,pMTG,pMTG
+RB,D11,True,pMTG,pMTG,pMTG
+RB,D10,False,pMTG,pMTG,pMTG
+RB,D9,False,pMTG,pMTG,pMTG
+RB,D8,False,pMTG,pMTG,pMTG
+RB,D7,False,pMTG,pMTG,pMTG
+RB,D6,False,unassigned,unassigned,pMTG
+RB,D5,False,unassigned,unassigned,aFus
+RB,D4,False,Left Hippocampus,Left Hippocampus,Left Hippocampus
+RB,D3,True,Left Hippocampus,Left Hippocampus,Left Hippocampus
+RB,D2,True,Left Hippocampus,Left Hippocampus,Left Hippocampus
+RB,D1,True,Left Hippocampus,Left Hippocampus,Left Hippocampus
+RB,T9,True,pITG,pITG,pITG
+RB,T8,True,pITG,pITG,pITG
+RB,T7,True,pITG,pITG,pITG
+RB,T6,True,pITG,pITG,pITG
+RB,T5,False,pITG,pITG,pITG
+RB,T4,False,pFus,pFus,pFus
+RB,T3,True,pFus,pFus,pFus
+RB,T2,True,pFus,pFus,pFus
+RB,T1,True,pFus,pFus,pFus
+RB,V11,True,pITG,pITG,pITG
+RB,V10,True,pITG,pITG,pITG
+RB,V9,True,pITG,pITG,pITG
+RB,V8,True,pITG,pITG,pITG
+RB,V7,False,pITG,pITG,pITG
+RB,V6,False,pFus,pITG,pFus
+RB,V5,False,pFus,pFus,pFus
+RB,V4,True,pFus,pFus,pFus
+RB,V3,True,Left LiG lingual gyrus,Left LiG lingual gyrus,Left LiG lingual gyrus
+RB,V2,True,Left LiG lingual gyrus,Left LiG lingual gyrus,Left LiG lingual gyrus
+RB,V1,True,Left LiG lingual gyrus,Left LiG lingual gyrus,Left LiG lingual gyrus
+RB,U6,True,pMTG,pMTG,pMTG
+RB,U5,True,pMTG,pMTG,pMTG
+RB,U4,True,pMTG,pMTG,pMTG
+RB,U3,True,pMTG,pMTG,pMTG
+RB,U2,True,pMTG,pMTG,pMTG
+RB,U1,False,unassigned,unassigned,pMTG
+RB,W15,True,Left AnG angular gyrus,Left AnG angular gyrus,Left AnG angular gyrus
+RB,W14,True,Left AnG angular gyrus,Left AnG angular gyrus,Left AnG angular gyrus
+RB,W13,True,Left AnG angular gyrus,Left AnG angular gyrus,Left AnG angular gyrus
+RB,W12,True,Left AnG angular gyrus,Left AnG angular gyrus,Left AnG angular gyrus
+RB,W11,False,Left AnG angular gyrus,Left AnG angular gyrus,Left AnG angular gyrus
+RB,W10,False,Left AnG angular gyrus,Left AnG angular gyrus,Left AnG angular gyrus
+RB,W9,True,Left AnG angular gyrus,Left AnG angular gyrus,Left AnG angular gyrus
+RB,W8,True,Left AnG angular gyrus,Left AnG angular gyrus,Left AnG angular gyrus
+RB,W7,False,unassigned,unassigned,Left AnG angular gyrus
+RB,W6,False,unassigned,unassigned,Left PCu precuneus
+RB,W5,False,unassigned,unassigned,Left PCu precuneus
+RB,W4,False,unassigned,unassigned,Left PCu precuneus
+RB,W3,False,unassigned,unassigned,Left PCu precuneus
+RB,W2,False,Left PCgG posterior cingulate gyrus,Left PCgG posterior cingulate gyrus,Left PCgG posterior cingulate gyrus
+RB,W1,False,Left PCgG posterior cingulate gyrus,Left PCgG posterior cingulate gyrus,Left PCgG posterior cingulate gyrus
+RB,Y18,True,Left SFG superior frontal gyrus,Left SFG superior frontal gyrus,Left SFG superior frontal gyrus
+RB,Y17,False,Left SFG superior frontal gyrus,Left SFG superior frontal gyrus,Left SFG superior frontal gyrus
+RB,Y16,True,Left SFG superior frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus
+RB,Y15,True,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus
+RB,Y14,True,unassigned,unassigned,Left MFG middle frontal gyrus
+RB,Y13,True,unassigned,unassigned,Left MFG middle frontal gyrus
+RB,Y12,False,unassigned,unassigned,Left FO frontal operculum
+RB,Y11,False,Left FO frontal operculum,Left AIns anterior insula,Left AIns anterior insula
+RB,Y10,True,Left AIns anterior insula,Left AIns anterior insula,Left AIns anterior insula
+RB,Y9,True,Left AIns anterior insula,Left AIns anterior insula,Left AIns anterior insula
+RB,Y8,True,Left AIns anterior insula,Left AIns anterior insula,Left AIns anterior insula
+RB,Y7,False,Left Putamen,Left Putamen,Left AIns anterior insula
+RB,Y6,False,Left AIns anterior insula,Left AIns anterior insula,Left AIns anterior insula
+RB,Y5,True,Left AIns anterior insula,Left AIns anterior insula,Left AIns anterior insula
+RB,Y4,True,Left AIns anterior insula,Left AIns anterior insula,Left AIns anterior insula
+RB,Y3,True,Left AIns anterior insula,Left AIns anterior insula,Left AIns anterior insula
+RB,Y2,True,Left AIns anterior insula,Left AIns anterior insula,Left AIns anterior insula
+RB,Y1,True,Left Ent entorhinal area,Left Ent entorhinal area,Left TMP temporal pole
+RB,Z18,True,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus
+RB,Z17,True,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus
+RB,Z16,True,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus
+RB,Z15,False,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus
+RB,Z14,False,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus
+RB,Z13,False,unassigned,unassigned,Left MFG middle frontal gyrus
+RB,Z12,False,unassigned,unassigned,Left MFG middle frontal gyrus
+RB,Z11,False,unassigned,unassigned,Left MFG middle frontal gyrus
+RB,Z10,False,unassigned,unassigned,Left PrG precentral gyrus
+RB,Z9,False,unassigned,unassigned,Left PrG precentral gyrus
+RB,Z8,False,Left CO central operculum,Left AIns anterior insula,Left CO central operculum
+RB,Z7,False,Left CO central operculum,Left AIns anterior insula,Left CO central operculum
+RB,Z6,True,Left AIns anterior insula,Left AIns anterior insula,Left CO central operculum
+RB,Z5,True,Left AIns anterior insula,Left AIns anterior insula,Left Putamen
+RB,Z4,True,Left AIns anterior insula,Left AIns anterior insula,Left Putamen
+RB,Z3,False,Left PIns posterior insula,Left Putamen,Left Putamen
+RB,Z2,True,Left PIns posterior insula,Left PIns posterior insula,Left PIns posterior insula
+RB,Z1,True,Left PIns posterior insula,Left PIns posterior insula,Left PIns posterior insula
+EM,O12,False,Left OrIFG orbital part of the inferior frontal gyrus,Left OrIFG orbital part of the inferior frontal gyrus,Left OrIFG orbital part of the inferior frontal gyrus
+EM,O11,True,Left OrIFG orbital part of the inferior frontal gyrus,Left OrIFG orbital part of the inferior frontal gyrus,Left OrIFG orbital part of the inferior frontal gyrus
+EM,O10,True,Left LOrG lateral orbital gyrus,Left LOrG lateral orbital gyrus,Left LOrG lateral orbital gyrus
+EM,O9,True,Left LOrG lateral orbital gyrus,Left LOrG lateral orbital gyrus,Left LOrG lateral orbital gyrus
+EM,O8,True,Left LOrG lateral orbital gyrus,Left LOrG lateral orbital gyrus,Left LOrG lateral orbital gyrus
+EM,O7,True,Left POrG posterior orbital gyrus,Left POrG posterior orbital gyrus,Left POrG posterior orbital gyrus
+EM,O6,True,Left POrG posterior orbital gyrus,Left POrG posterior orbital gyrus,Left POrG posterior orbital gyrus
+EM,O5,True,Left POrG posterior orbital gyrus,Left POrG posterior orbital gyrus,Left POrG posterior orbital gyrus
+EM,O4,True,Left MOrG medial orbital gyrus,Left MOrG medial orbital gyrus,Left MOrG medial orbital gyrus
+EM,O3,True,Left MOrG medial orbital gyrus,Left MOrG medial orbital gyrus,Left MOrG medial orbital gyrus
+EM,O2,False,Left GRe gyrus rectus,Left MOrG medial orbital gyrus,Left MOrG medial orbital gyrus
+EM,O1,True,Left GRe gyrus rectus,Left GRe gyrus rectus,Left MOrG medial orbital gyrus
+EM,AC12,False,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus
+EM,AC11,True,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus
+EM,AC10,True,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus
+EM,AC9,True,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus
+EM,AC8,True,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus
+EM,AC7,False,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus
+EM,AC6,False,unassigned,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus
+EM,AC5,False,unassigned,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus
+EM,AC4,False,unassigned,unassigned,Left MFG middle frontal gyrus
+EM,AC3,False,Left ACgG anterior cingulate gyrus,Left ACgG anterior cingulate gyrus,Left ACgG anterior cingulate gyrus
+EM,AC2,True,Left ACgG anterior cingulate gyrus,Left ACgG anterior cingulate gyrus,Left ACgG anterior cingulate gyrus
+EM,AC1,True,Left ACgG anterior cingulate gyrus,Left ACgG anterior cingulate gyrus,Left ACgG anterior cingulate gyrus
+EM,Y18,True,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus
+EM,Y17,True,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus
+EM,Y16,True,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus
+EM,Y15,True,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus
+EM,Y14,False,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus
+EM,Y13,False,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus
+EM,Y12,True,unassigned,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus
+EM,Y11,False,unassigned,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus
+EM,Y10,False,Left FO frontal operculum,Left FO frontal operculum,Left FO frontal operculum
+EM,Y9,True,Left FO frontal operculum,Left FO frontal operculum,Left FO frontal operculum
+EM,Y8,True,Left FO frontal operculum,Left FO frontal operculum,Left FO frontal operculum
+EM,Y7,True,Left AIns anterior insula,Left AIns anterior insula,Left AIns anterior insula
+EM,Y6,True,Left AIns anterior insula,Left AIns anterior insula,Left AIns anterior insula
+EM,Y5,False,Left AIns anterior insula,Left AIns anterior insula,Left AIns anterior insula
+EM,Y4,False,Left Putamen,Left Putamen,Left AIns anterior insula
+EM,Y3,True,Left AIns anterior insula,Left AIns anterior insula,Left AIns anterior insula
+EM,Y2,True,Left AIns anterior insula,Left AIns anterior insula,Left AIns anterior insula
+EM,Y1,True,Left Ent entorhinal area,Left Ent entorhinal area,Left AIns anterior insula
+EM,J8,True,Left TMP temporal pole,Left TMP temporal pole,Left TMP temporal pole
+EM,J7,True,Left TMP temporal pole,Left TMP temporal pole,Left TMP temporal pole
+EM,J6,False,Left TMP temporal pole,Left TMP temporal pole,Left TMP temporal pole
+EM,J5,True,Left TMP temporal pole,Left TMP temporal pole,Left TMP temporal pole
+EM,J4,True,Left TMP temporal pole,Left TMP temporal pole,Left TMP temporal pole
+EM,J3,True,Left TMP temporal pole,Left TMP temporal pole,Left TMP temporal pole
+EM,J2,True,Left TMP temporal pole,Left TMP temporal pole,Left TMP temporal pole
+EM,J1,True,Left TMP temporal pole,Left TMP temporal pole,Left TMP temporal pole
+EM,S8,False,aITG,aITG,aITG
+EM,S7,True,aITG,aITG,aITG
+EM,S6,True,aITG,aITG,aITG
+EM,S5,True,aITG,aITG,aITG
+EM,S4,False,aITG,aITG,aITG
+EM,S3,True,aITG,aITG,aITG
+EM,S2,True,aFus,aFus,aITG
+EM,S1,True,aFus,aFus,Left Ent entorhinal area
+EM,A12,False,aMTG,aMTG,aMTG
+EM,A11,True,aMTG,aMTG,aMTG
+EM,A10,True,aMTG,aMTG,aMTG
+EM,A9,True,aMTG,aMTG,aMTG
+EM,A8,False,aMTG,aMTG,aMTG
+EM,A7,False,unassigned,unassigned,Left TMP temporal pole
+EM,A6,False,unassigned,unassigned,Left TMP temporal pole
+EM,A5,True,Left Amygdala,Left Amygdala,Left Ent entorhinal area
+EM,A4,True,Left Amygdala,Left Amygdala,Left Ent entorhinal area
+EM,A3,True,Left Amygdala,Left Ent entorhinal area,Left Ent entorhinal area
+EM,A2,True,Left Ent entorhinal area,Left Ent entorhinal area,Left Ent entorhinal area
+EM,A1,True,Left Ent entorhinal area,Left Ent entorhinal area,Left Ent entorhinal area
+EM,B12,True,aMTG,aMTG,aMTG
+EM,B11,True,aMTG,aMTG,aMTG
+EM,B10,True,aMTG,aMTG,aMTG
+EM,B9,False,aMTG,aMTG,aMTG
+EM,B8,False,aMTG,aSTG,aMTG
+EM,B7,False,aMTG,aMTG,aMTG
+EM,B6,False,Left Hippocampus,Left Hippocampus,Left Hippocampus
+EM,B5,False,Left Hippocampus,Left Hippocampus,Left Hippocampus
+EM,B4,True,Left Hippocampus,Left Hippocampus,Left Hippocampus
+EM,B3,True,Left Hippocampus,Left Hippocampus,Left Hippocampus
+EM,B2,True,Left Hippocampus,Left Hippocampus,Left Hippocampus
+EM,B1,True,Left Hippocampus,Left Hippocampus,Left Hippocampus
+EM,D12,False,aMTG,aMTG,aMTG
+EM,D11,False,aMTG,aMTG,aMTG
+EM,D10,True,aMTG,aMTG,aMTG
+EM,D9,True,aMTG,aMTG,aMTG
+EM,D8,True,aMTG,aMTG,aMTG
+EM,D7,True,aMTG,aMTG,aMTG
+EM,D6,False,aITG,aITG,aITG
+EM,D5,True,aITG,aITG,aFus
+EM,D4,False,aFus,aFus,aFus
+EM,D3,False,Left Hippocampus,Left Hippocampus,Left Hippocampus
+EM,D2,True,Left Hippocampus,Left Hippocampus,Left Hippocampus
+EM,D1,True,Left Hippocampus,Left Hippocampus,Left Hippocampus
+EM,T12,False,unassigned,unassigned,pITG
+EM,T11,False,pITG,pITG,pITG
+EM,T10,True,pITG,pITG,pITG
+EM,T9,True,pITG,pITG,pITG
+EM,T8,True,pITG,pITG,pITG
+EM,T7,False,pITG,pITG,pITG
+EM,T6,True,pITG,pITG,pITG
+EM,T5,True,pFus,pFus,pFus
+EM,T4,True,pFus,pFus,pFus
+EM,T3,True,pFus,pFus,pFus
+EM,T2,True,pFus,pFus,pFus
+EM,T1,True,pFus,pFus,pFus
+EM,U8,False,pMTG,pMTG,pMTG
+EM,U7,True,pMTG,pMTG,pMTG
+EM,U6,True,pMTG,pMTG,pMTG
+EM,U5,True,pMTG,pMTG,pMTG
+EM,U4,True,pMTG,pMTG,pMTG
+EM,U3,True,pMTG,pMTG,pMTG
+EM,U2,False,unassigned,pMTG,pMTG
+EM,U1,False,unassigned,unassigned,pMTG
+EM,L5,True,pSTG,pSTG,pSTG
+EM,L7,True,aSTG,aSTG,aSTG
+EM,L6,True,aSTG,aSTG,aSTG
+EM,L3,True,pSTG,pSTG,aMTG
+EM,L4,True,pSTG,pSTG,pSTG
+AP,O12,True,Left TrIFG triangular part of the inferior frontal gyrus,Left TrIFG triangular part of the inferior frontal gyrus,Left TrIFG triangular part of the inferior frontal gyrus
+AP,O11,True,Left TrIFG triangular part of the inferior frontal gyrus,Left TrIFG triangular part of the inferior frontal gyrus,Left TrIFG triangular part of the inferior frontal gyrus
+AP,O10,True,Left OrIFG orbital part of the inferior frontal gyrus,Left OrIFG orbital part of the inferior frontal gyrus,Left OrIFG orbital part of the inferior frontal gyrus
+AP,O9,False,Left OrIFG orbital part of the inferior frontal gyrus,Left OrIFG orbital part of the inferior frontal gyrus,Left OrIFG orbital part of the inferior frontal gyrus
+AP,O8,False,Left LOrG lateral orbital gyrus,Left LOrG lateral orbital gyrus,Left LOrG lateral orbital gyrus
+AP,O7,False,Left POrG posterior orbital gyrus,Left POrG posterior orbital gyrus,Left POrG posterior orbital gyrus
+AP,O6,True,Left POrG posterior orbital gyrus,Left POrG posterior orbital gyrus,Left POrG posterior orbital gyrus
+AP,O5,True,Left POrG posterior orbital gyrus,Left POrG posterior orbital gyrus,Left POrG posterior orbital gyrus
+AP,O4,False,Left POrG posterior orbital gyrus,Left POrG posterior orbital gyrus,Left MOrG medial orbital gyrus
+AP,O3,False,Left MOrG medial orbital gyrus,Left MOrG medial orbital gyrus,Left MOrG medial orbital gyrus
+AP,O2,False,Left MFC medial frontal cortex,Left MFC medial frontal cortex,Left ACgG anterior cingulate gyrus
+AP,O1,False,Left MFC medial frontal cortex,Left ACgG anterior cingulate gyrus,Left ACgG anterior cingulate gyrus
+AP,Y18,True,Left SFG superior frontal gyrus,Left SFG superior frontal gyrus,Left SFG superior frontal gyrus
+AP,Y17,True,Left SFG superior frontal gyrus,Left SFG superior frontal gyrus,Left MFG middle frontal gyrus
+AP,Y16,True,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus
+AP,Y15,True,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus
+AP,Y14,False,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus
+AP,Y13,False,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus
+AP,Y12,False,unassigned,unassigned,Left MFG middle frontal gyrus
+AP,Y11,False,Left FO frontal operculum,Left FO frontal operculum,Left AIns anterior insula
+AP,Y10,True,Left FO frontal operculum,Left FO frontal operculum,Left AIns anterior insula
+AP,Y9,True,Left AIns anterior insula,Left AIns anterior insula,Left AIns anterior insula
+AP,Y8,True,Left AIns anterior insula,Left AIns anterior insula,Left AIns anterior insula
+AP,Y7,False,Left AIns anterior insula,Left AIns anterior insula,Left AIns anterior insula
+AP,Y6,False,Left AIns anterior insula,Left AIns anterior insula,Left AIns anterior insula
+AP,Y5,False,Left Putamen,Left Putamen,Left AIns anterior insula
+AP,Y4,False,Left Putamen,Left Putamen,Left AIns anterior insula
+AP,Y3,False,Left Putamen,Left Putamen,Left Putamen
+AP,Y2,False,Left AIns anterior insula,Left AIns anterior insula,Left AIns anterior insula
+AP,Y1,False,Left Basal Forebrain,Left Basal Forebrain,Left AIns anterior insula
+AP,Z18,True,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus
+AP,Z17,True,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus
+AP,Z16,False,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus
+AP,Z15,True,unassigned,unassigned,Left MFG middle frontal gyrus
+AP,Z14,True,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus
+AP,Z13,False,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus
+AP,Z12,False,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus
+AP,Z11,False,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus
+AP,Z10,False,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus
+AP,Z9,False,Left CO central operculum,Left CO central operculum,Left CO central operculum
+AP,Z8,False,Left CO central operculum,Left CO central operculum,Left CO central operculum
+AP,Z7,True,Left AIns anterior insula,Left AIns anterior insula,Left AIns anterior insula
+AP,Z6,True,Left AIns anterior insula,Left AIns anterior insula,Left Putamen
+AP,Z5,True,Left Putamen,Left Putamen,Left Putamen
+AP,Z4,False,Left Putamen,Left Putamen,Left Putamen
+AP,Z3,False,Left Putamen,Left Putamen,Left Putamen
+AP,Z2,False,Left Putamen,Left Putamen,Left Putamen
+AP,Z1,False,Left Putamen,Left Putamen,Left Putamen
+AP,P10,False,Left PoG postcentral gyrus,Left PoG postcentral gyrus,Left PoG postcentral gyrus
+AP,P9,True,Left PoG postcentral gyrus,Left PoG postcentral gyrus,Left PoG postcentral gyrus
+AP,P8,True,Left PoG postcentral gyrus,Left PoG postcentral gyrus,Left PoG postcentral gyrus
+AP,P7,False,Left PoG postcentral gyrus,Left PoG postcentral gyrus,Left PoG postcentral gyrus
+AP,P6,False,Left PoG postcentral gyrus,Left PoG postcentral gyrus,Left PoG postcentral gyrus
+AP,P5,False,Left PoG postcentral gyrus,Left PoG postcentral gyrus,Left PoG postcentral gyrus
+AP,P4,False,Left PoG postcentral gyrus,Left PoG postcentral gyrus,Left CO central operculum
+AP,P3,False,Left CO central operculum,Left CO central operculum,Left CO central operculum
+AP,P2,False,Left CO central operculum,Left CO central operculum,Left CO central operculum
+AP,P1,False,Left CO central operculum,Left CO central operculum,Left CO central operculum
+AP,M15,True,Left SMG supramarginal gyrus,Left SMG supramarginal gyrus,Left SMG supramarginal gyrus
+AP,M14,True,Left SMG supramarginal gyrus,Left SMG supramarginal gyrus,Left SMG supramarginal gyrus
+AP,M13,True,Left SMG supramarginal gyrus,Left SMG supramarginal gyrus,Left SMG supramarginal gyrus
+AP,M12,True,Left SMG supramarginal gyrus,Left SMG supramarginal gyrus,Left SMG supramarginal gyrus
+AP,M11,True,Left SMG supramarginal gyrus,Left SMG supramarginal gyrus,Left SMG supramarginal gyrus
+AP,M10,False,Left SMG supramarginal gyrus,Left SMG supramarginal gyrus,Left SMG supramarginal gyrus
+AP,M9,False,Left SMG supramarginal gyrus,Left SMG supramarginal gyrus,Left SMG supramarginal gyrus
+AP,M8,False,Left PoG postcentral gyrus,Left SMG supramarginal gyrus,Left SMG supramarginal gyrus
+AP,M7,False,Left PoG postcentral gyrus,Left SMG supramarginal gyrus,Left SMG supramarginal gyrus
+AP,M6,False,unassigned,unassigned,Left PoG postcentral gyrus
+AP,M5,False,unassigned,unassigned,unassigned
+AP,M4,False,unassigned,unassigned,Left MPrG precentral gyrus medial segment
+AP,M3,False,Left PCgG posterior cingulate gyrus,Left PCgG posterior cingulate gyrus,Left MPrG precentral gyrus medial segment
+AP,M2,False,Left PCgG posterior cingulate gyrus,Left PCgG posterior cingulate gyrus,Left PCgG posterior cingulate gyrus
+AP,M1,False,Left PCgG posterior cingulate gyrus,Left PCgG posterior cingulate gyrus,Left PCgG posterior cingulate gyrus
+AP,J10,False,Left TMP temporal pole,Left TMP temporal pole,Left TMP temporal pole
+AP,J9,True,Left TMP temporal pole,Left TMP temporal pole,Left TMP temporal pole
+AP,J8,True,Left TMP temporal pole,Left TMP temporal pole,Left TMP temporal pole
+AP,J7,False,Left TMP temporal pole,Left TMP temporal pole,Left TMP temporal pole
+AP,J6,False,Left TMP temporal pole,Left TMP temporal pole,Left TMP temporal pole
+AP,J5,False,Left TMP temporal pole,Left TMP temporal pole,Left TMP temporal pole
+AP,J4,False,Left TMP temporal pole,Left TMP temporal pole,Left TMP temporal pole
+AP,J3,True,Left TMP temporal pole,Left TMP temporal pole,Left TMP temporal pole
+AP,J2,True,Left TMP temporal pole,Left TMP temporal pole,Left TMP temporal pole
+AP,J1,True,Left TMP temporal pole,Left TMP temporal pole,Left TMP temporal pole
+AP,A12,True,aMTG,aMTG,aMTG
+AP,A11,True,aMTG,aMTG,aMTG
+AP,A10,False,aMTG,aMTG,aMTG
+AP,A9,False,aMTG,aMTG,aMTG
+AP,A8,True,aSTG,aSTG,aMTG
+AP,A7,True,Left PP planum polare,Left PP planum polare,Left PP planum polare
+AP,A6,False,Left PP planum polare,Left PP planum polare,Left PP planum polare
+AP,A5,True,Left Ent entorhinal area,Left Ent entorhinal area,Left Ent entorhinal area
+AP,A4,True,Left Ent entorhinal area,Left Ent entorhinal area,Left Ent entorhinal area
+AP,A3,True,Left Amygdala,Left Amygdala,Left Ent entorhinal area
+AP,A2,True,Left Amygdala,Left Amygdala,Left Ent entorhinal area
+AP,A1,True,Left Ent entorhinal area,Left Ent entorhinal area,Left Ent entorhinal area
+AP,S12,True,aMTG,aMTG,aMTG
+AP,S11,True,aITG,aMTG,aMTG
+AP,S10,True,aITG,aITG,aITG
+AP,S9,False,aITG,aITG,aITG
+AP,S8,True,aITG,aITG,aITG
+AP,S7,True,aITG,aITG,aITG
+AP,S6,False,aITG,aITG,aITG
+AP,S5,True,aFus,aFus,aFus
+AP,S4,True,aFus,aFus,aFus
+AP,S3,True,aFus,aFus,aFus
+AP,S2,False,aFus,aFus,aFus
+AP,S1,False,pPHG,pPHG,aFus
+AP,B15,False,aMTG,aMTG,aMTG
+AP,B14,False,aMTG,aMTG,aMTG
+AP,B13,True,aMTG,aMTG,aMTG
+AP,B12,False,aMTG,aMTG,aMTG
+AP,B11,True,aMTG,aMTG,aMTG
+AP,B10,True,aMTG,aMTG,aMTG
+AP,B9,False,aMTG,aMTG,aMTG
+AP,B8,False,aMTG,aMTG,aMTG
+AP,B7,False,unassigned,unassigned,Left PP planum polare
+AP,B6,False,Left Hippocampus,Left Hippocampus,Left Hippocampus
+AP,B5,False,Left Hippocampus,Left Hippocampus,Left Hippocampus
+AP,B4,True,Left Hippocampus,Left Hippocampus,Left Hippocampus
+AP,B3,True,Left Hippocampus,Left Hippocampus,Left Hippocampus
+AP,B2,True,Left Hippocampus,Left Hippocampus,Left Hippocampus
+AP,B1,True,Left Hippocampus,Left Hippocampus,Left Hippocampus
+AP,C12,True,aMTG,aMTG,aMTG
+AP,C11,True,aMTG,aMTG,aMTG
+AP,C10,True,aMTG,aMTG,aMTG
+AP,C9,False,aMTG,aMTG,aMTG
+AP,C8,False,aMTG,aMTG,aMTG
+AP,C7,False,aMTG,aMTG,aMTG
+AP,C6,False,aMTG,aMTG,aMTG
+AP,C5,False,Left Hippocampus,Left Hippocampus,Left Hippocampus
+AP,C4,False,Left Hippocampus,Left Hippocampus,Left Hippocampus
+AP,C3,True,Left Hippocampus,Left Hippocampus,Left Hippocampus
+AP,C2,True,Left Hippocampus,Left Hippocampus,Left Hippocampus
+AP,C1,True,Left Hippocampus,Left Hippocampus,Left Hippocampus
+AP,D12,False,pMTG,pMTG,pMTG
+AP,D11,True,pMTG,pMTG,pMTG
+AP,D10,True,pMTG,pMTG,pMTG
+AP,D9,True,pMTG,pMTG,pMTG
+AP,D8,True,pMTG,pMTG,pMTG
+AP,D7,False,pMTG,pMTG,pMTG
+AP,D6,False,pMTG,pMTG,pMTG
+AP,D5,False,pMTG,pMTG,pMTG
+AP,D4,False,Left Hippocampus,Left Hippocampus,Left Hippocampus
+AP,D3,False,Left Hippocampus,Left Hippocampus,Left Hippocampus
+AP,D2,True,Left Hippocampus,Left Hippocampus,Left Hippocampus
+AP,D1,True,Left Hippocampus,Left Hippocampus,Left Hippocampus
+AP,T8,True,pMTG,pMTG,pMTG
+AP,T7,True,pITG,pITG,pITG
+AP,T6,True,pITG,pITG,pITG
+AP,T5,True,pITG,pITG,pITG
+AP,T4,True,pITG,pITG,pITG
+AP,T3,True,pFus,pITG,pITG
+AP,T2,False,pFus,pFus,pFus
+AP,T1,False,pFus,pFus,pFus
+AP,L8,True,pSTG,pSTG,pSTG
+AP,L7,False,Left PT planum temporale,Left PT planum temporale,pSTG
+AP,L6,False,Left PT planum temporale,Left PT planum temporale,Left PT planum temporale
+AP,L5,False,Left PT planum temporale,Left PT planum temporale,Left PT planum temporale
+AP,L4,True,Left PT planum temporale,Left PT planum temporale,Left PT planum temporale
+AP,L3,False,Left PT planum temporale,Left PT planum temporale,Left PT planum temporale
+AP,L2,False,Left PT planum temporale,Left PT planum temporale,Left PT planum temporale
+AP,L1,False,Left PT planum temporale,Left PT planum temporale,Left TTG transverse temporal gyrus
+AP,W10,False,pSTG,pSTG,pSTG
+AP,W9,True,pSTG,pSTG,pSTG
+AP,W8,True,pSTG,pSTG,pSTG
+AP,W7,False,pSTG,pSTG,pSTG
+AP,W6,False,pSTG,pSTG,pSTG
+AP,W5,False,pSTG,pSTG,pSTG
+AP,W4,False,pSTG,pSTG,pSTG
+AP,W3,False,pSTG,pSTG,pSTG
+AP,W2,False,pSTG,pSTG,pSTG
+AP,W1,False,unassigned,unassigned,Left PT planum temporale
+MM,A1,True,Left SPL superior parietal lobule,Left SPL superior parietal lobule,Left SPL superior parietal lobule
+MM,A2,True,Left PoG postcentral gyrus,Left PoG postcentral gyrus,Left PoG postcentral gyrus
+MM,A3,True,Left PoG postcentral gyrus,Left PoG postcentral gyrus,Left PoG postcentral gyrus
+MM,A4,True,Left PoG postcentral gyrus,Left PoG postcentral gyrus,Left PoG postcentral gyrus
+MM,A5,True,Left PoG postcentral gyrus,Left PoG postcentral gyrus,Left PoG postcentral gyrus
+MM,A6,True,Left PrG precentral gyrus,Left PrG precentral gyrus,Left PrG precentral gyrus
+MM,A7,True,Left PrG precentral gyrus,Left PrG precentral gyrus,Left PrG precentral gyrus
+MM,A8,True,Left PrG precentral gyrus,Left OpIFG opercular part of the inferior frontal gyrus,Left OpIFG opercular part of the inferior frontal gyrus
+MM,A9,True,Left PoG postcentral gyrus,Left PoG postcentral gyrus,Left PoG postcentral gyrus
+MM,A10,True,Left PoG postcentral gyrus,Left PoG postcentral gyrus,Left PoG postcentral gyrus
+MM,A11,True,Left PoG postcentral gyrus,Left PoG postcentral gyrus,Left PoG postcentral gyrus
+MM,A12,True,Left PrG precentral gyrus,Left PrG precentral gyrus,Left PrG precentral gyrus
+MM,A13,True,Left PrG precentral gyrus,Left PrG precentral gyrus,Left PrG precentral gyrus
+MM,A14,True,Left PrG precentral gyrus,Left PrG precentral gyrus,Left PrG precentral gyrus
+MM,A15,True,Left PrG precentral gyrus,Left PrG precentral gyrus,Left PrG precentral gyrus
+MM,A16,True,Left OpIFG opercular part of the inferior frontal gyrus,Left OpIFG opercular part of the inferior frontal gyrus,Left OpIFG opercular part of the inferior frontal gyrus
+MM,A17,True,Left PoG postcentral gyrus,Left PoG postcentral gyrus,Left PoG postcentral gyrus
+MM,A18,True,Left PrG precentral gyrus,Left PrG precentral gyrus,Left PrG precentral gyrus
+MM,A19,True,Left PrG precentral gyrus,Left PrG precentral gyrus,Left PrG precentral gyrus
+MM,A20,True,Left PrG precentral gyrus,Left PrG precentral gyrus,Left PrG precentral gyrus
+MM,A21,True,Left PrG precentral gyrus,Left PrG precentral gyrus,Left PrG precentral gyrus
+MM,A22,True,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus
+MM,A23,True,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus
+MM,A24,True,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus
+MM,A25,True,Left PrG precentral gyrus,Left PrG precentral gyrus,Left PrG precentral gyrus
+MM,A26,True,Left PrG precentral gyrus,Left PrG precentral gyrus,Left PrG precentral gyrus
+MM,A27,True,Left SFG superior frontal gyrus,Left SFG superior frontal gyrus,Left PrG precentral gyrus
+MM,A28,True,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus
+MM,A29,True,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus
+MM,A30,True,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus
+MM,A31,True,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus
+MM,A32,True,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus
+MM,B1,True,Left AnG angular gyrus,Left AnG angular gyrus,Left AnG angular gyrus
+MM,B2,True,Left AnG angular gyrus,Left AnG angular gyrus,Left AnG angular gyrus
+MM,B3,True,pSTG,pSTG,pSTG
+MM,B4,True,pMTG,pMTG,pMTG
+MM,B5,True,pMTG,pMTG,pMTG
+MM,B6,True,aMTG,aMTG,aMTG
+MM,B7,True,aMTG,aMTG,aMTG
+MM,B8,True,aMTG,aMTG,aMTG
+MM,B9,True,Left AnG angular gyrus,Left AnG angular gyrus,Left AnG angular gyrus
+MM,B10,True,Left SMG supramarginal gyrus,Left SMG supramarginal gyrus,Left SMG supramarginal gyrus
+MM,B11,True,Left SMG supramarginal gyrus,Left SMG supramarginal gyrus,Left SMG supramarginal gyrus
+MM,B12,True,pSTG,pSTG,pSTG
+MM,B13,True,pSTG,pSTG,pSTG
+MM,B14,True,aSTG,aSTG,aSTG
+MM,B15,True,aMTG,aMTG,aMTG
+MM,B16,True,aMTG,aMTG,aMTG
+MM,B17,True,Left AnG angular gyrus,Left AnG angular gyrus,Left AnG angular gyrus
+MM,B18,True,Left SMG supramarginal gyrus,Left SMG supramarginal gyrus,Left SMG supramarginal gyrus
+MM,B19,True,Left SMG supramarginal gyrus,Left SMG supramarginal gyrus,Left SMG supramarginal gyrus
+MM,B20,True,Left SMG supramarginal gyrus,Left SMG supramarginal gyrus,Left SMG supramarginal gyrus
+MM,B21,True,Left PO parietal operculum,Left PO parietal operculum,Left PT planum temporale
+MM,B22,True,Left CO central operculum,Left CO central operculum,Left CO central operculum
+MM,B23,True,aSTG,aSTG,aSTG
+MM,B24,True,aSTG,aSTG,aSTG
+MM,B25,True,Left SMG supramarginal gyrus,Left SMG supramarginal gyrus,Left SMG supramarginal gyrus
+MM,B26,True,Left SMG supramarginal gyrus,Left SMG supramarginal gyrus,Left SMG supramarginal gyrus
+MM,B27,True,Left SMG supramarginal gyrus,Left SMG supramarginal gyrus,Left SMG supramarginal gyrus
+MM,B28,True,Left SMG supramarginal gyrus,Left SMG supramarginal gyrus,Left SMG supramarginal gyrus
+MM,B29,True,Left PoG postcentral gyrus,Left PoG postcentral gyrus,Left PoG postcentral gyrus
+MM,B30,True,Left PoG postcentral gyrus,Left PoG postcentral gyrus,Left PoG postcentral gyrus
+MM,B31,True,Left PrG precentral gyrus,Left PrG precentral gyrus,Left PrG precentral gyrus
+MM,B32,True,Left CO central operculum,Left CO central operculum,Left CO central operculum
+MM,C1,True,Left FRP frontal pole,Left SFG superior frontal gyrus,Left SFG superior frontal gyrus
+MM,C2,True,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus
+MM,C3,True,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus
+MM,C4,True,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus
+MM,D1,False,Left TMP temporal pole,Left TMP temporal pole,Left TMP temporal pole
+MM,D2,False,Left TMP temporal pole,Left TMP temporal pole,Left TMP temporal pole
+MM,D3,False,Left TMP temporal pole,Left TMP temporal pole,Left TMP temporal pole
+MM,D4,False,Left TMP temporal pole,Left TMP temporal pole,Left TMP temporal pole
+WBH,O14,True,Left TrIFG triangular part of the inferior frontal gyrus,Left TrIFG triangular part of the inferior frontal gyrus,Left TrIFG triangular part of the inferior frontal gyrus
+WBH,O13,True,Left TrIFG triangular part of the inferior frontal gyrus,Left TrIFG triangular part of the inferior frontal gyrus,Left TrIFG triangular part of the inferior frontal gyrus
+WBH,O12,True,Left TrIFG triangular part of the inferior frontal gyrus,Left TrIFG triangular part of the inferior frontal gyrus,Left TrIFG triangular part of the inferior frontal gyrus
+WBH,O11,True,Left LOrG lateral orbital gyrus,Left LOrG lateral orbital gyrus,Left LOrG lateral orbital gyrus
+WBH,O10,True,Left LOrG lateral orbital gyrus,Left LOrG lateral orbital gyrus,Left LOrG lateral orbital gyrus
+WBH,O9,True,Left LOrG lateral orbital gyrus,Left LOrG lateral orbital gyrus,Left LOrG lateral orbital gyrus
+WBH,O8,True,Left POrG posterior orbital gyrus,Left POrG posterior orbital gyrus,Left POrG posterior orbital gyrus
+WBH,O7,True,Left POrG posterior orbital gyrus,Left POrG posterior orbital gyrus,Left MOrG medial orbital gyrus
+WBH,O6,True,Left MOrG medial orbital gyrus,Left MOrG medial orbital gyrus,Left MOrG medial orbital gyrus
+WBH,O5,True,Left MOrG medial orbital gyrus,Left MOrG medial orbital gyrus,Left MOrG medial orbital gyrus
+WBH,O4,True,Left MOrG medial orbital gyrus,Left MOrG medial orbital gyrus,Left MOrG medial orbital gyrus
+WBH,O3,True,Left GRe gyrus rectus,Left MOrG medial orbital gyrus,Left MOrG medial orbital gyrus
+WBH,O2,True,Left GRe gyrus rectus,Left GRe gyrus rectus,Left MOrG medial orbital gyrus
+WBH,O1,True,Left GRe gyrus rectus,Left GRe gyrus rectus,Left GRe gyrus rectus
+WBH,AC12,True,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus
+WBH,AC11,True,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus
+WBH,AC10,True,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus
+WBH,AC9,True,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus
+WBH,AC8,True,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus
+WBH,AC7,False,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus
+WBH,AC6,False,unassigned,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus
+WBH,AC5,False,unassigned,unassigned,Left MFG middle frontal gyrus
+WBH,AC4,False,Left ACgG anterior cingulate gyrus,Left ACgG anterior cingulate gyrus,Left ACgG anterior cingulate gyrus
+WBH,AC3,True,Left ACgG anterior cingulate gyrus,Left ACgG anterior cingulate gyrus,Left ACgG anterior cingulate gyrus
+WBH,AC2,True,Left ACgG anterior cingulate gyrus,Left ACgG anterior cingulate gyrus,Left ACgG anterior cingulate gyrus
+WBH,AC1,True,Left ACgG anterior cingulate gyrus,Left ACgG anterior cingulate gyrus,Left ACgG anterior cingulate gyrus
+WBH,Y18,True,Left SFG superior frontal gyrus,Left SFG superior frontal gyrus,Left SFG superior frontal gyrus
+WBH,Y17,True,Left SFG superior frontal gyrus,Left SFG superior frontal gyrus,Left SFG superior frontal gyrus
+WBH,Y16,True,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus
+WBH,Y15,True,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus
+WBH,Y14,True,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus
+WBH,Y13,False,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus
+WBH,Y12,False,Left FO frontal operculum,Left FO frontal operculum,Left FO frontal operculum
+WBH,Y11,False,Left FO frontal operculum,Left FO frontal operculum,Left FO frontal operculum
+WBH,Y10,False,Left FO frontal operculum,Left AIns anterior insula,Left AIns anterior insula
+WBH,Y9,True,Left AIns anterior insula,Left AIns anterior insula,Left AIns anterior insula
+WBH,Y8,True,Left AIns anterior insula,Left AIns anterior insula,Left AIns anterior insula
+WBH,Y7,True,Left AIns anterior insula,Left AIns anterior insula,Left AIns anterior insula
+WBH,Y6,True,Left AIns anterior insula,Left AIns anterior insula,Left AIns anterior insula
+WBH,Y5,True,Left AIns anterior insula,Left AIns anterior insula,Left AIns anterior insula
+WBH,Y4,True,Left AIns anterior insula,Left AIns anterior insula,Left AIns anterior insula
+WBH,Y3,True,Left AIns anterior insula,Left AIns anterior insula,Left AIns anterior insula
+WBH,Y2,True,Left AIns anterior insula,Left AIns anterior insula,Left AIns anterior insula
+WBH,Y1,True,Left AIns anterior insula,Left AIns anterior insula,Left AIns anterior insula
+WBH,J10,False,Left TMP temporal pole,Left TMP temporal pole,Left TMP temporal pole
+WBH,J9,False,Left TMP temporal pole,Left TMP temporal pole,Left TMP temporal pole
+WBH,J8,False,Left TMP temporal pole,Left TMP temporal pole,Left TMP temporal pole
+WBH,J7,False,Left TMP temporal pole,Left TMP temporal pole,Left TMP temporal pole
+WBH,J6,False,Left TMP temporal pole,Left TMP temporal pole,Left TMP temporal pole
+WBH,J5,False,Left TMP temporal pole,Left TMP temporal pole,Left TMP temporal pole
+WBH,J4,False,Left TMP temporal pole,Left TMP temporal pole,Left TMP temporal pole
+WBH,J3,True,Left TMP temporal pole,Left TMP temporal pole,Left TMP temporal pole
+WBH,J2,True,Left TMP temporal pole,Left TMP temporal pole,Left TMP temporal pole
+WBH,J1,True,Left TMP temporal pole,Left TMP temporal pole,Left TMP temporal pole
+WBH,D12,True,pSTG,pSTG,pSTG
+WBH,D11,True,aSTG,aSTG,aMTG
+WBH,D10,True,aSTG,aSTG,aMTG
+WBH,D9,True,aSTG,aSTG,aMTG
+WBH,D8,True,aSTG,aSTG,aMTG
+WBH,D7,True,aSTG,aSTG,aMTG
+WBH,D6,True,aSTG,aSTG,aSTG
+WBH,D5,False,Left Hippocampus,Left Hippocampus,Left Hippocampus
+WBH,D4,False,Left Hippocampus,Left Hippocampus,Left Hippocampus
+WBH,D3,True,Left Hippocampus,Left Hippocampus,Left Hippocampus
+WBH,D2,True,Left Hippocampus,Left Hippocampus,Left Hippocampus
+WBH,D1,True,Left Hippocampus,Left Hippocampus,Left Hippocampus
+WBH,S11,True,aMTG,aMTG,aMTG
+WBH,S10,True,aMTG,aMTG,aMTG
+WBH,S9,True,aMTG,aMTG,aMTG
+WBH,S8,True,aMTG,aMTG,aMTG
+WBH,S7,True,aMTG,aMTG,aITG
+WBH,S6,True,aITG,aITG,aITG
+WBH,S5,True,aITG,aITG,aFus
+WBH,S4,True,aFus,aFus,aFus
+WBH,S3,True,aFus,aFus,aFus
+WBH,S2,True,aFus,aFus,aFus
+WBH,S1,True,aPHG,aPHG,aFus
+WBH,U13,True,pMTG,pMTG,pMTG
+WBH,U12,True,pMTG,pMTG,pMTG
+WBH,U11,True,pMTG,pMTG,pMTG
+WBH,U10,True,pMTG,pMTG,pMTG
+WBH,U9,True,pMTG,pMTG,pMTG
+WBH,U8,False,pMTG,pMTG,pMTG
+WBH,U7,False,pMTG,pMTG,pMTG
+WBH,U6,False,Left Hippocampus,Left Hippocampus,Left Hippocampus
+WBH,U5,True,Left Hippocampus,Left Hippocampus,Left Hippocampus
+WBH,U4,True,Left Hippocampus,Left Hippocampus,Left Hippocampus
+WBH,U3,True,Left Hippocampus,Left Hippocampus,Left Hippocampus
+WBH,U2,True,Left Hippocampus,Left Hippocampus,Left Hippocampus
+WBH,U1,True,Left Hippocampus,Left Hippocampus,Left Hippocampus
+WBH,L8,False,Left PP planum polare,Left PP planum polare,aSTG
+WBH,L7,True,Left PP planum polare,Left PP planum polare,aSTG
+WBH,L6,True,Left PP planum polare,Left PP planum polare,aSTG
+WBH,L5,True,Left PP planum polare,Left PP planum polare,aSTG
+WBH,L4,True,Left PP planum polare,Left PP planum polare,Left PP planum polare
+WBH,L3,True,Left PP planum polare,Left PP planum polare,Left PP planum polare
+WBH,L2,True,Left PP planum polare,Left PP planum polare,Left PP planum polare
+WBH,L1,True,Left PP planum polare,Left PP planum polare,Left PP planum polare
+WBH,W8,True,Left PT planum temporale,Left PT planum temporale,Left PT planum temporale
+WBH,W7,True,Left PT planum temporale,Left PT planum temporale,Left PT planum temporale
+WBH,W6,True,Left PT planum temporale,Left PT planum temporale,Left PT planum temporale
+WBH,W5,True,Left PT planum temporale,Left PT planum temporale,Left PT planum temporale
+WBH,W4,False,Left PT planum temporale,Left PT planum temporale,Left PT planum temporale
+WBH,W3,False,aSTG,aSTG,aSTG
+WBH,W2,False,aSTG,aSTG,aSTG
+WBH,W1,True,aSTG,aSTG,aSTG
+WBH,PC16,True,Left SMG supramarginal gyrus,Left SMG supramarginal gyrus,Left SMG supramarginal gyrus
+WBH,PC15,True,Left SMG supramarginal gyrus,Left SMG supramarginal gyrus,Left SMG supramarginal gyrus
+WBH,PC14,True,Left SMG supramarginal gyrus,Left SMG supramarginal gyrus,Left SMG supramarginal gyrus
+WBH,PC13,True,Left SMG supramarginal gyrus,Left SMG supramarginal gyrus,Left SMG supramarginal gyrus
+WBH,PC12,True,Left SMG supramarginal gyrus,Left SMG supramarginal gyrus,Left SMG supramarginal gyrus
+WBH,PC11,True,Left SMG supramarginal gyrus,Left SMG supramarginal gyrus,Left SMG supramarginal gyrus
+WBH,PC10,True,Left SMG supramarginal gyrus,Left SMG supramarginal gyrus,Left SMG supramarginal gyrus
+WBH,PC9,True,Left SMG supramarginal gyrus,Left SMG supramarginal gyrus,Left SMG supramarginal gyrus
+WBH,PC8,False,Left SMG supramarginal gyrus,Left SMG supramarginal gyrus,Left SMG supramarginal gyrus
+WBH,PC7,False,unassigned,unassigned,Left SPL superior parietal lobule
+WBH,PC6,False,unassigned,unassigned,Left SPL superior parietal lobule
+WBH,PC5,False,unassigned,unassigned,Left PCgG posterior cingulate gyrus
+WBH,PC4,True,Left PCgG posterior cingulate gyrus,Left PCgG posterior cingulate gyrus,Left PCgG posterior cingulate gyrus
+WBH,PC3,True,Left PCgG posterior cingulate gyrus,Left PCgG posterior cingulate gyrus,Left PCgG posterior cingulate gyrus
+WBH,PC2,True,Left PCgG posterior cingulate gyrus,Left PCgG posterior cingulate gyrus,Left PCgG posterior cingulate gyrus
+WBH,PC1,True,Left PCgG posterior cingulate gyrus,Left PCgG posterior cingulate gyrus,Left PCgG posterior cingulate gyrus
+LH,A12,True,aMTG,aMTG,aMTG
+LH,A11,True,aMTG,aMTG,aMTG
+LH,A10,True,aMTG,aMTG,aMTG
+LH,A9,True,aMTG,aMTG,aMTG
+LH,A8,True,aMTG,aMTG,aMTG
+LH,A7,False,unassigned,unassigned,aITG
+LH,A6,False,Left Amygdala,Left Amygdala,Left Ent entorhinal area
+LH,A5,True,Left Amygdala,Left Amygdala,Left Ent entorhinal area
+LH,A4,True,Left Amygdala,Left Amygdala,Left Hippocampus
+LH,A3,True,Left Amygdala,Left Amygdala,Left Amygdala
+LH,A2,True,Left Amygdala,Left Amygdala,Left Amygdala
+LH,A1,True,Left Amygdala,Left Amygdala,Left Amygdala
+LH,B12,True,aMTG,aMTG,aMTG
+LH,B11,True,aMTG,aMTG,aMTG
+LH,B10,True,aMTG,aMTG,aMTG
+LH,B9,True,aMTG,aMTG,aMTG
+LH,B8,True,aMTG,aMTG,aMTG
+LH,B7,True,aMTG,aMTG,aMTG
+LH,B6,False,aITG,aITG,aFus
+LH,B5,False,aFus,aFus,aFus
+LH,B4,True,aFus,aFus,aFus
+LH,B3,True,Left Hippocampus,Left Hippocampus,Left Hippocampus
+LH,B2,True,Left Hippocampus,Left Hippocampus,Left Hippocampus
+LH,B1,True,Left Hippocampus,Left Hippocampus,Left Hippocampus
+LH,D10,True,aMTG,aMTG,aMTG
+LH,D9,True,aMTG,aMTG,aMTG
+LH,D8,True,aMTG,aMTG,aMTG
+LH,D7,True,aMTG,aMTG,aMTG
+LH,D6,True,unassigned,aMTG,aMTG
+LH,D5,False,unassigned,aMTG,aMTG
+LH,D4,False,Left Hippocampus,Left Hippocampus,Left Hippocampus
+LH,D3,False,Left Hippocampus,Left Hippocampus,Left Hippocampus
+LH,D2,True,Left Hippocampus,Left Hippocampus,Left Hippocampus
+LH,D1,True,Left Hippocampus,Left Hippocampus,Left Hippocampus
+LH,T12,True,pMTG,pMTG,pMTG
+LH,T11,True,pMTG,pMTG,pMTG
+LH,T10,True,pMTG,pMTG,pMTG
+LH,T9,True,pMTG,pMTG,pMTG
+LH,T8,True,pMTG,pMTG,pMTG
+LH,T7,False,unassigned,unassigned,pITG
+LH,T6,False,unassigned,pFus,pFus
+LH,T5,False,pFus,pFus,pFus
+LH,T4,True,pFus,pFus,pFus
+LH,T3,True,pFus,pFus,pFus
+LH,T2,True,pPHG,pFus,pFus
+LH,T1,True,pPHG,pPHG,pFus
+LH,L12,True,pMTG,pMTG,pMTG
+LH,L11,False,pMTG,pMTG,pMTG
+LH,L10,True,pMTG,pMTG,pMTG
+LH,L9,True,pMTG,pMTG,pMTG
+LH,L8,False,pITG,pITG,pITG
+LH,L7,True,pITG,pITG,pITG
+LH,L6,False,pFus,pFus,pFus
+LH,L5,False,Left LiG lingual gyrus,Left LiG lingual gyrus,Left LiG lingual gyrus
+LH,L4,True,Left LiG lingual gyrus,Left LiG lingual gyrus,Left LiG lingual gyrus
+LH,L3,True,Left LiG lingual gyrus,Left LiG lingual gyrus,Left LiG lingual gyrus
+LH,L2,True,Left LiG lingual gyrus,Left LiG lingual gyrus,Left LiG lingual gyrus
+LH,L1,True,Left LiG lingual gyrus,Left LiG lingual gyrus,Left LiG lingual gyrus
+LH,V12,True,Left IOG inferior occipital gyrus,Left IOG inferior occipital gyrus,Left IOG inferior occipital gyrus
+LH,V11,True,Left IOG inferior occipital gyrus,Left IOG inferior occipital gyrus,Left IOG inferior occipital gyrus
+LH,V10,True,Left IOG inferior occipital gyrus,Left IOG inferior occipital gyrus,Left IOG inferior occipital gyrus
+LH,V9,True,Left IOG inferior occipital gyrus,Left IOG inferior occipital gyrus,Left IOG inferior occipital gyrus
+LH,V8,True,Left IOG inferior occipital gyrus,Left IOG inferior occipital gyrus,Left IOG inferior occipital gyrus
+LH,V7,False,unassigned,unassigned,Left IOG inferior occipital gyrus
+LH,V6,False,unassigned,unassigned,Left Calc calcarine cortex
+LH,V5,True,unassigned,Left Calc calcarine cortex,Left Calc calcarine cortex
+LH,V4,True,Left Calc calcarine cortex,Left Calc calcarine cortex,Left Calc calcarine cortex
+LH,V3,True,Left Calc calcarine cortex,Left Calc calcarine cortex,Left Calc calcarine cortex
+LH,V2,True,Left Calc calcarine cortex,Left Calc calcarine cortex,Left Calc calcarine cortex
+LH,V1,True,Left Calc calcarine cortex,Left Calc calcarine cortex,Left Calc calcarine cortex
+LH,U15,True,pMTG,pMTG,pMTG
+LH,U14,True,pMTG,pMTG,pMTG
+LH,U13,True,pMTG,pMTG,pMTG
+LH,U12,False,pMTG,pMTG,pMTG
+LH,U11,True,pMTG,pMTG,pMTG
+LH,U10,True,pMTG,pMTG,Left AnG angular gyrus
+LH,U9,True,pMTG,pMTG,Left AnG angular gyrus
+LH,U8,False,pMTG,pMTG,Left AnG angular gyrus
+LH,U7,False,unassigned,unassigned,Left PCu precuneus
+LH,U6,True,Left PCu precuneus,Left PCu precuneus,Left PCu precuneus
+LH,U5,True,Left PCu precuneus,Left PCu precuneus,Left PCu precuneus
+LH,U4,True,Left PCu precuneus,Left PCu precuneus,Left PCu precuneus
+LH,U3,True,Left PCu precuneus,Left PCu precuneus,Left PCu precuneus
+LH,U2,True,Left PCu precuneus,Left PCu precuneus,Left PCu precuneus
+LH,U1,False,Left PCu precuneus,Left PCu precuneus,Left PCu precuneus
+LH,P9,True,Left SPL superior parietal lobule,Left SPL superior parietal lobule,Left SPL superior parietal lobule
+LH,P8,True,Left SPL superior parietal lobule,Left SPL superior parietal lobule,Left SPL superior parietal lobule
+LH,P7,True,Left SPL superior parietal lobule,Left SPL superior parietal lobule,Left SPL superior parietal lobule
+LH,P6,True,Left SPL superior parietal lobule,Left SPL superior parietal lobule,Left SPL superior parietal lobule
+LH,P5,True,Left SPL superior parietal lobule,Left SPL superior parietal lobule,Left SPL superior parietal lobule
+LH,P4,True,Left SPL superior parietal lobule,Left SPL superior parietal lobule,Left SPL superior parietal lobule
+LH,P3,True,Left PCu precuneus,Left PCu precuneus,Left PCu precuneus
+LH,P2,True,Left PCu precuneus,Left PCu precuneus,Left PCu precuneus
+LH,P1,True,Left PCu precuneus,Left PCu precuneus,Left PCu precuneus
+LH,W15,True,Left SMG supramarginal gyrus,Left SMG supramarginal gyrus,Left SMG supramarginal gyrus
+LH,W14,True,Left SMG supramarginal gyrus,Left SMG supramarginal gyrus,Left SMG supramarginal gyrus
+LH,W13,True,Left SMG supramarginal gyrus,Left SMG supramarginal gyrus,Left SMG supramarginal gyrus
+LH,W12,True,Left SMG supramarginal gyrus,Left SMG supramarginal gyrus,Left SMG supramarginal gyrus
+LH,W11,True,Left SMG supramarginal gyrus,Left SMG supramarginal gyrus,Left SMG supramarginal gyrus
+LH,W10,False,unassigned,unassigned,Left AnG angular gyrus
+LH,W9,False,unassigned,unassigned,Left SMG supramarginal gyrus
+LH,W8,True,unassigned,unassigned,Left SMG supramarginal gyrus
+LH,W7,True,unassigned,unassigned,unassigned
+LH,W6,False,unassigned,unassigned,unassigned
+LH,W5,False,unassigned,unassigned,Left PCu precuneus
+LH,W4,False,unassigned,unassigned,Left PCu precuneus
+LH,W3,False,unassigned,Left PCu precuneus,Left PCu precuneus
+LH,W2,False,Left PCgG posterior cingulate gyrus,Left PCgG posterior cingulate gyrus,Left PCgG posterior cingulate gyrus
+LH,W1,True,Left PCgG posterior cingulate gyrus,Left PCgG posterior cingulate gyrus,Left PCgG posterior cingulate gyrus
+LH,R15,True,Left AnG angular gyrus,Left AnG angular gyrus,Left AnG angular gyrus
+LH,R14,True,Left AnG angular gyrus,Left AnG angular gyrus,Left AnG angular gyrus
+LH,R13,True,Left AnG angular gyrus,Left AnG angular gyrus,Left AnG angular gyrus
+LH,R12,False,Left AnG angular gyrus,Left AnG angular gyrus,Left AnG angular gyrus
+LH,R11,False,Left AnG angular gyrus,Left AnG angular gyrus,Left AnG angular gyrus
+LH,R10,True,Left AnG angular gyrus,Left AnG angular gyrus,Left AnG angular gyrus
+LH,R9,True,Left AnG angular gyrus,Left AnG angular gyrus,Left AnG angular gyrus
+LH,R8,False,Left AnG angular gyrus,Left AnG angular gyrus,Left AnG angular gyrus
+LH,R7,False,unassigned,unassigned,Left PCu precuneus
+LH,R6,False,Left PCu precuneus,Left PCu precuneus,Left PCu precuneus
+LH,R5,False,Left PCu precuneus,Left PCu precuneus,Left PCu precuneus
+LH,R4,True,Left PCu precuneus,Left PCu precuneus,Left PCu precuneus
+LH,R3,True,Left PCu precuneus,Left PCu precuneus,Left PCu precuneus
+LH,R2,True,Left PCu precuneus,Left PCu precuneus,Left PCu precuneus
+LH,R1,True,Left PCu precuneus,Left PCu precuneus,Left PCu precuneus
+LH,Q8,True,Left SPL superior parietal lobule,Left SPL superior parietal lobule,Left SPL superior parietal lobule
+LH,Q7,True,Left SPL superior parietal lobule,Left SPL superior parietal lobule,Left SPL superior parietal lobule
+LH,Q6,True,Left SPL superior parietal lobule,Left SPL superior parietal lobule,Left SPL superior parietal lobule
+LH,Q5,True,Left SPL superior parietal lobule,Left SPL superior parietal lobule,Left SPL superior parietal lobule
+LH,Q4,True,Left SPL superior parietal lobule,Left SPL superior parietal lobule,Left SPL superior parietal lobule
+LH,Q3,True,Left PCu precuneus,Left PCu precuneus,Left PCu precuneus
+LH,Q2,True,Left PCu precuneus,Left PCu precuneus,Left PCu precuneus
+LH,Q1,True,Left PCu precuneus,Left PCu precuneus,Left PCu precuneus
+LH,O11,True,Left MOG middle occipital gyrus,Left MOG middle occipital gyrus,Left MOG middle occipital gyrus
+LH,O10,True,Left MOG middle occipital gyrus,Left MOG middle occipital gyrus,Left MOG middle occipital gyrus
+LH,O9,True,Left MOG middle occipital gyrus,Left MOG middle occipital gyrus,Left MOG middle occipital gyrus
+LH,O8,True,Left MOG middle occipital gyrus,Left MOG middle occipital gyrus,Left MOG middle occipital gyrus
+LH,O7,True,Left MOG middle occipital gyrus,Left MOG middle occipital gyrus,Left MOG middle occipital gyrus
+LH,O6,True,Left MOG middle occipital gyrus,Left MOG middle occipital gyrus,Left MOG middle occipital gyrus
+LH,O5,True,Left SOG superior occipital gyrus,Left SOG superior occipital gyrus,Left SOG superior occipital gyrus
+LH,O4,False,Left SOG superior occipital gyrus,Left SOG superior occipital gyrus,Left SOG superior occipital gyrus
+LH,O3,False,Left Cun cuneus,Left Cun cuneus,Left Cun cuneus
+LH,O2,True,Left Cun cuneus,Left Cun cuneus,Left Cun cuneus
+LH,O1,True,Left Cun cuneus,Left Cun cuneus,Left Cun cuneus
+AA,O1,True,Left GRe gyrus rectus,Left GRe gyrus rectus,Left MOrG medial orbital gyrus
+AA,O2,False,Left MFC medial frontal cortex,Left MFC medial frontal cortex,Left GRe gyrus rectus
+AA,O3,False,Left GRe gyrus rectus,Left GRe gyrus rectus,Left MOrG medial orbital gyrus
+AA,O4,True,Left MOrG medial orbital gyrus,Left GRe gyrus rectus,Left MOrG medial orbital gyrus
+AA,O5,True,Left MOrG medial orbital gyrus,Left MOrG medial orbital gyrus,Left MOrG medial orbital gyrus
+AA,O6,True,Left MOrG medial orbital gyrus,Left MOrG medial orbital gyrus,Left MOrG medial orbital gyrus
+AA,O7,True,Left POrG posterior orbital gyrus,Left POrG posterior orbital gyrus,Left POrG posterior orbital gyrus
+AA,O8,True,Left POrG posterior orbital gyrus,Left POrG posterior orbital gyrus,Left POrG posterior orbital gyrus
+AA,O9,True,Left POrG posterior orbital gyrus,Left POrG posterior orbital gyrus,Left POrG posterior orbital gyrus
+AA,O10,True,Left POrG posterior orbital gyrus,Left POrG posterior orbital gyrus,Left OrIFG orbital part of the inferior frontal gyrus
+AA,O11,True,Left OrIFG orbital part of the inferior frontal gyrus,Left OrIFG orbital part of the inferior frontal gyrus,Left OrIFG orbital part of the inferior frontal gyrus
+AA,O12,True,Left OrIFG orbital part of the inferior frontal gyrus,Left OrIFG orbital part of the inferior frontal gyrus,Left OrIFG orbital part of the inferior frontal gyrus
+AA,O13,True,Left TrIFG triangular part of the inferior frontal gyrus,Left TrIFG triangular part of the inferior frontal gyrus,Left TrIFG triangular part of the inferior frontal gyrus
+AA,O14,True,Left TrIFG triangular part of the inferior frontal gyrus,Left TrIFG triangular part of the inferior frontal gyrus,Left TrIFG triangular part of the inferior frontal gyrus
+AA,O15,True,Left TrIFG triangular part of the inferior frontal gyrus,Left TrIFG triangular part of the inferior frontal gyrus,Left TrIFG triangular part of the inferior frontal gyrus
+AA,AC1,True,Left ACgG anterior cingulate gyrus,Left ACgG anterior cingulate gyrus,Left ACgG anterior cingulate gyrus
+AA,AC2,True,Left ACgG anterior cingulate gyrus,Left ACgG anterior cingulate gyrus,Left ACgG anterior cingulate gyrus
+AA,AC3,False,Left ACgG anterior cingulate gyrus,Left ACgG anterior cingulate gyrus,Left ACgG anterior cingulate gyrus
+AA,AC4,False,unassigned,unassigned,Left ACgG anterior cingulate gyrus
+AA,AC5,False,unassigned,unassigned,Left MFG middle frontal gyrus
+AA,AC6,False,unassigned,unassigned,Left MFG middle frontal gyrus
+AA,AC7,False,unassigned,unassigned,Left MFG middle frontal gyrus
+AA,AC8,True,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus
+AA,AC9,True,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus
+AA,AC10,True,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus
+AA,AC11,True,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus
+AA,AC12,True,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus
+AA,Y1,True,Left Ent entorhinal area,Left AIns anterior insula,Left AIns anterior insula
+AA,Y2,True,Left AIns anterior insula,Left AIns anterior insula,Left AIns anterior insula
+AA,Y3,True,Left AIns anterior insula,Left AIns anterior insula,Left AIns anterior insula
+AA,Y4,True,Left AIns anterior insula,Left AIns anterior insula,Left AIns anterior insula
+AA,Y5,True,Left AIns anterior insula,Left AIns anterior insula,Left AIns anterior insula
+AA,Y6,True,Left AIns anterior insula,Left AIns anterior insula,Left AIns anterior insula
+AA,Y7,True,Left AIns anterior insula,Left AIns anterior insula,Left AIns anterior insula
+AA,Y8,True,Left FO frontal operculum,Left AIns anterior insula,Left AIns anterior insula
+AA,Y9,True,Left FO frontal operculum,Left FO frontal operculum,Left FO frontal operculum
+AA,Y10,False,Left FO frontal operculum,Left FO frontal operculum,Left FO frontal operculum
+AA,Y11,False,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus
+AA,Y12,False,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus
+AA,Y13,False,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus
+AA,Y14,True,unassigned,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus
+AA,Y15,True,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus
+AA,Y16,True,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus
+AA,Y17,True,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus
+AA,Y18,True,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus
+AA,J1,True,Left TMP temporal pole,Left TMP temporal pole,Left TMP temporal pole
+AA,J2,True,Left TMP temporal pole,Left TMP temporal pole,Left TMP temporal pole
+AA,J3,True,Left TMP temporal pole,Left TMP temporal pole,Left TMP temporal pole
+AA,J4,False,Left TMP temporal pole,Left TMP temporal pole,Left TMP temporal pole
+AA,J5,True,Left TMP temporal pole,Left TMP temporal pole,Left TMP temporal pole
+AA,J6,True,Left TMP temporal pole,Left TMP temporal pole,Left TMP temporal pole
+AA,J7,True,Left TMP temporal pole,Left TMP temporal pole,Left TMP temporal pole
+AA,J8,True,Left TMP temporal pole,Left TMP temporal pole,Left TMP temporal pole
+AA,J9,False,Left TMP temporal pole,Left TMP temporal pole,Left TMP temporal pole
+AA,J10,False,Left TMP temporal pole,Left TMP temporal pole,Left TMP temporal pole
+AA,A1,True,Left Amygdala,Left Amygdala,Left Amygdala
+AA,A2,True,Left Amygdala,Left Amygdala,Left Amygdala
+AA,A3,True,Left Amygdala,Left Amygdala,Left Ent entorhinal area
+AA,A4,True,Left Amygdala,Left Amygdala,Left Amygdala
+AA,A5,True,Left Amygdala,Left Amygdala,Left Ent entorhinal area
+AA,A6,True,Left Amygdala,Left Amygdala,Left Ent entorhinal area
+AA,A7,True,unassigned,Left PP planum polare,Left PP planum polare
+AA,A8,True,aMTG,aMTG,aMTG
+AA,A9,True,aMTG,aMTG,aMTG
+AA,A10,True,aMTG,aMTG,aMTG
+AA,A11,True,aMTG,aMTG,aMTG
+AA,A12,False,aMTG,aMTG,aMTG
+AA,B1,True,pPHG,pPHG,pPHG
+AA,B2,True,pPHG,pPHG,pPHG
+AA,B3,True,pPHG,pPHG,Left Hippocampus
+AA,B4,True,aFus,aFus,aFus
+AA,B5,True,aFus,aFus,aFus
+AA,B6,True,aFus,aFus,aFus
+AA,B7,True,aITG,aITG,aITG
+AA,B8,True,aITG,aITG,aITG
+AA,B9,True,aITG,aITG,aITG
+AA,B10,True,aITG,aITG,aITG
+AA,B11,True,aMTG,aMTG,aMTG
+AA,B12,True,aMTG,aMTG,aMTG
+AA,C1,True,pPHG,pPHG,pPHG
+AA,C2,True,Left Hippocampus,Left Hippocampus,Left Hippocampus
+AA,C3,True,Left Hippocampus,Left Hippocampus,Left Hippocampus
+AA,C4,False,Left Hippocampus,Left Hippocampus,Left Hippocampus
+AA,C5,True,Left Hippocampus,Left Hippocampus,Left Hippocampus
+AA,C6,False,aMTG,aMTG,aMTG
+AA,C7,True,aMTG,aMTG,aMTG
+AA,C8,True,aMTG,aMTG,aMTG
+AA,C9,True,aMTG,aMTG,aMTG
+AA,C10,True,aMTG,aMTG,aMTG
+AA,C11,True,aMTG,aMTG,aMTG
+AA,C12,True,aMTG,aMTG,aMTG
+AA,S1,True,aFus,aFus,aFus
+AA,S2,True,aFus,aFus,aFus
+AA,S3,True,aFus,aFus,aFus
+AA,S4,True,pITG,aFus,aFus
+AA,S5,True,aITG,aITG,aITG
+AA,S6,False,aITG,aITG,aITG
+AA,S7,True,aITG,aITG,aITG
+AA,S8,True,aMTG,aMTG,aMTG
+AA,S9,True,aMTG,aMTG,aMTG
+AA,S10,True,aMTG,aMTG,aMTG
+AA,T1,True,pFus,pFus,pFus
+AA,T2,True,pFus,pFus,pFus
+AA,T3,True,pFus,pFus,pFus
+AA,T4,True,pFus,pFus,pITG
+AA,T5,False,pITG,pITG,pITG
+AA,T6,True,pITG,pITG,pITG
+AA,T7,True,pITG,pITG,pITG
+AA,T8,True,pMTG,pMTG,pMTG
+AA,T9,True,pMTG,pMTG,pMTG
+AA,T10,True,pMTG,pMTG,pMTG
+AA,W1,False,unassigned,unassigned,Left PT planum temporale
+AA,W2,False,unassigned,unassigned,Left PT planum temporale
+AA,W3,False,pSTG,pSTG,pSTG
+AA,W4,False,pSTG,pSTG,pSTG
+AA,W5,True,pSTG,pSTG,pSTG
+AA,W6,True,pSTG,pSTG,pSTG
+AA,W7,True,pSTG,pSTG,pSTG
+AA,W8,True,pSTG,pSTG,pSTG
+AA,W9,True,pSTG,pSTG,pSTG
+AA,W10,False,pSTG,pSTG,pSTG
+DR,O15,False,Left TrIFG triangular part of the inferior frontal gyrus,Left TrIFG triangular part of the inferior frontal gyrus,Left TrIFG triangular part of the inferior frontal gyrus
+DR,O14,True,Left TrIFG triangular part of the inferior frontal gyrus,Left TrIFG triangular part of the inferior frontal gyrus,Left TrIFG triangular part of the inferior frontal gyrus
+DR,O13,True,Left TrIFG triangular part of the inferior frontal gyrus,Left TrIFG triangular part of the inferior frontal gyrus,Left TrIFG triangular part of the inferior frontal gyrus
+DR,O12,True,Left TrIFG triangular part of the inferior frontal gyrus,Left TrIFG triangular part of the inferior frontal gyrus,Left TrIFG triangular part of the inferior frontal gyrus
+DR,O11,True,Left TrIFG triangular part of the inferior frontal gyrus,Left TrIFG triangular part of the inferior frontal gyrus,Left TrIFG triangular part of the inferior frontal gyrus
+DR,O10,True,Left OrIFG orbital part of the inferior frontal gyrus,Left OrIFG orbital part of the inferior frontal gyrus,Left OrIFG orbital part of the inferior frontal gyrus
+DR,O9,True,Left OrIFG orbital part of the inferior frontal gyrus,Left OrIFG orbital part of the inferior frontal gyrus,Left OrIFG orbital part of the inferior frontal gyrus
+DR,O8,True,Left OrIFG orbital part of the inferior frontal gyrus,Left OrIFG orbital part of the inferior frontal gyrus,Left OrIFG orbital part of the inferior frontal gyrus
+DR,O7,False,Left OrIFG orbital part of the inferior frontal gyrus,Left OrIFG orbital part of the inferior frontal gyrus,Left OrIFG orbital part of the inferior frontal gyrus
+DR,O6,False,Left OrIFG orbital part of the inferior frontal gyrus,Left OrIFG orbital part of the inferior frontal gyrus,Left OrIFG orbital part of the inferior frontal gyrus
+DR,O5,False,unassigned,Left MOrG medial orbital gyrus,Left MOrG medial orbital gyrus
+DR,O4,False,unassigned,unassigned,Left MOrG medial orbital gyrus
+DR,O3,False,Left ACgG anterior cingulate gyrus,Left ACgG anterior cingulate gyrus,Left ACgG anterior cingulate gyrus
+DR,O2,True,Left ACgG anterior cingulate gyrus,Left ACgG anterior cingulate gyrus,Left ACgG anterior cingulate gyrus
+DR,O1,True,Left ACgG anterior cingulate gyrus,Left ACgG anterior cingulate gyrus,Left ACgG anterior cingulate gyrus
+DR,AC12,True,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus
+DR,AC11,True,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus
+DR,AC10,True,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus
+DR,AC9,True,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus
+DR,AC8,False,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus
+DR,AC7,False,unassigned,unassigned,Left MFG middle frontal gyrus
+DR,AC6,False,unassigned,unassigned,Left MFG middle frontal gyrus
+DR,AC5,False,unassigned,unassigned,Left ACgG anterior cingulate gyrus
+DR,AC4,False,unassigned,unassigned,Left ACgG anterior cingulate gyrus
+DR,AC3,False,Left ACgG anterior cingulate gyrus,Left ACgG anterior cingulate gyrus,Left ACgG anterior cingulate gyrus
+DR,AC2,True,Left ACgG anterior cingulate gyrus,Left ACgG anterior cingulate gyrus,Left ACgG anterior cingulate gyrus
+DR,AC1,True,Left ACgG anterior cingulate gyrus,Left ACgG anterior cingulate gyrus,Left ACgG anterior cingulate gyrus
+DR,Y18,True,Left SFG superior frontal gyrus,Left SFG superior frontal gyrus,Left SFG superior frontal gyrus
+DR,Y17,True,Left SFG superior frontal gyrus,Left SFG superior frontal gyrus,Left SFG superior frontal gyrus
+DR,Y16,True,Left SFG superior frontal gyrus,Left SFG superior frontal gyrus,Left SFG superior frontal gyrus
+DR,Y15,True,Left SFG superior frontal gyrus,Left SFG superior frontal gyrus,Left SFG superior frontal gyrus
+DR,Y14,False,Left SFG superior frontal gyrus,Left SFG superior frontal gyrus,Left SFG superior frontal gyrus
+DR,Y13,False,Left SFG superior frontal gyrus,Left SFG superior frontal gyrus,Left SFG superior frontal gyrus
+DR,Y12,False,unassigned,unassigned,Left MCgG middle cingulate gyrus
+DR,Y11,False,unassigned,unassigned,Left Caudate
+DR,Y10,False,unassigned,unassigned,Left Caudate
+DR,Y9,False,unassigned,Left Caudate,Left Caudate
+DR,Y8,False,unassigned,Left Caudate,Left Caudate
+DR,Y7,False,Left Putamen,Left Putamen,Left Putamen
+DR,Y6,False,Left Putamen,Left Putamen,Left Putamen
+DR,Y5,False,Left Putamen,Left Putamen,Left Putamen
+DR,Y4,False,Left Putamen,Left Putamen,Left Putamen
+DR,Y3,False,Left Putamen,Left Putamen,Left Putamen
+DR,Y2,True,Left Putamen,Left Putamen,Left Putamen
+DR,Y1,True,Left AIns anterior insula,Left AIns anterior insula,Left AIns anterior insula
+DR,J10,False,Left TMP temporal pole,Left TMP temporal pole,Left TMP temporal pole
+DR,J9,False,Left TMP temporal pole,Left TMP temporal pole,Left TMP temporal pole
+DR,J8,True,Left TMP temporal pole,Left TMP temporal pole,Left TMP temporal pole
+DR,J7,True,Left TMP temporal pole,Left TMP temporal pole,Left TMP temporal pole
+DR,J6,True,Left TMP temporal pole,Left TMP temporal pole,Left TMP temporal pole
+DR,J5,True,Left TMP temporal pole,Left TMP temporal pole,Left TMP temporal pole
+DR,J4,True,Left TMP temporal pole,Left TMP temporal pole,Left TMP temporal pole
+DR,J3,True,Left TMP temporal pole,Left TMP temporal pole,Left TMP temporal pole
+DR,J2,True,Left Ent entorhinal area,Left TMP temporal pole,Left TMP temporal pole
+DR,J1,True,Left Ent entorhinal area,Left TMP temporal pole,Left TMP temporal pole
+DR,A12,False,aMTG,aMTG,aMTG
+DR,A11,False,aMTG,aMTG,aMTG
+DR,A10,True,aMTG,aMTG,aMTG
+DR,A9,True,aMTG,aMTG,aMTG
+DR,A8,False,aMTG,aMTG,aMTG
+DR,A7,False,aMTG,aMTG,aMTG
+DR,A6,False,unassigned,unassigned,Left PP planum polare
+DR,A5,False,Left Amygdala,Left Amygdala,Left Amygdala
+DR,A4,True,Left Amygdala,Left Amygdala,Left Amygdala
+DR,A3,True,Left Amygdala,Left Amygdala,Left Amygdala
+DR,A2,True,Left Amygdala,Left Amygdala,Left Amygdala
+DR,A1,True,Left Amygdala,Left Amygdala,Left Amygdala
+DR,B12,True,aMTG,aMTG,aMTG
+DR,B11,True,aMTG,aMTG,aMTG
+DR,B10,True,aMTG,aMTG,aMTG
+DR,B9,True,aMTG,aMTG,aMTG
+DR,B8,False,aMTG,aMTG,aMTG
+DR,B7,False,aMTG,aMTG,aMTG
+DR,B6,False,unassigned,unassigned,Left PP planum polare
+DR,B5,True,Left Hippocampus,Left Hippocampus,Left Hippocampus
+DR,B4,True,Left Hippocampus,Left Hippocampus,Left Hippocampus
+DR,B3,True,Left Hippocampus,Left Hippocampus,Left Hippocampus
+DR,B2,True,Left Hippocampus,Left Hippocampus,Left Hippocampus
+DR,B1,True,Left Hippocampus,Left Hippocampus,Left Hippocampus
+DR,D12,True,pMTG,pMTG,pMTG
+DR,D11,True,pMTG,pMTG,pMTG
+DR,D10,True,pMTG,pMTG,pMTG
+DR,D9,True,pMTG,pMTG,pMTG
+DR,D8,False,pMTG,pMTG,pMTG
+DR,D7,False,unassigned,pMTG,pMTG
+DR,D6,False,unassigned,unassigned,pMTG
+DR,D5,False,Left Hippocampus,Left Hippocampus,Left Hippocampus
+DR,D4,True,Left Hippocampus,Left Hippocampus,Left Hippocampus
+DR,D3,True,Left Hippocampus,Left Hippocampus,Left Hippocampus
+DR,D2,True,Left Hippocampus,Left Hippocampus,Left Hippocampus
+DR,D1,True,Left Hippocampus,Left Hippocampus,Left Hippocampus
+DR,S12,True,aMTG,aMTG,aMTG
+DR,S11,True,aMTG,aMTG,aMTG
+DR,S10,True,aMTG,aMTG,aMTG
+DR,S9,True,aMTG,aMTG,aMTG
+DR,S8,False,aMTG,aMTG,aMTG
+DR,S7,False,aITG,aITG,aITG
+DR,S6,False,aITG,aITG,aFus
+DR,S5,True,aFus,aFus,aFus
+DR,S4,True,aFus,aFus,aFus
+DR,S3,True,pPHG,pPHG,aFus
+DR,S2,True,pPHG,pPHG,aFus
+DR,S1,True,pPHG,pPHG,pPHG
+DR,T10,True,pITG,pITG,pITG
+DR,T9,True,pITG,pITG,pITG
+DR,T8,True,pITG,pITG,pITG
+DR,T7,True,pITG,pITG,pITG
+DR,T6,True,pITG,pITG,pITG
+DR,T5,True,pITG,pITG,pITG
+DR,T4,True,pFus,pFus,pFus
+DR,T3,True,pFus,pFus,pFus
+DR,T2,True,pFus,pFus,pFus
+DR,T1,True,pFus,pFus,pFus
+DR,L10,True,aSTG,aSTG,aSTG
+DR,L9,True,aSTG,aSTG,aSTG
+DR,L8,True,aSTG,aSTG,aSTG
+DR,L7,True,aSTG,aSTG,aSTG
+DR,L6,True,aSTG,aSTG,aSTG
+DR,L5,True,Left PT planum temporale,aSTG,aSTG
+DR,L4,True,Left PT planum temporale,Left PT planum temporale,Left TTG transverse temporal gyrus
+DR,L3,True,Left TTG transverse temporal gyrus,Left TTG transverse temporal gyrus,Left TTG transverse temporal gyrus
+DR,L2,False,Left PP planum polare,Left PP planum polare,Left TTG transverse temporal gyrus
+DR,L1,False,Left PP planum polare,Left PP planum polare,Left TTG transverse temporal gyrus
+DR,W15,True,Left SMG supramarginal gyrus,Left SMG supramarginal gyrus,Left SMG supramarginal gyrus
+DR,W14,True,Left SMG supramarginal gyrus,Left SMG supramarginal gyrus,Left SMG supramarginal gyrus
+DR,W13,True,Left SMG supramarginal gyrus,Left SMG supramarginal gyrus,Left SMG supramarginal gyrus
+DR,W12,True,Left SMG supramarginal gyrus,Left SMG supramarginal gyrus,Left SMG supramarginal gyrus
+DR,W11,True,unassigned,unassigned,Left AnG angular gyrus
+DR,W10,False,unassigned,unassigned,Left SMG supramarginal gyrus
+DR,W9,False,unassigned,unassigned,Left SMG supramarginal gyrus
+DR,W8,False,unassigned,unassigned,Left SMG supramarginal gyrus
+DR,W7,False,unassigned,unassigned,Left SPL superior parietal lobule
+DR,W6,False,unassigned,unassigned,unassigned
+DR,W5,False,unassigned,unassigned,Left PCgG posterior cingulate gyrus
+DR,W4,False,unassigned,unassigned,Left PCgG posterior cingulate gyrus
+DR,W3,False,Left PCgG posterior cingulate gyrus,Left PCgG posterior cingulate gyrus,Left PCgG posterior cingulate gyrus
+DR,W2,True,Left PCgG posterior cingulate gyrus,Left PCgG posterior cingulate gyrus,Left PCgG posterior cingulate gyrus
+DR,W1,True,Left PCgG posterior cingulate gyrus,Left PCgG posterior cingulate gyrus,Left PCgG posterior cingulate gyrus
+DR,Z18,True,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus
+DR,Z17,True,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus
+DR,Z16,True,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus
+DR,Z15,True,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus
+DR,Z14,False,unassigned,unassigned,Left MFG middle frontal gyrus
+DR,Z13,False,unassigned,unassigned,Left MFG middle frontal gyrus
+DR,Z12,False,unassigned,unassigned,Left MFG middle frontal gyrus
+DR,Z11,False,unassigned,unassigned,Left MFG middle frontal gyrus
+DR,Z10,False,unassigned,unassigned,Left PrG precentral gyrus
+DR,Z9,False,unassigned,unassigned,Left CO central operculum
+DR,Z8,False,Left AIns anterior insula,Left AIns anterior insula,Left CO central operculum
+DR,Z7,False,Left AIns anterior insula,Left AIns anterior insula,Left CO central operculum
+DR,Z6,True,Left AIns anterior insula,Left AIns anterior insula,Left Putamen
+DR,Z5,True,Left Putamen,Left Putamen,Left Putamen
+DR,Z4,True,Left Putamen,Left Putamen,Left Putamen
+DR,Z3,True,Left Putamen,Left Putamen,Left Putamen
+DR,Z2,True,Left Putamen,Left Putamen,Left Putamen
+DR,Z1,True,Left Putamen,Left Putamen,Left Putamen
+KAW,O1,True,Left MFC medial frontal cortex,Left GRe gyrus rectus,Left GRe gyrus rectus
+KAW,O2,False,Left GRe gyrus rectus,Left GRe gyrus rectus,Left GRe gyrus rectus
+KAW,O3,True,Left GRe gyrus rectus,Left MOrG medial orbital gyrus,Left MOrG medial orbital gyrus
+KAW,O4,False,Left MOrG medial orbital gyrus,Left MOrG medial orbital gyrus,Left MOrG medial orbital gyrus
+KAW,O5,False,Left MOrG medial orbital gyrus,Left MOrG medial orbital gyrus,Left MOrG medial orbital gyrus
+KAW,O6,True,Left MOrG medial orbital gyrus,Left MOrG medial orbital gyrus,Left MOrG medial orbital gyrus
+KAW,O7,True,Left POrG posterior orbital gyrus,Left POrG posterior orbital gyrus,Left POrG posterior orbital gyrus
+KAW,O8,True,Left POrG posterior orbital gyrus,Left POrG posterior orbital gyrus,Left POrG posterior orbital gyrus
+KAW,O9,True,Left POrG posterior orbital gyrus,Left POrG posterior orbital gyrus,Left POrG posterior orbital gyrus
+KAW,O10,True,Left LOrG lateral orbital gyrus,Left LOrG lateral orbital gyrus,Left LOrG lateral orbital gyrus
+KAW,O11,False,Left OrIFG orbital part of the inferior frontal gyrus,Left OrIFG orbital part of the inferior frontal gyrus,Left OrIFG orbital part of the inferior frontal gyrus
+KAW,O12,True,Left OrIFG orbital part of the inferior frontal gyrus,Left OrIFG orbital part of the inferior frontal gyrus,Left OrIFG orbital part of the inferior frontal gyrus
+KAW,O13,True,Left OrIFG orbital part of the inferior frontal gyrus,Left OrIFG orbital part of the inferior frontal gyrus,Left OrIFG orbital part of the inferior frontal gyrus
+KAW,O14,True,Left TrIFG triangular part of the inferior frontal gyrus,Left TrIFG triangular part of the inferior frontal gyrus,Left TrIFG triangular part of the inferior frontal gyrus
+KAW,O15,True,Left TrIFG triangular part of the inferior frontal gyrus,Left TrIFG triangular part of the inferior frontal gyrus,Left TrIFG triangular part of the inferior frontal gyrus
+KAW,Y1,True,Left Ent entorhinal area,Left Ent entorhinal area,Left Ent entorhinal area
+KAW,Y2,True,Left Basal Forebrain,Left AIns anterior insula,Left AIns anterior insula
+KAW,Y3,True,Left AIns anterior insula,Left AIns anterior insula,Left AIns anterior insula
+KAW,Y4,True,Left Putamen,Left Putamen,Left Putamen
+KAW,Y5,True,Left Putamen,Left Putamen,Left Putamen
+KAW,Y6,True,Left Putamen,Left Putamen,Left Putamen
+KAW,Y7,True,Left AIns anterior insula,Left AIns anterior insula,Left AIns anterior insula
+KAW,Y8,True,Left AIns anterior insula,Left AIns anterior insula,Left AIns anterior insula
+KAW,Y9,False,Left FO frontal operculum,Left FO frontal operculum,Left FO frontal operculum
+KAW,Y10,False,Left FO frontal operculum,Left FO frontal operculum,Left FO frontal operculum
+KAW,Y11,True,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus
+KAW,Y12,True,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus
+KAW,Y13,True,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus
+KAW,Y14,True,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus
+KAW,Y15,True,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus
+KAW,Y16,True,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus
+KAW,Y17,True,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus
+KAW,Y18,True,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus
+KAW,J1,True,Left TMP temporal pole,Left TMP temporal pole,Left TMP temporal pole
+KAW,J2,True,Left TMP temporal pole,Left TMP temporal pole,Left TMP temporal pole
+KAW,J3,False,Left TMP temporal pole,Left TMP temporal pole,Left TMP temporal pole
+KAW,J4,False,Left TMP temporal pole,Left TMP temporal pole,Left TMP temporal pole
+KAW,J5,True,Left TMP temporal pole,Left TMP temporal pole,Left TMP temporal pole
+KAW,J6,False,Left TMP temporal pole,Left TMP temporal pole,Left TMP temporal pole
+KAW,J7,True,Left TMP temporal pole,Left TMP temporal pole,Left TMP temporal pole
+KAW,J8,True,Left TMP temporal pole,Left TMP temporal pole,Left TMP temporal pole
+KAW,J9,True,Left TMP temporal pole,Left TMP temporal pole,Left TMP temporal pole
+KAW,J10,False,Left TMP temporal pole,Left TMP temporal pole,Left TMP temporal pole
+KAW,A1,True,Left Amygdala,Left Amygdala,Left Ent entorhinal area
+KAW,A2,True,Left Amygdala,Left Amygdala,Left Ent entorhinal area
+KAW,A3,True,Left Amygdala,Left Amygdala,Left Ent entorhinal area
+KAW,A4,True,Left Ent entorhinal area,Left Ent entorhinal area,Left Ent entorhinal area
+KAW,A5,False,Left Ent entorhinal area,Left TMP temporal pole,Left TMP temporal pole
+KAW,A6,False,Left TMP temporal pole,Left TMP temporal pole,Left TMP temporal pole
+KAW,A7,False,Left TMP temporal pole,Left TMP temporal pole,Left TMP temporal pole
+KAW,A8,True,Left TMP temporal pole,Left TMP temporal pole,Left TMP temporal pole
+KAW,A9,True,Left TMP temporal pole,Left TMP temporal pole,Left TMP temporal pole
+KAW,A10,True,Left TMP temporal pole,Left TMP temporal pole,Left TMP temporal pole
+KAW,A11,True,Left TMP temporal pole,Left TMP temporal pole,Left TMP temporal pole
+KAW,A12,False,Left TMP temporal pole,Left TMP temporal pole,Left TMP temporal pole
+KAW,B1,True,Left Amygdala,Left Amygdala,Left Amygdala
+KAW,B2,True,Left Amygdala,Left Amygdala,Left Hippocampus
+KAW,B3,True,Left Amygdala,Left Amygdala,Left Amygdala
+KAW,B4,True,Left Amygdala,Left Amygdala,Left Amygdala
+KAW,B5,True,Left Ent entorhinal area,Left Ent entorhinal area,Left Amygdala
+KAW,B6,True,Left PP planum polare,Left PP planum polare,Left PP planum polare
+KAW,B7,False,Left PP planum polare,Left PP planum polare,Left PP planum polare
+KAW,B8,False,aSTG,Left PP planum polare,Left TMP temporal pole
+KAW,B9,True,aSTG,aSTG,aMTG
+KAW,B10,True,aMTG,aMTG,aMTG
+KAW,B11,True,aMTG,aMTG,aMTG
+KAW,B12,True,aMTG,aMTG,aMTG
+KAW,C1,True,Left Hippocampus,Left Hippocampus,Left Hippocampus
+KAW,C2,True,Left Hippocampus,Left Hippocampus,Left Hippocampus
+KAW,C3,True,Left Hippocampus,Left Hippocampus,Left Hippocampus
+KAW,C4,False,Left Hippocampus,Left Hippocampus,Left Hippocampus
+KAW,C5,False,aMTG,aMTG,aMTG
+KAW,C6,False,aMTG,aMTG,aMTG
+KAW,C7,True,aMTG,aMTG,aMTG
+KAW,C8,True,aMTG,aMTG,aMTG
+KAW,C9,True,aMTG,aMTG,aMTG
+KAW,C10,False,aMTG,aMTG,aMTG
+KAW,C11,True,aMTG,aMTG,aMTG
+KAW,C12,False,aMTG,aMTG,aMTG
+KAW,D1,True,Left Hippocampus,Left Hippocampus,Left Hippocampus
+KAW,D2,True,Left Hippocampus,Left Hippocampus,Left Hippocampus
+KAW,D3,True,Left Hippocampus,Left Hippocampus,Left Hippocampus
+KAW,D4,False,Left Hippocampus,Left Hippocampus,Left Hippocampus
+KAW,D5,False,aMTG,aMTG,aMTG
+KAW,D6,True,aMTG,aMTG,aMTG
+KAW,D7,True,aMTG,aMTG,aMTG
+KAW,D8,True,aMTG,aMTG,aMTG
+KAW,D9,True,aMTG,aMTG,aMTG
+KAW,D10,True,aMTG,aMTG,aMTG
+KAW,D11,False,aMTG,aMTG,aMTG
+KAW,D12,True,aMTG,aMTG,aMTG
+KAW,S1,True,Left Hippocampus,aPHG,aPHG
+KAW,S2,False,aPHG,aPHG,Left Hippocampus
+KAW,S3,True,aPHG,aPHG,aFus
+KAW,S4,True,aFus,aFus,aFus
+KAW,S5,True,aFus,aFus,aFus
+KAW,S6,False,aITG,aITG,aITG
+KAW,S7,False,aITG,aITG,aITG
+KAW,S8,True,aITG,aITG,aITG
+KAW,S9,True,aMTG,aMTG,aMTG
+KAW,S10,True,aMTG,aMTG,aMTG
+KAW,S11,True,aMTG,aMTG,aMTG
+KAW,S12,False,aMTG,aMTG,aMTG
+KAW,T1,True,pPHG,pPHG,aFus
+KAW,T2,True,aFus,aFus,aFus
+KAW,T3,True,aFus,aFus,aFus
+KAW,T4,False,aFus,aFus,aFus
+KAW,T5,False,aITG,aITG,aFus
+KAW,T6,False,aITG,aITG,aITG
+KAW,T7,False,aITG,aMTG,aITG
+KAW,T8,False,aMTG,aMTG,aITG
+KAW,T9,True,aMTG,aMTG,aMTG
+KAW,T10,True,aMTG,aMTG,aMTG
+KAW,T11,False,aMTG,aMTG,aMTG
+KAW,T12,True,aMTG,aMTG,aMTG
+KAW,L1,False,Left Putamen,Left Putamen,Left Thalamus Proper
+KAW,L2,False,Left PP planum polare,Left PP planum polare,Left PIns posterior insula
+KAW,L3,True,Left PP planum polare,Left TTG transverse temporal gyrus,Left TTG transverse temporal gyrus
+KAW,L4,True,Left TTG transverse temporal gyrus,Left TTG transverse temporal gyrus,Left TTG transverse temporal gyrus
+KAW,L5,False,Left TTG transverse temporal gyrus,Left TTG transverse temporal gyrus,Left TTG transverse temporal gyrus
+KAW,L6,True,Left TTG transverse temporal gyrus,Left TTG transverse temporal gyrus,Left TTG transverse temporal gyrus
+KAW,L7,True,Left PT planum temporale,Left TTG transverse temporal gyrus,Left TTG transverse temporal gyrus
+KAW,L8,True,Left PT planum temporale,Left PT planum temporale,Left PT planum temporale
+KAW,L9,False,Left PT planum temporale,Left PT planum temporale,Left PT planum temporale
+KAW,L10,False,Left PT planum temporale,Left PT planum temporale,aSTG
+KAW,L11,True,aSTG,aSTG,aSTG
+KAW,L12,False,aSTG,aSTG,aSTG

@@ -1,0 +1,51 @@
+primary_label,n_participants,n_contacts,median_prob,n_relocated,n_flagged
+aMTG,11,114,1.0,8,56
+Left MFG middle frontal gyrus,9,68,1.0,10,20
+Left Hippocampus,9,63,1.0,3,6
+pMTG,10,60,1.0,8,27
+Left TMP temporal pole,9,52,1.0,0,24
+Left AIns anterior insula,8,41,1.0,1,4
+pITG,8,38,1.0,2,6
+Left SMG supramarginal gyrus,6,37,1.0,6,8
+Left Amygdala,8,32,0.9212121212121211,3,23
+pSTG,7,30,1.0,4,21
+pFus,8,30,1.0,1,7
+aFus,8,26,1.0,0,14
+aSTG,8,26,1.0,3,20
+aITG,7,26,1.0,4,9
+Left TrIFG triangular part of the inferior frontal gyrus,7,17,1.0,1,1
+Left POrG posterior orbital gyrus,6,16,0.8181818181818181,1,2
+Left AnG angular gyrus,4,16,1.0,3,12
+Left Ent entorhinal area,7,15,0.8095238095238095,3,9
+Left OrIFG orbital part of the inferior frontal gyrus,7,15,1.0,1,5
+Left PrG precentral gyrus,2,15,1.0,1,7
+Left PCu precuneus,1,15,1.0,1,1
+Left PoG postcentral gyrus,3,14,1.0,0,1
+Left MOrG medial orbital gyrus,6,13,1.0,0,1
+unassigned,7,13,,0,13
+Left SPL superior parietal lobule,2,12,1.0,1,5
+Left PP planum polare,4,11,1.0,2,5
+Left SFG superior frontal gyrus,5,11,1.0,0,8
+Left ACgG anterior cingulate gyrus,4,11,1.0,2,4
+Left LiG lingual gyrus,3,11,1.0,0,1
+Left LOrG lateral orbital gyrus,4,10,1.0,2,3
+Left Putamen,3,10,1.0,0,0
+pPHG,4,10,0.8072916666666667,0,6
+Left PT planum temporale,4,9,1.0,1,2
+Left GRe gyrus rectus,5,8,0.6833333333333333,0,2
+Left PCgG posterior cingulate gyrus,3,7,1.0,2,3
+Left MOG middle occipital gyrus,1,6,1.0,0,2
+Left FO frontal operculum,3,5,1.0,0,1
+Left IOG inferior occipital gyrus,1,5,1.0,1,1
+aPHG,3,4,0.9565217391304348,0,4
+Left Calc calcarine cortex,1,4,1.0,1,1
+Left TTG transverse temporal gyrus,2,3,0.92,1,1
+Left PIns posterior insula,1,3,1.0,0,0
+Left Cun cuneus,1,2,1.0,0,0
+Left CO central operculum,1,2,0.46296296296296297,0,2
+Left MFC medial frontal cortex,1,1,0.5384615384615385,0,1
+Left FRP frontal pole,1,1,0.5454545454545454,0,1
+Left SOG superior occipital gyrus,1,1,1.0,0,0
+Left OpIFG opercular part of the inferior frontal gyrus,1,1,1.0,0,0
+Left Basal Forebrain,1,1,0.5384615384615385,0,1
+Left PO parietal operculum,1,1,0.4545454545454546,0,1
