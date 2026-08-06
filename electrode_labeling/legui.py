@@ -236,9 +236,14 @@ def surgeon_kept(patient: str) -> set[str]:
     ``main/data/{PAT}/{PAT}_*channels.pkl``.  Contacts LeGUI localised that are absent
     from that table were hand-excluded as white matter (or reference/DC).  Verified
     against AA's ``elecs2exclude`` list; see AGENTS.md and ``tests/``.
+
+    ``config.EXCLUDED_CONTACTS`` is then subtracted: those are recorded channels LeGUI
+    never localised, so they have no coordinate to label.  They are dropped by name and
+    reported, never silently.
     """
     df = pd.read_pickle(config.channels_pkl(patient))
-    return set(df["channel_name"].astype(str))
+    kept = set(df["channel_name"].astype(str))
+    return kept - set(config.EXCLUDED_CONTACTS.get(patient, ()))
 
 
 def extract(patients: list[str] | None = None) -> pd.DataFrame:

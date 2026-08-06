@@ -20,7 +20,7 @@ import sys
 import pandas as pd
 
 from . import (concord, config, crosscheck as crosscheck_mod, label as label_mod,
-               legui, relocate, report, subdivide, viz)
+               legui, palette, relocate, report, subdivide, viz)
 from .atlas import Atlas
 
 RAW = "contacts_raw.parquet"
@@ -44,21 +44,43 @@ def _manifest(contacts: pd.DataFrame, radius_mm: float, subdivision_axis: str) -
     documented in prose.
     """
     kept = contacts[contacts.surgeon_kept]
-    moved = kept[kept.snap_method.isin([relocate.SHANK, relocate.NEAREST])]
-    nii, lut = config.LEGUI_ATLASES["NMM"]
+    moved = kept[kept.native_snap_method.isin([relocate.SHANK, relocate.NEAREST])]
+    _, lut = config.LEGUI_ATLASES["NMM"]
     return {
         "cohort": {
             "n_participants": len(config.patients()),
             "participants": config.patients(),
             "deferred": config.DEFERRED,
+            "excluded_contacts": {p: list(c) for p, c in config.EXCLUDED_CONTACTS.items()},
+            "excluded_reason": config.EXCLUDED_REASON,
             "n_contacts_localised": int(len(contacts)),
             "n_contacts_surgeon_kept": int(len(kept)),
+            "n_contacts_analysis": int(len(report.analysis_set(contacts))),
+        },
+        "excluded_regions": {
+            "rule": "well-localised contacts set aside on anatomical grounds; flagged as "
+                    "`analysis_excluded` in contacts_labeled.csv and listed in "
+                    "excluded_regions.csv, never dropped from the table",
+            "regions": {r: list(v) for r, v in config.EXCLUDED_REGIONS.items()},
+            "n_excluded": {
+                reason: int((kept.exclusion_reason == reason).sum())
+                for reason in config.EXCLUDED_REGIONS
+            } if "exclusion_reason" in kept.columns else {},
+            "note": "lingual gyrus is counted as occipital (DK/NMM convention) though it "
+                    "abuts fusiform; moving it is a one-line change in config",
         },
         "atlas": {
             "primary": "NMM (Neuromorphometrics, = SPM12 labels_Neuromorphometrics)",
-            "nii": str(nii),
+            "volume": "lwNMM.nii -- the atlas LeGUI warped into each participant's own "
+                      "brain; one file per participant, beside their ChannelMap.mat",
             "lut": str(lut),
-            "space": "MNI152 / SPM IXI549 -- the same space as ElecXYZMNIProj, unresampled",
+            "space": "PARTICIPANT NATIVE. Labels are never taken from the MNI brain. "
+                     "MNI coordinates are used only to position the aggregate "
+                     "illustration figure.",
+            "why": "Electrode localisation from CT is ~1 mm while normalisation error is "
+                   "larger, so warping the atlas leaves the contact where it was measured "
+                   "rather than moving it. Measured on this cohort, far fewer contacts "
+                   "fall off grey matter and far fewer need relocating in native space.",
         },
         "assignment": {
             "rule": "argmax over grey-matter labels within a sphere; share taken among "
@@ -68,20 +90,23 @@ def _manifest(contacts: pd.DataFrame, radius_mm: float, subdivision_axis: str) -
             "non_grey_tokens": list(config.NON_GRAY),
         },
         "relocation": {
+            "space": "native (the space the labels come from)",
             "rule_seeg": "constrained to the shank axis (PC1 of the shank's contacts)",
             "rule_ecog": "nearest grey-matter voxel in 3-D",
             "max_mm": config.SNAP_MAX_MM,
             "step_mm": config.SNAP_STEP_MM,
             "n_relocated": int(len(moved)),
-            "n_unassignable_within_cap": int(kept.snap_capped.sum()),
+            "n_unassignable_within_cap": int(kept.native_snap_capped.astype(bool).sum()),
             "displacement_mm": {
-                "median": float(moved.displacement_mm.median()) if len(moved) else None,
-                "p90": float(moved.displacement_mm.quantile(0.9)) if len(moved) else None,
-                "max": float(moved.displacement_mm.max()) if len(moved) else None,
+                "median": float(moved.native_displacement_mm.median()) if len(moved) else None,
+                "p90": float(moved.native_displacement_mm.quantile(0.9)) if len(moved) else None,
+                "max": float(moved.native_displacement_mm.max()) if len(moved) else None,
             },
         },
         "subdivision": {
-            "rule": "split at the centroid of the parcel's own voxels in the atlas volume",
+            "rule": "split at the centroid of the parcel's own voxels, in EACH "
+                    "PARTICIPANT'S warped atlas -- so the anterior/posterior boundary is "
+                    "patient-specific. Every plane is written to subdivision_planes.csv.",
             "axis": subdivision_axis,
             "parcels": {k: v["labels"] for k, v in subdivide.SUBDIVISIONS.items()},
         },
@@ -116,25 +141,29 @@ def do_extract(args) -> pd.DataFrame:
 
 def do_label(args) -> pd.DataFrame:
     contacts = pd.read_parquet(config.OUTPUT / RAW)
-    nmm = Atlas.legui("NMM")
-    secondary = Atlas.legui("AnatMacro")
-    subs = subdivide.build_all(nmm, axis_override=args.subdivision_axis)
 
-    contacts = relocate.relocate(contacts, nmm, radius_mm=args.radius)
-    print(relocate.summarise(contacts))
+    # The MNI relocation produces no labels.  It is kept only so the native-vs-MNI
+    # comparison can be regenerated, since that comparison is the evidence for labelling
+    # natively in the first place.
+    contacts = relocate.relocate(contacts, Atlas.legui("NMM"), radius_mm=args.radius)
+    print(relocate.summarise(contacts, space="native"))
+    print()
+    print(relocate.native_agreement(contacts))
 
-    contacts = label_mod.label_contacts(contacts, nmm, radius_mm=args.radius,
-                                        subdivisions=subs, secondary=secondary)
+    print("\nlabelling each participant in their own brain...", flush=True)
+    contacts, planes, sweep = label_mod.label_native(
+        contacts, radius_mm=args.radius, subdivision_axis=args.subdivision_axis,
+        secondary_name=None if args.no_secondary else "AnatMacro")
     contacts.to_parquet(config.OUTPUT / LABELED)
+    planes.to_csv(config.OUTPUT / "subdivision_planes.csv", index=False)
 
     written = {**report.write_all(contacts), **concord.write_all(contacts)}
 
     # How much the choice of 3 mm actually matters.  Reported rather than asserted: a
     # radius is a free parameter, and a reader is entitled to see what moving it does.
-    sens = label_mod.sensitivity(contacts, nmm, subdivisions=subs)
-    sens.to_csv(config.OUTPUT / "radius_sensitivity.csv", index=False)
+    sweep.to_csv(config.OUTPUT / "radius_sensitivity.csv", index=False)
     written["radius_sensitivity.csv"] = str(config.OUTPUT / "radius_sensitivity.csv")
-    agreement = {k: round(v, 4) for k, v in sens.attrs.items()}
+    agreement = label_mod.radius_agreement(sweep)
     print("\nradius sensitivity (label agreement vs the 3 mm primary):")
     for key, value in agreement.items():
         print(f"  {key}: {value}")
@@ -157,7 +186,9 @@ def do_label(args) -> pd.DataFrame:
 
 def do_figures(args):
     contacts = pd.read_parquet(config.OUTPUT / LABELED)
-    for label, fn in [("by region   ", viz.cohort_mni),
+    for label, fn in [("used        ", viz.cohort_mni),
+                      ("unused      ", viz.cohort_unused),
+                      ("all         ", viz.cohort_all),
                       ("region facet", viz.cohort_regions_facet),
                       ("by particip.", viz.cohort_by_participant),
                       ("tissue QC   ", viz.cohort_tissue_discordance)]:
@@ -177,6 +208,40 @@ def do_crosscheck(args):
     print(crosscheck_mod.summarise(result))
 
 
+def do_repin(args):
+    """Recompute which regions get their own colour, and show what would change.
+
+    Writes nothing without ``--write``.  Re-pinning has to stay a deliberate act -- colour
+    follows the region, never its rank -- but the cohort is still growing, so it should not
+    also be a hand-edit.
+    """
+    contacts = pd.read_parquet(config.OUTPUT / LABELED)
+    # Rank over the analysis set: a region excluded on anatomical grounds must not
+    # influence which of the remaining regions get a colour, nor the coverage denominator.
+    kept = report.analysis_set(contacts)
+    counts = kept.primary_label.value_counts().to_dict()
+
+    proposed, warnings = palette.propose(counts, n_named=args.n_named)
+    print(f"proposed {sum(len(m) for m in proposed.values())} named regions "
+          f"from {len(counts)} labels over {len(kept)} contacts\n")
+    for line in palette.diff(proposed):
+        print(line)
+    if warnings:
+        print("\nwarnings:")
+        for w in warnings:
+            print(f"  ! {w}")
+
+    covered = sum(counts.get(m, 0) for members in proposed.values() for m in members)
+    print(f"\nnamed regions cover {covered}/{len(kept)} contacts "
+          f"({covered / len(kept):.1%}); the rest are grey")
+
+    if args.write:
+        path = palette.write_pinned(proposed)
+        print(f"\nwrote {path}")
+    else:
+        print("\n(nothing written -- re-run with --write to pin)")
+
+
 def do_run(args):
     do_extract(args)
     do_crosscheck(args)
@@ -190,10 +255,19 @@ def main(argv=None):
                         help="assignment sphere radius, mm (default %(default)s)")
     parser.add_argument("--subdivision-axis", default="y", choices=["y", "z", "pc1"],
                         help="axis for anterior/posterior parcel splits (default %(default)s)")
+    parser.add_argument("--no-secondary", action="store_true",
+                        help="skip the second atlas used only for the atlas_disagree flag; "
+                             "halves the label stage, which loads one ~230 MB volume per "
+                             "participant per atlas from the share")
     sub = parser.add_subparsers(dest="stage", required=True)
     for name, fn in [("run", do_run), ("extract", do_extract), ("label", do_label),
-                     ("figures", do_figures), ("crosscheck", do_crosscheck)]:
+                     ("figures", do_figures), ("crosscheck", do_crosscheck),
+                     ("repin", do_repin)]:
         sub.add_parser(name).set_defaults(func=fn)
+    sub.choices["repin"].add_argument(
+        "--write", action="store_true",
+        help="actually update region_palette.json (default: show the diff only)")
+    sub.choices["repin"].add_argument("--n-named", type=int, default=16)
     args = parser.parse_args(argv)
     args.func(args)
 

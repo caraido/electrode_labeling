@@ -1,0 +1,48 @@
+{
+  "_comment": "Pinned named regions for the coverage figures. Regenerate with `python -m electrode_labeling.cli repin --write`; hues live in electrode_labeling/palette.py and do not change with the cohort.",
+  "families": {
+    "middle temporal": [
+      "aMTG",
+      "pMTG"
+    ],
+    "superior temporal": [
+      "aSTG",
+      "pSTG"
+    ],
+    "inferior temporal": [
+      "aITG",
+      "pITG"
+    ],
+    "fusiform": [
+      "aFus",
+      "pFus"
+    ],
+    "medial temporal": [
+      "Left Amygdala",
+      "Left Ent entorhinal area",
+      "parahippocampal",
+      "Left Hippocampus"
+    ],
+    "frontal": [
+      "orbitofrontal",
+      "IFG",
+      "Left MFG middle frontal gyrus",
+      "Left SFG superior frontal gyrus"
+    ],
+    "temporal pole": [
+      "Left TMP temporal pole"
+    ],
+    "insula": [
+      "insula"
+    ],
+    "parietal": [
+      "Left SMG supramarginal gyrus",
+      "Left AnG angular gyrus",
+      "Left SPL superior parietal lobule",
+      "Left PCu precuneus"
+    ],
+    "cingulate": [
+      "cingulate"
+    ]
+  }
+}

@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import numpy as np
+import pandas as pd
 import pytest
 
 from electrode_labeling import config, mesh, palette, relocate, viz
@@ -10,53 +11,99 @@ from .conftest import needs_share
 
 # ------------------------------------------------------------------------ the palette
 
-#: The pinned set, spelled out again here on purpose.  If someone changes `palette.NAMED`
-#: -- or makes it depend on contact counts -- this test fails, which is the point: every
-#: figure already produced would silently recolour.
-EXPECTED_NAMED = (
-    "aMTG", "pMTG", "aSTG", "pSTG", "aITG", "pITG", "aFus", "pFus",
-    "Left Amygdala", "Left Hippocampus",
-    "Left POrG posterior orbital gyrus",
-    "Left TrIFG triangular part of the inferior frontal gyrus",
-    "Left MFG middle frontal gyrus",
-    "Left TMP temporal pole",
-    "Left AIns anterior insula",
-    "Left SMG supramarginal gyrus",
-)
-
-
-def test_named_regions_are_pinned():
-    assert palette.NAMED == EXPECTED_NAMED
-    assert len(palette.NAMED) == 16
+def test_pinned_set_loads_and_is_self_consistent():
+    named = palette.named()
+    assert len(named) >= 12
+    assert len(set(named)) == len(named), "a region appears in two families"
+    for family in palette.load_pinned():
+        assert family in palette.FAMILY_HUES, f"{family!r} has no hue"
 
 
 def test_named_set_does_not_depend_on_the_data(labeled_contacts):
     """Colour must follow the region, never its rank.
 
-    Recomputing the top 16 by contact count must not be how the named set is produced --
-    otherwise adding AZ or EH later repaints regions.  Nothing here reads the data except
-    to prove the mapping ignores it.
+    The named set is read from `region_palette.json`, so subsetting the data must not
+    change any colour.  Re-pinning is a separate, deliberate command.
     """
+    before = palette.named()
     kept = labeled_contacts[labeled_contacts.surgeon_kept]
     subset = kept[kept.patient != "AA"]                    # pretend a participant is absent
     assert palette.assign(subset["primary_label"].head(20)) == \
            [palette.color_of(str(v)) for v in subset["primary_label"].head(20)]
-    assert palette.NAMED == EXPECTED_NAMED                 # unchanged by the subsetting
+    assert palette.named() == before                       # unchanged by the subsetting
+
+
+def test_repin_keeps_a_surviving_region_in_its_family():
+    """The property that makes re-pinning safe as the cohort grows.
+
+    A region that survives a re-pin must stay in the same family, because the family is
+    what carries the hue.  Membership may change; hue may not.
+    """
+    pinned = sum(palette.load_pinned().values(), [])
+    counts = {label: 100 - i for i, label in enumerate(palette.named())}
+    counts["Left AnG angular gyrus"] = 999           # a newcomer that outranks everything
+    proposed, _ = palette.propose(counts, n_named=len(palette.named()))
+    for family, members in proposed.items():
+        for member in members:
+            if member in pinned:
+                assert palette.LABEL_FAMILY[member] == family, \
+                    f"{member} changed family, so its hue would change"
+
+
+def test_parietal_family_is_named_in_full():
+    """Requested explicitly: parietal coverage sits in few participants, so a count-based
+    cutoff kept dropping it and left those participants half-anonymous."""
+    parietal = palette.load_pinned().get("parietal", [])
+    assert set(parietal) == {
+        "Left SMG supramarginal gyrus", "Left AnG angular gyrus",
+        "Left SPL superior parietal lobule", "Left PCu precuneus",
+    }
+
+
+def test_always_named_families_survive_a_low_count():
+    """A forced family must not be crowded out by high-count regions elsewhere."""
+    counts = {"Left SMG supramarginal gyrus": 1, "Left AnG angular gyrus": 1,
+              "Left SPL superior parietal lobule": 1, "Left PCu precuneus": 1,
+              "aMTG": 500, "pMTG": 400, "aSTG": 300}
+    proposed, _ = palette.propose(counts, n_named=1)
+    assert set(proposed.get("parietal", [])) == {
+        "Left SMG supramarginal gyrus", "Left AnG angular gyrus",
+        "Left SPL superior parietal lobule", "Left PCu precuneus",
+    }
+
+
+def test_excluded_regions_are_never_named():
+    """Sensorimotor and occipital are set aside, so they must not hold a legend slot."""
+    for label in palette.named():
+        assert config.exclusion_reason(label) == "", f"{label} is excluded but named"
+    for reason, labels in config.EXCLUDED_REGIONS.items():
+        for bare in labels:
+            assert palette.LABEL_FAMILY.get("Left " + bare) is None, \
+                f"{bare} has a family, so a re-pin could name an excluded region"
+
+
+def test_repin_warns_rather_than_inventing_a_family():
+    _, warnings = palette.propose({"Left Nonexistent Gyrus": 999}, n_named=4)
+    assert any("no family" in w for w in warnings)
 
 
 def test_every_named_region_has_a_distinct_colour():
-    colors = [palette.color_of(label) for label in palette.NAMED]
+    colors = [palette.color_of(label) for label in palette.named()]
     assert len(set(colors)) == len(colors)
     assert palette.OTHER_COLOR not in colors, "a named region must never take the other grey"
 
 
 def test_unnamed_regions_fall_through_to_grey():
-    for label in ("Left PCu precuneus", "Left Caudate", "unassigned", ""):
+    for label in ("Left Caudate", "Left ACgG anterior cingulate gyrus",
+                  "Left Putamen", "unassigned", ""):
+        assert palette.color_of(label) == palette.OTHER_COLOR
+    # and so do the regions excluded from the analysis
+    for label in ("Left PrG precentral gyrus", "Left LiG lingual gyrus"):
         assert palette.color_of(label) == palette.OTHER_COLOR
 
 
 def test_anterior_shade_is_lighter_within_a_family():
-    for family, (_, members) in palette.FAMILIES.items():
+    for family, (_, members) in palette.families().items():
         if len(members) < 2:
             continue
         lightness = [palette.luminance(palette.color_of(m)) for m in members]
@@ -67,7 +114,7 @@ def test_anterior_shade_is_lighter_within_a_family():
 def test_family_members_share_a_hue():
     """A family's shades must be the same hue, or the grouping conveys nothing."""
     import colorsys
-    for family, (_, members) in palette.FAMILIES.items():
+    for family, (_, members) in palette.families().items():
         hues = []
         for member in members:
             rgb = tuple(int(palette.color_of(member)[i:i + 2], 16) / 255 for i in (1, 3, 5))
@@ -76,14 +123,16 @@ def test_family_members_share_a_hue():
 
 
 def test_every_named_region_has_a_display_name():
-    for label in palette.NAMED:
-        assert palette.display(label) != label or label.startswith(("a", "p"))
-        assert len(palette.display(label)) <= 20
+    """Short enough for a legend, and never a raw NMM string with its abbreviation in it."""
+    for label in palette.named():
+        shown = palette.display(label)
+        assert shown and len(shown) <= 20, f"{label!r} -> {shown!r}"
+        assert not shown.startswith("Left "), f"{label!r} kept its hemisphere prefix"
 
 
 def test_legend_covers_every_named_region_plus_other():
     entries = palette.legend_entries()
-    assert len(entries) == len(palette.NAMED) + 1
+    assert len(entries) == len(palette.named()) + 1
     assert entries[-1][1] == "other"
 
 
@@ -221,3 +270,81 @@ def test_native_positions_are_not_the_mni_ones(labeled_contacts):
     assert not np.allclose(kept[["x_snap", "y_snap", "z_snap"]].to_numpy(float),
                            kept[["x_native_snap", "y_native_snap", "z_native_snap"]]
                            .to_numpy(float))
+
+
+# ------------------------------------------------------- labels come from native space
+
+def test_every_kept_contact_is_labelled(labeled_contacts):
+    kept = labeled_contacts[labeled_contacts.surgeon_kept]
+    assert kept.primary_label.notna().all()
+    assert (kept.primary_label.astype(str).str.len() > 0).all()
+
+
+def test_no_mni_derived_label_survives(labeled_contacts):
+    """`Do not label based on the MNI brain` -- enforced, not just intended."""
+    for column in ("mni_primary_label", "mni_parcel", "anatmacro_label"):
+        assert column not in labeled_contacts.columns
+
+
+def test_subdivision_planes_are_per_participant():
+    """The a/p boundary is now patient-specific, so it has to be written out."""
+    path = config.OUTPUT / "subdivision_planes.csv"
+    if not path.exists():
+        pytest.skip("subdivision_planes.csv not written; run `cli label`")
+    planes = pd.read_csv(path)
+    assert set(planes.patient) == set(config.patients())
+    # Two participants must not share a centroid: that would mean the plane was not
+    # actually rebuilt from their own anatomy.
+    for parcel, group in planes.groupby("parcel"):
+        assert group.centroid_y.nunique() > 1, f"{parcel}: identical plane for everyone"
+
+
+def test_anterior_half_is_anterior_for_every_participant(labeled_contacts):
+    """Asserted per participant, because each has their own split plane."""
+    kept = labeled_contacts[labeled_contacts.surgeon_kept]
+    for patient, group in kept.groupby("patient"):
+        for anterior, posterior in (("aMTG", "pMTG"), ("aSTG", "pSTG"),
+                                    ("aITG", "pITG"), ("aFus", "pFus")):
+            a = group[group.primary_label == anterior].y_native_snap
+            p = group[group.primary_label == posterior].y_native_snap
+            if len(a) and len(p):
+                assert a.mean() > p.mean(), f"{patient}: {anterior} is not anterior to {posterior}"
+
+
+def test_split_distance_sign_matches_the_label(labeled_contacts):
+    kept = labeled_contacts[labeled_contacts.surgeon_kept]
+    subdivided = kept[kept.primary_label.str.match(r"^[ap][A-Z]")]
+    assert len(subdivided) > 0
+    anterior = subdivided[subdivided.primary_label.str.startswith("a")]
+    posterior = subdivided[subdivided.primary_label.str.startswith("p")]
+    assert (anterior.split_distance_mm >= 0).all()
+    assert (posterior.split_distance_mm < 0).all()
+
+
+# -------------------------------------------------------------------- figure geometry
+
+def test_every_patient_view_puts_anterior_left():
+    path = config.OUTPUT / "figures" / "patient_native" / "view_angles.csv"
+    if not path.exists():
+        pytest.skip("view_angles.csv not written; run `cli figures`")
+    angles = pd.read_csv(path)
+    for _, row in angles.iterrows():
+        assert viz.anterior_is_left((row.azim_deg, row.elev_deg)), \
+            f"{row.display_id}: anterior is not on the left at " \
+            f"azim {row.azim_deg}, elev {row.elev_deg}"
+
+
+def test_best_view_respects_the_constraint():
+    rng = np.random.default_rng(0)
+    points = rng.normal(0, 20, (40, 3)) + np.array([-50.0, -20.0, 0.0])
+    assert viz.anterior_is_left(viz.best_view(points))
+
+
+def test_path_alpha_is_denser_at_the_rim():
+    """Opacity must rise towards the silhouette, where the ray crosses more tissue."""
+    facing = np.array([1.0, 0.8, 0.5, 0.3, 0.15, 0.0])
+    alpha = viz._path_alpha(facing, viz.ALPHA_FRONT)
+    assert np.all(np.diff(alpha) >= -1e-12), "alpha must not fall as the face turns edge-on"
+    assert alpha[0] == pytest.approx(viz.ALPHA_FRONT, abs=1e-9), "face-on == the base value"
+    assert alpha.max() <= viz.ALPHA_CAP + 1e-9
+    assert alpha[-1] > alpha[0] * 2, "the rim should be markedly denser than the centre"

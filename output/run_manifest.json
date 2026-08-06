@@ -1,6 +1,6 @@
 {
   "cohort": {
-    "n_participants": 11,
+    "n_participants": 12,
     "participants": [
       "VB",
       "CP",
@@ -11,21 +11,72 @@
       "WBH",
       "LH",
       "AA",
+      "EH",
       "DR",
       "KAW"
     ],
     "deferred": {
       "AZ": "no ChannelMap.mat -- LeGUI electrode assignment never ran",
-      "EH": "W16/W17/W18 missing from LeGUI LabelMap (108/111 matched)"
+      "SE": "LeGUI output ready, but no main/data/SE channels.pkl and no display_id",
+      "PV": "LeGUI output ready, but no main/data/PV channels.pkl and no display_id"
     },
-    "n_contacts_localised": 1406,
-    "n_contacts_surgeon_kept": 942
+    "excluded_contacts": {
+      "EH": [
+        "W16",
+        "W17",
+        "W18"
+      ]
+    },
+    "excluded_reason": {
+      "EH": "W16-W18 recorded but not localised: LeGUI's W shank stops at W15"
+    },
+    "n_contacts_localised": 1547,
+    "n_contacts_surgeon_kept": 1050,
+    "n_contacts_analysis": 948
+  },
+  "excluded_regions": {
+    "rule": "well-localised contacts set aside on anatomical grounds; flagged as `analysis_excluded` in contacts_labeled.csv and listed in excluded_regions.csv, never dropped from the table",
+    "regions": {
+      "sensorimotor": [
+        "PrG precentral gyrus",
+        "PoG postcentral gyrus",
+        "CO central operculum"
+      ],
+      "occipital": [
+        "MOG middle occipital gyrus",
+        "IOG inferior occipital gyrus",
+        "SOG superior occipital gyrus",
+        "Calc calcarine cortex",
+        "Cun cuneus",
+        "LiG lingual gyrus"
+      ],
+      "auditory_belt": [
+        "PP planum polare",
+        "PT planum temporale",
+        "TTG transverse temporal gyrus"
+      ],
+      "basal_ganglia": [
+        "Putamen",
+        "Caudate",
+        "Pallidum",
+        "Accumbens Area",
+        "Thalamus Proper"
+      ]
+    },
+    "n_excluded": {
+      "sensorimotor": 31,
+      "occipital": 29,
+      "auditory_belt": 29,
+      "basal_ganglia": 10
+    },
+    "note": "lingual gyrus is counted as occipital (DK/NMM convention) though it abuts fusiform; moving it is a one-line change in config"
   },
   "atlas": {
     "primary": "NMM (Neuromorphometrics, = SPM12 labels_Neuromorphometrics)",
-    "nii": "N:\\Imaging resources\\LeGUI-1.2\\LeGUI-1.2\\LeGUI\\nmm\\NMM.nii",
+    "volume": "lwNMM.nii -- the atlas LeGUI warped into each participant's own brain; one file per participant, beside their ChannelMap.mat",
     "lut": "N:\\Imaging resources\\LeGUI-1.2\\LeGUI-1.2\\LeGUI\\nmm\\NMM.txt",
-    "space": "MNI152 / SPM IXI549 -- the same space as ElecXYZMNIProj, unresampled"
+    "space": "PARTICIPANT NATIVE. Labels are never taken from the MNI brain. MNI coordinates are used only to position the aggregate illustration figure.",
+    "why": "Electrode localisation from CT is ~1 mm while normalisation error is larger, so warping the atlas leaves the contact where it was measured rather than moving it. Measured on this cohort, far fewer contacts fall off grey matter and far fewer need relocating in native space."
   },
   "assignment": {
     "rule": "argmax over grey-matter labels within a sphere; share taken among grey voxels",
@@ -51,25 +102,26 @@
       "ventral dc"
     ],
     "radius_agreement": {
-      "agreement_r3_vs_r5": 0.965,
-      "agreement_r3_vs_r10": 0.8907
+      "agreement_r3_vs_r5": 0.9695,
+      "agreement_r3_vs_r10": 0.8867
     }
   },
   "relocation": {
+    "space": "native (the space the labels come from)",
     "rule_seeg": "constrained to the shank axis (PC1 of the shank's contacts)",
     "rule_ecog": "nearest grey-matter voxel in 3-D",
     "max_mm": 5.0,
     "step_mm": 0.5,
-    "n_relocated": 77,
-    "n_unassignable_within_cap": 13,
+    "n_relocated": 42,
+    "n_unassignable_within_cap": 3,
     "displacement_mm": {
       "median": 2.0,
-      "p90": 4.0787967947682615,
-      "max": 5.0
+      "p90": 3.63055409620084,
+      "max": 4.5
     }
   },
   "subdivision": {
-    "rule": "split at the centroid of the parcel's own voxels in the atlas volume",
+    "rule": "split at the centroid of the parcel's own voxels, in EACH PARTICIPANT'S warped atlas -- so the anterior/posterior boundary is patient-specific. Every plane is written to subdivision_planes.csv.",
     "axis": "y",
     "parcels": {
       "Left MTG middle temporal gyrus": [
@@ -87,15 +139,11 @@
       "Left FuG fusiform gyrus": [
         "pFus",
         "aFus"
-      ],
-      "Left PHG parahippocampal gyrus": [
-        "pPHG",
-        "aPHG"
       ]
     }
   },
   "provenance": {
-    "git_commit": "unavailable",
+    "git_commit": "6c3c242ce3713ab9ecee7d76fccf5933a3e7b7c2",
     "python": "3.9.25",
     "pandas": "2.3.3"
   }

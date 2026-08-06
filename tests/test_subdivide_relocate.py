@@ -98,11 +98,18 @@ def test_original_coordinates_are_never_overwritten(labeled_contacts, raw_contac
 
 
 def test_relocation_log_matches_the_moved_contacts(labeled_contacts):
-    log = relocate.relocation_log(labeled_contacts)
-    moved = labeled_contacts[labeled_contacts.snap_method.isin([relocate.SHANK,
-                                                                relocate.NEAREST])]
-    assert len(log) == len(moved)
-    assert (log.displacement_mm > 0).all()
+    """Checked in both spaces, each against its own relocation.
+
+    The log defaults to **native**, which is the space the labels come from; the MNI
+    relocation still runs so the native-vs-MNI comparison can be regenerated.
+    """
+    for space, prefix in (("native", "native_"), ("mni", "")):
+        log = relocate.relocation_log(labeled_contacts, space=space)
+        moved = labeled_contacts[
+            labeled_contacts[f"{prefix}snap_method"].isin([relocate.SHANK,
+                                                           relocate.NEAREST])]
+        assert len(log) == len(moved), space
+        assert (log[f"{prefix}displacement_mm"] > 0).all(), space
 
 
 def test_relocation_is_idempotent(labeled_contacts, nmm):

@@ -30,8 +30,74 @@ SUBDIVISIONS: dict[str, dict] = {
     "Left STG superior temporal gyrus":   dict(axis="y", n=2, labels=("pSTG", "aSTG")),
     "Left ITG inferior temporal gyrus":   dict(axis="y", n=2, labels=("pITG", "aITG")),
     "Left FuG fusiform gyrus":            dict(axis="y", n=2, labels=("pFus", "aFus")),
-    "Left PHG parahippocampal gyrus":     dict(axis="y", n=2, labels=("pPHG", "aPHG")),
 }
+
+#: The complement of a subdivision: several atlas parcels collapsing to one ROI.
+#:
+#: NMM is finer than the analysis needs in places -- six separate orbital parcels, three
+#: parts of the inferior frontal gyrus -- and naming each one costs a hue the palette does
+#: not have.  Merging keeps the ROI vocabulary at a granularity a figure can carry.
+#:
+#: A parcel may be merged **or** subdivided, never both: a merged parcel never reaches the
+#: subdivision step, which is why parahippocampal gyrus no longer appears in
+#: :data:`SUBDIVISIONS`.  A test asserts the two sets are disjoint.
+#:
+#: Two entries are worth reading twice.  **`OrIFG` belongs to IFG, not orbitofrontal**,
+#: despite reading as "orbital part of ..." -- it is the pars orbitalis of the inferior
+#: frontal gyrus.  And **`AOrG` and `MCgG` carry no contacts in the current cohort** but are
+#: listed anyway, so a future participant's contacts land in the right ROI instead of
+#: silently falling through to grey.
+MERGES: dict[str, tuple[str, ...]] = {
+    "orbitofrontal": (
+        "Left AOrG anterior orbital gyrus",
+        "Left GRe gyrus rectus",
+        "Left LOrG lateral orbital gyrus",
+        "Left MFC medial frontal cortex",
+        "Left MOrG medial orbital gyrus",
+        "Left POrG posterior orbital gyrus",
+    ),
+    "IFG": (
+        "Left OpIFG opercular part of the inferior frontal gyrus",
+        "Left OrIFG orbital part of the inferior frontal gyrus",
+        "Left TrIFG triangular part of the inferior frontal gyrus",
+    ),
+    "cingulate": (
+        "Left ACgG anterior cingulate gyrus",
+        "Left MCgG middle cingulate gyrus",
+        "Left PCgG posterior cingulate gyrus",
+    ),
+    "parahippocampal": (
+        "Left PHG parahippocampal gyrus",
+    ),
+    "insula": (
+        "Left AIns anterior insula",
+        "Left PIns posterior insula",
+    ),
+}
+
+
+def merge_map(merges: dict[str, tuple[str, ...]] | None = None) -> dict[str, str]:
+    """atlas label -> merged ROI name, hemisphere-agnostic on the member side."""
+    merges = MERGES if merges is None else merges
+    out: dict[str, str] = {}
+    for roi, members in merges.items():
+        for member in members:
+            out[member] = roi
+            for side in ("Left ", "Right "):
+                if member.startswith(side):
+                    out[member[len(side):]] = roi
+    return out
+
+
+def apply_merge(label: str, mapping: dict[str, str] | None = None) -> str:
+    """Collapse an atlas label to its merged ROI, or return it unchanged."""
+    mapping = merge_map() if mapping is None else mapping
+    if label in mapping:
+        return mapping[label]
+    for side in ("Left ", "Right "):
+        if label.startswith(side) and label[len(side):] in mapping:
+            return mapping[label[len(side):]]
+    return label
 
 #: Anterior is +y in MNI, so a principal axis is flipped to point anteriorly before it is
 #: used.  Without this the sign of the split distance -- and therefore which half is
@@ -59,17 +125,30 @@ class Subdivision:
         return self.labels[int(np.searchsorted(self.edges, self.signed_distance(xyz)))]
 
 
-@functools.lru_cache(maxsize=64)
 def _parcel_voxels_world(atlas: Atlas, parcel: str) -> np.ndarray:
+    """World coordinates of a parcel's voxels.
+
+    Cached on the atlas instance rather than in a module-level `lru_cache`: keying a
+    global cache by ``atlas`` keeps every participant's ~230 MB volume alive for the whole
+    run.
+    """
+    cached = atlas._parcel_voxels.get(parcel)
+    if cached is not None:
+        return cached
+
     indices = [i for i, name in atlas.lut.items() if name == parcel]
     if not indices:
         raise KeyError(f"{parcel!r} is not a label in atlas {atlas.name!r}")
-    mask = np.isin(atlas.data, np.array(indices, dtype=atlas.data.dtype))
+    if len(indices) == 1:
+        mask = atlas.data == indices[0]        # much faster than isin for one value
+    else:
+        mask = np.isin(atlas.data, np.array(indices, dtype=atlas.data.dtype))
     ijk = np.argwhere(mask)
     if len(ijk) == 0:
         raise ValueError(f"{parcel!r} has no voxels in atlas {atlas.name!r}")
     homogeneous = np.hstack([ijk, np.ones((len(ijk), 1))])
-    return (atlas.affine @ homogeneous.T).T[:, :3]
+    atlas._parcel_voxels[parcel] = world = (atlas.affine @ homogeneous.T).T[:, :3]
+    return world
 
 
 def build(atlas: Atlas, parcel: str, axis: str = "y", n: int = 2,
@@ -126,6 +205,36 @@ def build_all(atlas: Atlas, subdivisions: dict[str, dict] | None = None,
             spec["axis"] = axis_override
         out[parcel] = build(atlas, parcel, **spec)
     return out
+
+
+def planes_table(subdivisions: dict[str, Subdivision], patient: str,
+                 labelled: pd.DataFrame | None = None) -> pd.DataFrame:
+    """One row per participant per subdivided parcel: the plane actually used.
+
+    When subdivisions are built from each participant's own warped atlas, the
+    anterior/posterior boundary is patient-specific -- the same anatomical landmark, but
+    expressed in that brain.  That makes it something a reader has to be able to check,
+    so every centroid and normal is written out rather than left implicit in the code.
+    """
+    rows = []
+    for parcel, sub in subdivisions.items():
+        row = {
+            "patient": patient,
+            "parcel": parcel,
+            "axis": sub.axis,
+            "centroid_x": sub.centroid[0],
+            "centroid_y": sub.centroid[1],
+            "centroid_z": sub.centroid[2],
+            "normal_x": sub.normal[0],
+            "normal_y": sub.normal[1],
+            "normal_z": sub.normal[2],
+            "labels": " | ".join(sub.labels),
+        }
+        if labelled is not None:
+            for name in sub.labels:
+                row[f"n_{name}"] = int((labelled["primary_label"] == name).sum())
+        rows.append(row)
+    return pd.DataFrame(rows)
 
 
 def apply(labels: pd.Series, coords: np.ndarray,

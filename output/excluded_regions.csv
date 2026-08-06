@@ -1,0 +1,100 @@
+display_id,patient,contact,primary_label,exclusion_reason
+NUEx031,RB,L1,Left PP planum polare,auditory_belt
+NUEx031,RB,L2,Left PP planum polare,auditory_belt
+NUEx031,RB,L5,Left TTG transverse temporal gyrus,auditory_belt
+NUEx033,AP,A7,Left PP planum polare,auditory_belt
+NUEx033,AP,L4,Left PT planum temporale,auditory_belt
+NUEx036,WBH,L1,Left PP planum polare,auditory_belt
+NUEx036,WBH,L2,Left PP planum polare,auditory_belt
+NUEx036,WBH,L3,Left PP planum polare,auditory_belt
+NUEx036,WBH,L4,Left PP planum polare,auditory_belt
+NUEx036,WBH,L5,Left PP planum polare,auditory_belt
+NUEx036,WBH,L7,Left PP planum polare,auditory_belt
+NUEx036,WBH,W5,Left PT planum temporale,auditory_belt
+NUEx036,WBH,W6,Left PT planum temporale,auditory_belt
+NUEx036,WBH,W7,Left PT planum temporale,auditory_belt
+NUEx036,WBH,W8,Left PT planum temporale,auditory_belt
+NUEx041,AA,A6,Left PP planum polare,auditory_belt
+NUEx042,EH,L1,Left PP planum polare,auditory_belt
+NUEx042,EH,L2,Left PP planum polare,auditory_belt
+NUEx042,EH,W11,Left PT planum temporale,auditory_belt
+NUEx042,EH,W12,Left PT planum temporale,auditory_belt
+NUEx045,DR,L3,Left PT planum temporale,auditory_belt
+NUEx045,DR,L4,Left PT planum temporale,auditory_belt
+NUEx045,DR,L5,Left PT planum temporale,auditory_belt
+NUEx047,KAW,B6,Left PP planum polare,auditory_belt
+NUEx047,KAW,L3,Left PP planum polare,auditory_belt
+NUEx047,KAW,L4,Left TTG transverse temporal gyrus,auditory_belt
+NUEx047,KAW,L6,Left TTG transverse temporal gyrus,auditory_belt
+NUEx047,KAW,L7,Left PT planum temporale,auditory_belt
+NUEx047,KAW,L8,Left PT planum temporale,auditory_belt
+NUEx030,CP,Y7,Left Putamen,basal_ganglia
+NUEx033,AP,Z5,Left Putamen,basal_ganglia
+NUEx045,DR,Y2,Left Putamen,basal_ganglia
+NUEx045,DR,Z1,Left Putamen,basal_ganglia
+NUEx045,DR,Z2,Left Putamen,basal_ganglia
+NUEx045,DR,Z3,Left Putamen,basal_ganglia
+NUEx045,DR,Z4,Left Putamen,basal_ganglia
+NUEx045,DR,Z5,Left Putamen,basal_ganglia
+NUEx047,KAW,Y4,Left Putamen,basal_ganglia
+NUEx047,KAW,Y5,Left Putamen,basal_ganglia
+NUEx027,VB,B11,Left LiG lingual gyrus,occipital
+NUEx027,VB,B12,Left LiG lingual gyrus,occipital
+NUEx027,VB,B5,Left LiG lingual gyrus,occipital
+NUEx027,VB,B6,Left LiG lingual gyrus,occipital
+NUEx031,RB,V1,Left LiG lingual gyrus,occipital
+NUEx031,RB,V2,Left LiG lingual gyrus,occipital
+NUEx038,LH,L1,Left LiG lingual gyrus,occipital
+NUEx038,LH,L2,Left LiG lingual gyrus,occipital
+NUEx038,LH,L3,Left LiG lingual gyrus,occipital
+NUEx038,LH,L4,Left LiG lingual gyrus,occipital
+NUEx038,LH,O1,Left Cun cuneus,occipital
+NUEx038,LH,O10,Left MOG middle occipital gyrus,occipital
+NUEx038,LH,O11,Left MOG middle occipital gyrus,occipital
+NUEx038,LH,O2,Left Cun cuneus,occipital
+NUEx038,LH,O5,Left SOG superior occipital gyrus,occipital
+NUEx038,LH,O6,Left SOG superior occipital gyrus,occipital
+NUEx038,LH,O7,Left MOG middle occipital gyrus,occipital
+NUEx038,LH,O8,Left MOG middle occipital gyrus,occipital
+NUEx038,LH,O9,Left MOG middle occipital gyrus,occipital
+NUEx038,LH,V1,Left Calc calcarine cortex,occipital
+NUEx038,LH,V10,Left IOG inferior occipital gyrus,occipital
+NUEx038,LH,V11,Left IOG inferior occipital gyrus,occipital
+NUEx038,LH,V12,Left IOG inferior occipital gyrus,occipital
+NUEx038,LH,V2,Left Calc calcarine cortex,occipital
+NUEx038,LH,V3,Left Calc calcarine cortex,occipital
+NUEx038,LH,V4,Left Calc calcarine cortex,occipital
+NUEx038,LH,V5,Left Calc calcarine cortex,occipital
+NUEx038,LH,V8,Left IOG inferior occipital gyrus,occipital
+NUEx038,LH,V9,Left IOG inferior occipital gyrus,occipital
+NUEx027,VB,C1,Left PrG precentral gyrus,sensorimotor
+NUEx027,VB,C2,Left PoG postcentral gyrus,sensorimotor
+NUEx027,VB,C3,Left PoG postcentral gyrus,sensorimotor
+NUEx033,AP,P8,Left PoG postcentral gyrus,sensorimotor
+NUEx033,AP,P9,Left PoG postcentral gyrus,sensorimotor
+NUEx035,MM,A10,Left PoG postcentral gyrus,sensorimotor
+NUEx035,MM,A11,Left PoG postcentral gyrus,sensorimotor
+NUEx035,MM,A12,Left PrG precentral gyrus,sensorimotor
+NUEx035,MM,A13,Left PrG precentral gyrus,sensorimotor
+NUEx035,MM,A14,Left PrG precentral gyrus,sensorimotor
+NUEx035,MM,A15,Left PrG precentral gyrus,sensorimotor
+NUEx035,MM,A17,Left PrG precentral gyrus,sensorimotor
+NUEx035,MM,A18,Left PrG precentral gyrus,sensorimotor
+NUEx035,MM,A19,Left PrG precentral gyrus,sensorimotor
+NUEx035,MM,A2,Left PoG postcentral gyrus,sensorimotor
+NUEx035,MM,A20,Left PrG precentral gyrus,sensorimotor
+NUEx035,MM,A21,Left PrG precentral gyrus,sensorimotor
+NUEx035,MM,A25,Left PrG precentral gyrus,sensorimotor
+NUEx035,MM,A26,Left PrG precentral gyrus,sensorimotor
+NUEx035,MM,A3,Left PoG postcentral gyrus,sensorimotor
+NUEx035,MM,A4,Left PoG postcentral gyrus,sensorimotor
+NUEx035,MM,A5,Left PoG postcentral gyrus,sensorimotor
+NUEx035,MM,A6,Left PrG precentral gyrus,sensorimotor
+NUEx035,MM,A7,Left PrG precentral gyrus,sensorimotor
+NUEx035,MM,A8,Left PrG precentral gyrus,sensorimotor
+NUEx035,MM,A9,Left PoG postcentral gyrus,sensorimotor
+NUEx035,MM,B21,Left PoG postcentral gyrus,sensorimotor
+NUEx035,MM,B29,Left PoG postcentral gyrus,sensorimotor
+NUEx035,MM,B30,Left PoG postcentral gyrus,sensorimotor
+NUEx035,MM,B31,Left PrG precentral gyrus,sensorimotor
+NUEx035,MM,B32,Left CO central operculum,sensorimotor

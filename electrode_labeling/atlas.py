@@ -34,6 +34,9 @@ class Atlas:
         self.lut = lut
         #: Optional second column of the LUT (AnatMacro carries the lobe).
         self.extras = extras or {}
+        #: Instance-local caches, so everything dies with the atlas (see `_stencil`).
+        self._stencils: dict[float, np.ndarray] = {}
+        self._parcel_voxels: dict[str, np.ndarray] = {}
 
     # ------------------------------------------------------------------ construction
 
@@ -41,7 +44,11 @@ class Atlas:
     def from_nifti(cls, nii_path: str | Path, lut_path: str | Path,
                    name: str | None = None) -> "Atlas":
         img = nib.load(str(nii_path))
-        data = np.asarray(img.dataobj)
+        # `np.asarray(img.dataobj)` leaves the array memory-mapped to the file.  These
+        # volumes live on a network share, so every full-volume scan would re-read ~230 MB
+        # across it -- building one participant's subdivisions took 24 s that way.  Copy
+        # once into RAM instead.
+        data = np.array(img.dataobj)
         lut, extras = parse_lut(lut_path)
         return cls(name or Path(nii_path).stem, data, img.affine, lut, extras)
 
@@ -59,10 +66,24 @@ class Atlas:
         own ``ElecAtlasProbProj`` against them -- so a query here is directly comparable
         to LeGUI's output, while a query against the MNI volume is not (the warp is
         nonlinear, so a sphere in one space is not a sphere in the other).
+
+        These are the volumes the labels come from, and there is one per participant per
+        atlas at ~230 MB on a network share.  Reading them all takes far longer than the
+        computation does, so each is cached locally on first use; a label parcellation is
+        mostly zeros and compresses to a fraction of the original.
         """
         _, lut = config.LEGUI_ATLASES[name]
-        return cls.from_nifti(config.imaging_dir(patient) / f"lw{name}.nii", lut,
-                              name=f"{name}@{patient}")
+        cache = config.ATLAS_CACHE / "native" / f"{patient}_{name}.npz"
+        if cache.exists():
+            blob = np.load(cache)
+            parsed, extras = parse_lut(lut)
+            return cls(f"{name}@{patient}", blob["data"], blob["affine"], parsed, extras)
+
+        atlas = cls.from_nifti(config.imaging_dir(patient) / f"lw{name}.nii", lut,
+                               name=f"{name}@{patient}")
+        cache.parent.mkdir(parents=True, exist_ok=True)
+        np.savez_compressed(cache, data=atlas.data, affine=atlas.affine)
+        return atlas
 
     # ---------------------------------------------------------------------- geometry
 
@@ -96,9 +117,21 @@ class Atlas:
         idx = self._index(self.world_to_voxel(xyz))
         return "Unknown" if idx is None else self.label_of(idx)
 
-    @functools.lru_cache(maxsize=32)
     def _stencil(self, radius_mm: float) -> np.ndarray:
-        """Integer voxel offsets whose *world* displacement is within ``radius_mm``."""
+        """Integer voxel offsets whose *world* displacement is within ``radius_mm``.
+
+        Cached **on the instance**, not in an `lru_cache`.  A module-level cache keyed by
+        ``self`` keeps every Atlas it has seen alive; with a per-participant atlas at
+        ~230 MB and two atlases per participant that is several GB pinned in memory, and
+        the run slows to a crawl once it starts swapping.
+        """
+        cached = self._stencils.get(radius_mm)
+        if cached is not None:
+            return cached
+        self._stencils[radius_mm] = stencil = self._build_stencil(radius_mm)
+        return stencil
+
+    def _build_stencil(self, radius_mm: float) -> np.ndarray:
         if radius_mm <= 0:
             return np.zeros((1, 3), dtype=int)
         half = np.ceil(radius_mm / self.voxel_sizes).astype(int)

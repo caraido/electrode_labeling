@@ -29,27 +29,73 @@ Stages, if you want them separately:
 | `cli extract` | LeGUI `.mat` → `output/contacts_raw.parquet` | yes |
 | `cli crosscheck` | validates the lookup engine against LeGUI's own numbers | yes |
 | `cli label` | relocate + label + all CSVs + `run_manifest.json` | no |
-| `cli figures` | cohort MNI figure, per-participant native figures | yes (surfaces) |
+| `cli figures` | three cohort figures + per-participant native figures | yes (surfaces) |
+| `cli repin` | recompute the named-region set (writes only with `--write`) | no |
 
 `--radius` sets the assignment sphere (default 3 mm); `--subdivision-axis y|z|pc1` sets how
 parcels are split anterior/posterior.
 
-Tests: `conda run -n Speech python -m pytest tests/ -q` (56 tests; those needing the share
-skip rather than fail when it is not mounted).
+Tests: `conda run -n Speech python -m pytest tests/ -q` (105 tests; those needing the
+share skip rather than fail when it is not mounted).
+
+`cli repin [--write]` recomputes which regions get a colour — see "Colour" below.
 
 ## Cohort
 
-**11 of 13 participants, 942 surgeon-kept contacts, 1406 localised.** All left-hemisphere.
+**12 of 13 participants, 1050 surgeon-kept contacts, 1547 localised.** All left-hemisphere.
 
-Deferred, and named in every report rather than quietly dropped:
+- **Three participants are deferred**, each `None` in `config.PATIENT_IMAGING` with the
+  reason inline; adding any back is a one-line change plus a re-pin.
+  - **AZ** — re-checked 2026-08-06. `AZ_Imaging/Registered` had been rebuilt the day before
+    with `MR.nii`, `y_MR.nii`, `iy_MR.nii` and all five segmentations, but still has no
+    `ChannelMap.mat`, `Electrodes.mat`, `Surfaces.mat` or `lw*.nii`. The normalisation
+    re-ran; the electrode-assignment step did not.
+  - **SE and PV** — LeGUI output is complete. What is missing is on the `main/` side: no
+    `main/data/<PAT>/`, so no `*channels.pkl` and therefore no clinical grey/white call,
+    and no `display_id` in `participants.json`, so nothing that could be labelled in a
+    figure.
+- **EH contributes 108 of its 111 channels.** `W16`, `W17` and `W18` are excluded: they are
+  real recorded channels — present in `EH_picture_naming_df.pkl`'s `channel_names`,
+  hand-labelled `IPL`, `clean=True` — but LeGUI's `W` shank stops at `W15` in *both*
+  `ChannelMap.mat` and `Electrodes.mat`, so there is no coordinate to label them from.
+  Localising them means assigning the distal `W` contacts in LeGUI.
 
-- **AZ** — LeGUI normalisation finished but electrode assignment never ran, so there is no
-  `ChannelMap.mat`. Alec is running it.
-- **EH** — `W16`/`W17`/`W18` appear in `main/` but in neither LeGUI file. Alec is
-  investigating.
+Exclusions are listed by name in `config.EXCLUDED_CONTACTS` with a reason, and every
+coverage report names them. The join check still raises for anything else missing — it
+exists to stop analysis channels vanishing unnoticed, and a named exclusion is the opposite
+of unnoticed.
 
-Both are `None` in `config.PATIENT_IMAGING` with the reason inline; adding either back is a
-one-line change.
+### Regions excluded from the analysis
+
+Four territories are set aside on anatomical grounds, taking the analysis set to
+**948 contacts**:
+
+| reason | regions | n |
+|---|---|---|
+| `sensorimotor` | precentral, postcentral, central operculum | 31 |
+| `occipital` | lingual, middle/inferior/superior occipital, calcarine, cuneus | 29 |
+| `auditory_belt` | planum polare, planum temporale, Heschl's | 29 |
+| `basal_ganglia` | putamen, caudate, pallidum, accumbens, thalamus | 10 |
+
+Only putamen currently has contacts in the basal-ganglia group; the rest are listed so a
+future participant does not land in the analysis unnoticed. **Hippocampus and amygdala are
+deliberately not in it** — they are deep grey matter that stays in, and a test asserts so.
+
+**The auditory-belt exclusion is worth arguing rather than just doing.** It removes 29
+contacts of auditory cortex from a speech paper. That is a defensible scope decision, but
+it is the sort of thing a reviewer asks about, so the methods should say why.
+
+These are **well-localised contacts set aside deliberately** — a different thing from the
+EH channels above, which have no coordinate at all. They stay in `contacts_labeled.csv`
+flagged `analysis_excluded` with an `exclusion_reason`, and are listed individually in
+`excluded_regions.csv`; only the coverage tables and figures omit them. Matching ignores the
+hemisphere prefix, so a future right-hemisphere participant needs no edit.
+
+**`lingual gyrus` is the judgement call.** DK and NMM both place it in the occipital lobe,
+but it is ventromedial and abuts fusiform, which this paper is about. It is 10 of the 29
+occipital contacts (VB 4, LH 4, RB 2). Moving it out of `config.EXCLUDED_REGIONS` is a
+one-line change. A test guards the other direction — fusiform and ITG can never be swept up
+as occipital.
 
 ## What the pipeline does
 
@@ -63,10 +109,34 @@ no recorded-channel number and so do not exist in `ChannelMap.mat` at all; they 
 recovered from the draw-order arrays in `Electrodes.mat`, with `channel` left as `<NA>`
 because LeGUI holds no channel number for them.
 
-**Atlas.** NMM (Neuromorphometrics, 136 regions) as shipped with LeGUI — identical to
-SPM12's `labels_Neuromorphometrics.nii`, and natively in the same MNI152/IXI549 space as the
-coordinates, so nothing is resampled. AnatMacro is queried alongside as an independent
-second opinion.
+**Atlas — and the space it is queried in.** NMM (Neuromorphometrics, 136 regions), but
+**each participant is labelled in their own brain**: the volume is `lwNMM.nii`, the atlas
+LeGUI warped into that participant's anatomy, queried at the recorded native coordinate.
+Nothing is labelled from the MNI brain.
+
+The reason is where the error goes. Electrode localisation from CT is roughly
+millimetre-accurate; spatial normalisation is the larger error source. Warping the *atlas*
+leaves the contact where it was measured; warping the *electrode* moves it. Measured on
+this cohort:
+
+| | MNI | native |
+|---|---|---|
+| no grey label at the **recorded** position | 90 | **36** |
+| contacts needing relocation | 77 | **33** |
+| still unassigned after relocation | 13 | **3** |
+| parcel agreement where both assign | 904 / 929 = 97.3% | |
+
+That first row is the argument: the warped atlas already sits on grey matter for 60% more
+contacts, so much of the MNI relocation was compensating for template mismatch rather than
+for electrode-to-cortex offset. Supporting points: LeGUI's own `ElecAtlasProj` is computed
+this way, and the cross-check that reproduced it exactly *was* a native-space query, so this
+is the validated path. Pooling across participants needs a common label **vocabulary**, not
+a common coordinate space — `lwNMM` gives everyone the identical 136 labels.
+
+MNI coordinates survive only to position the aggregate illustration figure.
+`output/native_vs_mni_labels.csv` keeps the per-contact comparison as a validation artifact.
+
+AnatMacro is queried alongside, also natively, as an independent second opinion.
 
 **Assignment.** Highest-occupancy grey-matter label within a 3 mm sphere. The sphere rather
 than the centre voxel because a depth contact often sits just off a gyral bank; the
@@ -82,26 +152,18 @@ The 3 mm radius is a free parameter, so `radius_sensitivity.csv` reports what mo
 does rather than leaving it asserted: **96.5%** of kept contacts keep the same label at
 5 mm, **89.1%** at 10 mm.
 
-**Relocation.** 90 of 942 contacts get no grey-matter label where they sit. They are moved
-to the nearest grey matter — sEEG **only along its own shank axis** (a depth electrode is a
-straight line), ECoG by nearest voxel in 3-D (a grid has no shank). Capped at 5 mm;
-uncapped, "nearest grey matter" always succeeds and manufactures coverage.
+**Relocation.** Some contacts get no grey-matter label where they sit. They are moved to the
+nearest grey matter — sEEG **only along its own shank axis** (a depth electrode is a straight
+line), ECoG by nearest voxel in 3-D (a grid has no shank). Capped at 5 mm; uncapped,
+"nearest grey matter" always succeeds and manufactures coverage.
 
-Result: 77 relocated (8.2% of kept), median displacement 2.0 mm, max 5.0 mm; 13 remain
-unassignable and are reported as `unassigned` rather than dropped.
+In native space that is **42 contacts (4.0% of kept)**, median displacement 2.0 mm, leaving
+**3** unassignable — reported as `unassigned` rather than dropped. The MNI relocation is
+still computed, purely so the comparison above can be regenerated; it moves 94.
 
-Relocation also runs a **second time in each participant's native space**, against the atlas
-LeGUI warped into that space (`lwNMM.nii`), producing `x_native_snap/…`. The per-participant
-figures are drawn in native space, so plotting a recorded coordinate there while the label
-came from a snapped one would show a different position than the label describes.
-
-That second run is also a robustness check on the nonlinear warp, and it says something
-worth knowing: **77 contacts need relocating in MNI space but only 33 in native space**
-(Jaccard 0.31). The warped atlas is aligned to the participant's own anatomy, so fewer
-contacts fall off grey matter — i.e. some of the MNI relocation is compensating for
-template mismatch rather than for genuine electrode-to-cortex offset. Where the two
-snapped positions can both be labelled, they land in different parcels for 25 of 929
-contacts (2.7%).
+Where both snapped positions can be labelled they land in different parcels for 33 of 1035
+contacts (3.2%) — worth knowing because the per-participant figures draw the native position
+while the palette colours by the native label, so the two agree by construction there.
 
 **Nothing is overwritten.** `x/y/z` stay as recorded; `x_snap/y_snap/z_snap` hold the moved
 position, with `displacement_mm`, `snap_method`, `snap_axis`, `label_before`, `label_after`.
@@ -110,12 +172,33 @@ the cap, step, radius, atlas paths and code version. Both label sets are carried
 `primary_label_raw` (unmoved) and `primary_label` — because reporting one alone overstates
 coverage.
 
+**Merging.** NMM is finer than the analysis needs in places — six separate orbital parcels,
+three parts of the inferior frontal gyrus — and naming each one costs a hue the palette does
+not have. `subdivide.MERGES` collapses them: `orbitofrontal`, `IFG`, `cingulate`,
+`parahippocampal`, `insula`. A parcel is merged **or** subdivided, never both; merging runs
+first, so a merged parcel never reaches the subdivision step. A test asserts the two sets
+are disjoint.
+
+Two entries in that map are worth reading twice. **`OrIFG` belongs to `IFG`, not
+`orbitofrontal`**, despite reading as "orbital part of…" — it is the pars orbitalis of the
+inferior frontal gyrus, and grouping it by name would have put 14 contacts in the wrong ROI.
+And **`AOrG` and `MCgG` carry no contacts today** but are listed anyway, so a future
+participant's contacts land in the right ROI rather than falling through to grey.
+
 **Subdivision.** NMM gives one `Left MTG`; the analysis needs `aMTG`/`pMTG`. Parcels are
-split at the centroid of **their own voxels in the atlas volume**, never at the centroid of
-the contacts that land in them, so the boundary is patient-independent and reproducible from
-the atlas file alone. Each contact carries its signed distance to the split plane. MTG, STG,
-ITG, fusiform and parahippocampal gyrus are split; `--subdivision-axis pc1` is the
-sensitivity analysis (the temporal gyri run ~28° below horizontal, which raw `y` ignores).
+split at the centroid of **their own voxels**, never at the centroid of the contacts that
+land in them — a contact-derived boundary would move whenever the cohort changed.
+
+Since labelling is native, the split is computed from **each participant's own warped
+parcel**. That is more faithful to the individual anatomy, and the consequence has to be
+stated rather than glossed: `aMTG` denotes a slightly different division in each brain — the
+same anatomical landmark expressed in each anatomy — so a cross-participant a/p contrast
+rests on each participant's own centroid, not one shared plane. Every plane is written to
+`output/subdivision_planes.csv` so the boundary actually used is checkable.
+
+Each contact carries its signed distance to that plane. MTG, STG, ITG, fusiform and
+parahippocampal gyrus are split; `--subdivision-axis pc1` is the sensitivity analysis (the
+temporal gyri run obliquely, which raw `y` ignores).
 
 ## Validation
 
@@ -167,16 +250,46 @@ flat and untyped, and only AA's is annotated.
 | `contacts_labeled.csv` | one row per contact, keyed `(display_id, contact)` — the deliverable |
 | `coverage.csv` | participants × ROI counts |
 | `roi_summary.csv` | one row per ROI: participants, contacts, median confidence, flags |
+| `subdivision_planes.csv` | **the a/p split plane used for each participant** |
 | `relocation_log.csv` | **only** the contacts whose position was altered |
 | `run_manifest.json` | every parameter needed to reproduce the run |
 | `tissue_discordance.csv` | clinical vs LeGUI tissue call, split by modality |
+| `native_vs_mni_labels.csv` | per-contact native-vs-MNI comparison — validation only |
 | `concordance_*.csv` | atlas vs hand-assigned labels — **backstage only** |
 | `crosscheck_legui.csv` | per-contact agreement with LeGUI's probabilities |
-| `figures/00_cohort_mni_3view` | all 942 contacts on one translucent MNI brain, 3 views, **coloured by region** |
-| `figures/01_cohort_mni_regions_facet` | one panel per named region — see "Colour" below |
-| `figures/02_cohort_mni_by_participant` | the same coverage coloured by participant |
-| `figures/03_cohort_mni_tissue_discordance` | the same, coloured by tissue-call agreement |
-| `figures/patient_native/{display_id}_native` | per participant, own surface, native space |
+| `usage_summary.csv` | **how every localised contact is classified**, per participant |
+| `figures/00_cohort_used` | the contacts the analysis uses, **coloured by region** |
+| `figures/01_cohort_unused` | the ones it does not, **coloured by why** |
+| `figures/02_cohort_all` | everything — analysis by region, the rest grey |
+| `figures/03_cohort_regions_facet` | one panel per named region — see "Colour" below |
+| `figures/04_cohort_by_participant` | the same coverage coloured by participant |
+| `figures/05_cohort_tissue_discordance` | coloured by tissue-call agreement |
+| `figures/patient_native/{display_id}_native` | per participant, **every** contact, native space |
+
+### What "used" means — one taxonomy, four states
+
+Computed once in `label.py` as a `usage` column and consumed by every table and figure, so
+a coverage count and a figure can never disagree about which contacts are in. Precedence:
+
+1. `clinical_white_matter` — not `surgeon_kept`; the surgeons' own call, which stands
+   whatever the atlas later says
+2. `no_grey_label` — no grey matter within the relocation cap, i.e. the atlas reporting
+   white matter
+3. `excluded_region` — one of the four territories above
+4. `analysis` — everything else
+
+`01_cohort_unused` colours by *which* of the first three, because "this shank was clinically
+excluded" and "this contact is in occipital cortex we chose to drop" are different facts and
+one flat grey hides which is which. The per-participant panels draw **every** localised
+contact, region-coloured if used and grey if not — an electrode in white matter is still
+part of what was implanted, and a panel that hides it misrepresents the coverage.
+
+Per-participant panels put **anterior on the left**. The viewing angle is still chosen by
+search — maximising contact separation — but only among views where the image's horizontal
+axis is predominantly anterior-posterior and the camera sits on the left. The image is never
+mirrored to achieve that: negating the right vector flips the basis handedness, which is the
+same as viewing the brain from the other side and would show the wrong hemisphere. Chosen
+angles are recorded in `patient_native/view_angles.csv`.
 
 Figures are `.png` and `.pdf` every time, and each writes the arrays it plotted to
 `figures/source_data/*.csv`. Participant colours come from
@@ -204,26 +317,59 @@ Each shell is composited **once, as an image**. Drawing ~36k translucent triangl
 does not work: every interior edge is covered by two antialiased polygons, so alpha
 composites twice there and the surface reads as a wireframe lattice. Rendering the shell
 opaque offscreen and applying transparency to the resulting image removes that, and keeps
-the PDFs at 0.2–0.9 MB.
+the PDFs small.
+
+**Opacity follows path length, not a constant.** A ray hitting the surface head-on crosses
+one shell thickness; one grazing the silhouette crosses many, so Beer–Lambert gives
+
+```
+alpha = 1 − (1 − a₀) ** (1 / |n·v|)
+```
+
+≈ 0.13 face-on and ≈ 0.47 at the rim. The shell is thin exactly where you are looking
+through it, so contacts stay legible, and dense at the edge, which is what makes it read as
+solid. A constant alpha gives neither — raise it and the interior disappears, lower it and
+the brain stops having a shape. Implementing it needs a second offscreen pass carrying
+`|n·v|` as a greyscale image, because a per-polygon alpha would reintroduce the
+double-blending the single composite exists to avoid.
+
+Shading is a headlight plus a weaker fill offset up and to the left, with a low ambient
+floor, so the gradient across the surface describes curvature rather than reading as a flat
+disc. Still diffuse-only — `material dull`, no specular.
 
 ### Colour, and what it does not achieve
 
-Sixteen regions are named and pinned in `palette.py`; the other 34 labels are grey `other`.
-The named set and its hues are **literals, not the top-16 by count** — colour has to follow
-the region, not its rank, or adding AZ/EH later would silently repaint every figure already
-produced. A test asserts the pinned set.
+The named regions live in **`region_palette.json`**; everything else is grey `other`. The
+set is read from that file, never recomputed from contact counts at render time — colour has
+to follow the region, not its rank, or adding a participant would silently repaint every
+figure already produced.
+
+Because the cohort is still growing, re-pinning is a command rather than a hand-edit:
+
+```bash
+python -m electrode_labeling.cli repin           # show what would change
+python -m electrode_labeling.cli repin --write   # actually pin it
+```
+
+What keeps that safe to repeat: **families are fixed in code, membership is data.** A region
+entering the named set joins its anatomical family and takes that family's hue, so a
+surviving region never changes hue; only its shade can shift if the family gains a member,
+and `repin` reports exactly that. A region with no entry in `palette.LABEL_FAMILY` cannot be
+named — `repin` warns instead of inventing a family.
 
 Nine hue families, grouped anatomically, with lighter = anterior within a family.
 
 **The palette is not colourblind-safe, and the figure should not be read as if it were.** A
 brain scatter is an all-pairs form — every colour is on screen at once — and `dataviz`'s
-validator fails such a form past about three hues no matter how they are chosen. On the nine
+validator fails such a form past about three hues no matter how they are chosen. On the ten
 base hues actually used:
 
 ```
 [PASS] Lightness band     all 9 inside L 0.43–0.77
 [PASS] Chroma floor       all 9 >= 0.1
-[FAIL] CVD separation     worst all-pairs #008300↔#eb6834 ΔE 3.2 (protan) · tritan 5.8
+[PASS] Lightness band     all 10 inside L 0.43–0.77
+[PASS] Chroma floor       all 10 >= 0.1
+[FAIL] CVD separation     worst all-pairs #eb6834↔#008300 ΔE 3.2 (protan) · tritan 5.8
 [FAIL] Normal-vision      worst all-pairs #00b8d4↔#1baf7a ΔE 12.7
 [WARN] Contrast vs surface  below 3:1 for 4 hues — relief required
 ```
@@ -235,7 +381,13 @@ and cyan on superior temporal and frontal, so each bad pair is separated by most
 hemisphere and position resolves what hue cannot. An earlier assignment had green on
 fusiform beside orange on medial temporal — adjacent ventral structures, the worst case.
 
-Note also that the figure draws **16 shades**, not 9 hues, and lightening a hue moves it
+The cingulate hue was picked by testing candidates against the validator rather than by
+eye. A purple `#7b3fd4` became the new worst normal-vision pair (ΔE 11.2 against the ITG
+violet); `#9b30b5` introduces no new worst pair at all, leaving the pre-existing constraints
+binding. A sienna `#a0522d` looked plausible and would have been a deutan ΔE of **1.4**
+against green.
+
+Note also that the figure draws **23 shades**, not 10 hues, and lightening a hue moves it
 towards its neighbours as well as towards white. The standard light step turned crimson
 into a pale pink almost identical to the insula's magenta — two *different* families
 reading as one colour — so fusiform is lightened less (`_BLEND_OVERRIDE`). Expect to have

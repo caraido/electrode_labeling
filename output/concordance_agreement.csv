@@ -1,19 +1,19 @@
 manual_roi,modal_atlas_label,n,pct_in_modal,n_total,n_distinct_atlas_labels
-ant depth,Left Hippocampus,32,18.4,174,17
-frontal,Left MFG middle frontal gyrus,65,37.6,173,15
-aMTG,aMTG,79,59.8,132,10
-pMTG,pMTG,43,44.3,97,11
-post depth,Left Hippocampus,25,40.3,62,12
-pSTG,pSTG,21,44.7,47,6
-IPL,Left SMG supramarginal gyrus,31,67.4,46,6
-pFus,pFus,24,70.6,34,4
+frontal,Left MFG middle frontal gyrus,71,37.0,192,11
+ant depth,insula,37,19.7,188,13
+aMTG,aMTG,92,59.0,156,10
+pMTG,pMTG,47,43.9,107,10
+post depth,Left Hippocampus,28,38.9,72,12
+pSTG,pSTG,19,36.5,52,7
+IPL,Left SMG supramarginal gyrus,34,70.8,48,5
+pFus,pFus,26,72.2,36,4
 pITG,pITG,21,61.8,34,5
 aITG,aITG,13,46.4,28,4
-occipital,Left MOG middle occipital gyrus,6,28.6,21,7
+aSTG,aSTG,14,53.8,26,6
+occipital,Left MOG middle occipital gyrus,5,23.8,21,6
+pPHG,parahippocampal,6,31.6,19,5
+aPHG,aFus,11,61.1,18,4
 temporooccipital,pMTG,8,44.4,18,4
-aSTG,Left PP planum polare,6,40.0,15,5
-pPHG,Left Hippocampus,5,33.3,15,4
-aPHG,aFus,9,64.3,14,4
-aFus,aFus,8,61.5,13,4
+aFus,aFus,9,56.2,16,4
 SPL,Left SPL superior parietal lobule,11,91.7,12,2
 postcentral,Left PoG postcentral gyrus,7,87.5,8,2

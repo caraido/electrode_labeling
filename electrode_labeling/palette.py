@@ -1,102 +1,192 @@
 """Region colours for the coverage figures.
 
-**The named regions and their hues are pinned literals, never derived from contact
-counts.** Colour has to follow the region, not its rank: if the named set were computed
-as "the top 16 by count", adding AZ or EH later would silently repaint regions and
-invalidate every figure already produced. `tests/test_palette_mesh.py` asserts the pinned
-set.
+## The named set is pinned in a file, and re-pinned by an explicit command
 
-Sixteen regions are named and everything else is grey `other`. The sixteen were chosen as
-the most-covered regions at the time of pinning (72% of surgeon-kept contacts); the
-remaining 34 labels are individually too sparse to read on a brain.
+Which regions get their own colour lives in the tracked ``region_palette.json``, not in
+the data.  Colour must follow the region and never its rank: if the named set were
+recomputed as "the top N by count" at render time, adding a participant would silently
+repaint regions and invalidate every figure already produced.
+
+Because the cohort is still growing, re-pinning is a command rather than a hand-edit --
+``python -m electrode_labeling.cli repin [--write]``.  It shows what would enter and leave
+before changing anything, and only writes with ``--write``.
+
+What makes that safe to repeat: **families are fixed in code, membership is data.**  A
+region entering the named set joins its anatomical family and takes that family's hue, so a
+surviving region never changes hue.  Its *shade* can shift if the family gains a member (a
+two-rung ladder re-spreads to three), and ``repin`` reports exactly that.
 
 ## Colour is not sufficient identity here, and the figure should not pretend otherwise
 
 A brain scatter is an *all-pairs* form -- every colour is on screen simultaneously -- and
 `dataviz`'s validator is unambiguous that such a form cannot clear the colourblind floors
-past about three hues. Even a six-hue set fails (`green`/`orange` protan dE 3.2;
-`red`/`orange` normal-vision dE 7.1). Sixteen categories certainly cannot. Two otherwise
+past about three hues.  Even a six-hue set fails (`green`/`orange` protan dE 3.2;
+`red`/`orange` normal-vision dE 7.1).  Sixteen categories certainly cannot.  Two otherwise
 appealing hues were dropped outright for failing the chroma floor -- brown `#8c564b` and
 mauve `#b07aa1` read as grey, and grey is reserved for `other`.
 
 Three things carry identity instead of relying on hue alone:
 
-1. **Anatomical hue families** below reduce 16 categories to 9 base hues, and grouping by
+1. **Anatomical hue families** reduce the categories to ten base hues, and grouping by
    anatomy makes the family itself informative rather than decorative.
 2. **A facet figure** (`viz.cohort_regions_facet`) shows one region per panel against grey.
 3. **A table view** already exists and is tracked -- `coverage.csv`, `roi_summary.csv`.
-
-Base hues are the `dataviz` reference palette's validated steps where possible; within a
-family, lighter = anterior. The darkest member of every family is exactly the validated
-base hue, so the *between-family* separations the validator did check are preserved
-unchanged, and the within-family split is a secondary, same-hue distinction.
 """
 from __future__ import annotations
 
 import colorsys
+import json
+from pathlib import Path
 
-#: grey for every region not named below.  Reserved -- no family may resolve to grey.
+#: grey for every region not named.  Reserved -- no family may resolve to grey.
 OTHER = "other"
 OTHER_COLOR = "#9a9a9a"
 
-#: family -> (base hex, members ordered anterior/superficial first).
-#: The order within a family is the shading order: first is lightest.
+PINNED_PATH = Path(__file__).resolve().parents[1] / "region_palette.json"
+
+#: family -> base hue.  **Fixed in code.**  Membership changes with the cohort; these do
+#: not, which is what keeps a surviving region's colour stable across a re-pin.
 #:
-#: **Which hue goes to which family is chosen to keep the confusable pairs apart on the
-#: brain.** The validator's worst pairs for these nine hues are orange/green (protan
-#: dE 3.2) and aqua/cyan (normal-vision dE 12.7), and no re-stepping fixes that -- the
-#: red-green confusion is intrinsic.  What *is* controllable is where those hues land:
-#: orange and green sit on medial temporal and parietal, and aqua and cyan on superior
-#: temporal and frontal, so each confusable pair is separated by most of a hemisphere and
-#: position resolves what hue cannot.  An earlier assignment had green on fusiform and
-#: orange on medial temporal -- adjacent ventral structures, the worst possible placement.
-FAMILIES: dict[str, tuple[str, tuple[str, ...]]] = {
-    "middle temporal":  ("#2a78d6", ("aMTG", "pMTG")),
-    "superior temporal": ("#1baf7a", ("aSTG", "pSTG")),
-    "inferior temporal": ("#4a3aa7", ("aITG", "pITG")),
-    "fusiform":         ("#b5176b", ("aFus", "pFus")),
-    "medial temporal":  ("#eb6834", ("Left Amygdala", "Left Hippocampus")),
-    "frontal":          ("#00b8d4", ("Left POrG posterior orbital gyrus",
-                                     "Left TrIFG triangular part of the inferior frontal gyrus",
-                                     "Left MFG middle frontal gyrus")),
-    "temporal pole":    ("#eda100", ("Left TMP temporal pole",)),
-    "insula":           ("#e87ba4", ("Left AIns anterior insula",)),
-    "parietal":         ("#008300", ("Left SMG supramarginal gyrus",)),
+#: Which hue goes to which family is chosen to keep the confusable pairs apart *on the
+#: brain*.  The validator's worst pairs for these hues are orange/green (protan
+#: dE 3.2) and aqua/cyan (normal-vision dE 12.7); no re-stepping fixes that, the red-green
+#: confusion is intrinsic.  What is controllable is where those hues land: orange and green
+#: sit on medial temporal and parietal, aqua and cyan on superior temporal and frontal, so
+#: each confusable pair is separated by most of a hemisphere and position resolves what hue
+#: cannot.  An earlier assignment had green on fusiform beside orange on medial temporal --
+#: adjacent ventral structures, the worst possible placement.
+#:
+#: Green and orange were later swapped between parietal and medial temporal, for a second
+#: adjacency that only appeared once parietal was named in full: four green shades sit next
+#: to the superior-temporal aqua in hue, while supramarginal sits next to STG on the brain,
+#: giving six green-ish swatches two of which are neighbours.  Parietal on orange is far in
+#: hue from both of its neighbours (aqua STG, blue MTG), and medial temporal on green is
+#: still most of a hemisphere away from the parietal orange, so the protan-confusable pair
+#: stays split.
+FAMILY_HUES: dict[str, str] = {
+    "middle temporal":   "#2a78d6",
+    "superior temporal": "#1baf7a",
+    "inferior temporal": "#4a3aa7",
+    "fusiform":          "#b5176b",
+    "medial temporal":   "#008300",
+    "frontal":           "#00b8d4",
+    "temporal pole":     "#eda100",
+    "insula":            "#e87ba4",
+    "parietal":          "#eb6834",
+    "cingulate":         "#9b30b5",
+}
+#: The cingulate hue was chosen by testing candidates against the validator rather than by
+#: eye.  A purple `#7b3fd4` became the new worst normal-vision pair (dE 11.2 against the
+#: ITG violet); `#9b30b5` introduces no new worst pair at all, leaving the pre-existing
+#: aqua/cyan 12.7 and green/orange protan 3.2 as the binding constraints.  A sienna
+#: `#a0522d` looked plausible and would have been a deutan dE of 1.4 against green.
+
+#: Which family an atlas label belongs to.  A label absent from this map can never be
+#: named -- it falls to `other` -- and ``repin`` *warns* rather than inventing a family, so
+#: a new region entering the top N is a deliberate decision, not a silent one.
+LABEL_FAMILY: dict[str, str] = {
+    # lateral temporal
+    "aMTG": "middle temporal", "pMTG": "middle temporal",
+    "Left MTG middle temporal gyrus": "middle temporal",
+    "aSTG": "superior temporal", "pSTG": "superior temporal",
+    "Left STG superior temporal gyrus": "superior temporal",
+    # planum polare/temporale and Heschl's are deliberately absent: they are in
+    # config.EXCLUDED_REGIONS, and a family entry would let a re-pin name an excluded
+    # region.  A test asserts the two sets stay disjoint.
+    "aITG": "inferior temporal", "pITG": "inferior temporal",
+    "Left ITG inferior temporal gyrus": "inferior temporal",
+    # ventral temporal
+    "aFus": "fusiform", "pFus": "fusiform",
+    "Left FuG fusiform gyrus": "fusiform",
+    # medial temporal
+    "Left Amygdala": "medial temporal",
+    "Left Hippocampus": "medial temporal",
+    "Left Ent entorhinal area": "medial temporal",
+    # frontal -- the orbital parcels and the three IFG parts arrive already merged
+    # (subdivide.MERGES), so only the merged names appear here.
+    "orbitofrontal": "frontal",
+    "IFG": "frontal",
+    "Left MFG middle frontal gyrus": "frontal",
+    "Left SFG superior frontal gyrus": "frontal",
+    # cingulate and parahippocampal likewise arrive merged
+    "cingulate": "cingulate",
+    "parahippocampal": "medial temporal",
+    # poles / insula / parietal
+    "Left TMP temporal pole": "temporal pole",
+    "insula": "insula",
+    "Left SMG supramarginal gyrus": "parietal",
+    "Left AnG angular gyrus": "parietal",
+    "Left SPL superior parietal lobule": "parietal",
+    "Left PCu precuneus": "parietal",
 }
 
-#: Short names for the legend.  Pinned rather than parsed out of the atlas string: NMM
-#: labels embed an abbreviation ("Left MFG middle frontal gyrus") and one of them is far
-#: too long to sit in a legend.
+#: Position within a family, anterior/ventral first -- and therefore lightest first.
+#:
+#: **Fixed in code, never derived from contact counts.**  Ordering by count would put
+#: whichever region happens to be largest at the light end, so `hippocampus` would take the
+#: pale shade and `amygdala` the base hue: anatomically backwards, and it churns the colours
+#: of surviving regions every time the cohort shifts.  With a fixed rank, a region entering
+#: a family slots into place and the members either side keep their shades wherever the
+#: ladder length allows.
+LABEL_ORDER: dict[str, int] = {
+    "aMTG": 0, "pMTG": 1, "Left MTG middle temporal gyrus": 2,
+    "aSTG": 0, "pSTG": 1, "Left STG superior temporal gyrus": 2,
+    "aITG": 0, "pITG": 1, "Left ITG inferior temporal gyrus": 2,
+    "aFus": 0, "pFus": 1, "Left FuG fusiform gyrus": 2,
+    # medial temporal, front to back
+    "Left Amygdala": 0, "Left Ent entorhinal area": 1,
+    "parahippocampal": 2, "Left Hippocampus": 3,
+    # frontal, ventral/anterior to dorsal/posterior
+    "orbitofrontal": 0, "IFG": 1,
+    "Left MFG middle frontal gyrus": 2, "Left SFG superior frontal gyrus": 3,
+    "Left TMP temporal pole": 0,
+    "insula": 0,
+    "cingulate": 0,
+    "Left SMG supramarginal gyrus": 0, "Left AnG angular gyrus": 1,
+    "Left SPL superior parietal lobule": 2, "Left PCu precuneus": 3,
+}
+
+#: Short names for the legend.  Pinned rather than parsed from the atlas string: NMM labels
+#: embed an abbreviation, and one of them is far too long for a legend.
 DISPLAY_NAME: dict[str, str] = {
-    "aMTG": "aMTG", "pMTG": "pMTG",
-    "aSTG": "aSTG", "pSTG": "pSTG",
-    "aITG": "aITG", "pITG": "pITG",
-    "aFus": "aFus", "pFus": "pFus",
+    "aMTG": "aMTG", "pMTG": "pMTG", "aSTG": "aSTG", "pSTG": "pSTG",
+    "aITG": "aITG", "pITG": "pITG", "aFus": "aFus", "pFus": "pFus",
     "Left Amygdala": "amygdala",
     "Left Hippocampus": "hippocampus",
-    "Left POrG posterior orbital gyrus": "posterior orbital",
-    "Left TrIFG triangular part of the inferior frontal gyrus": "triangular IFG",
+    "Left Ent entorhinal area": "entorhinal",
+    "orbitofrontal": "orbitofrontal",
+    "IFG": "IFG",
+    "cingulate": "cingulate",
+    "parahippocampal": "parahippocampal",
+    "insula": "insula",
     "Left MFG middle frontal gyrus": "middle frontal",
+    "Left SFG superior frontal gyrus": "superior frontal",
     "Left TMP temporal pole": "temporal pole",
-    "Left AIns anterior insula": "anterior insula",
     "Left SMG supramarginal gyrus": "supramarginal",
+    "Left AnG angular gyrus": "angular",
+    "Left SPL superior parietal lobule": "superior parietal",
+    "Left PCu precuneus": "precuneus",
+    "Left PP planum polare": "planum polare",
+    "Left PT planum temporale": "planum temporale",
+    "Left TTG transverse temporal gyrus": "Heschl's",
     OTHER: "other",
 }
 
 #: How far each member of a family is blended towards white, by family size.  The last
-#: member is always 0.0, i.e. exactly the validated base hue.
-_BLEND = {1: (0.0,), 2: (0.42, 0.0), 3: (0.52, 0.26, 0.0)}
+#: member is always 0.0, i.e. exactly the base hue, so the *between-family* separations the
+#: validator checked are preserved unchanged.
+_BLEND = {1: (0.0,), 2: (0.42, 0.0), 3: (0.52, 0.26, 0.0), 4: (0.58, 0.40, 0.20, 0.0)}
 
 #: Per-family override.  Lightening a hue moves it towards its neighbours as well as
-#: towards white, and for crimson the standard 0.42 step produced a pale pink almost
-#: identical to the insula's magenta -- two shades from *different* families reading as one
-#: colour, which is worse than a weak within-family contrast.  Fusiform is lightened less
-#: so `aFus` stays recognisably crimson.
-_BLEND_OVERRIDE = {"fusiform": (0.26, 0.0)}
+#: towards white, and for crimson the standard step produced a pale pink almost identical
+#: to the insula's magenta -- two shades from *different* families reading as one colour,
+#: which is worse than a weak within-family contrast.
+_BLEND_OVERRIDE = {"fusiform": {2: (0.26, 0.0), 3: (0.38, 0.19, 0.0)}}
 
 
 def _blend_for(family: str, n: int) -> tuple[float, ...]:
-    return _BLEND_OVERRIDE.get(family, _BLEND[n])
+    override = _BLEND_OVERRIDE.get(family, {})
+    return override.get(n, _BLEND[n])
 
 
 def _lighten(hex_color: str, amount: float) -> str:
@@ -108,20 +198,36 @@ def _lighten(hex_color: str, amount: float) -> str:
     return "#%02x%02x%02x" % tuple(round(c * 255) for c in blended)
 
 
-def region_colors() -> dict[str, str]:
-    """label -> hex, for the named regions plus `other`."""
+# ------------------------------------------------------------------------ the pinned set
+
+def load_pinned(path: Path | None = None) -> dict[str, list[str]]:
+    """family -> ordered members, from the tracked JSON."""
+    path = path or PINNED_PATH
+    data = json.loads(path.read_text(encoding="utf-8"))
+    return {f: list(members) for f, members in data["families"].items() if members}
+
+
+def families(path: Path | None = None) -> dict[str, tuple[str, tuple[str, ...]]]:
+    """family -> (base hue, ordered members)."""
+    return {f: (FAMILY_HUES[f], tuple(m)) for f, m in load_pinned(path).items()}
+
+
+def region_colors(path: Path | None = None) -> dict[str, str]:
     out: dict[str, str] = {}
-    for family, (base, members) in FAMILIES.items():
+    for family, (base, members) in families(path).items():
         for member, amount in zip(members, _blend_for(family, len(members))):
             out[member] = _lighten(base, amount)
     out[OTHER] = OTHER_COLOR
     return out
 
 
-#: The pinned named set, in legend order (family order, then within-family order).
-NAMED: tuple[str, ...] = tuple(m for _, members in FAMILIES.values() for m in members)
+def named(path: Path | None = None) -> tuple[str, ...]:
+    """The pinned named set, in legend order."""
+    return tuple(m for _, members in families(path).values() for m in members)
 
-BASE_HUES: tuple[str, ...] = tuple(base for base, _ in FAMILIES.values())
+
+def base_hues(path: Path | None = None) -> tuple[str, ...]:
+    return tuple(base for base, _ in families(path).values())
 
 
 def color_of(label: str) -> str:
@@ -133,15 +239,15 @@ def display(label: str) -> str:
 
 
 def assign(labels) -> list[str]:
-    """Map a sequence of atlas labels to colours, unnamed regions to the `other` grey."""
+    """Map atlas labels to colours; anything unnamed goes to the `other` grey."""
     lookup = region_colors()
     return [lookup.get(str(label), OTHER_COLOR) for label in labels]
 
 
-def legend_entries() -> list[tuple[str, str, str]]:
+def legend_entries(path: Path | None = None) -> list[tuple[str, str, str]]:
     """`(family, display name, hex)` in legend order, ending with `other`."""
     entries = []
-    for family, (base, members) in FAMILIES.items():
+    for family, (base, members) in families(path).items():
         for member, amount in zip(members, _blend_for(family, len(members))):
             entries.append((family, display(member), _lighten(base, amount)))
     entries.append(("", display(OTHER), OTHER_COLOR))
@@ -152,3 +258,118 @@ def luminance(hex_color: str) -> float:
     """HLS lightness -- used by the test that anterior shades are lighter."""
     rgb = tuple(int(hex_color[i:i + 2], 16) / 255 for i in (1, 3, 5))
     return colorsys.rgb_to_hls(*rgb)[1]
+
+
+# --------------------------------------------------------------------------- re-pinning
+
+def _order_within_family(members: list[str]) -> list[str]:
+    """Anterior/ventral first, by the fixed rank in :data:`LABEL_ORDER`."""
+    return sorted(members, key=lambda m: (LABEL_ORDER.get(m, 99), m))
+
+
+#: Families named in full whenever their members appear, regardless of contact count.
+#:
+#: **All of them**, which makes :data:`LABEL_FAMILY` the definition of what gets a colour.
+#: A count-ranked "top N" was the wrong rule here twice over: the ranking is dominated by
+#: the sEEG participants' temporal coverage, so a family concentrated in one or two
+#: participants never earned a slot (parietal sits almost entirely in LH and the two
+#: subdural grids, and half of those participants' contacts were rendering as anonymous
+#: grey); and once merging collapsed the vocabulary to ~24 labels there was nothing left
+#: for a cutoff to usefully cut.
+#:
+#: The count ranking still decides *within* a family that has more members than the shade
+#: ladder can carry -- see :func:`propose`.
+ALWAYS_NAMED_FAMILIES: tuple[str, ...] = tuple(FAMILY_HUES)
+
+
+def propose(counts: dict[str, int], n_named: int = 16) -> tuple[dict[str, list[str]], list[str]]:
+    """Recompute the named set from contact counts.
+
+    Returns ``(families, warnings)``.  A region with no entry in :data:`LABEL_FAMILY`
+    cannot be named -- it is reported as a warning rather than being given an invented
+    family, so growing the palette stays a decision someone makes on purpose.
+
+    Members of :data:`ALWAYS_NAMED_FAMILIES` are taken first and do not consume the
+    ``n_named`` budget, so a deliberately-named family cannot be crowded out by a
+    high-count region from elsewhere.
+    """
+    ranked = sorted(counts.items(), key=lambda kv: -kv[1])
+    chosen, warnings = [], []
+
+    # Take every label whose family is named in full.  Where a family holds more members
+    # than the shade ladder can carry, keep the most-covered and say which were dropped --
+    # silently truncating would leave contacts grey with no explanation.
+    forced: set[str] = set()
+    by_family: dict[str, list[str]] = {}
+    for label, n in counts.items():
+        family = LABEL_FAMILY.get(label)
+        if n > 0 and family in ALWAYS_NAMED_FAMILIES:
+            by_family.setdefault(family, []).append(label)
+    for family, members in by_family.items():
+        members.sort(key=lambda x: -counts[x])
+        if len(members) > max(_BLEND):
+            dropped = members[max(_BLEND):]
+            warnings.append(
+                f"family {family!r} has {len(members)} members but the shade ladder holds "
+                f"{max(_BLEND)}; keeping the largest and leaving grey: "
+                + ", ".join(f"{display(d)} ({counts[d]})" for d in dropped))
+            members = members[:max(_BLEND)]
+        forced.update(members)
+    for label in sorted(forced, key=lambda x: -counts[x]):
+        chosen.append((LABEL_FAMILY[label], label))
+
+    for label, n in ranked:
+        if len(chosen) - len(forced) >= n_named:
+            break
+        if label == "unassigned" or label in forced:
+            continue
+        family = LABEL_FAMILY.get(label)
+        if family is None:
+            warnings.append(f"{label!r} ({n} contacts) has no family in LABEL_FAMILY -- "
+                            f"it will stay grey; add it there to make it nameable")
+            continue
+        chosen.append((family, label))
+
+    grouped: dict[str, list[str]] = {f: [] for f in FAMILY_HUES}
+    for family, label in chosen:
+        grouped[family].append(label)
+    for family, members in grouped.items():
+        grouped[family] = _order_within_family(members)
+        if len(members) > max(_BLEND):
+            warnings.append(f"family {family!r} would hold {len(members)} members; the "
+                            f"shade ladder only defines up to {max(_BLEND)}")
+    return {f: m for f, m in grouped.items() if m}, warnings
+
+
+def diff(new: dict[str, list[str]], path: Path | None = None) -> list[str]:
+    """Human-readable description of what re-pinning would change."""
+    old = load_pinned(path)
+    old_named, new_named = set(sum(old.values(), [])), set(sum(new.values(), []))
+    lines = []
+    for label in sorted(new_named - old_named):
+        lines.append(f"  + {display(label)}  (enters the named set)")
+    for label in sorted(old_named - new_named):
+        lines.append(f"  - {display(label)}  (leaves, folds into grey)")
+
+    old_colors = region_colors(path)
+    new_colors = {}
+    for family, members in new.items():
+        for member, amount in zip(members, _blend_for(family, len(members))):
+            new_colors[member] = _lighten(FAMILY_HUES[family], amount)
+    for label in sorted(old_named & new_named):
+        if old_colors.get(label) != new_colors.get(label):
+            lines.append(f"  ~ {display(label)}  shade {old_colors.get(label)} -> "
+                         f"{new_colors.get(label)} (family membership changed)")
+    return lines or ["  (no change)"]
+
+
+def write_pinned(new: dict[str, list[str]], path: Path | None = None) -> Path:
+    path = path or PINNED_PATH
+    payload = {
+        "_comment": "Pinned named regions for the coverage figures. Regenerate with "
+                    "`python -m electrode_labeling.cli repin --write`; hues live in "
+                    "electrode_labeling/palette.py and do not change with the cohort.",
+        "families": {f: list(m) for f, m in new.items()},
+    }
+    path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+    return path

@@ -16,16 +16,22 @@ import pandas as pd
 from . import config, label as label_mod, relocate
 
 #: Contact-level columns worth publishing, in a deliberate order.
+#: Labels are native-space, so the native coordinates and the native relocation lead.  The
+#: MNI coordinates are kept because the aggregate illustration figure needs a common space,
+#: but no MNI-derived label appears here at all.
 CONTACT_COLUMNS = [
     "display_id", "patient", "contact", "channel", "shank",
     "surgeon_kept", "is_ecog", "is_depth", "source",
-    "x", "y", "z", "x_snap", "y_snap", "z_snap",
-    "displacement_mm", "snap_method", "snap_capped",
+    "x_native", "y_native", "z_native",
+    "x_native_snap", "y_native_snap", "z_native_snap",
+    "native_displacement_mm", "native_snap_method", "native_snap_capped",
     "primary_label", "primary_prob", "atlas_gray_frac", "split_distance_mm",
-    "primary_label_raw", "point_label", "anatmacro_label",
+    "primary_label_raw", "point_label", "secondary_label",
     "legui_type",
+    "x", "y", "z",                      # MNI, for the illustration figure only
     "flag_low_prob", "flag_near_split", "flag_unassigned", "flag_relocated",
-    "atlas_disagree", "flag_any",
+    "flag_capped", "atlas_disagree", "flag_any",
+    "usage", "exclusion_reason",
     "radius_mm",
 ]
 
@@ -52,9 +58,43 @@ def contacts_table(contacts: pd.DataFrame) -> pd.DataFrame:
     return out[columns].sort_values(["display_id", "shank", "contact"]).reset_index(drop=True)
 
 
+def analysis_set(contacts: pd.DataFrame) -> pd.DataFrame:
+    """The contacts the analysis actually uses.
+
+    One definition, used by every table and figure, so a coverage number and a figure can
+    never disagree about which contacts are in.  See :data:`label.USAGE_ORDER` for the four
+    states and why they rank in that order.
+    """
+    if "usage" in contacts.columns:
+        return contacts[contacts.usage == label_mod.ANALYSIS]
+    kept = contacts[contacts.surgeon_kept]                  # frames from before `usage`
+    if "analysis_excluded" in kept.columns:
+        kept = kept[~kept.analysis_excluded]
+    return kept
+
+
+def usage_summary(contacts: pd.DataFrame) -> pd.DataFrame:
+    """How every localised contact is classified, per participant.
+
+    This is the table that makes the figures auditable: `00_cohort_used` draws the
+    `analysis` column, `01_cohort_unused` draws the other three, and the row totals have to
+    match the localised count.
+    """
+    out = with_display_id(contacts)
+    table = pd.crosstab(out["display_id"], out["usage"])
+    for state in label_mod.USAGE_ORDER:
+        if state not in table:
+            table[state] = 0
+    table = table[list(label_mod.USAGE_ORDER)]
+    table["_total"] = table.sum(axis=1)
+    total = table.sum(axis=0).to_frame().T
+    total.index = ["ALL"]
+    return pd.concat([table, total]).reset_index().rename(columns={"index": "display_id"})
+
+
 def coverage(contacts: pd.DataFrame) -> pd.DataFrame:
-    """Participants x ROI contact counts, over the surgeon-kept contacts only."""
-    kept = with_display_id(contacts[contacts.surgeon_kept])
+    """Participants x ROI contact counts, over the analysis set."""
+    kept = with_display_id(analysis_set(contacts))
     table = pd.crosstab(kept["display_id"], kept["primary_label"])
     table["_total"] = table.sum(axis=1)
     return table.reset_index()
@@ -62,7 +102,7 @@ def coverage(contacts: pd.DataFrame) -> pd.DataFrame:
 
 def roi_summary(contacts: pd.DataFrame) -> pd.DataFrame:
     """One row per ROI: how many participants and contacts, for the methods section."""
-    kept = with_display_id(contacts[contacts.surgeon_kept])
+    kept = with_display_id(analysis_set(contacts))
     grouped = kept.groupby("primary_label").agg(
         n_participants=("display_id", "nunique"),
         n_contacts=("contact", "size"),
@@ -126,12 +166,41 @@ def native_label_disagreement(contacts: pd.DataFrame) -> str:
             f"({disagree / max(int(both.sum()), 1):.1%})")
 
 
+def excluded_regions_table(contacts: pd.DataFrame) -> pd.DataFrame:
+    """Every contact set aside on anatomical grounds, with the reason and participant."""
+    if "usage" not in contacts.columns:
+        return pd.DataFrame(columns=["display_id", "patient", "contact",
+                                     "primary_label", "exclusion_reason"])
+    out = with_display_id(contacts[contacts.usage == label_mod.EXCLUDED_REGION])
+    return (out[["display_id", "patient", "contact", "primary_label", "exclusion_reason"]]
+            .sort_values(["exclusion_reason", "display_id", "contact"])
+            .reset_index(drop=True))
+
+
 def cohort_note() -> str:
-    """The sentence every report needs so no reader infers a 13-participant cohort."""
+    """The sentence every report needs so no reader infers a 13-participant cohort.
+
+    Names the excluded contacts too: they are real recorded channels that simply have no
+    localisation, and a coverage number that omits them without saying so is misleading.
+    """
     included = ", ".join(config.patients())
     deferred = "; ".join(f"{p} ({why})" for p, why in config.DEFERRED.items())
-    return (f"N = {len(config.patients())} of 13 participants: {included}. "
+    excluded = "; ".join(
+        f"{p}: {', '.join(contacts)} ({config.EXCLUDED_REASON.get(p, 'not localised')})"
+        for p, contacts in config.EXCLUDED_CONTACTS.items())
+    note = (f"N = {len(config.patients())} of 13 participants: {included}. "
             f"Deferred: {deferred}.")
+    if excluded:
+        note += f" Recorded but unlocalised, so excluded: {excluded}."
+    regions = "; ".join(f"{reason} ({', '.join(labels)})"
+                        for reason, labels in config.EXCLUDED_REGIONS.items())
+    if regions:
+        note += (f" Regions set aside from the analysis on anatomical grounds: {regions}. "
+                 f"Those contacts stay in contacts_labeled.csv flagged "
+                 f"`analysis_excluded`, and are listed in excluded_regions.csv.")
+    note += (" Labels are derived in each participant's native space (lwNMM.nii); "
+             "no label comes from the MNI brain.")
+    return note
 
 
 def write_all(contacts: pd.DataFrame, outdir=None) -> dict[str, str]:
@@ -144,6 +213,8 @@ def write_all(contacts: pd.DataFrame, outdir=None) -> dict[str, str]:
         ("roi_summary.csv", roi_summary(contacts)),
         ("tissue_discordance.csv", tissue_discordance(contacts)),
         ("relocation_log.csv", relocate.relocation_log(contacts)),
+        ("excluded_regions.csv", excluded_regions_table(contacts)),
+        ("usage_summary.csv", usage_summary(contacts)),
     ]:
         path = outdir / name
         frame.to_csv(path, index=False)

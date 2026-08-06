@@ -224,32 +224,48 @@ def native_agreement(contacts: pd.DataFrame) -> str:
     return "\n".join(lines)
 
 
-def relocation_log(contacts: pd.DataFrame) -> pd.DataFrame:
-    """Only the contacts whose position was altered -- the auditable provenance record."""
-    moved = contacts[contacts.snap_method.isin([SHANK, NEAREST])]
-    columns = ["patient", "contact", "channel", "shank", "surgeon_kept", "is_ecog",
-               "x", "y", "z", "x_snap", "y_snap", "z_snap", "displacement_mm",
-               "snap_method", "snap_axis", "label_before", "label_after"]
-    return moved[columns].sort_values(["patient", "shank", "contact"]).reset_index(drop=True)
+def relocation_log(contacts: pd.DataFrame, space: str = "native") -> pd.DataFrame:
+    """Only the contacts whose position was altered -- the auditable provenance record.
+
+    Defaults to the **native** relocation, which is the one the labels come from.
+    """
+    prefix = "native_" if space == "native" else ""
+    coords = (["x_native", "y_native", "z_native"] if space == "native"
+              else ["x", "y", "z"])
+    snapped = (["x_native_snap", "y_native_snap", "z_native_snap"] if space == "native"
+               else ["x_snap", "y_snap", "z_snap"])
+
+    moved = contacts[contacts[f"{prefix}snap_method"].isin([SHANK, NEAREST])]
+    columns = (["patient", "contact", "channel", "shank", "surgeon_kept", "is_ecog"]
+               + coords + snapped
+               + [f"{prefix}displacement_mm", f"{prefix}snap_method",
+                  f"{prefix}snap_axis", f"{prefix}label_before", f"{prefix}label_after"])
+    out = moved[columns].copy()
+    out["space"] = space
+    return out.sort_values(["patient", "shank", "contact"]).reset_index(drop=True)
 
 
-def summarise(contacts: pd.DataFrame) -> str:
-    kept = contacts[contacts.surgeon_kept]
-    moved = kept[kept.snap_method.isin([SHANK, NEAREST])]
-    capped = kept[kept.snap_method.isin([CAPPED, NO_AXIS])]
+def summarise(contacts: pd.DataFrame, space: str = "native") -> str:
+    prefix = "native_" if space == "native" else ""
+    method = contacts[f"{prefix}snap_method"]
+    displacement = contacts[f"{prefix}displacement_mm"]
+
+    kept = contacts.surgeon_kept
+    moved = kept & method.isin([SHANK, NEAREST])
+    capped = kept & method.isin([CAPPED, NO_AXIS])
     lines = [
-        f"surgeon-kept contacts        : {len(kept)}",
-        f"  already on grey matter     : {int((kept.snap_method == NONE).sum())}",
-        f"  relocated                  : {len(moved)}"
-        f"  ({len(moved) / max(len(kept), 1):.1%})",
-        f"    by shank (sEEG)          : {int((kept.snap_method == SHANK).sum())}",
-        f"    by nearest voxel (ECoG)  : {int((kept.snap_method == NEAREST).sum())}",
-        f"  unassignable within cap    : {len(capped)}",
+        f"relocation in {space} space -- surgeon-kept contacts: {int(kept.sum())}",
+        f"  already on grey matter     : {int((kept & (method == NONE)).sum())}",
+        f"  relocated                  : {int(moved.sum())}"
+        f"  ({moved.sum() / max(int(kept.sum()), 1):.1%})",
+        f"    by shank (sEEG)          : {int((kept & (method == SHANK)).sum())}",
+        f"    by nearest voxel (ECoG)  : {int((kept & (method == NEAREST)).sum())}",
+        f"  unassignable within cap    : {int(capped.sum())}",
     ]
-    if len(moved):
+    if moved.any():
         lines += [
-            f"displacement mm  median    : {moved.displacement_mm.median():.2f}",
-            f"                 p90       : {moved.displacement_mm.quantile(0.9):.2f}",
-            f"                 max       : {moved.displacement_mm.max():.2f}",
+            f"displacement mm  median    : {displacement[moved].median():.2f}",
+            f"                 p90       : {displacement[moved].quantile(0.9):.2f}",
+            f"                 max       : {displacement[moved].max():.2f}",
         ]
     return "\n".join(lines)

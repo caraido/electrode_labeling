@@ -32,7 +32,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.collections import PolyCollection
 
-from . import config, mesh as mesh_mod, palette, report
+from . import config, label as label_mod, mesh as mesh_mod, palette, report
 
 #: The cohort views, given as explicit image axes rather than azimuth/elevation.
 #:
@@ -52,10 +52,29 @@ COHORT_VIEWS = [
          cues=("R", "L", "S", "I")),
 ]
 
-BRAIN_TINT = np.array([0.78, 0.76, 0.80])
-ALPHA_FRONT = 0.20
-ALPHA_BACK = 0.10
-AMBIENT = 0.35
+#: Cohort figures need one space for everybody, so they plot the recorded MNI coordinate.
+#: Not the MNI-snapped one: relocation now happens in native space, and drawing a
+#: correction that is no longer part of the method would misrepresent it.  Labels come
+#: from each participant's own brain; these coordinates only place the dot.
+MNI_COLUMNS = ["x", "y", "z"]
+
+BRAIN_TINT = np.array([0.80, 0.78, 0.82])
+
+#: Opacity of the shell where you look straight through it (face-on).  Near the silhouette
+#: the ray crosses far more tissue, so the effective opacity rises -- see `_path_alpha`.
+ALPHA_FRONT = 0.13
+ALPHA_BACK = 0.07
+ALPHA_CAP = 0.62
+
+#: Ambient floor.  Low, so the diffuse term dominates and the gradient across the surface
+#: actually describes curvature instead of reading as a flat wash.
+AMBIENT = 0.18
+
+#: A pure headlight illuminates whatever faces the camera equally, which looks flat.  A
+#: second, weaker light offset up and to the left gives the surface a light side and a
+#: shaded side, which is what reads as volume.
+FILL_WEIGHT = 0.45
+FILL_OFFSET = np.array([-0.55, 0.15, 0.62])
 
 
 # ------------------------------------------------------------------------- projection
@@ -119,10 +138,13 @@ def _cues_for_basis(right: np.ndarray, up: np.ndarray) -> tuple[str, str, str, s
 # ---------------------------------------------------------------------- mesh rendering
 
 def shaded_faces(surface, view):
-    """Projected triangles, their depth, and their shade under a headlight.
+    """Projected triangles, their depth, how much they face the camera, and their shade.
 
-    ``facing > 0`` is a face turned towards the camera.  Lighting is *camlight* +
-    *dull material*: diffuse only, no specular term.
+    Lighting is *camlight* + *dull material* -- diffuse only, no specular -- but with a
+    second, weaker light offset from the camera.  A pure headlight illuminates everything
+    facing the viewer equally, which reads as a flat disc; the offset fill gives the
+    surface a lit side and a shaded side, and that gradient is what makes it read as a
+    volume.
     """
     vertices, faces, normals = surface
     right, up, towards = _basis(view)
@@ -136,8 +158,36 @@ def shaded_faces(surface, view):
     face_normals /= lengths
 
     facing = face_normals @ towards
-    intensity = AMBIENT + (1.0 - AMBIENT) * np.clip(facing, 0.0, 1.0)
+
+    # Fill light: the camera direction nudged up and to the left, expressed in the view's
+    # own frame so it stays put relative to the viewer whichever way the brain is turned.
+    fill = (FILL_OFFSET[0] * right + FILL_OFFSET[1] * up + FILL_OFFSET[2] * towards)
+    fill /= np.linalg.norm(fill)
+
+    key = np.clip(facing, 0.0, 1.0)
+    fill_term = np.clip(face_normals @ fill, 0.0, 1.0)
+    diffuse = (key + FILL_WEIGHT * fill_term) / (1.0 + FILL_WEIGHT)
+    intensity = AMBIENT + (1.0 - AMBIENT) * diffuse
     return polygons, face_depth, facing, intensity[:, None] * BRAIN_TINT[None, :]
+
+
+def _path_alpha(facing: np.ndarray, base: float, cap: float = ALPHA_CAP) -> np.ndarray:
+    """Opacity from the path length a viewing ray takes through the shell.
+
+    A ray hitting the surface head-on crosses one shell thickness; one grazing the
+    silhouette crosses many.  Beer-Lambert gives the transmittance for that, so opacity
+    rises towards the rim:
+
+        alpha = 1 - (1 - base) ** (1 / |n.v|)
+
+    The visible effect is exactly what a translucent brain should do -- thin where you are
+    looking through it, so contacts stay legible, and dense at the edge, which is what
+    makes the shell read as solid rather than as a wash of grey.  A constant alpha gives
+    neither: raise it and the interior disappears, lower it and the brain stops having a
+    shape.
+    """
+    grazing = np.clip(np.abs(facing), 0.15, 1.0)      # floor keeps the rim finite
+    return np.minimum(1.0 - (1.0 - base) ** (1.0 / grazing), cap)
 
 
 def shell_image(surface, view, xlim, ylim, front: bool, alpha: float, dpi: int = 220):
@@ -155,14 +205,33 @@ def shell_image(surface, view, xlim, ylim, front: bool, alpha: float, dpi: int =
     It also keeps the PDF small, since the surface embeds as one image rather than ~36k
     vector polygons.
     """
-    from matplotlib.backends.backend_agg import FigureCanvasAgg
-    from matplotlib.figure import Figure
-
     polygons, face_depth, facing, shade = shaded_faces(surface, view)
     select = facing > 0 if front else facing <= 0
     if not select.any():
         return None
     order = np.argsort(face_depth[select])                      # far first
+    polygons = polygons[select][order]
+
+    colour = _rasterise(polygons, shade[select][order], xlim, ylim, dpi)
+
+    # Second pass carrying the per-face opacity as a greyscale image.  It has to be a
+    # separate render rather than an alpha channel on the first: alpha applied per polygon
+    # would composite twice along every shared edge, which is the wireframe artefact this
+    # whole approach exists to avoid.  Rasterising both opaque and combining them
+    # afterwards keeps each pixel the value of exactly one face.
+    face_alpha = _path_alpha(facing[select][order], alpha)
+    opacity = _rasterise(polygons, np.repeat(face_alpha[:, None], 3, axis=1),
+                         xlim, ylim, dpi)
+
+    rgba = colour.copy()
+    rgba[..., 3] = colour[..., 3] * opacity[..., 0]
+    return rgba
+
+
+def _rasterise(polygons, facecolors, xlim, ylim, dpi):
+    """Draw opaque polygons offscreen and return the RGBA buffer."""
+    from matplotlib.backends.backend_agg import FigureCanvasAgg
+    from matplotlib.figure import Figure
 
     width = max(xlim[1] - xlim[0], 1e-6)
     height = max(ylim[1] - ylim[0], 1e-6)
@@ -175,14 +244,10 @@ def shell_image(surface, view, xlim, ylim, front: bool, alpha: float, dpi: int =
     ax.set_aspect("equal")
     ax.axis("off")
     ax.patch.set_alpha(0.0)
-    collection = PolyCollection(polygons[select][order], facecolors=shade[select][order],
-                               edgecolors=shade[select][order], linewidths=0.4)
-    ax.add_collection(collection)
+    ax.add_collection(PolyCollection(polygons, facecolors=facecolors,
+                                     edgecolors=facecolors, linewidths=0.4))
     figure.canvas.draw()
-
-    rgba = np.asarray(figure.canvas.buffer_rgba()).astype(float) / 255.0
-    rgba[..., 3] *= alpha                                       # the shell's transparency
-    return rgba
+    return np.asarray(figure.canvas.buffer_rgba()).astype(float) / 255.0
 
 
 def _frame(ax, surface, view, half_width_mm=None, cues=None):
@@ -248,19 +313,90 @@ def _draw_panel(ax, surface, view, xyz, colors, size=17, half=None, cues=None,
 
 # ------------------------------------------------------------------- cohort by region
 
+#: Colours for the four usage states, used by the `unused` cohort figure.  Colouring by
+#: *why* a contact is unused is the whole point of that panel: "the surgeons excluded this
+#: shank" and "this contact is in occipital cortex we chose to drop" are different facts,
+#: and one flat grey hides which is which.
+USAGE_COLORS = {
+    label_mod.CLINICAL_WHITE_MATTER: "#9a9a9a",
+    label_mod.NO_GREY_LABEL: "#3d3d3d",
+    label_mod.EXCLUDED_REGION: "#d62728",
+}
+USAGE_LABELS = {
+    label_mod.CLINICAL_WHITE_MATTER: "clinically excluded (white matter)",
+    label_mod.NO_GREY_LABEL: "no grey matter within reach",
+    label_mod.EXCLUDED_REGION: "region excluded from the analysis",
+}
+
+#: Grey for a contact that is drawn but not part of the analysis.
+UNUSED_COLOR = "#c4c4c4"
+
+
 def _region_colors(df: pd.DataFrame) -> list[str]:
-    return palette.assign(df["primary_label"])
+    """Region colour for analysis contacts, grey for everything else.
+
+    Used by the per-participant panels, which now draw *every* localised contact: an
+    electrode in white matter or in a region we set aside still gets plotted, just without
+    an identity.
+    """
+    if "usage" not in df.columns:
+        return palette.assign(df["primary_label"])
+    return [palette.color_of(label) if usage == label_mod.ANALYSIS else UNUSED_COLOR
+            for label, usage in zip(df["primary_label"], df["usage"])]
 
 
-def cohort_mni(contacts: pd.DataFrame, outdir=None):
-    """All participants' contacts on one translucent MNI brain, coloured by region."""
+def cohort_unused(contacts: pd.DataFrame, outdir=None):
+    """The contacts the analysis does *not* use, coloured by why.
+
+    A coverage figure that shows only what was kept invites the reader to assume the rest
+    was never recorded.  Splitting the reason apart matters too: a clinically excluded
+    shank and a contact in a region we chose to drop are different facts about the data.
+    """
     outdir = outdir or config.OUTPUT / "figures"
     outdir.mkdir(parents=True, exist_ok=True)
 
-    df = report.with_display_id(contacts[contacts.surgeon_kept])
+    df = report.with_display_id(contacts[contacts.usage != label_mod.ANALYSIS])
     surface = mesh_mod.mni_surface()
     half = _common_half_width(surface[0], COHORT_VIEWS)
-    xyz = df[["x_snap", "y_snap", "z_snap"]].to_numpy(float)
+
+    fig = plt.figure(figsize=(12.0, 4.6))
+    grid = fig.add_gridspec(1, 3, wspace=0.02, left=0.01, right=0.99, top=0.92, bottom=0.20)
+    # Draw the commonest state first so the rarer, more interesting ones sit on top.
+    order = [label_mod.CLINICAL_WHITE_MATTER, label_mod.EXCLUDED_REGION,
+             label_mod.NO_GREY_LABEL]
+    for column, view in enumerate(COHORT_VIEWS):
+        ax = fig.add_subplot(grid[0, column])
+        ordered = pd.concat([df[df.usage == s] for s in order if (df.usage == s).any()])
+        _draw_panel(ax, surface, view, ordered[MNI_COLUMNS].to_numpy(float),
+                    [USAGE_COLORS[s] for s in ordered.usage], half=half, cues=view["cues"])
+        ax.set_title(view["title"], fontsize=9, pad=4)
+
+    counts = df.usage.value_counts()
+    handles = [plt.Line2D([], [], marker="o", ls="", markersize=5,
+                          markerfacecolor=USAGE_COLORS[s], markeredgecolor="white",
+                          markeredgewidth=0.4,
+                          label=f"{USAGE_LABELS[s]}  ({int(counts.get(s, 0))})")
+               for s in order if counts.get(s, 0)]
+    fig.legend(handles=handles, loc="lower center", ncol=len(handles), frameon=False,
+               fontsize=8, bbox_to_anchor=(0.5, 0.02))
+    fig.text(0.012, 0.965,
+             f"{len(df)} contacts not used, of {len(contacts)} localised",
+             ha="left", fontsize=9)
+    _source_data(df, outdir, "01_cohort_unused", extra=["usage", "exclusion_reason"])
+    return _save(fig, outdir / "01_cohort_unused")
+
+
+def cohort_all(contacts: pd.DataFrame, outdir=None):
+    """Every localised contact: analysis contacts by region, the rest grey."""
+    outdir = outdir or config.OUTPUT / "figures"
+    outdir.mkdir(parents=True, exist_ok=True)
+
+    df = report.with_display_id(contacts)
+    surface = mesh_mod.mni_surface()
+    half = _common_half_width(surface[0], COHORT_VIEWS)
+    # Unused first, so the analysis contacts are never hidden underneath them.
+    df = pd.concat([df[df.usage != label_mod.ANALYSIS], df[df.usage == label_mod.ANALYSIS]])
+    xyz = df[MNI_COLUMNS].to_numpy(float)
     colors = _region_colors(df)
 
     fig = plt.figure(figsize=(12.0, 4.6))
@@ -270,28 +406,72 @@ def cohort_mni(contacts: pd.DataFrame, outdir=None):
         _draw_panel(ax, surface, view, xyz, colors, half=half, cues=view["cues"])
         ax.set_title(view["title"], fontsize=9, pad=4)
 
-    _region_legend(fig)
+    n_used = int((df.usage == label_mod.ANALYSIS).sum())
+    _region_legend(fig, n_other_regions=None, unused_swatch=True)
+    fig.text(0.012, 0.965,
+             f"all {len(df)} localised contacts — {n_used} used, {len(df) - n_used} not",
+             ha="left", fontsize=9)
+    _source_data(df, outdir, "02_cohort_all", extra=["usage", "exclusion_reason"])
+    return _save(fig, outdir / "02_cohort_all")
+
+
+def cohort_mni(contacts: pd.DataFrame, outdir=None):
+    """The contacts the analysis uses, on one translucent MNI brain, coloured by region."""
+    outdir = outdir or config.OUTPUT / "figures"
+    outdir.mkdir(parents=True, exist_ok=True)
+
+    df = report.with_display_id(report.analysis_set(contacts))
+    surface = mesh_mod.mni_surface()
+    half = _common_half_width(surface[0], COHORT_VIEWS)
+    xyz = df[MNI_COLUMNS].to_numpy(float)
+    colors = _region_colors(df)
+
+    fig = plt.figure(figsize=(12.0, 4.6))
+    grid = fig.add_gridspec(1, 3, wspace=0.02, left=0.01, right=0.99, top=0.92, bottom=0.26)
+    for column, view in enumerate(COHORT_VIEWS):
+        ax = fig.add_subplot(grid[0, column])
+        _draw_panel(ax, surface, view, xyz, colors, half=half, cues=view["cues"])
+        ax.set_title(view["title"], fontsize=9, pad=4)
+
+    n_unnamed = int((~df["primary_label"].isin(palette.named())).sum())
+    n_other_regions = df.loc[~df["primary_label"].isin(palette.named()),
+                             "primary_label"].nunique()
+    _region_legend(fig, n_other_regions=n_other_regions, n_other_contacts=n_unnamed)
     fig.text(0.012, 0.965, f"{len(df)} contacts, {df.display_id.nunique()} participants",
              ha="left", fontsize=9)
-    _source_data(df, outdir, "00_cohort_mni_3view")
-    return _save(fig, outdir / "00_cohort_mni_3view")
+    _source_data(df, outdir, "00_cohort_used")
+    return _save(fig, outdir / "00_cohort_used")
 
 
-def _region_legend(fig, ncol: int = 6):
-    """Legend grouped by hue family, with the shading rule stated."""
+def _region_legend(fig, ncol: int = 6, n_other_regions: int | None = None,
+                   n_other_contacts: int | None = None, unused_swatch: bool = False):
+    """Legend grouped by hue family, with the shading rule stated.
+
+    The `other` counts are computed from what was actually plotted rather than written
+    into the caption: the named set is re-pinnable and the cohort is growing, so a
+    hard-coded number goes stale silently.
+    """
     handles, labels = [], []
     for _, name, color in palette.legend_entries():
         handles.append(plt.Line2D([], [], marker="o", ls="", markersize=5.5,
                                   markerfacecolor=color, markeredgecolor="white",
                                   markeredgewidth=0.4))
         labels.append(name)
+    if unused_swatch:
+        handles.append(plt.Line2D([], [], marker="o", ls="", markersize=5.5,
+                                  markerfacecolor=UNUSED_COLOR, markeredgecolor="white",
+                                  markeredgewidth=0.4))
+        labels.append("not used")
     fig.legend(handles, labels, loc="lower center", ncol=ncol, frameon=False,
                fontsize=8, handletextpad=0.3, columnspacing=1.2,
                bbox_to_anchor=(0.5, 0.025))
-    fig.text(0.5, 0.008,
-             "hue = gyrus family; lighter = anterior. Grey = the 34 regions not named "
-             "individually.",
-             ha="center", fontsize=6.8, color="0.35")
+    note = "hue = gyrus family; lighter = anterior."
+    if n_other_regions:
+        plural = "region" if n_other_regions == 1 else "regions"
+        note += (f" Grey = {n_other_contacts} contacts in {n_other_regions} {plural} "
+                 f"not named individually.")
+    note += " Labels are from each participant's own brain; positions are MNI, for display."
+    fig.text(0.5, 0.008, note, ha="center", fontsize=6.8, color="0.35")
 
 
 # ------------------------------------------------------------------------ facet figure
@@ -307,13 +487,13 @@ def cohort_regions_facet(contacts: pd.DataFrame, outdir=None, view=None):
     outdir.mkdir(parents=True, exist_ok=True)
     view = view or COHORT_VIEWS[0]
 
-    df = contacts[contacts.surgeon_kept]
+    df = report.analysis_set(contacts)
     surface = mesh_mod.mni_surface()
     half = _common_half_width(surface[0], [view])
-    xyz = df[["x_snap", "y_snap", "z_snap"]].to_numpy(float)
+    xyz = df[MNI_COLUMNS].to_numpy(float)
     colors = palette.region_colors()
 
-    named = list(palette.NAMED)
+    named = list(palette.named())
     ncol, nrow = 4, int(np.ceil(len(named) / 4))
     fig, axes = plt.subplots(nrow, ncol, figsize=(2.5 * ncol, 2.2 * nrow))
     for ax, label in zip(axes.ravel(), named):
@@ -329,8 +509,8 @@ def cohort_regions_facet(contacts: pd.DataFrame, outdir=None, view=None):
     fig.suptitle("Contacts by region — one region highlighted per panel, "
                  f"{view['title']} view", fontsize=10)
     fig.tight_layout(rect=(0, 0, 1, 0.97))
-    _source_data(report.with_display_id(df), outdir, "01_cohort_mni_regions_facet")
-    return _save(fig, outdir / "01_cohort_mni_regions_facet")
+    _source_data(report.with_display_id(df), outdir, "03_cohort_regions_facet")
+    return _save(fig, outdir / "03_cohort_regions_facet")
 
 
 # ------------------------------------------------------- cohort by participant, and QC
@@ -340,11 +520,11 @@ def cohort_by_participant(contacts: pd.DataFrame, outdir=None):
     outdir = outdir or config.OUTPUT / "figures"
     outdir.mkdir(parents=True, exist_ok=True)
 
-    df = report.with_display_id(contacts[contacts.surgeon_kept])
+    df = report.with_display_id(report.analysis_set(contacts))
     people = report.participants().set_index("display_id")
     surface = mesh_mod.mni_surface()
     half = _common_half_width(surface[0], COHORT_VIEWS)
-    xyz = df[["x_snap", "y_snap", "z_snap"]].to_numpy(float)
+    xyz = df[MNI_COLUMNS].to_numpy(float)
     colors = [people.loc[d, "color"] for d in df["display_id"]]
 
     fig = plt.figure(figsize=(11.5, 5.0))
@@ -363,9 +543,9 @@ def cohort_by_participant(contacts: pd.DataFrame, outdir=None):
                bbox_to_anchor=(0.5, 0.03))
     fig.text(0.012, 0.965, f"{len(df)} contacts, {df.display_id.nunique()} participants",
              ha="left", fontsize=9)
-    _source_data(df, outdir, "02_cohort_mni_by_participant", extra=["color_participant"],
+    _source_data(df, outdir, "04_cohort_by_participant", extra=["color_participant"],
                  assign={"color_participant": colors})
-    return _save(fig, outdir / "02_cohort_mni_by_participant")
+    return _save(fig, outdir / "04_cohort_by_participant")
 
 
 def cohort_tissue_discordance(contacts: pd.DataFrame, outdir=None):
@@ -378,7 +558,7 @@ def cohort_tissue_discordance(contacts: pd.DataFrame, outdir=None):
     outdir = outdir or config.OUTPUT / "figures"
     outdir.mkdir(parents=True, exist_ok=True)
 
-    df = contacts[contacts.surgeon_kept].copy()
+    df = report.analysis_set(contacts).copy()
     df["discordant"] = df["legui_type"] != "Gray"
     surface = mesh_mod.mni_surface()
     half = _common_half_width(surface[0], COHORT_VIEWS)
@@ -386,7 +566,7 @@ def cohort_tissue_discordance(contacts: pd.DataFrame, outdir=None):
     fig = plt.figure(figsize=(11.5, 5.0))
     grid = fig.add_gridspec(1, 3, wspace=0.03, top=0.92, bottom=0.16)
     ordered = df.sort_values("discordant")                  # discordant drawn last
-    xyz = ordered[["x_snap", "y_snap", "z_snap"]].to_numpy(float)
+    xyz = ordered[MNI_COLUMNS].to_numpy(float)
     colors = ["#d62728" if d else "#b8b8b8" for d in ordered["discordant"]]
     for column, view in enumerate(COHORT_VIEWS):
         ax = fig.add_subplot(grid[0, column])
@@ -404,32 +584,75 @@ def cohort_tissue_discordance(contacts: pd.DataFrame, outdir=None):
              f"tissue-call discordance: {n} of {len(df)} surgeon-kept contacts",
              ha="left", fontsize=9)
     _source_data(report.with_display_id(ordered), outdir,
-                 "03_cohort_mni_tissue_discordance",
+                 "05_cohort_tissue_discordance",
                  extra=["legui_type", "discordant"])
-    return _save(fig, outdir / "03_cohort_mni_tissue_discordance")
+    return _save(fig, outdir / "05_cohort_tissue_discordance")
 
 
 # --------------------------------------------------------------- per-participant figure
 
-def best_view(points: np.ndarray, azimuths=np.arange(0, 360, 10.0),
-              elevations=(-30.0, -15.0, 0.0, 15.0, 30.0)) -> tuple[float, float]:
-    """The viewing angle that separates contacts best.
+#: How firmly anterior must point to image-left before a view is acceptable.
+#:
+#: 0.6, not a token 0.2: the requirement is that the image's horizontal axis is
+#: *predominantly* anterior-posterior, so the panel reads as a lateral-ish view with A on
+#: the left and P on the right.  A weak threshold admits near-coronal views whose horizontal
+#: axis is really left-right -- the orientation cues then come out as `R`/`L`, which is a
+#: true label for a view nobody asked for.
+ANTERIOR_LEFT_MIN = 0.6
+
+
+def anterior_is_left(view) -> bool:
+    """Whether this view puts anterior on the left of the image.
+
+    Two conditions, and the second is the one that matters.  Image-right is `right`, so
+    anterior (+y) is on the left when `right · +y` is negative -- but that alone admits
+    near-coronal views where the horizontal axis is really left-right and anterior only
+    leaks into it.  Requiring the anterior-posterior component to *dominate* is what makes
+    the panel read as a lateral view with A left and P right, and it is exactly the
+    condition under which the drawn orientation cues come out as `A`/`P`.
+
+    The fix cannot be to mirror the rendered image: negating `right` flips the handedness
+    of the basis, which is the same as viewing the brain from the other side and would show
+    the wrong hemisphere.  The orientation has to be chosen, not corrected.
+    """
+    right, _, _ = _basis(view)
+    return (right[1] < -ANTERIOR_LEFT_MIN) and (abs(right[1]) > abs(right[0]))
+
+
+def best_view(points: np.ndarray, azimuths=np.arange(0, 360, 5.0),
+              elevations=(-30.0, -20.0, -10.0, 0.0, 10.0, 20.0, 30.0),
+              anterior_left: bool = True) -> tuple[float, float]:
+    """The viewing angle that separates contacts best, with anterior on the left.
 
     Scored by the 1st percentile of pairwise projected distances rather than the strict
     minimum: the strict minimum is set by whichever single pair happens to be closest and
     swings wildly between neighbouring angles, which makes the chosen view unstable and so
     not reproducible in any useful sense.
+
+    The search is restricted to views that put anterior on the left *and* place the camera
+    on the left of the head (every contact in this cohort is left-hemisphere, so a view
+    from the right would look through the whole brain). If nothing satisfies that, the
+    constraint is dropped and the caller is told, rather than a panel being emitted whose
+    orientation quietly disagrees with all the others.
     """
-    best, best_score = (45.0, 15.0), -np.inf
+    best, best_score, constrained = (45.0, 15.0), -np.inf, False
     for azim in azimuths:
         for elev in elevations:
-            u, v, _ = project(points, (azim, elev))
+            view = (float(azim), float(elev))
+            if anterior_left and not (anterior_is_left(view) and _basis(view)[2][0] < 0):
+                continue
+            u, v, _ = project(points, view)
             xy = np.column_stack([u, v])
             distances = np.linalg.norm(xy[:, None, :] - xy[None, :, :], axis=-1)
             distances = distances[~np.eye(len(xy), dtype=bool)]
             score = float(np.percentile(distances, 1))
+            constrained = True
             if score > best_score:
-                best, best_score = (float(azim), float(elev)), score
+                best, best_score = view, score
+
+    if anterior_left and not constrained:
+        print("  ! no view satisfies the anterior-left constraint; searching unconstrained")
+        return best_view(points, azimuths, elevations, anterior_left=False)
     return best
 
 
@@ -444,8 +667,10 @@ def patient_native(contacts: pd.DataFrame, patient: str, outdir=None, view=None)
     outdir = outdir or config.OUTPUT / "figures" / "patient_native"
     outdir.mkdir(parents=True, exist_ok=True)
 
-    df = report.with_display_id(contacts[(contacts.patient == patient)
-                                         & contacts.surgeon_kept])
+    # Every localised contact, not just the analysis set: an electrode in white matter or
+    # in a set-aside region is still part of what was implanted, and a per-participant
+    # panel that hides it misrepresents the coverage.
+    df = report.with_display_id(contacts[contacts.patient == patient])
     display_id = df["display_id"].iloc[0]
     surface = mesh_mod.patient_surface(patient)
     xyz = df[["x_native_snap", "y_native_snap", "z_native_snap"]].to_numpy(float)
@@ -462,14 +687,18 @@ def patient_native(contacts: pd.DataFrame, patient: str, outdir=None, view=None)
     # Only the regions this participant actually has: a full 17-entry legend on a
     # single-participant panel is mostly entries with nothing to point at.
     colors = palette.region_colors()
-    present = [label for label in list(palette.NAMED) + [palette.OTHER]
-               if (df["primary_label"] == label).any()
-               or (label == palette.OTHER and (~df["primary_label"].isin(palette.NAMED)).any())]
+    used = df[df.usage == label_mod.ANALYSIS]
+    present = [label for label in palette.named() if (used["primary_label"] == label).any()]
     handles = [plt.Line2D([], [], marker="o", ls="", markersize=5,
                           markerfacecolor=colors.get(label, palette.OTHER_COLOR),
                           markeredgecolor="white", markeredgewidth=0.4,
                           label=palette.display(label))
                for label in present]
+    if (df.usage != label_mod.ANALYSIS).any():
+        handles.append(plt.Line2D([], [], marker="o", ls="", markersize=5,
+                                  markerfacecolor=UNUSED_COLOR, markeredgecolor="white",
+                                  markeredgewidth=0.4,
+                                  label=f"not used ({int((df.usage != label_mod.ANALYSIS).sum())})"))
     fig.legend(handles=handles, loc="lower center", ncol=4, frameon=False, fontsize=7.5,
                handletextpad=0.3, columnspacing=1.0, bbox_to_anchor=(0.5, 0.005))
     fig.subplots_adjust(bottom=0.16, top=0.93)
@@ -494,9 +723,8 @@ def _source_data(df: pd.DataFrame, outdir, stem: str, extra=None, assign=None):
     """The arrays actually plotted, so each figure is reproducible from its own data."""
     directory = outdir / "source_data"
     directory.mkdir(parents=True, exist_ok=True)
-    columns = ["display_id", "contact", "primary_label",
-               "x_snap", "y_snap", "z_snap",
-               "x_native_snap", "y_native_snap", "z_native_snap"] + list(extra or [])
+    columns = (["display_id", "contact", "primary_label"] + MNI_COLUMNS
+               + ["x_native_snap", "y_native_snap", "z_native_snap"] + list(extra or []))
     out = df[[c for c in columns if c in df.columns]].copy()
     out["color_region"] = palette.assign(df["primary_label"])
     for name, values in (assign or {}).items():

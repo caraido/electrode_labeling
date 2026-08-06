@@ -21,6 +21,11 @@ reported result.
 
 ## Critical boundaries
 
+- **Labels are derived in each participant's native space, never from the MNI brain.** The
+  atlas is `lwNMM.nii`, the one LeGUI warped into that participant's anatomy, queried at
+  the recorded native coordinate. MNI coordinates exist only to position the aggregate
+  illustration figure. Reintroducing an MNI-derived label column is a correctness
+  regression, and a test checks for it.
 - **`main/` is read-only from here.** Never write into `main/data/` (raw and read-only even
   within `main/`), and do not modify `main/` source as a side effect of work here. Wiring
   these labels into `main/_elec_to_region` is a separate, explicitly-scoped change.
@@ -29,8 +34,10 @@ reported result.
 - **Never overwrite a coordinate.** Relocation writes `*_snap` columns alongside the
   originals, never in place. Any transformation that moves a contact must be recorded in
   `output/relocation_log.csv` and parameterised in `output/run_manifest.json`.
-- **Never report a bare "all patients".** The cohort is 11 of 13; AZ and EH are deferred and
-  must be named wherever an N is stated.
+- **Never report a bare "all patients".** The cohort is 12; AZ, SE and PV are deferred and
+  must be named wherever an N is stated, as must EH's three unlocalised contacts and the
+  regions excluded on anatomical grounds. `report.cohort_note()` assembles all of it —
+  use it rather than writing an N by hand.
 - **Participant initials never ship.** `AA`, `WBH` … are internal keys. Figures, captions and
   any shipped table use `display_id` (`NUEx041`) from
   `main/figures_for_paper/participants.json`, which also fixes each participant's plotting
@@ -101,13 +108,53 @@ Both label sets are always carried: `primary_label_raw` (unmoved) and `primary_l
 (after). Reporting one without the other overstates coverage — the honest defence of
 relocation is the displacement distribution, not an assertion that it is small.
 
+## Merging and subdivision
+
+`subdivide.MERGES` collapses several atlas parcels into one ROI; `SUBDIVISIONS` splits one
+parcel into two. **A parcel may be one or the other, never both** — merging runs first, so a
+merged parcel never reaches the subdivision step. A test asserts the two sets are disjoint.
+
+Group by anatomy, not by the label string. `OrIFG` reads as "orbital part of ..." but is the
+pars orbitalis of the **inferior frontal gyrus**; grouping it with the orbital parcels would
+put 14 contacts in the wrong ROI. Include parcels that carry no contacts yet (`AOrG`,
+`MCgG`): leaving them out means a future participant's contacts fall silently to grey.
+
+## Usage: one taxonomy, four states
+
+`label.usage` classifies every localised contact as `clinical_white_matter`,
+`no_grey_label`, `excluded_region` or `analysis`, in that precedence, and
+`report.analysis_set()` is defined as `usage == "analysis"`. **Every table and figure must
+go through it.** Two independent notions of "which contacts are in" is how a coverage count
+and a figure come to disagree without anyone noticing.
+
+`no_grey_label` ranks above `excluded_region` on purpose: it is the atlas reporting white
+matter, not a region anyone chose to drop, and merging the two would blur different facts.
+
+## Subdivision boundaries are per participant
+
+Because subdivisions are built from each participant's own warped atlas, the
+anterior/posterior split plane is that participant's parcel centroid. `aMTG` therefore
+denotes a slightly different division in each brain — the same anatomical landmark
+expressed in each anatomy. A cross-participant a/p contrast rests on each participant's own
+centroid, not one shared plane, and that has to be said wherever such a contrast is
+reported. Every plane is written to `output/subdivision_planes.csv`; a test asserts they
+actually differ between participants, since identical planes would mean the geometry was
+not rebuilt.
+
 ## Figure colour
 
-**The named regions and their hues in `palette.py` are pinned literals. Never derive them
-from contact counts.** Colour follows the region, not its rank: a "top 16 by count" rule
-means adding AZ or EH later silently repaints regions and invalidates every figure already
-produced. A test asserts the pinned set; if a region genuinely needs to change colour, that
-is a deliberate edit, not a side effect of new data.
+**The named regions live in `region_palette.json` and are never derived from contact counts
+at render time.** Colour follows the region, not its rank: recomputing "the top N" while
+rendering means adding a participant silently repaints regions and invalidates every figure
+already produced.
+
+Re-pinning is a command — `python -m electrode_labeling.cli repin [--write]` — because the
+cohort is still growing. It prints what would enter and leave and writes nothing without
+`--write`. What keeps it safe to repeat: **families are fixed in code, membership is data.**
+A region entering the named set joins its anatomical family and takes that family's hue, so
+a surviving region never changes hue; only its shade can shift if the family gains a member.
+A region with no entry in `palette.LABEL_FAMILY` cannot be named — `repin` warns instead of
+inventing a family, so growing the palette stays a decision someone makes on purpose.
 
 The palette is **not** colourblind-safe and must never be described as if it were — a brain
 scatter is an all-pairs form and no 16-category palette clears the floors. Two things carry

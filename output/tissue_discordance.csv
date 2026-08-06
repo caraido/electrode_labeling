@@ -8,6 +8,7 @@ NUEx033,AP,sEEG,excluded,95,18,72,5,18.9
 NUEx036,WBH,sEEG,excluded,28,5,19,4,17.9
 NUEx038,LH,sEEG,excluded,35,5,30,0,14.3
 NUEx041,AA,sEEG,excluded,24,6,16,2,25.0
+NUEx042,EH,sEEG,excluded,33,5,24,4,15.2
 NUEx045,DR,sEEG,excluded,60,4,52,4,6.7
 NUEx047,KAW,sEEG,excluded,40,7,28,5,17.5
 NUEx027,VB,ECoG,kept (grey),50,14,0,36,72.0
@@ -19,5 +20,6 @@ NUEx033,AP,sEEG,kept (grey),77,50,26,1,35.1
 NUEx036,WBH,sEEG,kept (grey),94,77,17,0,18.1
 NUEx038,LH,sEEG,kept (grey),108,85,23,0,21.3
 NUEx041,AA,sEEG,kept (grey),97,75,22,0,22.7
+NUEx042,EH,sEEG,kept (grey),108,84,21,3,22.2
 NUEx045,DR,sEEG,kept (grey),96,60,36,0,37.5
 NUEx047,KAW,sEEG,kept (grey),87,73,14,0,16.1

@@ -1,12 +1,27 @@
 """The assignment rule: coordinate -> grey-matter parcel -> subdivided ROI.
 
+**Labelling happens in each participant's own brain, not in MNI.**  The atlas used is
+``lw<Atlas>.nii`` -- the one LeGUI warped into that participant's anatomy -- queried at the
+recorded native coordinate.  Same atlas, same 136-label vocabulary for everyone; the
+difference from the MNI route is only which of the two the nonlinear warp is applied to.
+
+Why the native route: electrode localisation from CT is roughly millimetre-accurate while
+spatial normalisation is the larger error source, so warping the *atlas* leaves the contact
+where it was actually measured, whereas warping the *electrode* moves it.  Measured on this
+cohort, 90 contacts found no grey matter at their recorded MNI position against 36 in native
+space, and relocation was needed for 77 against 33 -- i.e. much of the MNI relocation was
+compensating for template mismatch rather than for electrode-to-cortex offset.  LeGUI's own
+``ElecAtlasProj`` is computed this way, and the cross-check that reproduced it exactly was a
+native-space query, so this path is the validated one.
+
+Pooling across participants needs a common label *vocabulary*, not a common coordinate
+space.  MNI coordinates survive only to position the aggregate illustration figure.
+
 Primary label = the highest-occupancy **grey-matter** label within a sphere of
 ``config.RADIUS_MM``, then subdivided anterior/posterior where a subdivision is defined.
-
 Using the sphere rather than the single centre voxel matters: a depth contact sitting just
-off a gyral bank has white matter at its centre voxel and the gyrus a millimetre away, and
-a point lookup would throw it away.  The unmodified point label is carried alongside, so
-the choice is inspectable rather than baked in.
+off a gyral bank has white matter at its centre voxel and the gyrus a millimetre away.  The
+unmodified point label is carried alongside, so the choice stays inspectable.
 
 Two label sets are always produced and both are written out:
 
@@ -19,6 +34,7 @@ displacement distribution, not an assertion that the movement was small.
 """
 from __future__ import annotations
 
+import gc
 import re
 
 import numpy as np
@@ -31,8 +47,40 @@ from .atlas import Atlas
 #: the contact is in white matter and the atlas says so.  Never silently dropped.
 UNASSIGNED = "unassigned"
 
+#: The four states a contact can be in, in precedence order.  One taxonomy, computed once,
+#: used by every table and every figure -- otherwise a coverage count and a figure can
+#: disagree about which contacts are in and nobody notices.
+CLINICAL_WHITE_MATTER = "clinical_white_matter"   # the surgeons' own call
+NO_GREY_LABEL = "no_grey_label"                   # atlas found no grey matter within the cap
+EXCLUDED_REGION = "excluded_region"               # a region we set aside on purpose
+ANALYSIS = "analysis"
+
+USAGE_ORDER = (ANALYSIS, CLINICAL_WHITE_MATTER, NO_GREY_LABEL, EXCLUDED_REGION)
+
+
+def _usage(frame: pd.DataFrame) -> pd.Series:
+    """Classify every contact.
+
+    Precedence matters.  A contact the surgeons excluded is *clinically* white matter
+    whatever the atlas later says about it, so that call comes first.  `no_grey_label`
+    ranks above `excluded_region` because it is not really an exclusion decision at all --
+    it is the atlas reporting white matter, and grouping it with well-localised regions we
+    chose to drop would blur two different facts.
+    """
+    usage = pd.Series(ANALYSIS, index=frame.index, dtype=object)
+    usage[frame["exclusion_reason"] != ""] = EXCLUDED_REGION
+    usage[frame["primary_label"] == UNASSIGNED] = NO_GREY_LABEL
+    usage[~frame["surgeon_kept"].astype(bool)] = CLINICAL_WHITE_MATTER
+    return usage
+
 
 def _assign_block(atlas: Atlas, coords: np.ndarray, subs: dict, radius_mm: float):
+    """Grey-matter parcel -> merged ROI -> subdivided ROI, in that order.
+
+    Merging first means a merged parcel never reaches the subdivision step, which is what
+    makes the two mutually exclusive rather than order-dependent.
+    """
+    merges = subdivide.merge_map()
     labels, probs, fractions, distances = [], [], [], []
     for xyz in coords:
         if not np.all(np.isfinite(xyz)):
@@ -44,6 +92,10 @@ def _assign_block(atlas: Atlas, coords: np.ndarray, subs: dict, radius_mm: float
         if not label:
             labels.append(UNASSIGNED); probs.append(np.nan); distances.append(np.nan)
             continue
+        merged = subdivide.apply_merge(label, merges)
+        if merged != label:
+            labels.append(merged); distances.append(np.nan); probs.append(prob)
+            continue
         sub = subs.get(label)
         labels.append(sub.assign(xyz) if sub else label)
         distances.append(sub.signed_distance(xyz) if sub else np.nan)
@@ -51,16 +103,76 @@ def _assign_block(atlas: Atlas, coords: np.ndarray, subs: dict, radius_mm: float
     return labels, probs, fractions, distances
 
 
+def label_native(contacts: pd.DataFrame, radius_mm: float = config.RADIUS_MM,
+                 subdivision_axis: str = "y", secondary_name: str | None = "AnatMacro"):
+    """Label every contact in its own participant's brain.
+
+    Each participant is labelled against ``lwNMM.nii`` in their own space, and their
+    subdivisions are built from **their own** parcel geometry -- so the anterior/posterior
+    boundary is that participant's parcel centroid, not a shared MNI plane.  That is more
+    faithful to the individual anatomy, and the cost is that ``aMTG`` denotes a slightly
+    different division per brain; :func:`subdivide.planes_table` writes every plane out so
+    the boundary actually used is auditable rather than implicit.
+
+    Returns ``(labelled_contacts, planes, radius_sensitivity)``.  The radius sweep is done
+    here rather than in its own pass because each participant's atlas is already loaded --
+    re-opening twelve ~230 MB volumes from the share to answer one question is not worth it.
+    """
+    frames, planes, sweeps = [], [], []
+    for patient in config.patients():
+        atlas = Atlas.patient_native(patient, "NMM")
+        subs = subdivide.build_all(atlas, axis_override=subdivision_axis)
+        secondary = (Atlas.patient_native(patient, secondary_name)
+                     if secondary_name else None)
+
+        subset = contacts[contacts.patient == patient]
+        labelled = label_contacts(subset, atlas, radius_mm=radius_mm, subdivisions=subs,
+                                  secondary=secondary, space="native")
+        frames.append(labelled)
+        planes.append(subdivide.planes_table(subs, patient, labelled))
+        sweeps.append(sensitivity(labelled, atlas, subdivisions=subs))
+
+        # A native atlas is ~230 MB and there are two per participant.  Drop them before
+        # the next patient, or the run holds every volume it has ever opened and slows to
+        # a crawl once it starts swapping.
+        del atlas, secondary, subs
+        gc.collect()
+
+    return (pd.concat(frames, ignore_index=True),
+            pd.concat(planes, ignore_index=True),
+            pd.concat(sweeps, ignore_index=True))
+
+
+def radius_agreement(sweep: pd.DataFrame,
+                     radii: tuple[float, ...] = config.RADII_SENSITIVITY) -> dict[str, float]:
+    """Label agreement between the primary radius and each sensitivity radius."""
+    kept = sweep[sweep.surgeon_kept]
+    base = f"label_r{radii[0]:g}"
+    return {f"agreement_r{radii[0]:g}_vs_r{r:g}":
+            round(float((kept[base] == kept[f"label_r{r:g}"]).mean()), 4)
+            for r in radii[1:]}
+
+
+#: Which coordinate columns each space labels at.
+_SPACE_COLUMNS = {
+    "native": (["x_native", "y_native", "z_native"],
+               ["x_native_snap", "y_native_snap", "z_native_snap"]),
+    "mni": (["x", "y", "z"], ["x_snap", "y_snap", "z_snap"]),
+}
+
+
 def label_contacts(contacts: pd.DataFrame, atlas: Atlas,
                    radius_mm: float = config.RADIUS_MM,
                    subdivisions: dict | None = None,
-                   secondary: Atlas | None = None) -> pd.DataFrame:
-    """Add label columns to a relocated contacts frame."""
+                   secondary: Atlas | None = None,
+                   space: str = "native") -> pd.DataFrame:
+    """Add label columns to a relocated contacts frame, in the given space."""
     subs = subdivisions if subdivisions is not None else subdivide.build_all(atlas)
     out = contacts.copy()
 
-    raw_xyz = out[["x", "y", "z"]].to_numpy(dtype=float)
-    snap_xyz = out[["x_snap", "y_snap", "z_snap"]].to_numpy(dtype=float)
+    raw_columns, snap_columns = _SPACE_COLUMNS[space]
+    raw_xyz = out[raw_columns].to_numpy(dtype=float)
+    snap_xyz = out[snap_columns].to_numpy(dtype=float)
 
     labels, probs, fractions, distances = _assign_block(atlas, raw_xyz, subs, radius_mm)
     out["primary_label_raw"] = labels
@@ -82,19 +194,32 @@ def label_contacts(contacts: pd.DataFrame, atlas: Atlas,
     if secondary is not None:
         second = [secondary.dominant_gray(p, radius_mm)[0] if np.all(np.isfinite(p)) else ""
                   for p in snap_xyz]
-        out[f"{secondary.name.lower()}_label"] = second
+        out["secondary_label"] = second
         out["atlas_disagree"] = [
             bool(a and b and not _same_gyrus(a, b)) for a, b in zip(out["primary_label"], second)
         ]
     else:
         out["atlas_disagree"] = False
 
+    # The relocation that matters is the one performed in the space being labelled.
+    prefix = "native_" if space == "native" else ""
+    displacement = out[f"{prefix}displacement_mm"]
+    capped = out[f"{prefix}snap_capped"]
+
+    # Anatomical exclusions.  Flagged, never dropped: these are well-localised contacts set
+    # aside on purpose, and a coverage number that omitted them without saying so would be
+    # misleading.  Reports and figures filter on this; the table keeps every row.
+    out["exclusion_reason"] = [config.exclusion_reason(v) for v in out["primary_label"]]
+    out["analysis_excluded"] = out["exclusion_reason"] != ""
+    out["usage"] = _usage(out)
+
     out["flag_low_prob"] = out["primary_prob"] < config.MIN_WINNER_PROB
     out["flag_near_split"] = out["split_distance_mm"].abs() < config.MIN_SPLIT_DISTANCE_MM
     out["flag_unassigned"] = out["primary_label"] == UNASSIGNED
-    out["flag_relocated"] = out["displacement_mm"] > 0
+    out["flag_relocated"] = displacement > 0
+    out["flag_capped"] = capped.astype(bool)
     out["flag_any"] = out[["flag_low_prob", "flag_near_split", "flag_unassigned",
-                           "flag_relocated", "atlas_disagree", "snap_capped"]].any(axis=1)
+                           "flag_relocated", "flag_capped", "atlas_disagree"]].any(axis=1)
     return out
 
 
@@ -181,17 +306,14 @@ def _same_gyrus(a: str, b: str) -> bool:
 
 def sensitivity(contacts: pd.DataFrame, atlas: Atlas,
                 radii: tuple[float, ...] = config.RADII_SENSITIVITY,
-                subdivisions: dict | None = None) -> pd.DataFrame:
+                subdivisions: dict | None = None,
+                space: str = "native") -> pd.DataFrame:
     """Primary label at each radius, to show how much the choice of 3 mm matters."""
     subs = subdivisions if subdivisions is not None else subdivide.build_all(atlas)
-    snap_xyz = contacts[["x_snap", "y_snap", "z_snap"]].to_numpy(dtype=float)
+    _, snap_columns = _SPACE_COLUMNS[space]
+    snap_xyz = contacts[snap_columns].to_numpy(dtype=float)
     out = contacts[["patient", "contact", "surgeon_kept"]].copy()
     for radius in radii:
         labels, _, _, _ = _assign_block(atlas, snap_xyz, subs, radius)
         out[f"label_r{radius:g}"] = labels
-    kept = out[out.surgeon_kept]
-    base = f"label_r{radii[0]:g}"
-    for radius in radii[1:]:
-        agree = (kept[base] == kept[f"label_r{radius:g}"]).mean()
-        out.attrs[f"agreement_r{radii[0]:g}_vs_r{radius:g}"] = float(agree)
     return out

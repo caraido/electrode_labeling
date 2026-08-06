@@ -1,0 +1,55 @@
+extracted 1547 contacts (1050 surgeon-kept) from 12 participants
+relocating in native space (per-participant warped atlas)...
+-> contacts_raw.parquet
+contacts compared            : 1547
+top-label agreement          : 1.0000 (1547/1547)
+max |prob difference| median : 0.00e+00
+                        p90  : 0.00e+00
+                        p99  : 0.00e+00
+                        max  : 0.00e+00
+label-set size mismatch      : 0
+relocation in native space -- surgeon-kept contacts: 1050
+  already on grey matter     : 1005
+  relocated                  : 42  (4.0%)
+    by shank (sEEG)          : 35
+    by nearest voxel (ECoG)  : 7
+  unassignable within cap    : 3
+displacement mm  median    : 2.00
+                 p90       : 3.63
+                 max       : 4.50
+
+relocated in MNI space       : 94
+relocated in native space    : 42
+  in both                    : 33  (Jaccard 0.320)
+native displacement median mm: 2.00
+
+labelling each participant in their own brain...
+
+radius sensitivity (label agreement vs the 3 mm primary):
+  agreement_r3_vs_r5: 0.9695
+  agreement_r3_vs_r10: 0.8867
+
+N = 12 of 13 participants: VB, CP, RB, EM, AP, MM, WBH, LH, AA, EH, DR, KAW. Deferred: AZ (no ChannelMap.mat -- LeGUI electrode assignment never ran); SE (LeGUI output ready, but no main/data/SE channels.pkl and no display_id); PV (LeGUI output ready, but no main/data/PV channels.pkl and no display_id). Recorded but unlocalised, so excluded: EH: W16, W17, W18 (W16-W18 recorded but not localised: LeGUI's W shank stops at W15). Regions set aside from the analysis on anatomical grounds: sensorimotor (PrG precentral gyrus, PoG postcentral gyrus, CO central operculum); occipital (MOG middle occipital gyrus, IOG inferior occipital gyrus, SOG superior occipital gyrus, Calc calcarine cortex, Cun cuneus, LiG lingual gyrus); auditory_belt (PP planum polare, PT planum temporale, TTG transverse temporal gyrus); basal_ganglia (Putamen, Caudate, Pallidum, Accumbens Area, Thalamus Proper). Those contacts stay in contacts_labeled.csv flagged `analysis_excluded`, and are listed in excluded_regions.csv. Labels are derived in each participant's native space (lwNMM.nii); no label comes from the MNI brain.
+labels: 38 distinct, 3 unassigned (was 45 before relocation)
+  wrote cohort.txt
+  wrote concordance_agreement.csv
+  wrote concordance_crosstab.csv
+  wrote concordance_pairs.csv
+  wrote contacts_labeled.csv
+  wrote coverage.csv
+  wrote excluded_regions.csv
+  wrote radius_sensitivity.csv
+  wrote relocation_log.csv
+  wrote roi_summary.csv
+  wrote tissue_discordance.csv
+  wrote usage_summary.csv
+  wrote run_manifest.json
+used        : D:\OneDrive - Northwestern University\PycharmProjects\Speech\electrode_labeling\output\figures\00_cohort_used.png
+unused      : D:\OneDrive - Northwestern University\PycharmProjects\Speech\electrode_labeling\output\figures\01_cohort_unused.png
+all         : D:\OneDrive - Northwestern University\PycharmProjects\Speech\electrode_labeling\output\figures\02_cohort_all.png
+region facet: D:\OneDrive - Northwestern University\PycharmProjects\Speech\electrode_labeling\output\figures\03_cohort_regions_facet.png
+by particip.: D:\OneDrive - Northwestern University\PycharmProjects\Speech\electrode_labeling\output\figures\04_cohort_by_participant.png
+tissue QC   : D:\OneDrive - Northwestern University\PycharmProjects\Speech\electrode_labeling\output\figures\05_cohort_tissue_discordance.png
+per-participant: 12 figures -> D:\OneDrive - Northwestern University\PycharmProjects\Speech\electrode_labeling\output\figures\patient_native
+
+native vs MNI parcel at the snapped position: 33 of 1035 comparable contacts differ (3.2%)

@@ -1,19 +1,19 @@
-manual_roi,Left ACgG anterior cingulate gyrus,Left AIns anterior insula,Left Amygdala,Left AnG angular gyrus,Left Basal Forebrain,Left CO central operculum,Left Calc calcarine cortex,Left Cun cuneus,Left Ent entorhinal area,Left FO frontal operculum,Left FRP frontal pole,Left GRe gyrus rectus,Left Hippocampus,Left IOG inferior occipital gyrus,Left LOrG lateral orbital gyrus,Left LiG lingual gyrus,Left MFC medial frontal cortex,Left MFG middle frontal gyrus,Left MOG middle occipital gyrus,Left MOrG medial orbital gyrus,Left OpIFG opercular part of the inferior frontal gyrus,Left OrIFG orbital part of the inferior frontal gyrus,Left PCgG posterior cingulate gyrus,Left PCu precuneus,Left PIns posterior insula,Left PO parietal operculum,Left POrG posterior orbital gyrus,Left PP planum polare,Left PT planum temporale,Left PoG postcentral gyrus,Left PrG precentral gyrus,Left Putamen,Left SFG superior frontal gyrus,Left SMG supramarginal gyrus,Left SOG superior occipital gyrus,Left SPL superior parietal lobule,Left TMP temporal pole,Left TTG transverse temporal gyrus,Left TrIFG triangular part of the inferior frontal gyrus,aFus,aITG,aMTG,aPHG,aSTG,pFus,pITG,pMTG,pPHG,pSTG,unassigned
-IPL,0,0,0,9,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,31,0,1,0,0,0,0,0,0,0,0,0,0,0,0,2,1
-SPL,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,11,0,0,0,0,0,0,0,0,0,0,0,0,0,0
-aFus,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,3,0,1,0,0,1,0,0,0,0
-aITG,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,0,0,0,13,6,0,0,0,1,0,0,0,0
-aMTG,0,0,1,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,35,0,0,0,7,79,0,4,0,0,1,0,1,1
-aPHG,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,9,1,0,3,0,0,0,0,0,0,0
-aSTG,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,6,0,0,1,0,0,0,0,0,1,0,0,0,0,0,0,5,0,0,0,0,0,0
-ant depth,9,27,32,0,1,0,0,0,13,0,0,8,32,0,0,0,1,0,0,11,0,0,0,0,2,0,9,2,0,0,0,9,0,0,0,0,8,0,0,5,0,0,0,0,0,0,0,4,0,1
-frontal,2,14,0,0,0,0,0,0,0,5,0,0,0,0,10,0,0,65,0,2,1,15,0,0,0,0,7,0,0,5,13,1,11,0,0,0,0,0,17,0,0,0,0,0,0,0,0,0,0,5
-occipital,0,0,0,0,0,0,4,2,0,0,0,0,0,5,0,0,0,0,6,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,2,0,0,0,0,1
-pFus,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,24,6,0,2,0,0
-pITG,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,0,0,1,21,7,0,0,0
-pMTG,0,0,0,4,0,0,0,0,0,0,1,0,0,0,0,0,0,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,2,26,0,6,0,2,43,0,6,2
-pPHG,0,0,0,0,0,0,0,0,0,0,0,0,5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4,0,0,0,0,0,2,0,4,0,0
-pSTG,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,9,0,0,0,0,4,0,0,0,2,0,0,0,0,0,10,0,0,0,0,21,0
-post depth,0,0,0,3,0,0,0,0,0,0,0,0,25,0,0,4,0,0,0,0,0,0,7,14,1,0,0,2,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,1,1,0,1,0,0,2
-postcentral,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,7,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
-temporooccipital,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,5,8,0,0,0
+manual_roi,IFG,Left Amygdala,Left AnG angular gyrus,Left CO central operculum,Left Calc calcarine cortex,Left Cun cuneus,Left Ent entorhinal area,Left FO frontal operculum,Left Hippocampus,Left IOG inferior occipital gyrus,Left LiG lingual gyrus,Left MFG middle frontal gyrus,Left MOG middle occipital gyrus,Left PCu precuneus,Left PP planum polare,Left PT planum temporale,Left PoG postcentral gyrus,Left PrG precentral gyrus,Left Putamen,Left SFG superior frontal gyrus,Left SMG supramarginal gyrus,Left SOG superior occipital gyrus,Left SPL superior parietal lobule,Left TMP temporal pole,Left TTG transverse temporal gyrus,aFus,aITG,aMTG,aSTG,cingulate,insula,orbitofrontal,pFus,pITG,pMTG,pSTG,parahippocampal,unassigned
+IPL,0,0,9,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,34,0,1,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0
+SPL,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,11,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+aFus,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,9,4,0,0,0,0,0,0,2,0,0,1,0
+aITG,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,0,0,13,6,0,0,0,0,0,1,0,0,0,0
+aMTG,0,0,0,0,0,0,5,0,1,0,0,0,0,0,2,0,0,0,0,0,0,0,0,37,0,1,9,92,7,0,0,0,0,0,1,1,0,0
+aPHG,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,11,1,0,0,0,0,0,0,0,0,0,5,0
+aSTG,0,0,0,1,0,0,0,0,0,0,0,0,0,0,6,0,0,1,0,0,0,0,0,1,0,0,0,3,14,0,0,0,0,0,0,0,0,0
+ant depth,0,30,0,0,0,0,15,2,37,0,0,0,0,0,3,0,0,0,8,0,0,0,0,8,0,5,1,0,0,9,37,29,0,0,0,0,4,0
+frontal,39,0,0,0,0,0,0,5,0,0,0,71,0,0,0,0,4,14,2,15,0,0,0,0,0,0,0,0,0,2,13,26,0,0,0,0,0,1
+occipital,0,0,0,0,5,2,0,0,0,5,0,0,5,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0
+pFus,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,26,6,0,0,2,0
+pITG,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,0,0,0,0,1,21,7,0,0,0
+pMTG,0,0,4,0,0,0,0,0,0,0,0,3,0,0,0,0,0,0,0,1,2,0,0,0,0,0,2,33,6,0,0,0,0,3,47,6,0,0
+pPHG,0,0,0,0,0,0,0,0,5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4,0,0,0,0,0,0,2,2,0,0,6,0
+pSTG,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,10,1,0,0,0,4,0,0,0,2,0,0,0,11,0,0,0,0,0,5,19,0,0
+post depth,0,0,3,0,0,0,0,0,28,0,4,0,0,18,3,2,0,0,0,0,0,0,0,0,1,0,0,0,1,8,0,0,1,0,1,0,0,2
+postcentral,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,7,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+temporooccipital,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,5,8,0,0,0

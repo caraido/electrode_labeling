@@ -55,24 +55,117 @@ PATIENT_IMAGING: dict[str, str | None] = {
     "WBH": "2025-03-26 WBH/WBH_Imaging/Registered",
     "LH":  "2025-04-30 LH/LH_Imaging/Registered",
     "AA":  "2025-07-16 AA/AA_Imaging/Registered",
+    "EH":  "2025-09-11 EH/EH_Imaging/Registered",
     "DR":  "2026-01-15 DR/DR_imaging/Registered",
     "KAW": "2026-03-05 KAW/KAW_imaging/Registered",
 
-    # -- deferred, deliberately not processed this round -----------------------
-    # AZ: LeGUI normalisation completed (MR.nii, y_MR.nii, iy_MR.nii, segmentations)
-    #     but electrode assignment never ran -- no ChannelMap.mat, Electrodes.mat or
-    #     lw*.nii exist.  Alec is running the assignment step.
+    # -- deferred, deliberately not processed -----------------------------------
+    # Each of these is one line away from joining the cohort; what is missing is named
+    # rather than left to be rediscovered.
     "AZ":  None,
-    # EH: 108 of 111 recorded channels match; W16/W17/W18 are absent from LeGUI's
-    #     LabelMap.  Alec is investigating before this participant is included.
-    "EH":  None,
+    "SE":  None,
+    "PV":  None,
 }
 
 #: Reason each deferred participant is absent, surfaced in every coverage report.
+#:
+#: AZ was re-checked on 2026-08-06: `AZ_Imaging/Registered` had been rebuilt the previous
+#: day with MR.nii, y_MR.nii, iy_MR.nii and all five segmentations, but still has no
+#: ChannelMap.mat, Electrodes.mat, Surfaces.mat or lw*.nii.  The normalisation re-ran; the
+#: electrode-assignment step did not.
+#:
+#: SE (2026-06-09) and PV (2026-04-29) have *complete* LeGUI output under
+#: `<PAT>_imaging/Registered`.  What they lack is on the `main/` side: no
+#: `main/data/<PAT>/` directory, so no `*channels.pkl` and therefore no clinical
+#: grey/white call, and no `display_id` in `figures_for_paper/participants.json`, so
+#: nothing that could be labelled in a figure.
 DEFERRED = {
     "AZ": "no ChannelMap.mat -- LeGUI electrode assignment never ran",
-    "EH": "W16/W17/W18 missing from LeGUI LabelMap (108/111 matched)",
+    "SE": "LeGUI output ready, but no main/data/SE channels.pkl and no display_id",
+    "PV": "LeGUI output ready, but no main/data/PV channels.pkl and no display_id",
 }
+
+#: Contacts that exist in the recording but that LeGUI never localised, so they cannot be
+#: labelled.  Excluded by name rather than by relaxing the join check: the check exists to
+#: stop analysis channels disappearing unnoticed, and a named exclusion is the opposite of
+#: unnoticed.  Every coverage report lists these.
+#:
+#: EH W16-W18: real recorded channels -- they appear in `EH_picture_naming_df.pkl`'s
+#: `channel_names` (111 entries) and in `EH_picture_naming_channels.pkl`, hand-labelled
+#: `IPL` with `clean=True`.  LeGUI's `W` shank stops at W15 in *both* ChannelMap.mat and
+#: Electrodes.mat, so there is no coordinate to recover them from.  Localising them means
+#: assigning the distal W contacts in LeGUI.
+EXCLUDED_CONTACTS: dict[str, tuple[str, ...]] = {
+    "EH": ("W16", "W17", "W18"),
+}
+
+EXCLUDED_REASON = {
+    "EH": "W16-W18 recorded but not localised: LeGUI's W shank stops at W15",
+}
+
+#: Regions excluded from the analysis on anatomical grounds -- reason -> atlas labels.
+#:
+#: These are **well-localised contacts being set aside deliberately**, which is a different
+#: thing from `EXCLUDED_CONTACTS` above (recorded channels LeGUI never localised).  They
+#: stay in `contacts_labeled.csv` flagged with `analysis_excluded` and `exclusion_reason`,
+#: so nothing disappears -- they are only omitted from coverage tables and figures.
+#:
+#: Matched with the hemisphere prefix stripped, so a future right-hemisphere participant is
+#: handled without editing this list.
+#:
+#: **`lingual gyrus` is the one judgement call here.**  DK and NMM both place it in the
+#: occipital lobe, but it is ventromedial and abuts fusiform, which is central to this
+#: paper.  It accounts for 10 of the 29 occipital contacts (VB 4, LH 4, RB 2).  Moving it
+#: out of this list is a one-line change if it should count as ventral temporal instead.
+EXCLUDED_REGIONS: dict[str, tuple[str, ...]] = {
+    "sensorimotor": (
+        "PrG precentral gyrus",
+        "PoG postcentral gyrus",
+        "CO central operculum",
+    ),
+    "occipital": (
+        "MOG middle occipital gyrus",
+        "IOG inferior occipital gyrus",
+        "SOG superior occipital gyrus",
+        "Calc calcarine cortex",
+        "Cun cuneus",
+        "LiG lingual gyrus",
+    ),
+    # Excluding auditory cortex from a speech paper is a scope decision, not an oversight.
+    # It removes 29 contacts and is the kind of thing a reviewer asks about, so it should
+    # be argued in the methods rather than merely done.
+    "auditory_belt": (
+        "PP planum polare",
+        "PT planum temporale",
+        "TTG transverse temporal gyrus",
+    ),
+    # Only putamen has contacts today; the rest are listed so a future participant does not
+    # land in the analysis unnoticed.  Hippocampus and amygdala are deliberately NOT here --
+    # they are deep grey matter that stays in.
+    "basal_ganglia": (
+        "Putamen",
+        "Caudate",
+        "Pallidum",
+        "Accumbens Area",
+        "Thalamus Proper",
+    ),
+}
+
+
+def strip_hemisphere(label: str) -> str:
+    for prefix in ("Left ", "Right "):
+        if label.startswith(prefix):
+            return label[len(prefix):]
+    return label
+
+
+def exclusion_reason(label: str) -> str:
+    """Why this region is set aside, or ``""`` if it is part of the analysis."""
+    bare = strip_hemisphere(str(label))
+    for reason, labels in EXCLUDED_REGIONS.items():
+        if bare in labels:
+            return reason
+    return ""
 
 #: Subdural grid/strip participants.  Everyone else is sEEG.  This drives the
 #: relocation rule (a grid has no shank axis) and the tissue-discordance reporting
