@@ -18,34 +18,15 @@
       "aFus",
       "pFus"
     ],
-    "medial temporal": [
-      "Left Ent entorhinal area",
-      "parahippocampal"
-    ],
-    "frontal": [
-      "orbitofrontal",
-      "IFG"
-    ],
-    "dorsal frontal": [
-      "Left MFG middle frontal gyrus",
-      "Left SFG superior frontal gyrus"
-    ],
     "temporal pole": [
       "Left TMP temporal pole"
-    ],
-    "insula": [
-      "insula"
     ],
     "parietal": [
       "Left SMG supramarginal gyrus",
       "Left AnG angular gyrus"
     ],
     "dorsal parietal": [
-      "Left SPL superior parietal lobule",
-      "Left PCu precuneus"
-    ],
-    "cingulate": [
-      "cingulate"
+      "Left SPL superior parietal lobule"
     ]
   }
 }

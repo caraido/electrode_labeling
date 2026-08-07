@@ -184,12 +184,16 @@ def cohort_note() -> str:
     localisation, and a coverage number that omits them without saying so is misleading.
     """
     included = ", ".join(config.patients())
-    deferred = "; ".join(f"{p} ({why})" for p, why in config.DEFERRED.items())
     excluded = "; ".join(
         f"{p}: {', '.join(contacts)} ({config.EXCLUDED_REASON.get(p, 'not localised')})"
         for p, contacts in config.EXCLUDED_CONTACTS.items())
-    note = (f"N = {len(config.patients())} of 13 participants: {included}. "
-            f"Deferred: {deferred}.")
+    # The denominator is everyone `config` knows about, not a number typed here -- it was
+    # "13" for as long as three participants were deferred, and stayed 13 for a moment after
+    # they joined.  A hand-written N is exactly the thing this function exists to prevent.
+    note = f"N = {len(config.patients())} of {len(config.PATIENT_IMAGING)} participants: {included}."
+    if config.DEFERRED:
+        note += (" Deferred: "
+                 + "; ".join(f"{p} ({why})" for p, why in config.DEFERRED.items()) + ".")
     if excluded:
         note += f" Recorded but unlocalised, so excluded: {excluded}."
     regions = "; ".join(f"{reason} ({', '.join(labels)})"

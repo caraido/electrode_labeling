@@ -19,6 +19,8 @@ NUEx042,EH,L1,Left PP planum polare,auditory_belt
 NUEx042,EH,L2,Left PP planum polare,auditory_belt
 NUEx042,EH,W11,Left PT planum temporale,auditory_belt
 NUEx042,EH,W12,Left PT planum temporale,auditory_belt
+NUEx044,AZ,L1,Left PP planum polare,auditory_belt
+NUEx044,AZ,L2,Left PP planum polare,auditory_belt
 NUEx045,DR,L3,Left PT planum temporale,auditory_belt
 NUEx045,DR,L4,Left PT planum temporale,auditory_belt
 NUEx045,DR,L5,Left PT planum temporale,auditory_belt
@@ -28,6 +30,434 @@ NUEx047,KAW,L4,Left TTG transverse temporal gyrus,auditory_belt
 NUEx047,KAW,L6,Left TTG transverse temporal gyrus,auditory_belt
 NUEx047,KAW,L7,Left PT planum temporale,auditory_belt
 NUEx047,KAW,L8,Left PT planum temporale,auditory_belt
+NUEx050,PV,L3,Left PP planum polare,auditory_belt
+NUEx051,SE,A6,Left PP planum polare,auditory_belt
+NUEx051,SE,L1,Left PP planum polare,auditory_belt
+NUEx051,SE,L2,Left PP planum polare,auditory_belt
+NUEx051,SE,L3,Left TTG transverse temporal gyrus,auditory_belt
+NUEx030,CP,AC10,Left MFG middle frontal gyrus,frontal
+NUEx030,CP,AC11,Left MFG middle frontal gyrus,frontal
+NUEx030,CP,AC12,Left MFG middle frontal gyrus,frontal
+NUEx030,CP,O1,orbitofrontal,frontal
+NUEx030,CP,O10,orbitofrontal,frontal
+NUEx030,CP,O11,IFG,frontal
+NUEx030,CP,O12,IFG,frontal
+NUEx030,CP,O13,IFG,frontal
+NUEx030,CP,O2,orbitofrontal,frontal
+NUEx030,CP,O4,orbitofrontal,frontal
+NUEx030,CP,O5,orbitofrontal,frontal
+NUEx030,CP,O6,orbitofrontal,frontal
+NUEx030,CP,O7,orbitofrontal,frontal
+NUEx030,CP,O8,orbitofrontal,frontal
+NUEx030,CP,O9,orbitofrontal,frontal
+NUEx030,CP,Y15,Left MFG middle frontal gyrus,frontal
+NUEx030,CP,Y16,Left MFG middle frontal gyrus,frontal
+NUEx030,CP,Y17,Left MFG middle frontal gyrus,frontal
+NUEx030,CP,Y18,Left MFG middle frontal gyrus,frontal
+NUEx031,RB,O1,orbitofrontal,frontal
+NUEx031,RB,O10,IFG,frontal
+NUEx031,RB,O11,IFG,frontal
+NUEx031,RB,O12,IFG,frontal
+NUEx031,RB,O13,IFG,frontal
+NUEx031,RB,O2,orbitofrontal,frontal
+NUEx031,RB,O8,IFG,frontal
+NUEx031,RB,O9,IFG,frontal
+NUEx031,RB,Y14,Left MFG middle frontal gyrus,frontal
+NUEx031,RB,Y15,Left MFG middle frontal gyrus,frontal
+NUEx031,RB,Y16,Left SFG superior frontal gyrus,frontal
+NUEx031,RB,Y18,Left SFG superior frontal gyrus,frontal
+NUEx031,RB,Z16,Left MFG middle frontal gyrus,frontal
+NUEx031,RB,Z17,Left MFG middle frontal gyrus,frontal
+NUEx031,RB,Z18,Left MFG middle frontal gyrus,frontal
+NUEx032,EM,AC10,Left MFG middle frontal gyrus,frontal
+NUEx032,EM,AC11,Left MFG middle frontal gyrus,frontal
+NUEx032,EM,AC8,Left MFG middle frontal gyrus,frontal
+NUEx032,EM,AC9,Left MFG middle frontal gyrus,frontal
+NUEx032,EM,O1,orbitofrontal,frontal
+NUEx032,EM,O10,orbitofrontal,frontal
+NUEx032,EM,O11,IFG,frontal
+NUEx032,EM,O3,orbitofrontal,frontal
+NUEx032,EM,O4,orbitofrontal,frontal
+NUEx032,EM,O5,orbitofrontal,frontal
+NUEx032,EM,O6,orbitofrontal,frontal
+NUEx032,EM,O7,orbitofrontal,frontal
+NUEx032,EM,O8,orbitofrontal,frontal
+NUEx032,EM,O9,orbitofrontal,frontal
+NUEx032,EM,Y12,Left MFG middle frontal gyrus,frontal
+NUEx032,EM,Y15,Left MFG middle frontal gyrus,frontal
+NUEx032,EM,Y16,Left MFG middle frontal gyrus,frontal
+NUEx032,EM,Y17,Left MFG middle frontal gyrus,frontal
+NUEx032,EM,Y18,Left MFG middle frontal gyrus,frontal
+NUEx032,EM,Y8,Left FO frontal operculum,frontal
+NUEx032,EM,Y9,Left FO frontal operculum,frontal
+NUEx033,AP,O10,IFG,frontal
+NUEx033,AP,O11,IFG,frontal
+NUEx033,AP,O12,IFG,frontal
+NUEx033,AP,O5,orbitofrontal,frontal
+NUEx033,AP,O6,orbitofrontal,frontal
+NUEx033,AP,Y10,Left FO frontal operculum,frontal
+NUEx033,AP,Y15,Left MFG middle frontal gyrus,frontal
+NUEx033,AP,Y16,Left MFG middle frontal gyrus,frontal
+NUEx033,AP,Y17,Left SFG superior frontal gyrus,frontal
+NUEx033,AP,Y18,Left SFG superior frontal gyrus,frontal
+NUEx033,AP,Z14,Left MFG middle frontal gyrus,frontal
+NUEx033,AP,Z15,Left MFG middle frontal gyrus,frontal
+NUEx033,AP,Z17,Left MFG middle frontal gyrus,frontal
+NUEx033,AP,Z18,Left MFG middle frontal gyrus,frontal
+NUEx035,MM,A16,IFG,frontal
+NUEx035,MM,A22,Left MFG middle frontal gyrus,frontal
+NUEx035,MM,A23,Left MFG middle frontal gyrus,frontal
+NUEx035,MM,A24,Left MFG middle frontal gyrus,frontal
+NUEx035,MM,A27,Left SFG superior frontal gyrus,frontal
+NUEx035,MM,A28,Left MFG middle frontal gyrus,frontal
+NUEx035,MM,A29,Left MFG middle frontal gyrus,frontal
+NUEx035,MM,A30,Left MFG middle frontal gyrus,frontal
+NUEx035,MM,A31,Left MFG middle frontal gyrus,frontal
+NUEx035,MM,A32,Left MFG middle frontal gyrus,frontal
+NUEx035,MM,C1,Left SFG superior frontal gyrus,frontal
+NUEx035,MM,C2,Left MFG middle frontal gyrus,frontal
+NUEx035,MM,C3,Left MFG middle frontal gyrus,frontal
+NUEx035,MM,C4,Left MFG middle frontal gyrus,frontal
+NUEx036,WBH,AC10,Left MFG middle frontal gyrus,frontal
+NUEx036,WBH,AC11,Left MFG middle frontal gyrus,frontal
+NUEx036,WBH,AC12,Left MFG middle frontal gyrus,frontal
+NUEx036,WBH,AC8,Left MFG middle frontal gyrus,frontal
+NUEx036,WBH,AC9,Left MFG middle frontal gyrus,frontal
+NUEx036,WBH,O1,orbitofrontal,frontal
+NUEx036,WBH,O10,orbitofrontal,frontal
+NUEx036,WBH,O11,orbitofrontal,frontal
+NUEx036,WBH,O12,IFG,frontal
+NUEx036,WBH,O13,IFG,frontal
+NUEx036,WBH,O14,IFG,frontal
+NUEx036,WBH,O2,orbitofrontal,frontal
+NUEx036,WBH,O3,orbitofrontal,frontal
+NUEx036,WBH,O4,orbitofrontal,frontal
+NUEx036,WBH,O5,orbitofrontal,frontal
+NUEx036,WBH,O6,orbitofrontal,frontal
+NUEx036,WBH,O7,orbitofrontal,frontal
+NUEx036,WBH,O8,orbitofrontal,frontal
+NUEx036,WBH,O9,orbitofrontal,frontal
+NUEx036,WBH,Y14,Left MFG middle frontal gyrus,frontal
+NUEx036,WBH,Y15,Left MFG middle frontal gyrus,frontal
+NUEx036,WBH,Y16,Left MFG middle frontal gyrus,frontal
+NUEx036,WBH,Y17,Left SFG superior frontal gyrus,frontal
+NUEx036,WBH,Y18,Left SFG superior frontal gyrus,frontal
+NUEx041,AA,AC10,Left MFG middle frontal gyrus,frontal
+NUEx041,AA,AC11,Left MFG middle frontal gyrus,frontal
+NUEx041,AA,AC12,Left MFG middle frontal gyrus,frontal
+NUEx041,AA,AC8,Left MFG middle frontal gyrus,frontal
+NUEx041,AA,AC9,Left MFG middle frontal gyrus,frontal
+NUEx041,AA,O1,orbitofrontal,frontal
+NUEx041,AA,O10,orbitofrontal,frontal
+NUEx041,AA,O11,IFG,frontal
+NUEx041,AA,O12,IFG,frontal
+NUEx041,AA,O13,IFG,frontal
+NUEx041,AA,O14,IFG,frontal
+NUEx041,AA,O15,IFG,frontal
+NUEx041,AA,O4,orbitofrontal,frontal
+NUEx041,AA,O5,orbitofrontal,frontal
+NUEx041,AA,O6,orbitofrontal,frontal
+NUEx041,AA,O7,orbitofrontal,frontal
+NUEx041,AA,O8,orbitofrontal,frontal
+NUEx041,AA,O9,orbitofrontal,frontal
+NUEx041,AA,Y14,Left MFG middle frontal gyrus,frontal
+NUEx041,AA,Y15,Left MFG middle frontal gyrus,frontal
+NUEx041,AA,Y16,Left MFG middle frontal gyrus,frontal
+NUEx041,AA,Y17,Left MFG middle frontal gyrus,frontal
+NUEx041,AA,Y18,Left MFG middle frontal gyrus,frontal
+NUEx041,AA,Y8,Left FO frontal operculum,frontal
+NUEx041,AA,Y9,Left FO frontal operculum,frontal
+NUEx042,EH,O1,orbitofrontal,frontal
+NUEx042,EH,O10,IFG,frontal
+NUEx042,EH,O11,IFG,frontal
+NUEx042,EH,O12,IFG,frontal
+NUEx042,EH,O13,IFG,frontal
+NUEx042,EH,O14,IFG,frontal
+NUEx042,EH,O3,orbitofrontal,frontal
+NUEx042,EH,O4,orbitofrontal,frontal
+NUEx042,EH,O5,orbitofrontal,frontal
+NUEx042,EH,O6,orbitofrontal,frontal
+NUEx042,EH,O7,orbitofrontal,frontal
+NUEx042,EH,O8,orbitofrontal,frontal
+NUEx042,EH,Y12,Left MFG middle frontal gyrus,frontal
+NUEx042,EH,Y13,Left MFG middle frontal gyrus,frontal
+NUEx042,EH,Y14,Left MFG middle frontal gyrus,frontal
+NUEx042,EH,Y15,Left SFG superior frontal gyrus,frontal
+NUEx042,EH,Y16,Left SFG superior frontal gyrus,frontal
+NUEx042,EH,Y17,Left SFG superior frontal gyrus,frontal
+NUEx042,EH,Y18,Left SFG superior frontal gyrus,frontal
+NUEx042,EH,Y7,Left FO frontal operculum,frontal
+NUEx042,EH,Y8,Left FO frontal operculum,frontal
+NUEx044,AZ,AC11,Left MFG middle frontal gyrus,frontal
+NUEx044,AZ,AC12,Left MFG middle frontal gyrus,frontal
+NUEx044,AZ,AC13,Left MFG middle frontal gyrus,frontal
+NUEx044,AZ,AC14,Left MFG middle frontal gyrus,frontal
+NUEx044,AZ,O1,orbitofrontal,frontal
+NUEx044,AZ,O12,IFG,frontal
+NUEx044,AZ,O13,IFG,frontal
+NUEx044,AZ,O14,IFG,frontal
+NUEx044,AZ,O2,orbitofrontal,frontal
+NUEx044,AZ,O3,orbitofrontal,frontal
+NUEx044,AZ,O4,orbitofrontal,frontal
+NUEx044,AZ,Y10,Left FO frontal operculum,frontal
+NUEx044,AZ,Y17,Left MFG middle frontal gyrus,frontal
+NUEx044,AZ,Y18,Left MFG middle frontal gyrus,frontal
+NUEx045,DR,AC10,Left MFG middle frontal gyrus,frontal
+NUEx045,DR,AC11,Left MFG middle frontal gyrus,frontal
+NUEx045,DR,AC12,Left MFG middle frontal gyrus,frontal
+NUEx045,DR,AC9,Left MFG middle frontal gyrus,frontal
+NUEx045,DR,O10,IFG,frontal
+NUEx045,DR,O11,IFG,frontal
+NUEx045,DR,O12,IFG,frontal
+NUEx045,DR,O13,IFG,frontal
+NUEx045,DR,O14,IFG,frontal
+NUEx045,DR,O8,IFG,frontal
+NUEx045,DR,O9,IFG,frontal
+NUEx045,DR,Y15,Left SFG superior frontal gyrus,frontal
+NUEx045,DR,Y16,Left SFG superior frontal gyrus,frontal
+NUEx045,DR,Y17,Left SFG superior frontal gyrus,frontal
+NUEx045,DR,Y18,Left SFG superior frontal gyrus,frontal
+NUEx045,DR,Z15,Left MFG middle frontal gyrus,frontal
+NUEx045,DR,Z16,Left MFG middle frontal gyrus,frontal
+NUEx045,DR,Z17,Left MFG middle frontal gyrus,frontal
+NUEx045,DR,Z18,Left MFG middle frontal gyrus,frontal
+NUEx047,KAW,O1,orbitofrontal,frontal
+NUEx047,KAW,O10,orbitofrontal,frontal
+NUEx047,KAW,O12,IFG,frontal
+NUEx047,KAW,O13,IFG,frontal
+NUEx047,KAW,O14,IFG,frontal
+NUEx047,KAW,O15,IFG,frontal
+NUEx047,KAW,O3,orbitofrontal,frontal
+NUEx047,KAW,O6,orbitofrontal,frontal
+NUEx047,KAW,O7,orbitofrontal,frontal
+NUEx047,KAW,O8,orbitofrontal,frontal
+NUEx047,KAW,O9,orbitofrontal,frontal
+NUEx047,KAW,Y11,IFG,frontal
+NUEx047,KAW,Y12,Left MFG middle frontal gyrus,frontal
+NUEx047,KAW,Y13,Left MFG middle frontal gyrus,frontal
+NUEx047,KAW,Y14,Left MFG middle frontal gyrus,frontal
+NUEx047,KAW,Y15,Left MFG middle frontal gyrus,frontal
+NUEx047,KAW,Y16,Left MFG middle frontal gyrus,frontal
+NUEx047,KAW,Y17,Left MFG middle frontal gyrus,frontal
+NUEx047,KAW,Y18,Left MFG middle frontal gyrus,frontal
+NUEx050,PV,O1,orbitofrontal,frontal
+NUEx050,PV,O11,orbitofrontal,frontal
+NUEx050,PV,O12,orbitofrontal,frontal
+NUEx050,PV,O13,IFG,frontal
+NUEx050,PV,O14,IFG,frontal
+NUEx050,PV,O15,IFG,frontal
+NUEx050,PV,O2,orbitofrontal,frontal
+NUEx050,PV,O3,orbitofrontal,frontal
+NUEx050,PV,O5,orbitofrontal,frontal
+NUEx050,PV,O6,orbitofrontal,frontal
+NUEx050,PV,O7,orbitofrontal,frontal
+NUEx050,PV,O8,orbitofrontal,frontal
+NUEx050,PV,O9,orbitofrontal,frontal
+NUEx050,PV,Y11,Left SFG superior frontal gyrus,frontal
+NUEx050,PV,Y12,Left SFG superior frontal gyrus,frontal
+NUEx050,PV,Y13,Left SFG superior frontal gyrus,frontal
+NUEx051,SE,AC12,Left MFG middle frontal gyrus,frontal
+NUEx051,SE,F2,Left FO frontal operculum,frontal
+NUEx051,SE,F3,Left FO frontal operculum,frontal
+NUEx051,SE,F5,Left FO frontal operculum,frontal
+NUEx051,SE,F6,IFG,frontal
+NUEx051,SE,F7,IFG,frontal
+NUEx051,SE,F8,IFG,frontal
+NUEx051,SE,M10,Left MFG middle frontal gyrus,frontal
+NUEx051,SE,M5,Left SFG superior frontal gyrus,frontal
+NUEx051,SE,M6,Left SFG superior frontal gyrus,frontal
+NUEx051,SE,M7,Left MFG middle frontal gyrus,frontal
+NUEx051,SE,M8,Left MFG middle frontal gyrus,frontal
+NUEx051,SE,M9,Left MFG middle frontal gyrus,frontal
+NUEx051,SE,N10,Left SFG superior frontal gyrus,frontal
+NUEx051,SE,N11,Left SFG superior frontal gyrus,frontal
+NUEx051,SE,N7,Left SFG superior frontal gyrus,frontal
+NUEx051,SE,N8,Left SFG superior frontal gyrus,frontal
+NUEx051,SE,N9,Left SFG superior frontal gyrus,frontal
+NUEx051,SE,O1,orbitofrontal,frontal
+NUEx051,SE,O11,IFG,frontal
+NUEx051,SE,O12,IFG,frontal
+NUEx051,SE,O13,IFG,frontal
+NUEx051,SE,O14,IFG,frontal
+NUEx051,SE,O2,orbitofrontal,frontal
+NUEx051,SE,O3,orbitofrontal,frontal
+NUEx051,SE,O4,orbitofrontal,frontal
+NUEx051,SE,O5,orbitofrontal,frontal
+NUEx051,SE,O6,orbitofrontal,frontal
+NUEx051,SE,O7,orbitofrontal,frontal
+NUEx051,SE,O8,orbitofrontal,frontal
+NUEx051,SE,O9,orbitofrontal,frontal
+NUEx051,SE,Q12,Left MFG middle frontal gyrus,frontal
+NUEx051,SE,Y10,Left SFG superior frontal gyrus,frontal
+NUEx051,SE,Y11,Left SFG superior frontal gyrus,frontal
+NUEx051,SE,Y12,Left SFG superior frontal gyrus,frontal
+NUEx051,SE,Y13,Left SFG superior frontal gyrus,frontal
+NUEx030,CP,A1,Left Ent entorhinal area,medial
+NUEx030,CP,A2,Left Ent entorhinal area,medial
+NUEx030,CP,A3,Left Ent entorhinal area,medial
+NUEx030,CP,C1,parahippocampal,medial
+NUEx030,CP,C2,parahippocampal,medial
+NUEx030,CP,Y8,insula,medial
+NUEx030,CP,Y9,insula,medial
+NUEx031,RB,Y1,Left Ent entorhinal area,medial
+NUEx031,RB,Y10,insula,medial
+NUEx031,RB,Y2,insula,medial
+NUEx031,RB,Y3,insula,medial
+NUEx031,RB,Y4,insula,medial
+NUEx031,RB,Y5,insula,medial
+NUEx031,RB,Y8,insula,medial
+NUEx031,RB,Y9,insula,medial
+NUEx031,RB,Z1,insula,medial
+NUEx031,RB,Z2,insula,medial
+NUEx031,RB,Z4,insula,medial
+NUEx031,RB,Z5,insula,medial
+NUEx031,RB,Z6,insula,medial
+NUEx032,EM,A1,Left Ent entorhinal area,medial
+NUEx032,EM,A2,Left Ent entorhinal area,medial
+NUEx032,EM,AC1,cingulate,medial
+NUEx032,EM,AC2,cingulate,medial
+NUEx032,EM,Y1,Left Ent entorhinal area,medial
+NUEx032,EM,Y2,insula,medial
+NUEx032,EM,Y3,insula,medial
+NUEx032,EM,Y6,insula,medial
+NUEx032,EM,Y7,insula,medial
+NUEx033,AP,A1,Left Ent entorhinal area,medial
+NUEx033,AP,A3,Left Ent entorhinal area,medial
+NUEx033,AP,A4,Left Ent entorhinal area,medial
+NUEx033,AP,A5,Left Ent entorhinal area,medial
+NUEx033,AP,Y8,insula,medial
+NUEx033,AP,Y9,insula,medial
+NUEx033,AP,Z6,insula,medial
+NUEx033,AP,Z7,insula,medial
+NUEx036,WBH,AC1,cingulate,medial
+NUEx036,WBH,AC2,cingulate,medial
+NUEx036,WBH,AC3,cingulate,medial
+NUEx036,WBH,PC1,cingulate,medial
+NUEx036,WBH,PC2,cingulate,medial
+NUEx036,WBH,PC3,cingulate,medial
+NUEx036,WBH,PC4,cingulate,medial
+NUEx036,WBH,S1,parahippocampal,medial
+NUEx036,WBH,Y1,insula,medial
+NUEx036,WBH,Y2,insula,medial
+NUEx036,WBH,Y3,insula,medial
+NUEx036,WBH,Y4,insula,medial
+NUEx036,WBH,Y5,insula,medial
+NUEx036,WBH,Y6,insula,medial
+NUEx036,WBH,Y7,insula,medial
+NUEx036,WBH,Y8,insula,medial
+NUEx036,WBH,Y9,insula,medial
+NUEx038,LH,P1,Left PCu precuneus,medial
+NUEx038,LH,P2,Left PCu precuneus,medial
+NUEx038,LH,P3,Left PCu precuneus,medial
+NUEx038,LH,Q1,Left PCu precuneus,medial
+NUEx038,LH,Q2,Left PCu precuneus,medial
+NUEx038,LH,Q3,Left PCu precuneus,medial
+NUEx038,LH,R1,Left PCu precuneus,medial
+NUEx038,LH,R2,Left PCu precuneus,medial
+NUEx038,LH,R3,Left PCu precuneus,medial
+NUEx038,LH,R4,Left PCu precuneus,medial
+NUEx038,LH,T1,parahippocampal,medial
+NUEx038,LH,T2,parahippocampal,medial
+NUEx038,LH,U2,Left PCu precuneus,medial
+NUEx038,LH,U3,Left PCu precuneus,medial
+NUEx038,LH,U4,Left PCu precuneus,medial
+NUEx038,LH,U5,Left PCu precuneus,medial
+NUEx038,LH,U6,Left PCu precuneus,medial
+NUEx038,LH,W1,cingulate,medial
+NUEx041,AA,AC1,cingulate,medial
+NUEx041,AA,AC2,cingulate,medial
+NUEx041,AA,B1,parahippocampal,medial
+NUEx041,AA,B2,parahippocampal,medial
+NUEx041,AA,B3,parahippocampal,medial
+NUEx041,AA,C1,parahippocampal,medial
+NUEx041,AA,Y1,Left Ent entorhinal area,medial
+NUEx041,AA,Y2,insula,medial
+NUEx041,AA,Y3,insula,medial
+NUEx041,AA,Y4,insula,medial
+NUEx041,AA,Y5,insula,medial
+NUEx041,AA,Y6,insula,medial
+NUEx041,AA,Y7,insula,medial
+NUEx042,EH,J1,Left Ent entorhinal area,medial
+NUEx042,EH,J2,Left Ent entorhinal area,medial
+NUEx042,EH,J3,Left Ent entorhinal area,medial
+NUEx042,EH,J4,Left Ent entorhinal area,medial
+NUEx042,EH,T1,parahippocampal,medial
+NUEx042,EH,T2,parahippocampal,medial
+NUEx042,EH,U1,Left PCu precuneus,medial
+NUEx042,EH,U2,Left PCu precuneus,medial
+NUEx042,EH,U3,Left PCu precuneus,medial
+NUEx042,EH,U4,Left PCu precuneus,medial
+NUEx042,EH,V1,parahippocampal,medial
+NUEx042,EH,V2,parahippocampal,medial
+NUEx042,EH,W1,cingulate,medial
+NUEx042,EH,Y1,insula,medial
+NUEx042,EH,Y2,insula,medial
+NUEx042,EH,Y3,insula,medial
+NUEx042,EH,Y4,insula,medial
+NUEx042,EH,Y5,insula,medial
+NUEx042,EH,Y6,insula,medial
+NUEx044,AZ,A1,Left Ent entorhinal area,medial
+NUEx044,AZ,AC1,cingulate,medial
+NUEx044,AZ,AC2,cingulate,medial
+NUEx044,AZ,PC1,cingulate,medial
+NUEx044,AZ,S1,parahippocampal,medial
+NUEx044,AZ,Y1,Left Ent entorhinal area,medial
+NUEx044,AZ,Y8,insula,medial
+NUEx044,AZ,Y9,insula,medial
+NUEx044,AZ,Z7,insula,medial
+NUEx045,DR,AC1,cingulate,medial
+NUEx045,DR,AC2,cingulate,medial
+NUEx045,DR,J1,Left Ent entorhinal area,medial
+NUEx045,DR,O1,cingulate,medial
+NUEx045,DR,O2,cingulate,medial
+NUEx045,DR,S1,parahippocampal,medial
+NUEx045,DR,S2,parahippocampal,medial
+NUEx045,DR,S3,parahippocampal,medial
+NUEx045,DR,W1,cingulate,medial
+NUEx045,DR,W2,cingulate,medial
+NUEx045,DR,Y1,insula,medial
+NUEx045,DR,Z6,insula,medial
+NUEx047,KAW,A3,Left Ent entorhinal area,medial
+NUEx047,KAW,A4,Left Ent entorhinal area,medial
+NUEx047,KAW,S3,parahippocampal,medial
+NUEx047,KAW,T1,parahippocampal,medial
+NUEx047,KAW,Y1,Left Ent entorhinal area,medial
+NUEx047,KAW,Y2,insula,medial
+NUEx047,KAW,Y3,insula,medial
+NUEx047,KAW,Y6,insula,medial
+NUEx047,KAW,Y7,insula,medial
+NUEx047,KAW,Y8,insula,medial
+NUEx050,PV,S1,parahippocampal,medial
+NUEx050,PV,S2,parahippocampal,medial
+NUEx050,PV,S3,parahippocampal,medial
+NUEx050,PV,T1,parahippocampal,medial
+NUEx050,PV,Y1,insula,medial
+NUEx050,PV,Y2,insula,medial
+NUEx050,PV,Y3,insula,medial
+NUEx050,PV,Y5,insula,medial
+NUEx051,SE,A1,Left Ent entorhinal area,medial
+NUEx051,SE,A2,Left Ent entorhinal area,medial
+NUEx051,SE,A3,Left Ent entorhinal area,medial
+NUEx051,SE,A4,Left Ent entorhinal area,medial
+NUEx051,SE,A5,Left Ent entorhinal area,medial
+NUEx051,SE,AC1,cingulate,medial
+NUEx051,SE,F1,insula,medial
+NUEx051,SE,M1,cingulate,medial
+NUEx051,SE,N1,cingulate,medial
+NUEx051,SE,N2,cingulate,medial
+NUEx051,SE,Q1,cingulate,medial
+NUEx051,SE,Q2,cingulate,medial
+NUEx051,SE,Q3,cingulate,medial
+NUEx051,SE,S1,parahippocampal,medial
+NUEx051,SE,S2,parahippocampal,medial
+NUEx051,SE,S3,parahippocampal,medial
+NUEx051,SE,T1,parahippocampal,medial
+NUEx051,SE,T2,parahippocampal,medial
+NUEx051,SE,T3,parahippocampal,medial
+NUEx051,SE,W1,cingulate,medial
+NUEx051,SE,Y1,insula,medial
+NUEx051,SE,Y4,insula,medial
+NUEx051,SE,Y5,insula,medial
 NUEx027,VB,B11,Left LiG lingual gyrus,occipital
 NUEx027,VB,B12,Left LiG lingual gyrus,occipital
 NUEx027,VB,B5,Left LiG lingual gyrus,occipital
@@ -88,6 +518,19 @@ NUEx035,MM,B29,Left PoG postcentral gyrus,sensorimotor
 NUEx035,MM,B30,Left PoG postcentral gyrus,sensorimotor
 NUEx035,MM,B31,Left PrG precentral gyrus,sensorimotor
 NUEx035,MM,B32,Left CO central operculum,sensorimotor
+NUEx044,AZ,Z14,Left PrG precentral gyrus,sensorimotor
+NUEx044,AZ,Z15,Left PrG precentral gyrus,sensorimotor
+NUEx044,AZ,Z16,Left PrG precentral gyrus,sensorimotor
+NUEx044,AZ,Z17,Left PrG precentral gyrus,sensorimotor
+NUEx044,AZ,Z18,Left PrG precentral gyrus,sensorimotor
+NUEx044,AZ,Z8,Left CO central operculum,sensorimotor
+NUEx044,AZ,Z9,Left CO central operculum,sensorimotor
+NUEx051,SE,M2,Left SMC supplementary motor cortex,sensorimotor
+NUEx051,SE,M3,Left SMC supplementary motor cortex,sensorimotor
+NUEx051,SE,N3,Left SMC supplementary motor cortex,sensorimotor
+NUEx051,SE,N4,Left SMC supplementary motor cortex,sensorimotor
+NUEx051,SE,N5,Left SMC supplementary motor cortex,sensorimotor
+NUEx051,SE,N6,Left SMC supplementary motor cortex,sensorimotor
 NUEx030,CP,B1,Left Hippocampus,subcortical
 NUEx030,CP,B2,Left Hippocampus,subcortical
 NUEx030,CP,B3,Left Hippocampus,subcortical
@@ -164,6 +607,36 @@ NUEx042,EH,B3,Left Hippocampus,subcortical
 NUEx042,EH,C1,Left Hippocampus,subcortical
 NUEx042,EH,C2,Left Hippocampus,subcortical
 NUEx042,EH,C3,Left Hippocampus,subcortical
+NUEx044,AZ,A2,Left Amygdala,subcortical
+NUEx044,AZ,A3,Left Amygdala,subcortical
+NUEx044,AZ,A4,Left Amygdala,subcortical
+NUEx044,AZ,A5,Left Amygdala,subcortical
+NUEx044,AZ,B1,Left Hippocampus,subcortical
+NUEx044,AZ,B2,Left Hippocampus,subcortical
+NUEx044,AZ,B3,Left Hippocampus,subcortical
+NUEx044,AZ,B4,Left Hippocampus,subcortical
+NUEx044,AZ,B5,Left Hippocampus,subcortical
+NUEx044,AZ,B6,Left Hippocampus,subcortical
+NUEx044,AZ,C1,Left Hippocampus,subcortical
+NUEx044,AZ,C2,Left Hippocampus,subcortical
+NUEx044,AZ,C3,Left Hippocampus,subcortical
+NUEx044,AZ,C4,Left Hippocampus,subcortical
+NUEx044,AZ,C5,Left Hippocampus,subcortical
+NUEx044,AZ,D1,Left Hippocampus,subcortical
+NUEx044,AZ,D2,Left Hippocampus,subcortical
+NUEx044,AZ,D3,Left Hippocampus,subcortical
+NUEx044,AZ,Y2,Left Basal Forebrain,subcortical
+NUEx044,AZ,Y3,Left Putamen,subcortical
+NUEx044,AZ,Y4,Left Putamen,subcortical
+NUEx044,AZ,Y5,Left Putamen,subcortical
+NUEx044,AZ,Y6,Left Putamen,subcortical
+NUEx044,AZ,Y7,Left Putamen,subcortical
+NUEx044,AZ,Z1,Left Putamen,subcortical
+NUEx044,AZ,Z2,Left Putamen,subcortical
+NUEx044,AZ,Z3,Left Putamen,subcortical
+NUEx044,AZ,Z4,Left Putamen,subcortical
+NUEx044,AZ,Z5,Left Putamen,subcortical
+NUEx044,AZ,Z6,Left Putamen,subcortical
 NUEx045,DR,A1,Left Amygdala,subcortical
 NUEx045,DR,A2,Left Amygdala,subcortical
 NUEx045,DR,A3,Left Amygdala,subcortical
@@ -199,3 +672,24 @@ NUEx047,KAW,D3,Left Hippocampus,subcortical
 NUEx047,KAW,S1,Left Hippocampus,subcortical
 NUEx047,KAW,Y4,Left Putamen,subcortical
 NUEx047,KAW,Y5,Left Putamen,subcortical
+NUEx050,PV,A1,Left Amygdala,subcortical
+NUEx050,PV,A2,Left Amygdala,subcortical
+NUEx050,PV,A3,Left Amygdala,subcortical
+NUEx050,PV,A4,Left Amygdala,subcortical
+NUEx050,PV,A5,Left Amygdala,subcortical
+NUEx050,PV,B1,Left Hippocampus,subcortical
+NUEx050,PV,B2,Left Hippocampus,subcortical
+NUEx050,PV,B3,Left Hippocampus,subcortical
+NUEx050,PV,B4,Left Hippocampus,subcortical
+NUEx050,PV,C1,Left Hippocampus,subcortical
+NUEx050,PV,C2,Left Hippocampus,subcortical
+NUEx050,PV,C3,Left Hippocampus,subcortical
+NUEx050,PV,C5,Left Hippocampus,subcortical
+NUEx050,PV,C6,Left Hippocampus,subcortical
+NUEx051,SE,B1,Left Hippocampus,subcortical
+NUEx051,SE,B2,Left Hippocampus,subcortical
+NUEx051,SE,B3,Left Hippocampus,subcortical
+NUEx051,SE,C1,Left Hippocampus,subcortical
+NUEx051,SE,C2,Left Hippocampus,subcortical
+NUEx051,SE,Y2,Left Putamen,subcortical
+NUEx051,SE,Y3,Left Putamen,subcortical

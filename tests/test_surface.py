@@ -162,7 +162,7 @@ def test_psts_is_comparable_to_both_banks(surf):
     assert not surf.agrees("Left FuG fusiform gyrus", "pSTS")
 
 
-def test_dk_inferiorparietal_is_not_the_inferior_parietal_lobule(surf, lh):
+def test_dk_angular_is_not_the_inferior_parietal_lobule(surf, lh):
     """DK's `inferiorparietal` excludes supramarginal, despite the name.
 
     Classically the IPL is supramarginal + angular.  DK carves supramarginal out as its own
@@ -174,18 +174,21 @@ def test_dk_inferiorparietal_is_not_the_inferior_parietal_lobule(surf, lh):
     smg, ipar = lh.parcel_points("supramarginal"), lh.parcel_points("inferiorparietal")
     assert ipar[:, 1].mean() < smg[:, 1].mean() - 15, "expected DK inferiorparietal to be " \
                                                       "well posterior to supramarginal"
-    assert "SMG" not in surf.DK_CANONICAL["inferiorparietal"]
+    assert "SMG" not in surf.DK_CANONICAL["angular"]
+    # ...and the ROI is renamed, so no figure legend says "inferior parietal" beside a
+    # separate "supramarginal".  `dk_parcel` keeps the atlas's own word.
+    assert surf.DK_MERGES["angular"] == ("inferiorparietal",)
 
     matched = ("Left SMG supramarginal gyrus", "Left AnG angular gyrus")
     assert surf.agrees(matched[0], "supramarginal")
-    assert surf.agrees(matched[1], "inferiorparietal")
+    assert surf.agrees(matched[1], "angular")
     # ...and the two crossings are disagreements, in both directions.
-    assert not surf.agrees(matched[0], "inferiorparietal")
+    assert not surf.agrees(matched[0], "angular")
     assert not surf.agrees(matched[1], "supramarginal")
 
 
 def test_two_dk_parcels_never_share_a_structure_undeclared(surf):
-    """The guard for the class of error `inferiorparietal` fell into.
+    """The guard for the class of error `angular` (DK's `inferiorparietal`) fell into.
 
     Two different DK ROIs resolving to the same canonical structure turns a boundary
     disagreement into an agreement -- and typically only in one direction, which is what
@@ -435,17 +438,18 @@ def test_hippocampus_and_amygdala_are_excluded():
         assert config.exclusion_reason(name) == "subcortical", name
 
 
-def test_the_cortex_that_looks_subcortical_is_not_excluded():
-    """Entorhinal, parahippocampal and insula are cortex, have DK parcels, and stay.
+def test_the_cortex_that_looks_subcortical_is_excluded_as_medial_not_subcortical():
+    """Entorhinal, parahippocampal and insula are cortex, and the distinction still matters.
 
-    They are the reason `subcortical` is not spelled "medial temporal": dropping them would
-    remove the ventral temporal coverage this project is about.
+    All three left the analysis on 2026-08-07, but as `medial`, not `subcortical`.  That is
+    not pedantry: `subcortical` is what makes the analysis set representable on a *surface*
+    atlas, and these three have DK surface parcels.  Filing them under `subcortical` would
+    make the DK comparability argument say something false.
     """
     for name in ("Left Ent entorhinal area", "Left PHG parahippocampal gyrus",
-                 "Left AIns anterior insula", "Left PIns posterior insula"):
-        assert config.exclusion_reason(name) == "", name
-    for name in ("parahippocampal", "insula"):
-        assert config.exclusion_reason(name) == "", name
+                 "Left AIns anterior insula", "Left PIns posterior insula",
+                 "parahippocampal", "insula"):
+        assert config.exclusion_reason(name) == "medial", name
 
 
 def test_no_subcortical_label_survives_into_the_analysis_set(labeled_contacts):

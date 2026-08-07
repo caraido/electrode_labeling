@@ -1,8 +1,8 @@
-NMM (native volume) vs DK (fsaverage surface) over the 847-contact analysis set: 709/840 comparable contacts name the same structure (84.4%); 7 pairs are not comparable because one side has no counterpart in the other atlas.
-  distance to the pial surface, mm: median 2.59, p90 5.90, max 9.38; 147 contacts are more than 5 mm out and 0 have no DK label at all (further than 10 mm from any cortex)
-  agreement split by that: 86.1% for the 693 contacts within 5 mm of the surface, 76.2% for the 147 beyond it
-  query: 473 labelled from the 3 mm sphere as-is, 374 from a sphere grown to reach the nearest cortex
-  distance to the nearest DK parcel boundary, mm: median 5.85, p10 2.22, 329 of 847 within 5 mm of a boundary
-  boundary margin among disagreeing contacts: median 4.72 mm (vs 6.18 mm among agreeing) -- if disagreement is a boundary effect this should be lower
-  anterior/posterior, among contacts both atlases put in the same gyrus: 297/339 on the same side (88%) -- MTG 91% (n=162), STG 64% (n=58), ITG 98% (n=62), Fus 89% (n=57).
+NMM (native volume) vs DK (fsaverage surface) over the 643-contact analysis set: 516/643 comparable contacts name the same structure (80.2%); 0 pairs are not comparable because one side has no counterpart in the other atlas.
+  distance to the pial surface, mm: median 2.44, p90 5.62, max 8.96; 95 contacts are more than 5 mm out and 0 have no DK label at all (further than 10 mm from any cortex)
+  agreement split by that: 82.1% for the 548 contacts within 5 mm of the surface, 69.5% for the 95 beyond it
+  query: 373 labelled from the 3 mm sphere as-is, 270 from a sphere grown to reach the nearest cortex
+  distance to the nearest DK parcel boundary, mm: median 5.67, p10 2.17, 270 of 643 within 5 mm of a boundary
+  boundary margin among disagreeing contacts: median 4.19 mm (vs 6.12 mm among agreeing) -- if disagreement is a boundary effect this should be lower
+  anterior/posterior, among contacts both atlases put in the same gyrus: 356/411 on the same side (87%) -- MTG 91% (n=198), STG 63% (n=75), ITG 99% (n=71), Fus 88% (n=67).
   The two splits are built differently (NMM per participant, DK once on fsaverage), so this is a floor on how far a/p labels transfer between them, not a defect in either.

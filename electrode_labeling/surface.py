@@ -380,6 +380,14 @@ DK_MERGES: dict[str, tuple[str, ...]] = {
     # against it.  Same split the rest of the vocabulary already has: `dk_parcel` is what
     # the atlas said, `dk_label` is what this project calls it.
     "pSTS": ("bankssts",),
+    # Also a rename, and a more consequential one.  **DK's `inferiorparietal` is not the
+    # inferior parietal lobule.**  Classically the IPL is supramarginal + angular; DK carves
+    # supramarginal out as its own parcel, and what keeps the name is disjoint from it (0
+    # shared vertices) with a centroid 28 mm further posterior -- (-40, -66, 30) against
+    # (-51, -38, 34) in MNI152.  It is the angular gyrus, and a figure legend reading
+    # "inferior parietal" beside a separate "supramarginal" invites exactly the wrong
+    # reading.  `dk_parcel` keeps the atlas's own word; only `dk_label` says `angular`.
+    "angular": ("inferiorparietal",),
 }
 
 #: The same four gyri NMM splits, split the same way and given the same names -- so a
@@ -454,7 +462,7 @@ DK_CANONICAL: dict[str, tuple[str, ...]] = {
     # `IPL` stays on both, and only on both: it is AnatMacro's combined inferior parietal
     # lobule, which genuinely contains each of them.
     "supramarginal": ("SMG", "IPL"),
-    "inferiorparietal": ("AnG", "IPL"),
+    "angular": ("AnG", "IPL"),
     "superiorparietal": ("SPL",),
     "precuneus": ("PCu",),
     "IFG": ("IFG",),
@@ -482,7 +490,7 @@ DK_CANONICAL: dict[str, tuple[str, ...]] = {
 DK_MAY_SHARE: dict[frozenset, str] = {
     frozenset({"parahippocampal", "entorhinal"}):
         "entorhinal cortex sits on the parahippocampal gyrus -- genuine containment",
-    frozenset({"supramarginal", "inferiorparietal"}):
+    frozenset({"supramarginal", "angular"}):
         "both are inside AnatMacro's combined inferior parietal lobule (IPL)",
     frozenset({"pSTS", "aSTG"}): "the STS banks: NMM divides this cortex between STG and MTG",
     frozenset({"pSTS", "pSTG"}): "the STS banks: NMM divides this cortex between STG and MTG",

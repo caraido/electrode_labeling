@@ -42,27 +42,6 @@ NUEx027,B7,Left ITG inferior temporal gyrus,Left ITG inferior temporal gyrus,pIT
 NUEx027,B8,Left ITG inferior temporal gyrus,Left ITG inferior temporal gyrus,pITG,pITG,True,True,True
 NUEx027,B9,Left FuG fusiform gyrus,Left FuG fusiform gyrus,pFus,pFus,True,True,True
 NUEx027,B10,Left FuG fusiform gyrus,Left FuG fusiform gyrus,pFus,pFus,True,True,True
-NUEx030,O13,Left TrIFG triangular part of the inferior frontal gyrus,Left TrIFG triangular part of the inferior frontal gyrus,IFG,IFG,True,True,True
-NUEx030,O12,Left TrIFG triangular part of the inferior frontal gyrus,Left OrIFG orbital part of the inferior frontal gyrus,IFG,IFG,True,True,True
-NUEx030,O11,Left OrIFG orbital part of the inferior frontal gyrus,Left OrIFG orbital part of the inferior frontal gyrus,IFG,IFG,True,True,True
-NUEx030,O10,Left LOrG lateral orbital gyrus,Left LOrG lateral orbital gyrus,orbitofrontal,IFG,True,False,True
-NUEx030,O9,Left LOrG lateral orbital gyrus,Left LOrG lateral orbital gyrus,orbitofrontal,IFG,True,False,True
-NUEx030,O8,Left LOrG lateral orbital gyrus,Left LOrG lateral orbital gyrus,orbitofrontal,orbitofrontal,True,True,True
-NUEx030,O7,Left POrG posterior orbital gyrus,Left POrG posterior orbital gyrus,orbitofrontal,orbitofrontal,True,True,True
-NUEx030,O6,Left POrG posterior orbital gyrus,Left POrG posterior orbital gyrus,orbitofrontal,orbitofrontal,True,True,True
-NUEx030,O5,Left MOrG medial orbital gyrus,Left MOrG medial orbital gyrus,orbitofrontal,orbitofrontal,True,True,True
-NUEx030,O4,Left MOrG medial orbital gyrus,Left MOrG medial orbital gyrus,orbitofrontal,orbitofrontal,True,True,True
-NUEx030,O2,Left GRe gyrus rectus,Left GRe gyrus rectus,orbitofrontal,orbitofrontal,False,True,True
-NUEx030,O1,Left GRe gyrus rectus,Left GRe gyrus rectus,orbitofrontal,orbitofrontal,False,True,True
-NUEx030,AC12,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,middlefrontal,True,True,True
-NUEx030,AC11,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,middlefrontal,True,True,True
-NUEx030,AC10,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,middlefrontal,True,True,True
-NUEx030,Y18,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,middlefrontal,True,True,True
-NUEx030,Y17,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,middlefrontal,True,True,True
-NUEx030,Y16,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,middlefrontal,True,True,True
-NUEx030,Y15,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,middlefrontal,True,True,True
-NUEx030,Y9,Left AIns anterior insula,Left AIns anterior insula,insula,insula,True,True,True
-NUEx030,Y8,Left AIns anterior insula,Left AIns anterior insula,insula,insula,True,True,True
 NUEx030,J7,Left TMP temporal pole,Left TMP temporal pole,Left TMP temporal pole,aITG,True,False,True
 NUEx030,J6,Left TMP temporal pole,Left TMP temporal pole,Left TMP temporal pole,aITG,True,False,True
 NUEx030,J5,Left TMP temporal pole,Left TMP temporal pole,Left TMP temporal pole,aITG,True,False,True
@@ -73,9 +52,6 @@ NUEx030,J1,Left TMP temporal pole,Left TMP temporal pole,Left TMP temporal pole,
 NUEx030,A11,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,aMTG,aMTG,True,True,True
 NUEx030,A10,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,aMTG,aMTG,True,True,True
 NUEx030,A9,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,aMTG,aMTG,True,True,True
-NUEx030,A3,Left Ent entorhinal area,Left Amygdala,Left Ent entorhinal area,entorhinal,False,True,True
-NUEx030,A2,Left Ent entorhinal area,Left Ent entorhinal area,Left Ent entorhinal area,entorhinal,True,True,True
-NUEx030,A1,Left Ent entorhinal area,Left Ent entorhinal area,Left Ent entorhinal area,entorhinal,True,True,True
 NUEx030,B11,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,aMTG,aMTG,True,True,True
 NUEx030,B10,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,aMTG,aMTG,True,True,True
 NUEx030,B9,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,aMTG,aMTG,True,True,True
@@ -89,8 +65,6 @@ NUEx030,C6,Left FuG fusiform gyrus,Left FuG fusiform gyrus,aFus,aITG,True,False,
 NUEx030,C5,Left FuG fusiform gyrus,Left FuG fusiform gyrus,aFus,aFus,True,True,True
 NUEx030,C4,Left FuG fusiform gyrus,Left FuG fusiform gyrus,aFus,aFus,True,True,True
 NUEx030,C3,Left FuG fusiform gyrus,Left FuG fusiform gyrus,aFus,parahippocampal,True,False,True
-NUEx030,C2,Left PHG parahippocampal gyrus,Left PHG parahippocampal gyrus,parahippocampal,parahippocampal,True,True,True
-NUEx030,C1,Left PHG parahippocampal gyrus,Left PHG parahippocampal gyrus,parahippocampal,parahippocampal,True,True,True
 NUEx030,D12,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,aMTG,aMTG,True,True,True
 NUEx030,D11,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,aMTG,pMTG,True,True,True
 NUEx030,D10,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,aMTG,pMTG,True,True,True
@@ -128,14 +102,6 @@ NUEx030,X5,Left FuG fusiform gyrus,Left FuG fusiform gyrus,pFus,pFus,True,True,T
 NUEx030,X4,Left FuG fusiform gyrus,Left FuG fusiform gyrus,pFus,pFus,True,True,True
 NUEx030,X2,Left FuG fusiform gyrus,Left FuG fusiform gyrus,pFus,pFus,True,True,True
 NUEx030,X1,Left FuG fusiform gyrus,Left FuG fusiform gyrus,pFus,pFus,True,True,True
-NUEx031,O13,Left TrIFG triangular part of the inferior frontal gyrus,Left TrIFG triangular part of the inferior frontal gyrus,IFG,IFG,True,True,True
-NUEx031,O12,Left TrIFG triangular part of the inferior frontal gyrus,Left TrIFG triangular part of the inferior frontal gyrus,IFG,IFG,True,True,True
-NUEx031,O11,Left TrIFG triangular part of the inferior frontal gyrus,Left OrIFG orbital part of the inferior frontal gyrus,IFG,IFG,True,True,True
-NUEx031,O10,Left OrIFG orbital part of the inferior frontal gyrus,Left OrIFG orbital part of the inferior frontal gyrus,IFG,IFG,True,True,True
-NUEx031,O9,Left OrIFG orbital part of the inferior frontal gyrus,Left OrIFG orbital part of the inferior frontal gyrus,IFG,orbitofrontal,True,False,True
-NUEx031,O8,Left OrIFG orbital part of the inferior frontal gyrus,Left OrIFG orbital part of the inferior frontal gyrus,IFG,orbitofrontal,True,False,True
-NUEx031,O2,Left MOrG medial orbital gyrus,Left MOrG medial orbital gyrus,orbitofrontal,orbitofrontal,True,True,True
-NUEx031,O1,Left MOrG medial orbital gyrus,Left MOrG medial orbital gyrus,orbitofrontal,orbitofrontal,True,True,True
 NUEx031,J9,Left TMP temporal pole,Left TMP temporal pole,Left TMP temporal pole,aMTG,True,False,True
 NUEx031,J6,Left TMP temporal pole,Left TMP temporal pole,Left TMP temporal pole,aMTG,True,False,True
 NUEx031,J5,Left TMP temporal pole,Left TMP temporal pole,Left TMP temporal pole,temporalpole,True,True,True
@@ -175,57 +141,9 @@ NUEx031,U2,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,pMTG,pM
 NUEx031,W15,Left AnG angular gyrus,Left AnG angular gyrus,Left AnG angular gyrus,supramarginal,True,False,True
 NUEx031,W14,Left AnG angular gyrus,Left AnG angular gyrus,Left AnG angular gyrus,supramarginal,True,False,True
 NUEx031,W13,Left AnG angular gyrus,Left AnG angular gyrus,Left AnG angular gyrus,supramarginal,True,False,True
-NUEx031,W12,Left AnG angular gyrus,Left AnG angular gyrus,Left AnG angular gyrus,inferiorparietal,True,True,True
-NUEx031,W9,Left AnG angular gyrus,Left AnG angular gyrus,Left AnG angular gyrus,inferiorparietal,True,True,True
-NUEx031,W8,Left AnG angular gyrus,Left AnG angular gyrus,Left AnG angular gyrus,inferiorparietal,True,True,True
-NUEx031,Y18,Left SFG superior frontal gyrus,Left SFG superior frontal gyrus,Left SFG superior frontal gyrus,middlefrontal,True,False,True
-NUEx031,Y16,Left SFG superior frontal gyrus,Left SFG superior frontal gyrus,Left SFG superior frontal gyrus,middlefrontal,True,False,True
-NUEx031,Y15,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,middlefrontal,True,True,True
-NUEx031,Y14,Left MFG middle frontal gyrus,,Left MFG middle frontal gyrus,middlefrontal,False,True,True
-NUEx031,Y10,Left AIns anterior insula,Left AIns anterior insula,insula,IFG,True,False,True
-NUEx031,Y9,Left AIns anterior insula,Left AIns anterior insula,insula,insula,True,True,True
-NUEx031,Y8,Left AIns anterior insula,Left AIns anterior insula,insula,insula,True,True,True
-NUEx031,Y5,Left AIns anterior insula,Left AIns anterior insula,insula,insula,True,True,True
-NUEx031,Y4,Left AIns anterior insula,Left AIns anterior insula,insula,insula,True,True,True
-NUEx031,Y3,Left AIns anterior insula,Left AIns anterior insula,insula,insula,True,True,True
-NUEx031,Y2,Left AIns anterior insula,Left AIns anterior insula,insula,insula,True,True,True
-NUEx031,Y1,Left Ent entorhinal area,Left Ent entorhinal area,Left Ent entorhinal area,insula,True,False,True
-NUEx031,Z18,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,middlefrontal,True,True,True
-NUEx031,Z17,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,middlefrontal,True,True,True
-NUEx031,Z16,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,middlefrontal,True,True,True
-NUEx031,Z6,Left AIns anterior insula,Left AIns anterior insula,insula,insula,True,True,True
-NUEx031,Z5,Left AIns anterior insula,Left AIns anterior insula,insula,insula,True,True,True
-NUEx031,Z4,Left AIns anterior insula,Left AIns anterior insula,insula,insula,True,True,True
-NUEx031,Z2,Left PIns posterior insula,Left PIns posterior insula,insula,insula,True,True,True
-NUEx031,Z1,Left PIns posterior insula,Left PIns posterior insula,insula,insula,True,True,True
-NUEx032,O11,Left OrIFG orbital part of the inferior frontal gyrus,Left OrIFG orbital part of the inferior frontal gyrus,IFG,IFG,True,True,True
-NUEx032,O10,Left LOrG lateral orbital gyrus,Left LOrG lateral orbital gyrus,orbitofrontal,IFG,True,False,True
-NUEx032,O9,Left LOrG lateral orbital gyrus,Left LOrG lateral orbital gyrus,orbitofrontal,IFG,True,False,True
-NUEx032,O8,Left LOrG lateral orbital gyrus,Left LOrG lateral orbital gyrus,orbitofrontal,orbitofrontal,True,True,True
-NUEx032,O7,Left POrG posterior orbital gyrus,Left POrG posterior orbital gyrus,orbitofrontal,orbitofrontal,True,True,True
-NUEx032,O6,Left POrG posterior orbital gyrus,Left POrG posterior orbital gyrus,orbitofrontal,orbitofrontal,True,True,True
-NUEx032,O5,Left POrG posterior orbital gyrus,Left POrG posterior orbital gyrus,orbitofrontal,orbitofrontal,True,True,True
-NUEx032,O4,Left MOrG medial orbital gyrus,Left MOrG medial orbital gyrus,orbitofrontal,orbitofrontal,True,True,True
-NUEx032,O3,Left MOrG medial orbital gyrus,Left MOrG medial orbital gyrus,orbitofrontal,orbitofrontal,True,True,True
-NUEx032,O1,Left GRe gyrus rectus,Left GRe gyrus rectus,orbitofrontal,orbitofrontal,False,True,True
-NUEx032,AC11,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,middlefrontal,True,True,True
-NUEx032,AC10,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,middlefrontal,True,True,True
-NUEx032,AC9,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,middlefrontal,True,True,True
-NUEx032,AC8,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,middlefrontal,True,True,True
-NUEx032,AC2,Left ACgG anterior cingulate gyrus,Left ACgG anterior cingulate gyrus,cingulate,superiorfrontal,True,False,True
-NUEx032,AC1,Left ACgG anterior cingulate gyrus,Left ACgG anterior cingulate gyrus,cingulate,cingulate,True,True,True
-NUEx032,Y18,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,middlefrontal,True,True,True
-NUEx032,Y17,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,middlefrontal,True,True,True
-NUEx032,Y16,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,middlefrontal,True,True,True
-NUEx032,Y15,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,middlefrontal,True,True,True
-NUEx032,Y12,Left MFG middle frontal gyrus,,Left MFG middle frontal gyrus,middlefrontal,False,True,True
-NUEx032,Y9,Left FO frontal operculum,Left FO frontal operculum,Left FO frontal operculum,insula,True,True,False
-NUEx032,Y8,Left FO frontal operculum,Left FO frontal operculum,Left FO frontal operculum,insula,True,True,False
-NUEx032,Y7,Left AIns anterior insula,Left AIns anterior insula,insula,insula,True,True,True
-NUEx032,Y6,Left AIns anterior insula,Left AIns anterior insula,insula,insula,True,True,True
-NUEx032,Y3,Left AIns anterior insula,Left AIns anterior insula,insula,insula,True,True,True
-NUEx032,Y2,Left AIns anterior insula,Left AIns anterior insula,insula,insula,True,True,True
-NUEx032,Y1,Left Ent entorhinal area,Left Ent entorhinal area,Left Ent entorhinal area,insula,True,False,True
+NUEx031,W12,Left AnG angular gyrus,Left AnG angular gyrus,Left AnG angular gyrus,angular,True,True,True
+NUEx031,W9,Left AnG angular gyrus,Left AnG angular gyrus,Left AnG angular gyrus,angular,True,True,True
+NUEx031,W8,Left AnG angular gyrus,Left AnG angular gyrus,Left AnG angular gyrus,angular,True,True,True
 NUEx032,J8,Left TMP temporal pole,Left TMP temporal pole,Left TMP temporal pole,aMTG,True,False,True
 NUEx032,J7,Left TMP temporal pole,Left TMP temporal pole,Left TMP temporal pole,aMTG,True,False,True
 NUEx032,J5,Left TMP temporal pole,Left TMP temporal pole,Left TMP temporal pole,aITG,True,False,True
@@ -242,8 +160,6 @@ NUEx032,S1,Left FuG fusiform gyrus,Left FuG fusiform gyrus,aFus,entorhinal,True,
 NUEx032,A11,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,aMTG,aMTG,True,True,True
 NUEx032,A10,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,aMTG,aMTG,True,True,True
 NUEx032,A9,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,aMTG,aMTG,True,True,True
-NUEx032,A2,Left Ent entorhinal area,Left Ent entorhinal area,Left Ent entorhinal area,entorhinal,True,True,True
-NUEx032,A1,Left Ent entorhinal area,Left Ent entorhinal area,Left Ent entorhinal area,entorhinal,True,True,True
 NUEx032,B12,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,aMTG,aMTG,True,True,True
 NUEx032,B11,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,aMTG,aMTG,True,True,True
 NUEx032,B10,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,aMTG,aMTG,True,True,True
@@ -271,24 +187,6 @@ NUEx032,L7,Left STG superior temporal gyrus,Left STG superior temporal gyrus,aST
 NUEx032,L6,Left STG superior temporal gyrus,Left STG superior temporal gyrus,aSTG,pSTG,True,True,True
 NUEx032,L3,Left STG superior temporal gyrus,Left STG superior temporal gyrus,pSTG,pSTG,True,True,True
 NUEx032,L4,Left STG superior temporal gyrus,Left STG superior temporal gyrus,aSTG,pSTG,True,True,True
-NUEx033,O12,Left TrIFG triangular part of the inferior frontal gyrus,Left TrIFG triangular part of the inferior frontal gyrus,IFG,IFG,True,True,True
-NUEx033,O11,Left TrIFG triangular part of the inferior frontal gyrus,Left TrIFG triangular part of the inferior frontal gyrus,IFG,IFG,True,True,True
-NUEx033,O10,Left OrIFG orbital part of the inferior frontal gyrus,Left OrIFG orbital part of the inferior frontal gyrus,IFG,IFG,True,True,True
-NUEx033,O6,Left POrG posterior orbital gyrus,Left POrG posterior orbital gyrus,orbitofrontal,orbitofrontal,True,True,True
-NUEx033,O5,Left POrG posterior orbital gyrus,Left POrG posterior orbital gyrus,orbitofrontal,orbitofrontal,True,True,True
-NUEx033,Y18,Left SFG superior frontal gyrus,Left SFG superior frontal gyrus,Left SFG superior frontal gyrus,middlefrontal,True,False,True
-NUEx033,Y17,Left SFG superior frontal gyrus,Left SFG superior frontal gyrus,Left SFG superior frontal gyrus,middlefrontal,True,False,True
-NUEx033,Y16,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,middlefrontal,True,True,True
-NUEx033,Y15,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,middlefrontal,True,True,True
-NUEx033,Y10,Left FO frontal operculum,Left FO frontal operculum,Left FO frontal operculum,IFG,True,True,False
-NUEx033,Y9,Left AIns anterior insula,Left AIns anterior insula,insula,insula,True,True,True
-NUEx033,Y8,Left AIns anterior insula,Left AIns anterior insula,insula,insula,True,True,True
-NUEx033,Z18,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,middlefrontal,True,True,True
-NUEx033,Z17,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,middlefrontal,True,True,True
-NUEx033,Z15,Left MFG middle frontal gyrus,,Left MFG middle frontal gyrus,middlefrontal,False,True,True
-NUEx033,Z14,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,middlefrontal,True,True,True
-NUEx033,Z7,Left AIns anterior insula,Left AIns anterior insula,insula,insula,True,True,True
-NUEx033,Z6,Left AIns anterior insula,Left AIns anterior insula,insula,insula,True,True,True
 NUEx033,M15,Left SMG supramarginal gyrus,Left SMG supramarginal gyrus,Left SMG supramarginal gyrus,supramarginal,True,True,True
 NUEx033,M14,Left SMG supramarginal gyrus,Left SMG supramarginal gyrus,Left SMG supramarginal gyrus,supramarginal,True,True,True
 NUEx033,M13,Left SMG supramarginal gyrus,Left SMG supramarginal gyrus,Left SMG supramarginal gyrus,supramarginal,True,True,True
@@ -302,10 +200,6 @@ NUEx033,J1,Left TMP temporal pole,Left TMP temporal pole,Left TMP temporal pole,
 NUEx033,A12,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,aMTG,aMTG,True,True,True
 NUEx033,A11,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,aMTG,aMTG,True,True,True
 NUEx033,A8,Left STG superior temporal gyrus,Left STG superior temporal gyrus,aSTG,aSTG,True,True,True
-NUEx033,A5,Left Ent entorhinal area,Left Ent entorhinal area,Left Ent entorhinal area,insula,True,False,True
-NUEx033,A4,Left Ent entorhinal area,Left Ent entorhinal area,Left Ent entorhinal area,insula,True,False,True
-NUEx033,A3,Left Ent entorhinal area,Left Amygdala,Left Ent entorhinal area,entorhinal,False,True,True
-NUEx033,A1,Left Ent entorhinal area,Left Ent entorhinal area,Left Ent entorhinal area,entorhinal,True,True,True
 NUEx033,S12,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,aMTG,aMTG,True,True,True
 NUEx033,S11,Left ITG inferior temporal gyrus,Left ITG inferior temporal gyrus,aITG,aMTG,True,False,True
 NUEx033,S10,Left ITG inferior temporal gyrus,Left ITG inferior temporal gyrus,aITG,aITG,True,True,True
@@ -334,17 +228,7 @@ NUEx033,L8,Left STG superior temporal gyrus,Left STG superior temporal gyrus,pST
 NUEx033,W9,Left STG superior temporal gyrus,Left STG superior temporal gyrus,pSTG,pSTG,True,True,True
 NUEx033,W8,Left STG superior temporal gyrus,Left STG superior temporal gyrus,pSTG,pSTS,True,True,True
 NUEx035,A1,Left SPL superior parietal lobule,Left SPL superior parietal lobule,Left SPL superior parietal lobule,postcentral,True,False,True
-NUEx035,A16,Left OpIFG opercular part of the inferior frontal gyrus,Left OpIFG opercular part of the inferior frontal gyrus,IFG,IFG,True,True,True
-NUEx035,A22,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,middlefrontal,True,True,True
-NUEx035,A23,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,middlefrontal,True,True,True
-NUEx035,A24,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,IFG,True,False,True
-NUEx035,A27,Left SFG superior frontal gyrus,Left SFG superior frontal gyrus,Left SFG superior frontal gyrus,precentral,True,False,True
-NUEx035,A28,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,middlefrontal,True,True,True
-NUEx035,A29,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,middlefrontal,True,True,True
-NUEx035,A30,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,middlefrontal,True,True,True
-NUEx035,A31,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,middlefrontal,True,True,True
-NUEx035,A32,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,middlefrontal,True,True,True
-NUEx035,B1,Left AnG angular gyrus,Left AnG angular gyrus,Left AnG angular gyrus,inferiorparietal,True,True,True
+NUEx035,B1,Left AnG angular gyrus,Left AnG angular gyrus,Left AnG angular gyrus,angular,True,True,True
 NUEx035,B2,Left AnG angular gyrus,Left AnG angular gyrus,Left AnG angular gyrus,supramarginal,True,False,True
 NUEx035,B3,Left STG superior temporal gyrus,Left STG superior temporal gyrus,pSTG,pSTG,True,True,True
 NUEx035,B4,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,pMTG,pSTS,True,True,True
@@ -352,7 +236,7 @@ NUEx035,B5,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,pMTG,pM
 NUEx035,B6,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,aMTG,pMTG,True,True,True
 NUEx035,B7,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,aMTG,aMTG,True,True,True
 NUEx035,B8,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,aMTG,aMTG,True,True,True
-NUEx035,B9,Left AnG angular gyrus,Left AnG angular gyrus,Left AnG angular gyrus,inferiorparietal,True,True,True
+NUEx035,B9,Left AnG angular gyrus,Left AnG angular gyrus,Left AnG angular gyrus,angular,True,True,True
 NUEx035,B10,Left SMG supramarginal gyrus,Left SMG supramarginal gyrus,Left SMG supramarginal gyrus,supramarginal,True,True,True
 NUEx035,B11,Left SMG supramarginal gyrus,Left SMG supramarginal gyrus,Left SMG supramarginal gyrus,supramarginal,True,True,True
 NUEx035,B12,Left STG superior temporal gyrus,Left STG superior temporal gyrus,pSTG,pSTG,True,True,True
@@ -371,46 +255,6 @@ NUEx035,B25,Left SMG supramarginal gyrus,Left SMG supramarginal gyrus,Left SMG s
 NUEx035,B26,Left SMG supramarginal gyrus,Left SMG supramarginal gyrus,Left SMG supramarginal gyrus,supramarginal,True,True,True
 NUEx035,B27,Left SMG supramarginal gyrus,Left SMG supramarginal gyrus,Left SMG supramarginal gyrus,supramarginal,True,True,True
 NUEx035,B28,Left SMG supramarginal gyrus,Left SMG supramarginal gyrus,Left SMG supramarginal gyrus,supramarginal,True,True,True
-NUEx035,C1,Left SFG superior frontal gyrus,Left FRP frontal pole,Left SFG superior frontal gyrus,superiorfrontal,False,True,True
-NUEx035,C2,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,middlefrontal,True,True,True
-NUEx035,C3,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,middlefrontal,True,True,True
-NUEx035,C4,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,middlefrontal,True,True,True
-NUEx036,O14,Left TrIFG triangular part of the inferior frontal gyrus,Left TrIFG triangular part of the inferior frontal gyrus,IFG,IFG,True,True,True
-NUEx036,O13,Left TrIFG triangular part of the inferior frontal gyrus,Left TrIFG triangular part of the inferior frontal gyrus,IFG,IFG,True,True,True
-NUEx036,O12,Left TrIFG triangular part of the inferior frontal gyrus,Left TrIFG triangular part of the inferior frontal gyrus,IFG,IFG,True,True,True
-NUEx036,O11,Left LOrG lateral orbital gyrus,Left LOrG lateral orbital gyrus,orbitofrontal,orbitofrontal,True,True,True
-NUEx036,O10,Left LOrG lateral orbital gyrus,Left LOrG lateral orbital gyrus,orbitofrontal,orbitofrontal,True,True,True
-NUEx036,O9,Left LOrG lateral orbital gyrus,Left LOrG lateral orbital gyrus,orbitofrontal,orbitofrontal,True,True,True
-NUEx036,O8,Left POrG posterior orbital gyrus,Left POrG posterior orbital gyrus,orbitofrontal,orbitofrontal,True,True,True
-NUEx036,O7,Left POrG posterior orbital gyrus,Left POrG posterior orbital gyrus,orbitofrontal,orbitofrontal,True,True,True
-NUEx036,O6,Left MOrG medial orbital gyrus,Left MOrG medial orbital gyrus,orbitofrontal,orbitofrontal,True,True,True
-NUEx036,O5,Left MOrG medial orbital gyrus,Left MOrG medial orbital gyrus,orbitofrontal,orbitofrontal,True,True,True
-NUEx036,O4,Left MOrG medial orbital gyrus,Left MOrG medial orbital gyrus,orbitofrontal,orbitofrontal,True,True,True
-NUEx036,O3,Left MOrG medial orbital gyrus,Left GRe gyrus rectus,orbitofrontal,orbitofrontal,False,True,True
-NUEx036,O2,Left GRe gyrus rectus,Left GRe gyrus rectus,orbitofrontal,orbitofrontal,False,True,True
-NUEx036,O1,Left GRe gyrus rectus,Left GRe gyrus rectus,orbitofrontal,orbitofrontal,False,True,True
-NUEx036,AC12,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,middlefrontal,True,True,True
-NUEx036,AC11,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,middlefrontal,True,True,True
-NUEx036,AC10,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,middlefrontal,True,True,True
-NUEx036,AC9,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,middlefrontal,True,True,True
-NUEx036,AC8,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,middlefrontal,True,True,True
-NUEx036,AC3,Left ACgG anterior cingulate gyrus,Left ACgG anterior cingulate gyrus,cingulate,superiorfrontal,True,False,True
-NUEx036,AC2,Left ACgG anterior cingulate gyrus,Left ACgG anterior cingulate gyrus,cingulate,cingulate,True,True,True
-NUEx036,AC1,Left ACgG anterior cingulate gyrus,Left ACgG anterior cingulate gyrus,cingulate,cingulate,True,True,True
-NUEx036,Y18,Left SFG superior frontal gyrus,Left SFG superior frontal gyrus,Left SFG superior frontal gyrus,middlefrontal,True,False,True
-NUEx036,Y17,Left SFG superior frontal gyrus,Left SFG superior frontal gyrus,Left SFG superior frontal gyrus,middlefrontal,True,False,True
-NUEx036,Y16,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,middlefrontal,True,True,True
-NUEx036,Y15,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,middlefrontal,True,True,True
-NUEx036,Y14,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,middlefrontal,True,True,True
-NUEx036,Y9,Left AIns anterior insula,Left AIns anterior insula,insula,insula,True,True,True
-NUEx036,Y8,Left AIns anterior insula,Left AIns anterior insula,insula,insula,True,True,True
-NUEx036,Y7,Left AIns anterior insula,Left AIns anterior insula,insula,insula,True,True,True
-NUEx036,Y6,Left AIns anterior insula,Left AIns anterior insula,insula,insula,True,True,True
-NUEx036,Y5,Left AIns anterior insula,Left AIns anterior insula,insula,insula,True,True,True
-NUEx036,Y4,Left AIns anterior insula,Left AIns anterior insula,insula,insula,True,True,True
-NUEx036,Y3,Left AIns anterior insula,Left AIns anterior insula,insula,insula,True,True,True
-NUEx036,Y2,Left AIns anterior insula,Left AIns anterior insula,insula,insula,True,True,True
-NUEx036,Y1,Left AIns anterior insula,Left AIns anterior insula,insula,insula,True,True,True
 NUEx036,J3,Left TMP temporal pole,Left TMP temporal pole,Left TMP temporal pole,temporalpole,True,True,True
 NUEx036,J2,Left TMP temporal pole,Left TMP temporal pole,Left TMP temporal pole,entorhinal,True,False,True
 NUEx036,J1,Left TMP temporal pole,Left TMP temporal pole,Left TMP temporal pole,entorhinal,True,False,True
@@ -431,7 +275,6 @@ NUEx036,S5,Left ITG inferior temporal gyrus,Left ITG inferior temporal gyrus,aIT
 NUEx036,S4,Left FuG fusiform gyrus,Left FuG fusiform gyrus,aFus,aFus,True,True,True
 NUEx036,S3,Left FuG fusiform gyrus,Left FuG fusiform gyrus,aFus,aFus,True,True,True
 NUEx036,S2,Left FuG fusiform gyrus,Left FuG fusiform gyrus,aFus,parahippocampal,True,False,True
-NUEx036,S1,Left PHG parahippocampal gyrus,Left PHG parahippocampal gyrus,parahippocampal,parahippocampal,True,True,True
 NUEx036,U13,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,pMTG,pMTG,True,True,True
 NUEx036,U12,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,pMTG,pMTG,True,True,True
 NUEx036,U11,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,pMTG,pMTG,True,True,True
@@ -447,10 +290,6 @@ NUEx036,PC12,Left SMG supramarginal gyrus,Left SMG supramarginal gyrus,Left SMG 
 NUEx036,PC11,Left SMG supramarginal gyrus,Left SMG supramarginal gyrus,Left SMG supramarginal gyrus,supramarginal,True,True,True
 NUEx036,PC10,Left SMG supramarginal gyrus,Left SMG supramarginal gyrus,Left SMG supramarginal gyrus,supramarginal,True,True,True
 NUEx036,PC9,Left SMG supramarginal gyrus,Left SMG supramarginal gyrus,Left SMG supramarginal gyrus,supramarginal,True,True,True
-NUEx036,PC4,Left PCgG posterior cingulate gyrus,Left PCgG posterior cingulate gyrus,cingulate,precuneus,True,False,True
-NUEx036,PC3,Left PCgG posterior cingulate gyrus,Left PCgG posterior cingulate gyrus,cingulate,precuneus,True,False,True
-NUEx036,PC2,Left PCgG posterior cingulate gyrus,Left PCgG posterior cingulate gyrus,cingulate,cingulate,True,True,True
-NUEx036,PC1,Left PCgG posterior cingulate gyrus,Left PCgG posterior cingulate gyrus,cingulate,cingulate,True,True,True
 NUEx038,A12,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,aMTG,aMTG,True,True,True
 NUEx038,A11,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,aMTG,aMTG,True,True,True
 NUEx038,A10,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,aMTG,aMTG,True,True,True
@@ -475,8 +314,6 @@ NUEx038,T9,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,pMTG,pM
 NUEx038,T8,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,pMTG,pITG,True,False,True
 NUEx038,T4,Left FuG fusiform gyrus,Left FuG fusiform gyrus,pFus,aFus,True,True,True
 NUEx038,T3,Left FuG fusiform gyrus,Left FuG fusiform gyrus,pFus,aFus,True,True,True
-NUEx038,T2,Left PHG parahippocampal gyrus,Left PHG parahippocampal gyrus,parahippocampal,parahippocampal,True,True,True
-NUEx038,T1,Left PHG parahippocampal gyrus,Left PHG parahippocampal gyrus,parahippocampal,parahippocampal,True,True,True
 NUEx038,L12,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,pMTG,pMTG,True,True,True
 NUEx038,L10,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,pMTG,pITG,True,False,True
 NUEx038,L9,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,pMTG,pITG,True,False,True
@@ -484,80 +321,30 @@ NUEx038,L7,Left ITG inferior temporal gyrus,Left ITG inferior temporal gyrus,pIT
 NUEx038,U15,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,pMTG,pMTG,True,True,True
 NUEx038,U14,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,pMTG,pMTG,True,True,True
 NUEx038,U13,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,pMTG,pSTS,True,True,True
-NUEx038,U11,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,pMTG,inferiorparietal,True,False,True
-NUEx038,U10,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,pMTG,inferiorparietal,True,False,True
-NUEx038,U9,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,pMTG,inferiorparietal,True,False,True
-NUEx038,U6,Left PCu precuneus,Left PCu precuneus,Left PCu precuneus,precuneus,True,True,True
-NUEx038,U5,Left PCu precuneus,Left PCu precuneus,Left PCu precuneus,precuneus,True,True,True
-NUEx038,U4,Left PCu precuneus,Left PCu precuneus,Left PCu precuneus,precuneus,True,True,True
-NUEx038,U3,Left PCu precuneus,Left PCu precuneus,Left PCu precuneus,precuneus,True,True,True
-NUEx038,U2,Left PCu precuneus,Left PCu precuneus,Left PCu precuneus,precuneus,True,True,True
+NUEx038,U11,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,pMTG,angular,True,False,True
+NUEx038,U10,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,pMTG,angular,True,False,True
+NUEx038,U9,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,pMTG,angular,True,False,True
 NUEx038,P9,Left SPL superior parietal lobule,Left SPL superior parietal lobule,Left SPL superior parietal lobule,superiorparietal,True,True,True
 NUEx038,P8,Left SPL superior parietal lobule,Left SPL superior parietal lobule,Left SPL superior parietal lobule,superiorparietal,True,True,True
 NUEx038,P7,Left SPL superior parietal lobule,Left SPL superior parietal lobule,Left SPL superior parietal lobule,superiorparietal,True,True,True
 NUEx038,P6,Left SPL superior parietal lobule,Left SPL superior parietal lobule,Left SPL superior parietal lobule,superiorparietal,True,True,True
 NUEx038,P5,Left SPL superior parietal lobule,Left SPL superior parietal lobule,Left SPL superior parietal lobule,superiorparietal,True,True,True
 NUEx038,P4,Left SPL superior parietal lobule,Left SPL superior parietal lobule,Left SPL superior parietal lobule,superiorparietal,True,True,True
-NUEx038,P3,Left PCu precuneus,Left PCu precuneus,Left PCu precuneus,precuneus,True,True,True
-NUEx038,P2,Left PCu precuneus,Left PCu precuneus,Left PCu precuneus,precuneus,True,True,True
-NUEx038,P1,Left PCu precuneus,Left PCu precuneus,Left PCu precuneus,precuneus,True,True,True
 NUEx038,W15,Left SMG supramarginal gyrus,Left SMG supramarginal gyrus,Left SMG supramarginal gyrus,supramarginal,True,True,True
 NUEx038,W14,Left SMG supramarginal gyrus,Left SMG supramarginal gyrus,Left SMG supramarginal gyrus,supramarginal,True,True,True
 NUEx038,W13,Left SMG supramarginal gyrus,Left SMG supramarginal gyrus,Left SMG supramarginal gyrus,supramarginal,True,True,True
 NUEx038,W12,Left SMG supramarginal gyrus,Left SMG supramarginal gyrus,Left SMG supramarginal gyrus,supramarginal,True,True,True
 NUEx038,W11,Left SMG supramarginal gyrus,Left SMG supramarginal gyrus,Left SMG supramarginal gyrus,supramarginal,True,True,True
-NUEx038,W1,Left PCgG posterior cingulate gyrus,Left PCgG posterior cingulate gyrus,cingulate,cingulate,True,True,True
 NUEx038,R15,Left AnG angular gyrus,Left AnG angular gyrus,Left AnG angular gyrus,pMTG,True,False,True
 NUEx038,R14,Left AnG angular gyrus,Left AnG angular gyrus,Left AnG angular gyrus,pMTG,True,False,True
-NUEx038,R13,Left AnG angular gyrus,Left AnG angular gyrus,Left AnG angular gyrus,inferiorparietal,True,True,True
-NUEx038,R10,Left AnG angular gyrus,Left AnG angular gyrus,Left AnG angular gyrus,inferiorparietal,True,True,True
-NUEx038,R9,Left AnG angular gyrus,Left AnG angular gyrus,Left AnG angular gyrus,inferiorparietal,True,True,True
-NUEx038,R4,Left PCu precuneus,Left PCu precuneus,Left PCu precuneus,precuneus,True,True,True
-NUEx038,R3,Left PCu precuneus,Left PCu precuneus,Left PCu precuneus,precuneus,True,True,True
-NUEx038,R2,Left PCu precuneus,Left PCu precuneus,Left PCu precuneus,precuneus,True,True,True
-NUEx038,R1,Left PCu precuneus,Left PCu precuneus,Left PCu precuneus,precuneus,True,True,True
+NUEx038,R13,Left AnG angular gyrus,Left AnG angular gyrus,Left AnG angular gyrus,angular,True,True,True
+NUEx038,R10,Left AnG angular gyrus,Left AnG angular gyrus,Left AnG angular gyrus,angular,True,True,True
+NUEx038,R9,Left AnG angular gyrus,Left AnG angular gyrus,Left AnG angular gyrus,angular,True,True,True
 NUEx038,Q8,Left SPL superior parietal lobule,Left SPL superior parietal lobule,Left SPL superior parietal lobule,superiorparietal,True,True,True
 NUEx038,Q7,Left SPL superior parietal lobule,Left SPL superior parietal lobule,Left SPL superior parietal lobule,superiorparietal,True,True,True
 NUEx038,Q6,Left SPL superior parietal lobule,Left SPL superior parietal lobule,Left SPL superior parietal lobule,superiorparietal,True,True,True
 NUEx038,Q5,Left SPL superior parietal lobule,Left SPL superior parietal lobule,Left SPL superior parietal lobule,superiorparietal,True,True,True
 NUEx038,Q4,Left SPL superior parietal lobule,Left SPL superior parietal lobule,Left SPL superior parietal lobule,superiorparietal,True,True,True
-NUEx038,Q3,Left PCu precuneus,Left PCu precuneus,Left PCu precuneus,superiorparietal,True,False,True
-NUEx038,Q2,Left PCu precuneus,Left PCu precuneus,Left PCu precuneus,precuneus,True,True,True
-NUEx038,Q1,Left PCu precuneus,Left PCu precuneus,Left PCu precuneus,precuneus,True,True,True
-NUEx041,O1,Left GRe gyrus rectus,Left GRe gyrus rectus,orbitofrontal,orbitofrontal,False,True,True
-NUEx041,O4,Left MOrG medial orbital gyrus,Left MOrG medial orbital gyrus,orbitofrontal,orbitofrontal,True,True,True
-NUEx041,O5,Left MOrG medial orbital gyrus,Left MOrG medial orbital gyrus,orbitofrontal,orbitofrontal,True,True,True
-NUEx041,O6,Left MOrG medial orbital gyrus,Left MOrG medial orbital gyrus,orbitofrontal,orbitofrontal,True,True,True
-NUEx041,O7,Left POrG posterior orbital gyrus,Left POrG posterior orbital gyrus,orbitofrontal,orbitofrontal,True,True,True
-NUEx041,O8,Left POrG posterior orbital gyrus,Left POrG posterior orbital gyrus,orbitofrontal,orbitofrontal,True,True,True
-NUEx041,O9,Left POrG posterior orbital gyrus,Left POrG posterior orbital gyrus,orbitofrontal,orbitofrontal,True,True,True
-NUEx041,O10,Left POrG posterior orbital gyrus,Left POrG posterior orbital gyrus,orbitofrontal,orbitofrontal,True,True,True
-NUEx041,O11,Left OrIFG orbital part of the inferior frontal gyrus,Left OrIFG orbital part of the inferior frontal gyrus,IFG,IFG,True,True,True
-NUEx041,O12,Left OrIFG orbital part of the inferior frontal gyrus,Left OrIFG orbital part of the inferior frontal gyrus,IFG,IFG,True,True,True
-NUEx041,O13,Left TrIFG triangular part of the inferior frontal gyrus,Left TrIFG triangular part of the inferior frontal gyrus,IFG,IFG,True,True,True
-NUEx041,O14,Left TrIFG triangular part of the inferior frontal gyrus,Left TrIFG triangular part of the inferior frontal gyrus,IFG,IFG,True,True,True
-NUEx041,O15,Left TrIFG triangular part of the inferior frontal gyrus,Left TrIFG triangular part of the inferior frontal gyrus,IFG,IFG,True,True,True
-NUEx041,AC1,Left ACgG anterior cingulate gyrus,Left ACgG anterior cingulate gyrus,cingulate,cingulate,True,True,True
-NUEx041,AC2,Left ACgG anterior cingulate gyrus,Left ACgG anterior cingulate gyrus,cingulate,cingulate,True,True,True
-NUEx041,AC8,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,middlefrontal,True,True,True
-NUEx041,AC9,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,middlefrontal,True,True,True
-NUEx041,AC10,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,middlefrontal,True,True,True
-NUEx041,AC11,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,middlefrontal,True,True,True
-NUEx041,AC12,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,middlefrontal,True,True,True
-NUEx041,Y1,Left Ent entorhinal area,Left Ent entorhinal area,Left Ent entorhinal area,insula,True,False,True
-NUEx041,Y2,Left AIns anterior insula,Left AIns anterior insula,insula,insula,True,True,True
-NUEx041,Y3,Left AIns anterior insula,Left AIns anterior insula,insula,insula,True,True,True
-NUEx041,Y4,Left AIns anterior insula,Left AIns anterior insula,insula,insula,True,True,True
-NUEx041,Y5,Left AIns anterior insula,Left AIns anterior insula,insula,insula,True,True,True
-NUEx041,Y6,Left AIns anterior insula,Left AIns anterior insula,insula,insula,True,True,True
-NUEx041,Y7,Left AIns anterior insula,Left AIns anterior insula,insula,insula,True,True,True
-NUEx041,Y8,Left FO frontal operculum,Left FO frontal operculum,Left FO frontal operculum,insula,True,True,False
-NUEx041,Y9,Left FO frontal operculum,Left FO frontal operculum,Left FO frontal operculum,insula,True,True,False
-NUEx041,Y14,Left MFG middle frontal gyrus,,Left MFG middle frontal gyrus,middlefrontal,False,True,True
-NUEx041,Y15,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,middlefrontal,True,True,True
-NUEx041,Y16,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,middlefrontal,True,True,True
-NUEx041,Y17,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,middlefrontal,True,True,True
-NUEx041,Y18,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,middlefrontal,True,True,True
 NUEx041,J1,Left TMP temporal pole,Left TMP temporal pole,Left TMP temporal pole,entorhinal,True,False,True
 NUEx041,J2,Left TMP temporal pole,Left TMP temporal pole,Left TMP temporal pole,temporalpole,True,True,True
 NUEx041,J3,Left TMP temporal pole,Left TMP temporal pole,Left TMP temporal pole,temporalpole,True,True,True
@@ -570,9 +357,6 @@ NUEx041,A8,Left STG superior temporal gyrus,Left MTG middle temporal gyrus,aSTG,
 NUEx041,A9,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,aMTG,aMTG,True,True,True
 NUEx041,A10,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,aMTG,aMTG,True,True,True
 NUEx041,A11,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,aMTG,aMTG,True,True,True
-NUEx041,B1,Left PHG parahippocampal gyrus,Left PHG parahippocampal gyrus,parahippocampal,parahippocampal,True,True,True
-NUEx041,B2,Left PHG parahippocampal gyrus,Left PHG parahippocampal gyrus,parahippocampal,parahippocampal,True,True,True
-NUEx041,B3,Left PHG parahippocampal gyrus,Left PHG parahippocampal gyrus,parahippocampal,parahippocampal,True,True,True
 NUEx041,B4,Left FuG fusiform gyrus,Left FuG fusiform gyrus,aFus,parahippocampal,True,False,True
 NUEx041,B5,Left FuG fusiform gyrus,Left FuG fusiform gyrus,aFus,aFus,True,True,True
 NUEx041,B6,Left FuG fusiform gyrus,Left FuG fusiform gyrus,aFus,aFus,True,True,True
@@ -582,7 +366,6 @@ NUEx041,B9,Left ITG inferior temporal gyrus,Left ITG inferior temporal gyrus,aIT
 NUEx041,B10,Left ITG inferior temporal gyrus,Left ITG inferior temporal gyrus,aITG,aITG,True,True,True
 NUEx041,B11,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,aMTG,aMTG,True,True,True
 NUEx041,B12,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,aMTG,aMTG,True,True,True
-NUEx041,C1,Left PHG parahippocampal gyrus,Left PHG parahippocampal gyrus,parahippocampal,parahippocampal,True,True,True
 NUEx041,C7,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,aMTG,pMTG,True,True,True
 NUEx041,C8,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,aMTG,pMTG,True,True,True
 NUEx041,C9,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,aMTG,pMTG,True,True,True
@@ -612,33 +395,6 @@ NUEx041,W6,Left STG superior temporal gyrus,Left STG superior temporal gyrus,pST
 NUEx041,W7,Left STG superior temporal gyrus,Left STG superior temporal gyrus,pSTG,pSTS,True,True,True
 NUEx041,W8,Left STG superior temporal gyrus,Left STG superior temporal gyrus,pSTG,pSTS,True,True,True
 NUEx041,W9,Left STG superior temporal gyrus,Left STG superior temporal gyrus,pSTG,pSTG,True,True,True
-NUEx042,O14,Left TrIFG triangular part of the inferior frontal gyrus,Left TrIFG triangular part of the inferior frontal gyrus,IFG,IFG,True,True,True
-NUEx042,O13,Left TrIFG triangular part of the inferior frontal gyrus,Left TrIFG triangular part of the inferior frontal gyrus,IFG,IFG,True,True,True
-NUEx042,O12,Left TrIFG triangular part of the inferior frontal gyrus,Left TrIFG triangular part of the inferior frontal gyrus,IFG,IFG,True,True,True
-NUEx042,O11,Left TrIFG triangular part of the inferior frontal gyrus,Left TrIFG triangular part of the inferior frontal gyrus,IFG,IFG,True,True,True
-NUEx042,O10,Left OrIFG orbital part of the inferior frontal gyrus,Left OrIFG orbital part of the inferior frontal gyrus,IFG,IFG,True,True,True
-NUEx042,O8,Left POrG posterior orbital gyrus,Left POrG posterior orbital gyrus,orbitofrontal,orbitofrontal,True,True,True
-NUEx042,O7,Left POrG posterior orbital gyrus,Left POrG posterior orbital gyrus,orbitofrontal,orbitofrontal,True,True,True
-NUEx042,O6,Left POrG posterior orbital gyrus,Left POrG posterior orbital gyrus,orbitofrontal,orbitofrontal,True,True,True
-NUEx042,O5,Left MOrG medial orbital gyrus,Left MOrG medial orbital gyrus,orbitofrontal,orbitofrontal,True,True,True
-NUEx042,O4,Left MOrG medial orbital gyrus,Left MOrG medial orbital gyrus,orbitofrontal,orbitofrontal,True,True,True
-NUEx042,O3,Left MOrG medial orbital gyrus,Left MOrG medial orbital gyrus,orbitofrontal,orbitofrontal,True,True,True
-NUEx042,O1,Left GRe gyrus rectus,Left GRe gyrus rectus,orbitofrontal,orbitofrontal,False,True,True
-NUEx042,Y18,Left SFG superior frontal gyrus,Left SFG superior frontal gyrus,Left SFG superior frontal gyrus,superiorfrontal,True,True,True
-NUEx042,Y17,Left SFG superior frontal gyrus,Left SFG superior frontal gyrus,Left SFG superior frontal gyrus,superiorfrontal,True,True,True
-NUEx042,Y16,Left SFG superior frontal gyrus,Left SFG superior frontal gyrus,Left SFG superior frontal gyrus,superiorfrontal,True,True,True
-NUEx042,Y15,Left SFG superior frontal gyrus,Left SFG superior frontal gyrus,Left SFG superior frontal gyrus,middlefrontal,True,False,True
-NUEx042,Y14,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,middlefrontal,True,True,True
-NUEx042,Y13,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,middlefrontal,True,True,True
-NUEx042,Y12,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,middlefrontal,True,True,True
-NUEx042,Y8,Left FO frontal operculum,Left FO frontal operculum,Left FO frontal operculum,insula,True,True,False
-NUEx042,Y7,Left FO frontal operculum,Left AIns anterior insula,Left FO frontal operculum,insula,False,True,False
-NUEx042,Y6,Left AIns anterior insula,Left AIns anterior insula,insula,insula,True,True,True
-NUEx042,Y5,Left AIns anterior insula,Left AIns anterior insula,insula,insula,True,True,True
-NUEx042,Y4,Left AIns anterior insula,Left AIns anterior insula,insula,insula,True,True,True
-NUEx042,Y3,Left AIns anterior insula,Left AIns anterior insula,insula,insula,True,True,True
-NUEx042,Y2,Left AIns anterior insula,Left AIns anterior insula,insula,insula,True,True,True
-NUEx042,Y1,Left AIns anterior insula,Left AIns anterior insula,insula,insula,True,True,True
 NUEx042,L7,Left STG superior temporal gyrus,Left STG superior temporal gyrus,aSTG,aSTG,True,True,True
 NUEx042,L6,Left STG superior temporal gyrus,Left STG superior temporal gyrus,aSTG,aSTG,True,True,True
 NUEx042,L5,Left STG superior temporal gyrus,Left STG superior temporal gyrus,aSTG,aSTG,True,True,True
@@ -650,10 +406,6 @@ NUEx042,J8,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,aMTG,aS
 NUEx042,J7,Left STG superior temporal gyrus,Left STG superior temporal gyrus,aSTG,aSTG,True,True,True
 NUEx042,J6,Left STG superior temporal gyrus,Left STG superior temporal gyrus,aSTG,aSTG,True,True,True
 NUEx042,J5,Left TMP temporal pole,Left STG superior temporal gyrus,Left TMP temporal pole,aITG,False,False,True
-NUEx042,J4,Left Ent entorhinal area,,Left Ent entorhinal area,aITG,False,False,True
-NUEx042,J3,Left Ent entorhinal area,Left Ent entorhinal area,Left Ent entorhinal area,aFus,True,False,True
-NUEx042,J2,Left Ent entorhinal area,Left Ent entorhinal area,Left Ent entorhinal area,entorhinal,True,True,True
-NUEx042,J1,Left Ent entorhinal area,Left Ent entorhinal area,Left Ent entorhinal area,entorhinal,True,True,True
 NUEx042,A12,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,aMTG,aMTG,True,True,True
 NUEx042,A11,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,aMTG,aMTG,True,True,True
 NUEx042,A10,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,aMTG,aMTG,True,True,True
@@ -683,8 +435,6 @@ NUEx042,T6,Left ITG inferior temporal gyrus,Left ITG inferior temporal gyrus,aIT
 NUEx042,T5,Left FuG fusiform gyrus,Left FuG fusiform gyrus,aFus,aFus,True,True,True
 NUEx042,T4,Left FuG fusiform gyrus,Left FuG fusiform gyrus,aFus,aFus,True,True,True
 NUEx042,T3,Left FuG fusiform gyrus,Left FuG fusiform gyrus,aFus,aFus,True,True,True
-NUEx042,T2,Left PHG parahippocampal gyrus,Left FuG fusiform gyrus,parahippocampal,parahippocampal,False,True,True
-NUEx042,T1,Left PHG parahippocampal gyrus,Left PHG parahippocampal gyrus,parahippocampal,parahippocampal,True,True,True
 NUEx042,V12,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,pMTG,pMTG,True,True,True
 NUEx042,V11,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,pMTG,pMTG,True,True,True
 NUEx042,V10,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,pMTG,pITG,True,False,True
@@ -693,40 +443,13 @@ NUEx042,V6,Left FuG fusiform gyrus,Left FuG fusiform gyrus,pFus,aFus,True,True,T
 NUEx042,V5,Left FuG fusiform gyrus,Left FuG fusiform gyrus,pFus,aFus,True,True,True
 NUEx042,V4,Left FuG fusiform gyrus,Left FuG fusiform gyrus,pFus,aFus,True,True,True
 NUEx042,V3,Left FuG fusiform gyrus,Left FuG fusiform gyrus,pFus,parahippocampal,True,False,True
-NUEx042,V2,Left PHG parahippocampal gyrus,Left PHG parahippocampal gyrus,parahippocampal,parahippocampal,True,True,True
-NUEx042,V1,Left PHG parahippocampal gyrus,Left PHG parahippocampal gyrus,parahippocampal,parahippocampal,True,True,True
 NUEx042,W15,Left SMG supramarginal gyrus,Left SMG supramarginal gyrus,Left SMG supramarginal gyrus,supramarginal,True,True,True
 NUEx042,W13,Left SMG supramarginal gyrus,Left PT planum temporale,Left SMG supramarginal gyrus,supramarginal,False,True,True
-NUEx042,W1,Left PCgG posterior cingulate gyrus,Left PCgG posterior cingulate gyrus,cingulate,cingulate,True,True,True
 NUEx042,U15,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,pMTG,pSTS,True,True,True
 NUEx042,U14,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,pMTG,pSTS,True,True,True
 NUEx042,U13,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,pMTG,pSTS,True,True,True
 NUEx042,U12,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,pMTG,pSTS,True,True,True
-NUEx042,U11,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,pMTG,inferiorparietal,True,False,True
-NUEx042,U4,Left PCu precuneus,Left PCu precuneus,Left PCu precuneus,precuneus,True,True,True
-NUEx042,U3,Left PCu precuneus,Left PCu precuneus,Left PCu precuneus,precuneus,True,True,True
-NUEx042,U2,Left PCu precuneus,Left PCu precuneus,Left PCu precuneus,precuneus,True,True,True
-NUEx042,U1,Left PCu precuneus,Left PCu precuneus,Left PCu precuneus,precuneus,True,True,True
-NUEx045,O14,Left TrIFG triangular part of the inferior frontal gyrus,Left TrIFG triangular part of the inferior frontal gyrus,IFG,IFG,True,True,True
-NUEx045,O13,Left TrIFG triangular part of the inferior frontal gyrus,Left TrIFG triangular part of the inferior frontal gyrus,IFG,IFG,True,True,True
-NUEx045,O12,Left TrIFG triangular part of the inferior frontal gyrus,Left TrIFG triangular part of the inferior frontal gyrus,IFG,IFG,True,True,True
-NUEx045,O11,Left TrIFG triangular part of the inferior frontal gyrus,Left TrIFG triangular part of the inferior frontal gyrus,IFG,IFG,True,True,True
-NUEx045,O10,Left OrIFG orbital part of the inferior frontal gyrus,Left OrIFG orbital part of the inferior frontal gyrus,IFG,IFG,True,True,True
-NUEx045,O9,Left OrIFG orbital part of the inferior frontal gyrus,Left OrIFG orbital part of the inferior frontal gyrus,IFG,IFG,True,True,True
-NUEx045,O8,Left OrIFG orbital part of the inferior frontal gyrus,Left OrIFG orbital part of the inferior frontal gyrus,IFG,orbitofrontal,True,False,True
-NUEx045,O2,Left ACgG anterior cingulate gyrus,Left ACgG anterior cingulate gyrus,cingulate,orbitofrontal,True,False,True
-NUEx045,O1,Left ACgG anterior cingulate gyrus,Left ACgG anterior cingulate gyrus,cingulate,orbitofrontal,True,False,True
-NUEx045,AC12,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,middlefrontal,True,True,True
-NUEx045,AC11,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,middlefrontal,True,True,True
-NUEx045,AC10,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,middlefrontal,True,True,True
-NUEx045,AC9,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,middlefrontal,True,True,True
-NUEx045,AC2,Left ACgG anterior cingulate gyrus,Left ACgG anterior cingulate gyrus,cingulate,cingulate,True,True,True
-NUEx045,AC1,Left ACgG anterior cingulate gyrus,Left ACgG anterior cingulate gyrus,cingulate,cingulate,True,True,True
-NUEx045,Y18,Left SFG superior frontal gyrus,Left SFG superior frontal gyrus,Left SFG superior frontal gyrus,superiorfrontal,True,True,True
-NUEx045,Y17,Left SFG superior frontal gyrus,Left SFG superior frontal gyrus,Left SFG superior frontal gyrus,superiorfrontal,True,True,True
-NUEx045,Y16,Left SFG superior frontal gyrus,Left SFG superior frontal gyrus,Left SFG superior frontal gyrus,superiorfrontal,True,True,True
-NUEx045,Y15,Left SFG superior frontal gyrus,Left SFG superior frontal gyrus,Left SFG superior frontal gyrus,superiorfrontal,True,True,True
-NUEx045,Y1,Left AIns anterior insula,Left AIns anterior insula,insula,insula,True,True,True
+NUEx042,U11,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,pMTG,angular,True,False,True
 NUEx045,J8,Left TMP temporal pole,Left TMP temporal pole,Left TMP temporal pole,aMTG,True,False,True
 NUEx045,J7,Left TMP temporal pole,Left TMP temporal pole,Left TMP temporal pole,aMTG,True,False,True
 NUEx045,J6,Left TMP temporal pole,Left TMP temporal pole,Left TMP temporal pole,aMTG,True,False,True
@@ -734,7 +457,6 @@ NUEx045,J5,Left TMP temporal pole,Left TMP temporal pole,Left TMP temporal pole,
 NUEx045,J4,Left TMP temporal pole,Left TMP temporal pole,Left TMP temporal pole,aITG,True,False,True
 NUEx045,J3,Left TMP temporal pole,Left TMP temporal pole,Left TMP temporal pole,aITG,True,False,True
 NUEx045,J2,Left TMP temporal pole,Left Ent entorhinal area,Left TMP temporal pole,aFus,False,False,True
-NUEx045,J1,Left Ent entorhinal area,Left Ent entorhinal area,Left Ent entorhinal area,entorhinal,True,True,True
 NUEx045,A10,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,aMTG,aMTG,True,True,True
 NUEx045,A9,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,aMTG,aMTG,True,True,True
 NUEx045,B12,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,aMTG,aMTG,True,True,True
@@ -751,9 +473,6 @@ NUEx045,S10,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,aMTG,a
 NUEx045,S9,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,aMTG,aITG,True,False,True
 NUEx045,S5,Left FuG fusiform gyrus,Left FuG fusiform gyrus,aFus,aFus,True,True,True
 NUEx045,S4,Left FuG fusiform gyrus,Left FuG fusiform gyrus,aFus,aFus,True,True,True
-NUEx045,S3,Left PHG parahippocampal gyrus,Left PHG parahippocampal gyrus,parahippocampal,parahippocampal,True,True,True
-NUEx045,S2,Left PHG parahippocampal gyrus,Left PHG parahippocampal gyrus,parahippocampal,parahippocampal,True,True,True
-NUEx045,S1,Left PHG parahippocampal gyrus,Left PHG parahippocampal gyrus,parahippocampal,parahippocampal,True,True,True
 NUEx045,T10,Left ITG inferior temporal gyrus,Left ITG inferior temporal gyrus,pITG,pITG,True,True,True
 NUEx045,T9,Left ITG inferior temporal gyrus,Left ITG inferior temporal gyrus,pITG,pITG,True,True,True
 NUEx045,T8,Left ITG inferior temporal gyrus,Left ITG inferior temporal gyrus,pITG,pITG,True,True,True
@@ -773,47 +492,13 @@ NUEx045,W15,Left SMG supramarginal gyrus,Left SMG supramarginal gyrus,Left SMG s
 NUEx045,W14,Left SMG supramarginal gyrus,Left SMG supramarginal gyrus,Left SMG supramarginal gyrus,supramarginal,True,True,True
 NUEx045,W13,Left SMG supramarginal gyrus,Left SMG supramarginal gyrus,Left SMG supramarginal gyrus,supramarginal,True,True,True
 NUEx045,W12,Left SMG supramarginal gyrus,Left SMG supramarginal gyrus,Left SMG supramarginal gyrus,supramarginal,True,True,True
-NUEx045,W11,Left SMG supramarginal gyrus,,Left SMG supramarginal gyrus,inferiorparietal,False,False,True
-NUEx045,W2,Left PCgG posterior cingulate gyrus,Left PCgG posterior cingulate gyrus,cingulate,cingulate,True,True,True
-NUEx045,W1,Left PCgG posterior cingulate gyrus,Left PCgG posterior cingulate gyrus,cingulate,cingulate,True,True,True
-NUEx045,Z18,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,middlefrontal,True,True,True
-NUEx045,Z17,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,middlefrontal,True,True,True
-NUEx045,Z16,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,middlefrontal,True,True,True
-NUEx045,Z15,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,middlefrontal,True,True,True
-NUEx045,Z6,Left AIns anterior insula,Left AIns anterior insula,insula,insula,True,True,True
-NUEx047,O1,Left MFC medial frontal cortex,Left MFC medial frontal cortex,orbitofrontal,orbitofrontal,False,True,True
-NUEx047,O3,Left GRe gyrus rectus,Left GRe gyrus rectus,orbitofrontal,orbitofrontal,False,True,True
-NUEx047,O6,Left MOrG medial orbital gyrus,Left MOrG medial orbital gyrus,orbitofrontal,orbitofrontal,True,True,True
-NUEx047,O7,Left POrG posterior orbital gyrus,Left POrG posterior orbital gyrus,orbitofrontal,orbitofrontal,True,True,True
-NUEx047,O8,Left POrG posterior orbital gyrus,Left POrG posterior orbital gyrus,orbitofrontal,orbitofrontal,True,True,True
-NUEx047,O9,Left POrG posterior orbital gyrus,Left POrG posterior orbital gyrus,orbitofrontal,orbitofrontal,True,True,True
-NUEx047,O10,Left LOrG lateral orbital gyrus,Left LOrG lateral orbital gyrus,orbitofrontal,orbitofrontal,True,True,True
-NUEx047,O12,Left OrIFG orbital part of the inferior frontal gyrus,Left OrIFG orbital part of the inferior frontal gyrus,IFG,IFG,True,True,True
-NUEx047,O13,Left OrIFG orbital part of the inferior frontal gyrus,Left OrIFG orbital part of the inferior frontal gyrus,IFG,IFG,True,True,True
-NUEx047,O14,Left TrIFG triangular part of the inferior frontal gyrus,Left TrIFG triangular part of the inferior frontal gyrus,IFG,IFG,True,True,True
-NUEx047,O15,Left TrIFG triangular part of the inferior frontal gyrus,Left TrIFG triangular part of the inferior frontal gyrus,IFG,IFG,True,True,True
-NUEx047,Y1,Left Ent entorhinal area,Left Ent entorhinal area,Left Ent entorhinal area,insula,True,False,True
-NUEx047,Y2,Left AIns anterior insula,Left Basal Forebrain,insula,insula,False,True,True
-NUEx047,Y3,Left AIns anterior insula,Left AIns anterior insula,insula,insula,True,True,True
-NUEx047,Y6,Left AIns anterior insula,Left Putamen,insula,insula,False,True,True
-NUEx047,Y7,Left AIns anterior insula,Left AIns anterior insula,insula,insula,True,True,True
-NUEx047,Y8,Left AIns anterior insula,Left AIns anterior insula,insula,insula,True,True,True
-NUEx047,Y11,Left OpIFG opercular part of the inferior frontal gyrus,Left MFG middle frontal gyrus,IFG,IFG,False,True,True
-NUEx047,Y12,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,middlefrontal,True,True,True
-NUEx047,Y13,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,middlefrontal,True,True,True
-NUEx047,Y14,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,middlefrontal,True,True,True
-NUEx047,Y15,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,middlefrontal,True,True,True
-NUEx047,Y16,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,middlefrontal,True,True,True
-NUEx047,Y17,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,middlefrontal,True,True,True
-NUEx047,Y18,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,middlefrontal,True,True,True
+NUEx045,W11,Left SMG supramarginal gyrus,,Left SMG supramarginal gyrus,angular,False,False,True
 NUEx047,J1,Left TMP temporal pole,Left TMP temporal pole,Left TMP temporal pole,temporalpole,True,True,True
 NUEx047,J2,Left TMP temporal pole,Left TMP temporal pole,Left TMP temporal pole,temporalpole,True,True,True
 NUEx047,J5,Left TMP temporal pole,Left TMP temporal pole,Left TMP temporal pole,temporalpole,True,True,True
 NUEx047,J7,Left TMP temporal pole,Left TMP temporal pole,Left TMP temporal pole,aMTG,True,False,True
 NUEx047,J8,Left TMP temporal pole,Left TMP temporal pole,Left TMP temporal pole,aMTG,True,False,True
 NUEx047,J9,Left TMP temporal pole,Left TMP temporal pole,Left TMP temporal pole,aMTG,True,False,True
-NUEx047,A3,Left Ent entorhinal area,Left Amygdala,Left Ent entorhinal area,entorhinal,False,True,True
-NUEx047,A4,Left Ent entorhinal area,Left Ent entorhinal area,Left Ent entorhinal area,entorhinal,True,True,True
 NUEx047,A8,Left TMP temporal pole,Left TMP temporal pole,Left TMP temporal pole,aMTG,True,False,True
 NUEx047,A9,Left TMP temporal pole,Left TMP temporal pole,Left TMP temporal pole,aMTG,True,False,True
 NUEx047,A10,Left TMP temporal pole,Left TMP temporal pole,Left TMP temporal pole,aMTG,True,False,True
@@ -832,17 +517,128 @@ NUEx047,D8,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,aMTG,aM
 NUEx047,D9,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,aMTG,aMTG,True,True,True
 NUEx047,D10,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,aMTG,aMTG,True,True,True
 NUEx047,D12,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,aMTG,aMTG,True,True,True
-NUEx047,S3,Left PHG parahippocampal gyrus,Left PHG parahippocampal gyrus,parahippocampal,entorhinal,True,True,True
 NUEx047,S4,Left FuG fusiform gyrus,Left FuG fusiform gyrus,aFus,aFus,True,True,True
 NUEx047,S5,Left FuG fusiform gyrus,Left FuG fusiform gyrus,aFus,aFus,True,True,True
 NUEx047,S8,Left ITG inferior temporal gyrus,Left ITG inferior temporal gyrus,aITG,aITG,True,True,True
 NUEx047,S9,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,aMTG,aITG,True,False,True
 NUEx047,S10,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,aMTG,aMTG,True,True,True
 NUEx047,S11,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,aMTG,aMTG,True,True,True
-NUEx047,T1,Left PHG parahippocampal gyrus,Left PHG parahippocampal gyrus,parahippocampal,parahippocampal,True,True,True
 NUEx047,T2,Left FuG fusiform gyrus,Left FuG fusiform gyrus,aFus,parahippocampal,True,False,True
 NUEx047,T3,Left FuG fusiform gyrus,Left FuG fusiform gyrus,aFus,aFus,True,True,True
 NUEx047,T9,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,aMTG,aMTG,True,True,True
 NUEx047,T10,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,aMTG,aMTG,True,True,True
 NUEx047,T12,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,aMTG,aMTG,True,True,True
 NUEx047,L11,Left STG superior temporal gyrus,Left STG superior temporal gyrus,aSTG,pSTG,True,True,True
+NUEx044,J8,Left TMP temporal pole,Left TMP temporal pole,Left TMP temporal pole,aMTG,True,False,True
+NUEx044,J7,Left TMP temporal pole,Left TMP temporal pole,Left TMP temporal pole,aMTG,True,False,True
+NUEx044,J6,Left TMP temporal pole,Left TMP temporal pole,Left TMP temporal pole,temporalpole,True,True,True
+NUEx044,J5,Left TMP temporal pole,Left TMP temporal pole,Left TMP temporal pole,temporalpole,True,True,True
+NUEx044,J4,Left TMP temporal pole,Left TMP temporal pole,Left TMP temporal pole,temporalpole,True,True,True
+NUEx044,J3,Left TMP temporal pole,Left TMP temporal pole,Left TMP temporal pole,temporalpole,True,True,True
+NUEx044,J2,Left TMP temporal pole,Left TMP temporal pole,Left TMP temporal pole,temporalpole,True,True,True
+NUEx044,J1,Left TMP temporal pole,Left TMP temporal pole,Left TMP temporal pole,temporalpole,True,True,True
+NUEx044,A12,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,aMTG,aMTG,True,True,True
+NUEx044,A11,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,aMTG,aMTG,True,True,True
+NUEx044,A10,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,aMTG,aMTG,True,True,True
+NUEx044,B13,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,aMTG,aMTG,True,True,True
+NUEx044,B12,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,aMTG,aMTG,True,True,True
+NUEx044,B11,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,aMTG,aMTG,True,True,True
+NUEx044,L8,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,aMTG,aMTG,True,True,True
+NUEx044,L7,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,aMTG,aMTG,True,True,True
+NUEx044,L6,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,aMTG,aSTG,True,False,True
+NUEx044,L5,Left STG superior temporal gyrus,Left STG superior temporal gyrus,aSTG,aSTG,True,True,True
+NUEx044,L4,Left STG superior temporal gyrus,Left STG superior temporal gyrus,aSTG,aSTG,True,True,True
+NUEx044,L3,Left STG superior temporal gyrus,Left STG superior temporal gyrus,aSTG,aSTG,True,True,True
+NUEx044,S9,Left ITG inferior temporal gyrus,Left MTG middle temporal gyrus,aITG,aITG,False,True,True
+NUEx044,S8,Left ITG inferior temporal gyrus,Left ITG inferior temporal gyrus,aITG,aITG,True,True,True
+NUEx044,S6,Left ITG inferior temporal gyrus,Left ITG inferior temporal gyrus,aITG,aITG,True,True,True
+NUEx044,S5,Left ITG inferior temporal gyrus,Left ITG inferior temporal gyrus,aITG,aITG,True,True,True
+NUEx044,S4,Left FuG fusiform gyrus,Left FuG fusiform gyrus,aFus,aFus,True,True,True
+NUEx044,S3,Left FuG fusiform gyrus,Left FuG fusiform gyrus,aFus,aFus,True,True,True
+NUEx044,S2,Left FuG fusiform gyrus,Left FuG fusiform gyrus,aFus,entorhinal,True,False,True
+NUEx044,C12,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,aMTG,aMTG,True,True,True
+NUEx044,C11,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,aMTG,aMTG,True,True,True
+NUEx044,C6,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,aMTG,pSTG,True,False,True
+NUEx044,D12,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,aMTG,pMTG,True,True,True
+NUEx044,D11,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,aMTG,pMTG,True,True,True
+NUEx044,D10,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,aMTG,pMTG,True,True,True
+NUEx044,D9,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,aMTG,pMTG,True,True,True
+NUEx044,PC14,Left STG superior temporal gyrus,Left STG superior temporal gyrus,pSTG,supramarginal,True,False,True
+NUEx044,PC13,Left STG superior temporal gyrus,Left STG superior temporal gyrus,pSTG,supramarginal,True,False,True
+NUEx044,PC12,Left STG superior temporal gyrus,Left STG superior temporal gyrus,pSTG,supramarginal,True,False,True
+NUEx051,J12,Left TMP temporal pole,Left TMP temporal pole,Left TMP temporal pole,aSTG,True,False,True
+NUEx051,J11,Left TMP temporal pole,Left TMP temporal pole,Left TMP temporal pole,aSTG,True,False,True
+NUEx051,J10,Left TMP temporal pole,Left TMP temporal pole,Left TMP temporal pole,aSTG,True,False,True
+NUEx051,J9,Left TMP temporal pole,Left TMP temporal pole,Left TMP temporal pole,aSTG,True,False,True
+NUEx051,J8,Left TMP temporal pole,Left TMP temporal pole,Left TMP temporal pole,aSTG,True,False,True
+NUEx051,J7,Left TMP temporal pole,Left TMP temporal pole,Left TMP temporal pole,aSTG,True,False,True
+NUEx051,J6,Left TMP temporal pole,Left TMP temporal pole,Left TMP temporal pole,aSTG,True,False,True
+NUEx051,J5,Left TMP temporal pole,Left TMP temporal pole,Left TMP temporal pole,aSTG,True,False,True
+NUEx051,J4,Left TMP temporal pole,Left TMP temporal pole,Left TMP temporal pole,temporalpole,True,True,True
+NUEx051,J3,Left TMP temporal pole,Left TMP temporal pole,Left TMP temporal pole,temporalpole,True,True,True
+NUEx051,J2,Left TMP temporal pole,Left TMP temporal pole,Left TMP temporal pole,temporalpole,True,True,True
+NUEx051,J1,Left TMP temporal pole,Left TMP temporal pole,Left TMP temporal pole,temporalpole,True,True,True
+NUEx051,A12,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,aMTG,aMTG,True,True,True
+NUEx051,A11,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,aMTG,aMTG,True,True,True
+NUEx051,A10,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,aMTG,aSTG,True,False,True
+NUEx051,S10,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,aMTG,aMTG,True,True,True
+NUEx051,S9,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,aMTG,aMTG,True,True,True
+NUEx051,S8,Left ITG inferior temporal gyrus,Left MTG middle temporal gyrus,aITG,aMTG,False,False,True
+NUEx051,S6,Left ITG inferior temporal gyrus,Left ITG inferior temporal gyrus,aITG,aITG,True,True,True
+NUEx051,S5,Left FuG fusiform gyrus,Left FuG fusiform gyrus,aFus,aFus,True,True,True
+NUEx051,S4,Left FuG fusiform gyrus,Left FuG fusiform gyrus,aFus,aFus,True,True,True
+NUEx051,B12,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,aMTG,aMTG,True,True,True
+NUEx051,B11,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,aMTG,aMTG,True,True,True
+NUEx051,B10,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,aMTG,aMTG,True,True,True
+NUEx051,B9,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,aMTG,aSTG,True,False,True
+NUEx051,L8,Left STG superior temporal gyrus,Left STG superior temporal gyrus,aSTG,aSTG,True,True,True
+NUEx051,C12,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,aMTG,aMTG,True,True,True
+NUEx051,C11,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,aMTG,aMTG,True,True,True
+NUEx051,C10,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,aMTG,aMTG,True,True,True
+NUEx051,C9,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,aMTG,aMTG,True,True,True
+NUEx051,C8,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,aMTG,aMTG,True,True,True
+NUEx051,C7,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,aMTG,aMTG,True,True,True
+NUEx051,T12,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,pMTG,pMTG,True,True,True
+NUEx051,T11,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,pMTG,pMTG,True,True,True
+NUEx051,T10,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,pMTG,pITG,True,False,True
+NUEx051,T5,Left FuG fusiform gyrus,Left FuG fusiform gyrus,aFus,aFus,True,True,True
+NUEx051,W18,Left SMG supramarginal gyrus,Left SMG supramarginal gyrus,Left SMG supramarginal gyrus,supramarginal,True,True,True
+NUEx051,W17,Left SMG supramarginal gyrus,Left SMG supramarginal gyrus,Left SMG supramarginal gyrus,supramarginal,True,True,True
+NUEx051,W14,Left SMG supramarginal gyrus,Left SMG supramarginal gyrus,Left SMG supramarginal gyrus,supramarginal,True,True,True
+NUEx050,K8,Left STG superior temporal gyrus,Left STG superior temporal gyrus,aSTG,aSTG,True,True,True
+NUEx050,K7,Left STG superior temporal gyrus,Left STG superior temporal gyrus,aSTG,aSTG,True,True,True
+NUEx050,K6,Left STG superior temporal gyrus,Left STG superior temporal gyrus,aSTG,aSTG,True,True,True
+NUEx050,K5,Left STG superior temporal gyrus,Left STG superior temporal gyrus,aSTG,aSTG,True,True,True
+NUEx050,K4,Left STG superior temporal gyrus,Left STG superior temporal gyrus,aSTG,aSTG,True,True,True
+NUEx050,K3,Left STG superior temporal gyrus,Left STG superior temporal gyrus,aSTG,aSTG,True,True,True
+NUEx050,L10,Left STG superior temporal gyrus,Left STG superior temporal gyrus,aSTG,pSTG,True,True,True
+NUEx050,L9,Left STG superior temporal gyrus,Left STG superior temporal gyrus,aSTG,pSTG,True,True,True
+NUEx050,L8,Left STG superior temporal gyrus,Left STG superior temporal gyrus,aSTG,pSTG,True,True,True
+NUEx050,L7,Left STG superior temporal gyrus,Left STG superior temporal gyrus,aSTG,pSTG,True,True,True
+NUEx050,L6,Left STG superior temporal gyrus,Left STG superior temporal gyrus,aSTG,pSTG,True,True,True
+NUEx050,L5,Left STG superior temporal gyrus,Left STG superior temporal gyrus,aSTG,pSTG,True,True,True
+NUEx050,L4,Left STG superior temporal gyrus,Left STG superior temporal gyrus,aSTG,pSTG,True,True,True
+NUEx050,A12,Left TMP temporal pole,Left TMP temporal pole,Left TMP temporal pole,aMTG,True,False,True
+NUEx050,A11,Left TMP temporal pole,Left TMP temporal pole,Left TMP temporal pole,aMTG,True,False,True
+NUEx050,B12,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,aMTG,aMTG,True,True,True
+NUEx050,B11,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,aMTG,aMTG,True,True,True
+NUEx050,B10,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,aMTG,aMTG,True,True,True
+NUEx050,B5,Left FuG fusiform gyrus,Left Hippocampus,aFus,aFus,False,True,True
+NUEx050,C12,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,aMTG,aMTG,True,True,True
+NUEx050,C7,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,aMTG,aMTG,True,True,True
+NUEx050,S12,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,aMTG,aMTG,True,True,True
+NUEx050,S11,Left ITG inferior temporal gyrus,Left MTG middle temporal gyrus,aITG,aMTG,False,False,True
+NUEx050,S10,Left ITG inferior temporal gyrus,Left ITG inferior temporal gyrus,aITG,aITG,True,True,True
+NUEx050,S8,Left ITG inferior temporal gyrus,Left ITG inferior temporal gyrus,aITG,aITG,True,True,True
+NUEx050,S7,Left ITG inferior temporal gyrus,Left ITG inferior temporal gyrus,aITG,aITG,True,True,True
+NUEx050,S6,Left FuG fusiform gyrus,Left FuG fusiform gyrus,aFus,aFus,True,True,True
+NUEx050,S4,Left FuG fusiform gyrus,Left FuG fusiform gyrus,aFus,parahippocampal,True,False,True
+NUEx050,T14,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,pMTG,pMTG,True,True,True
+NUEx050,T13,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,pMTG,pITG,True,False,True
+NUEx050,T12,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,pMTG,pITG,True,False,True
+NUEx050,T11,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,pMTG,pITG,True,False,True
+NUEx050,T8,Left ITG inferior temporal gyrus,Left ITG inferior temporal gyrus,pITG,pITG,True,True,True
+NUEx050,T7,Left FuG fusiform gyrus,Left FuG fusiform gyrus,pFus,pFus,True,True,True
+NUEx050,T4,Left FuG fusiform gyrus,Left FuG fusiform gyrus,pFus,aFus,True,True,True
+NUEx050,T3,Left FuG fusiform gyrus,Left FuG fusiform gyrus,pFus,aFus,True,True,True
+NUEx050,T2,Left FuG fusiform gyrus,Left FuG fusiform gyrus,pFus,parahippocampal,True,False,True

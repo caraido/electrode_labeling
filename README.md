@@ -32,6 +32,7 @@ Stages, if you want them separately:
 | `cli dk` | the Desikan–Killiany surface comparison — **secondary** | no (network once) |
 | `cli figures` | cohort figures + per-participant native figures, both palettes | yes (surfaces) |
 | `cli repin [--scheme dk]` | recompute the named-region set (writes only with `--write`) | no |
+| `cli writeback [--target share]` | labels → `channels.pkl` (writes only with `--write`) | no |
 
 `--radius` sets the assignment sphere (default 3 mm); `--subdivision-axis y|z|pc1` sets how
 parcels are split anterior/posterior.
@@ -40,79 +41,94 @@ parcels are split anterior/posterior.
 (~8.7 MB) from TemplateFlow under `atlases/fsaverage/` and verifies their SHA-256 against
 hashes pinned in `surface.py`; after the first run it is offline.
 
-Tests: `conda run -n Speech python -m pytest tests/ -q` (147 tests; those needing the
+Tests: `conda run -n Speech python -m pytest tests/ -q` (163 tests; those needing the
 share skip rather than fail when it is not mounted).
 
 `cli repin [--write]` recomputes which regions get a colour — see "Colour" below.
 
 ## Cohort
 
-**12 of 13 participants, 1050 surgeon-kept contacts, 1547 localised.** All left-hemisphere.
+**15 participants, 1340 surgeon-kept contacts, 2025 localised.** All left-hemisphere.
 
-- **Three participants are deferred**, each `None` in `config.PATIENT_IMAGING` with the
-  reason inline; adding any back is a one-line change plus a re-pin.
-  - **AZ** — re-checked 2026-08-06. `AZ_Imaging/Registered` had been rebuilt the day before
-    with `MR.nii`, `y_MR.nii`, `iy_MR.nii` and all five segmentations, but still has no
-    `ChannelMap.mat`, `Electrodes.mat`, `Surfaces.mat` or `lw*.nii`. The normalisation
-    re-ran; the electrode-assignment step did not.
-  - **SE and PV** — LeGUI output is complete. What is missing is on the `main/` side: no
-    `main/data/<PAT>/`, so no `*channels.pkl` and therefore no clinical grey/white call,
-    and no `display_id` in `participants.json`, so nothing that could be labelled in a
-    figure.
-- **EH contributes 108 of its 111 channels.** `W16`, `W17` and `W18` are excluded: they are
-  real recorded channels — present in `EH_picture_naming_df.pkl`'s `channel_names`,
-  hand-labelled `IPL`, `clean=True` — but LeGUI's `W` shank stops at `W15` in *both*
-  `ChannelMap.mat` and `Electrodes.mat`, so there is no coordinate to label them from.
-  Localising them means assigning the distal `W` contacts in LeGUI.
+AZ, SE and PV joined on 2026-08-07 once the last three coregistrations landed, so nobody is
+deferred any more; `config.DEFERRED` is empty and the machinery around it is kept for the
+next participant who arrives incomplete. AZ's `ChannelMap.mat` was the missing piece — the
+normalisation had run long before, the electrode-assignment step had not. SE and PV needed
+`display_id`s, now **NUEx051** and **NUEx050** in `participants.json`.
 
-Exclusions are listed by name in `config.EXCLUDED_CONTACTS` with a reason, and every
-coverage report names them. The join check still raises for anything else missing — it
-exists to stop analysis channels vanishing unnoticed, and a named exclusion is the opposite
-of unnoticed.
+Two participants contribute fewer contacts than their `channels.pkl` has rows, both named in
+`config.EXCLUDED_CONTACTS` with a reason:
 
-### Regions excluded from the analysis
+- **EH contributes 108 of 111.** `W16`–`W18` are real recorded channels — present in
+  `EH_picture_naming_df.pkl`, hand-labelled `IPL`, `clean=True` — but LeGUI's `W` shank stops
+  at `W15` in *both* `ChannelMap.mat` and `Electrodes.mat`, so there is no coordinate to
+  label them from.
+- **PV contributes 76 of 92, and is the one bilateral participant.** Sixteen contacts sit on
+  the right hemisphere, on shanks named `RA`/`RB`. Every other participant is left-only and
+  the project asserts that: `palette.LABEL_FAMILY` and `subdivide.SUBDIVISIONS` are keyed on
+  `Left …`, so a right-hemisphere parcel would skip anterior/posterior splitting and fall
+  through to grey without erroring. They are set aside rather than half-supported. **The cost
+  is 7 right-MTG contacts** that would otherwise have entered the analysis; the other 9 are
+  amygdala/hippocampus and the `subcortical` rule drops them anyway. Reinstating them means
+  making those two maps hemisphere-agnostic first, not just deleting the entry.
 
-Four territories are set aside on anatomical grounds, taking the analysis set to
-**847 contacts**:
+The two exclusions fail differently and both matter: EH's contacts are **absent from the
+frame entirely** (never localised), PV's are **present but never `surgeon_kept`** (localised,
+deliberately set aside). A test checks `surgeon_kept`, which is what the analysis reads.
 
-| reason | regions | n |
+Exclusions are listed by name with a reason, and every coverage report names them. The join
+check still raises for anything else missing — it exists to stop analysis channels vanishing
+unnoticed, and a named exclusion is the opposite of unnoticed.
+
+### Scope: temporal-parietal surface only
+
+**Decided 2026-08-07.** The main analysis covers the lateral and ventral temporal lobe plus
+lateral parietal cortex, and nothing else. The analysis set is **643 of 1340 surgeon-kept
+contacts**, in twelve ROIs:
+
+| | ROIs | n |
 |---|---|---|
-| `subcortical` | hippocampus, amygdala, putamen, caudate, pallidum, accumbens, thalamus, basal forebrain | 111 |
-| `sensorimotor` | precentral, postcentral, central operculum | 31 |
-| `occipital` | lingual, middle/inferior/superior occipital, calcarine, cuneus | 29 |
-| `auditory_belt` | planum polare, planum temporale, Heschl's | 29 |
+| lateral temporal | aMTG 174, pMTG 76, aSTG 56, pSTG 31, aITG 40, pITG 41 | 418 |
+| ventral temporal | aFus 39, pFus 39, temporal pole 76 | 154 |
+| lateral parietal | supramarginal 43, angular 16, superior parietal 12 | 71 |
 
-Only hippocampus (72), amygdala (29) and putamen (10) carry contacts in the subcortical
-group; the rest are listed so a future participant does not land in the analysis unnoticed.
+Fusiform, temporal pole and superior parietal lobule were the three borderline calls; all
+three are **in**. Everything set aside, over surgeon-kept contacts:
 
-**`subcortical` is the newest and largest of the four, and it changed the cohort.**
-Hippocampus and amygdala were in the analysis until the DK surface comparison was added.
-They leave because `aparc` is a *surface* parcellation and has no parcel for either — they
-live in FreeSurfer's volumetric `aseg` — so keeping them would mean comparing two atlases on
-a set only one of them can represent. What remains is entirely cortical, which is what makes
-the NMM/DK comparison run over an identical set of contacts rather than a subset.
+| reason | n | |
+|---|---|---|
+| `frontal` | 257 | MFG, SFG, orbitofrontal, IFG, frontal operculum, frontal pole |
+| `medial` | 166 | cingulate, precuneus, insula, parahippocampal, entorhinal |
+| `subcortical` | 162 | hippocampus, amygdala, putamen, and the rest of the deep grey |
+| `sensorimotor` | 44 | pre/postcentral, central operculum, supplementary motor |
+| `auditory_belt` | 36 | planum polare, planum temporale, Heschl's |
+| `occipital` | 29 | lingual, middle/inferior/superior occipital, calcarine, cuneus |
 
-Entorhinal, parahippocampal and insula **stay**: all three are cortex, all three have DK
-surface parcels. Note also that these structures remain *grey matter* for the assignment
-rule — `config.NON_GRAY` does not list them, so a contact in hippocampus is still labelled
-hippocampus rather than falling through to `unassigned` and being relocated somewhere it is
-not. Grey-ness and inclusion are separate decisions recorded in separate places.
+`insula` is filed under `medial` because that is how the decision grouped it. Anatomically it
+is deep and opercular rather than medial; recorded as decided rather than quietly
+reclassified.
 
-**The auditory-belt exclusion is worth arguing rather than just doing.** It removes 29
-contacts of auditory cortex from a speech paper. That is a defensible scope decision, but
-it is the sort of thing a reviewer asks about, so the methods should say why.
+#### The scope is a whitelist, and that is not a stylistic choice
 
-These are **well-localised contacts set aside deliberately** — a different thing from the
-EH channels above, which have no coordinate at all. They stay in `nmm/contacts_labeled.csv`
-flagged `analysis_excluded` with an `exclusion_reason`, and are listed individually in
-`nmm/excluded_regions.csv`; only the coverage tables and figures omit them. Matching ignores the
-hemisphere prefix, so a future right-hemisphere participant needs no edit.
+`config.ANALYSIS_REGIONS` decides inclusion; `config.EXCLUDED_REGIONS` only supplies the
+*wording* for why something was dropped. A region in neither list is **excluded** and
+reported as `not_temporal_parietal`.
 
-**`lingual gyrus` is the judgement call.** DK and NMM both place it in the occipital lobe,
-but it is ventromedial and abuts fusiform, which this paper is about. It is 10 of the 29
-occipital contacts (VB 4, LH 4, RB 2). Moving it out of `config.EXCLUDED_REGIONS` is a
-one-line change. A test guards the other direction — fusiform and ITG can never be swept up
-as occipital.
+The reason is specific. Three participants joined at the same moment the scope narrowed, and
+a new participant can carry contacts in NMM parcels nobody has hit before. Under a blacklist
+those land in the analysis silently, because nothing names them. **This happened
+immediately**: SE arrived with six contacts in `SMC supplementary motor cortex`, a parcel no
+earlier participant had touched. The whitelist reported them rather than admitting them, and
+they were then filed under `sensorimotor` deliberately. A test asserts nothing is left
+carrying the unscoped reason.
+
+Set-aside contacts are **flagged, never dropped**: they stay in `nmm/contacts_labeled.csv`
+with an `exclusion_reason` and are listed individually in `nmm/excluded_regions.csv`. Only
+the coverage tables and figures omit them. Matching ignores the hemisphere prefix.
+
+**`lingual gyrus` remains the judgement call.** DK and NMM both place it in the occipital
+lobe, but it is ventromedial and abuts fusiform. Moving it would now need two edits, not one:
+out of `EXCLUDED_REGIONS` *and* into `ANALYSIS_REGIONS`.
 
 ## What the pipeline does
 
@@ -167,7 +183,7 @@ whitelist. They are dropped later, by `EXCLUDED_REGIONS["subcortical"]`, not her
 above for why the two decisions are kept apart.
 
 The 3 mm radius is a free parameter, so `radius_sensitivity.csv` reports what moving it
-does rather than leaving it asserted: **97.0%** of kept contacts keep the same label at
+does rather than leaving it asserted: **96.7%** of kept contacts keep the same label at
 5 mm, **88.7%** at 10 mm.
 
 **Relocation.** Some contacts get no grey-matter label where they sit. They are moved to the
@@ -175,12 +191,12 @@ nearest grey matter — sEEG **only along its own shank axis** (a depth electrod
 line), ECoG by nearest voxel in 3-D (a grid has no shank). Capped at 5 mm; uncapped,
 "nearest grey matter" always succeeds and manufactures coverage.
 
-In native space that is **42 contacts (4.0% of kept)**, median displacement 2.0 mm, leaving
+In native space that is **56 contacts (4.2% of kept)**, median displacement 1.75 mm, leaving
 **3** unassignable — reported as `unassigned` rather than dropped. The MNI relocation is
-still computed, purely so the comparison above can be regenerated; it moves 94.
+still computed, purely so the comparison above can be regenerated; it moves 119.
 
-Where both snapped positions can be labelled they land in different parcels for 33 of 1035
-contacts (3.2%) — worth knowing because the per-participant figures draw the native position
+Where both snapped positions can be labelled they land in different parcels for 47 of 1323
+contacts (3.6%) — worth knowing because the per-participant figures draw the native position
 while the palette colours by the native label, so the two agree by construction there.
 
 **Nothing is overwritten.** `x/y/z` stay as recorded; `x_snap/y_snap/z_snap` hold the moved
@@ -370,53 +386,49 @@ between people. That is recollection, not something verified against the literat
 
 ### What the comparison says
 
-Over the 847-contact analysis set: **709 of 840 comparable contacts name the same structure
-(84.4%)**. The remaining 7 pairs are not comparable — one atlas has no counterpart for the
-other's parcel — and are reported as their own state rather than folded into "disagree".
+Over the 643-contact analysis set: **516 of 643 name the same structure (80.2%)**. Since the
+scope narrowed to temporal-parietal surface cortex, **every pair is now comparable** — the
+"not comparable" state came almost entirely from NMM's frontal operculum, which DK has no
+parcel for, and which is now out of scope. That is also why the rate looks lower than the
+84.4% measured over the old, wider set: the regions the two atlases agreed on most easily
+(orbitofrontal against orbitofrontal, insula against insula) have left, and what remains is
+concentrated in the temporal lobe where the two draw their boundaries differently.
 
-**Where the 131 disagreements come from.** 108 of 131 stay within a lobe, so this is mostly
-boundary placement rather than gross mislocalisation:
+**Where the 127 disagreements come from.** Almost all are boundary placement within the
+temporal lobe rather than gross mislocalisation:
 
-| NMM says | DK says | n | what it is |
-|---|---|---|---|
-| temporal pole | aMTG 19, aITG 9, entorhinal 5, aFus 4, aSTG 1 | **38** | DK's `temporalpole` is tiny |
-| aMTG / pMTG | aITG 10, pITG 9, aSTG 7, pSTG 2 | 28 | STS and ITS boundary placement |
-| entorhinal | insula 6 | 6 | deep contacts, nearest cortex is insula |
-| angular | supramarginal 6, pMTG 2 | 8 | the IPL boundary (see above) |
-| superior frontal | middlefrontal 7, precentral 1 | 8 | superior frontal sulcus placement |
-| everything else | — | 43 | scattered, ≤4 each |
+| NMM says | DK says | n |
+|---|---|---|
+| temporal pole | aMTG 23, aITG 9, aSTG 9, entorhinal 5, aFus 4 | **50** |
+| aMTG / pMTG | aITG 10, aSTG 10, pITG 13, angular 4, pSTG 3, aFus 1 | 41 |
+| aFus / pFus / aITG / pITG | parahippocampal 7, aFus 4, entorhinal 2, aMTG 3, pFus 3, lingual 1 | 20 |
+| angular ↔ supramarginal | (both directions) | 8 |
+| everything else | — | 8 |
 
-**One label produces 29% of all disagreements.** DK's `temporalpole` is 839 vertices
-spanning y = +1.4 to +20.8; NMM's TMP reaches much further back, so 38 NMM-temporal-pole
-contacts land in DK's anterior MTG/ITG/entorhinal/fusiform instead. That is a vocabulary
-difference between the atlases, not a localisation error — but it means "temporal pole" is
-the ROI where the two label sets are least interchangeable, and any claim resting on it
-should say which atlas defined it.
-
-The disagreeing contacts are also measurably worse-supported: median DK vote 0.75 against
-1.00 for agreeing contacts, 26.7% more than 5 mm from the pial surface against 15.8%, and
-50.4% needed the sphere grown to reach cortex against 43.3%. Per participant the rate runs
-11.6%–20.0%, with no participant standing out as an outlier — consistent with a boundary
-effect rather than a bad registration in one brain.
+**One label produces 39% of all disagreements.** DK's `temporalpole` is 839 vertices spanning
+y = +1.4 to +20.8 — tiny. NMM's TMP reaches much further back, so 50 NMM-temporal-pole
+contacts land in DK's anterior MTG/ITG/STG/entorhinal/fusiform instead. That is a vocabulary
+difference between the atlases, not a localisation error, but it makes **temporal pole the
+ROI where the two label sets are least interchangeable** — and it is now 76 of the 643
+analysis contacts, so it matters more than it did. Any claim resting on it should say which
+atlas defined it.
 
 Disagreement is a boundary effect more than a scatter: median distance to the nearest DK
-parcel boundary is **4.72 mm among disagreeing contacts against 6.18 mm among agreeing**.
-It is also worse where the surface assumption is weakest — 86.1% agreement for the 693
-contacts within 5 mm of the pial surface, 76.2% for the 147 beyond it.
+parcel boundary is **4.19 mm among disagreeing contacts against 6.12 mm among agreeing**. It
+is also worse where the surface assumption is weakest — 82.1% agreement for the 548 contacts
+within 5 mm of the pial surface, 69.5% for the 95 beyond it.
 
-`three_condition_labels.csv` separates space from atlas: native NMM, MNI NMM (94.5%
-structure agreement with native over the analysis set — the space effect alone), DK surface
-(83.8%). Without the middle rung, "NMM-native vs DK-surface" confounds atlas, representation
-and coordinate space at once. Note that 94.5% and the 96.8% in the table above are different
-measurements — the former is canonical-structure agreement over the 847 analysis contacts,
-the latter exact-parcel agreement over all 1035 comparable surgeon-kept contacts.
+The anterior/posterior split transfers at **87%** (356 of 411 contacts both atlases put in
+the same gyrus), and the failure is concentrated: MTG 91%, ITG 99%, fusiform 88%, but **STG
+only 63%**. NMM's STG excludes planum polare, planum temporale and Heschl's — separate NMM
+parcels, all three out of scope — while DK's `superiortemporal` contains them, so the two
+parcels are not the same cortex and their centroids, and therefore their split planes, sit
+differently. That is a floor on how far a/p labels transfer between the two, not a defect in
+either.
 
-**The worst individual failure mode is worth naming.** Six contacts NMM calls entorhinal
-are DK `insula`. They sit a median 1.7 mm from the pial surface with a median boundary
-margin of 2.2 mm — right at the template's insula/medial-temporal transition rather than
-pulled in from far away, but wrong. This is the residual of the problem `DK_MAX_DIST_MM`
-exists to bound: the insula is the deepest cortical sheet in the brain, so it is what a
-deep medial contact finds first.
+`three_condition_labels.csv` separates space from atlas: native NMM, MNI NMM, DK surface.
+Without the middle rung, "NMM-native vs DK-surface" confounds atlas, representation and
+coordinate space at once.
 
 ### A bug worth recording, because it had no symptom
 
@@ -434,6 +446,90 @@ and entorhinal-called-insula 9 → 6.
 `tests/test_surface.py::test_unlabelled_vertices_are_not_silently_given_a_parcel` reads the
 raw file and asserts the mapping directly, because there is no downstream symptom to assert
 on.
+
+## Writing the labels back into `main/`
+
+`cli writeback` adds two columns, **`nmm_roi`** and **`dk_roi`**, to every
+`main/data/{PAT}/{PAT}_*channels.pkl`. This is the step that connects the two projects:
+everything else here produces tables under `output/`, and nothing in `main/` reads them, so
+until now the analysis there still ran on the hand-assigned `primary_roi` strings this
+project exists to replace.
+
+**Values are figure vocabulary**, so the column and the figure cannot disagree:
+
+| value | meaning |
+|---|---|
+| `aMTG`, `supramarginal`, … | the legend name, when the contact is in the main analysis |
+| `other` | well-localised, outside the scope — or, for `dk_roi`, a DK label the DK figure greys |
+| `white matter` | the atlas found no grey matter within the relocation cap |
+| `unassigned` | no localisation at all (EH's `W16`–`W18`) |
+
+"white matter" can never come from the clinical side: presence in `channels.pkl` *is* the
+surgeon's grey call, so every row was designated grey by a human. The only white matter this
+column reports is the atlas disagreeing with that — 3 contacts.
+
+### Two destinations, and they are not the same tree
+
+`--target main` (the default) edits `main/data/{PAT}/{PAT}_*channels.pkl` **in place**.
+`--target share` writes to the lab's shared pickled-data tree at `config.PICKLE_SHARE` and
+**modifies nothing there** — each file gets a sibling `<stem>_new.pkl`. Other people's
+analyses read that tree; adding a file is additive, replacing one is not, and no amount of
+backing up makes the second safe to do on someone else's behalf.
+
+**The share is not a copy of `main/data/`, and must not be treated as one.** It is fuller,
+and in places cleaner and newer:
+
+| | share | `main/data/` |
+|---|---|---|
+| `*channels.pkl` | **25** | 21 |
+| AA | `AA_picture_naming_…` + `AA_auditory_naming_…` | one untasked `AA_channels.pkl` |
+| AZ, LH, WBH | picture **+ auditory** | picture only |
+| LH picture | 108 rows | 109 — a duplicate `A1` the share does not have |
+| VB, LH mtime | 2026-06-18 | 2026-03-13 |
+
+Local-deduped LH matches the share exactly on the original columns, so the share is the
+clean one. Mirroring `main/data/` onto it would push that duplicate row across, skip the
+five auditory files that exist only there, and revert content that is newer. Labelling the
+share's *own* files avoids all three, which is why `channels_files()` globs per tree instead
+of assuming the two match.
+
+### The contract, because this writes outside the project
+
+`main/data/` is **not version controlled** — `main/` is a git repository but `data/` is not
+in it — so a bad write has no undo. Three rules, all enforced in code rather than left to
+care:
+
+1. **A backup is written before the first modification** (`<name>.pkl.bak`) and is *never*
+   overwritten, so a second run leaves the backup holding the **original**, not the previous
+   run's output. A test asserts exactly that after two consecutive writes.
+2. **Only the two columns are added.** Every other column, every row, and the row order pass
+   through untouched — verified by reading the file back off disk and comparing against the
+   `.bak`, not by trusting the frame the writer returned.
+3. **Assignment is by `channel_name` lookup, never a merge.** LH's picture file has a genuine
+   duplicate `A1` row — two rows, same channel, differing only in `clean` — and a merge would
+   reorder or duplicate rows around it. A dict lookup cannot, and both rows get the same
+   label.
+
+It runs **dry by default**, like `repin`; `--write` is required. Rules 1 and 2 apply to `--target main`; under `--target share` nothing is overwritten at all, so there is nothing to back up, and a test asserts the originals are byte-identical after two consecutive writes.
+
+### Task coverage — reported, not worked around
+
+21 files across 15 participants, 1360 distinct channels, 643 in the main analysis.
+
+- **Six participants have both tasks**: CP, DR, KAW, PV, RB, SE. Their channel order is
+  identical between the two files, so both take the same columns.
+- **Nine have picture naming only**: AP, AZ, EH, EM, LH, MM, VB, WBH — there is no auditory
+  `channels.pkl` to write.
+- **AA has a single untasked `AA_channels.pkl`**, which applies to both tasks.
+
+A missing auditory file is a fact about what was recorded, not something to synthesise; the
+stage names who is missing what on every run and writes `nmm/writeback_log.csv`.
+
+### What the column does not carry
+
+One label per contact per atlas, with no confidence attached. The quantities that qualify it
+— `primary_prob`, `dk_boundary_margin_mm`, `dk_dist_to_surface_mm`, the relocation flags —
+stay in `output/`. Anyone reading only `channels.pkl` sees a point estimate.
 
 ## Validation
 
@@ -559,8 +655,8 @@ a coverage count and a figure can never disagree about which contacts are in. Pr
 3. `excluded_region` — one of the four territories above
 4. `analysis` — everything else
 
-Current run: **847 analysis, 497 clinical white matter, 200 excluded region, 3 no grey
-label — 1547 localised.**
+Current run: **643 analysis, 685 clinical white matter, 694 excluded region, 3 no grey
+label — 2025 localised.**
 
 `01_cohort_unused` colours by *which* of the first three, because "this shank was clinically
 excluded" and "this contact is in occipital cortex we chose to drop" are different facts and

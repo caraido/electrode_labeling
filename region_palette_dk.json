@@ -23,30 +23,15 @@
       "entorhinal",
       "parahippocampal"
     ],
-    "frontal": [
-      "orbitofrontal",
-      "IFG"
-    ],
-    "dorsal frontal": [
-      "middlefrontal",
-      "superiorfrontal"
-    ],
     "temporal pole": [
       "temporalpole"
     ],
-    "insula": [
-      "insula"
-    ],
     "parietal": [
       "supramarginal",
-      "inferiorparietal"
+      "angular"
     ],
     "dorsal parietal": [
-      "superiorparietal",
-      "precuneus"
-    ],
-    "cingulate": [
-      "cingulate"
+      "superiorparietal"
     ]
   }
 }

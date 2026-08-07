@@ -1546,3 +1546,481 @@ KAW,L9,9,9,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,0.9298
 KAW,L10,10,10,0.0,True,Left STG superior temporal gyrus,Left STG superior temporal gyrus,0.7544782376705541,0.7544782376705541
 KAW,L11,10,10,0.0,True,Left STG superior temporal gyrus,Left STG superior temporal gyrus,0.5271590822471225,0.5271590822471225
 KAW,L12,7,7,0.0,True,Left STG superior temporal gyrus,Left STG superior temporal gyrus,0.27003582590136443,0.27003582590136443
+AZ,O15,4,4,0.0,True,Left TrIFG triangular part of the inferior frontal gyrus,Left TrIFG triangular part of the inferior frontal gyrus,0.25529215767190916,0.25529215767190916
+AZ,O14,5,5,0.0,True,Left TrIFG triangular part of the inferior frontal gyrus,Left TrIFG triangular part of the inferior frontal gyrus,0.4949485686337445,0.4949485686337445
+AZ,O13,5,5,0.0,True,Left TrIFG triangular part of the inferior frontal gyrus,Left TrIFG triangular part of the inferior frontal gyrus,0.7176853592553534,0.7176853592553534
+AZ,O12,5,5,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,0.9262384031057515,0.9262384031057515
+AZ,O11,5,5,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,0.9970807159123909,0.9970807159123909
+AZ,O10,7,7,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,1.0,1.0
+AZ,O9,7,7,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,1.0,1.0
+AZ,O8,6,6,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,0.9992357895058614,0.9992357895058614
+AZ,O7,6,6,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,0.998930105308206,0.998930105308206
+AZ,O6,5,5,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,0.9997248842221101,0.9997248842221101
+AZ,O5,7,7,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,1.0,1.0
+AZ,O4,7,7,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,0.9999999999999999,0.9999999999999999
+AZ,O3,8,8,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,0.9999999999999999,0.9999999999999999
+AZ,O2,5,5,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,1.0,1.0
+AZ,O1,8,8,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,1.0,1.0
+AZ,J8,2,2,0.0,True,Left TMP temporal pole,Left TMP temporal pole,0.5647362709584728,0.5647362709584728
+AZ,J7,2,2,0.0,True,Left TMP temporal pole,Left TMP temporal pole,0.6691732770874409,0.6691732770874409
+AZ,J6,2,2,0.0,True,Left TMP temporal pole,Left TMP temporal pole,0.7656166414477203,0.7656166414477203
+AZ,J5,2,2,0.0,True,Left TMP temporal pole,Left TMP temporal pole,0.837972091032754,0.837972091032754
+AZ,J4,2,2,0.0,True,Left TMP temporal pole,Left TMP temporal pole,0.8425573539975851,0.8425573539975851
+AZ,J3,2,2,0.0,True,Left TMP temporal pole,Left TMP temporal pole,0.8271203020159873,0.8271203020159873
+AZ,J2,2,2,0.0,True,Left TMP temporal pole,Left TMP temporal pole,0.7304935271371146,0.7304935271371146
+AZ,J1,3,3,0.0,True,Left TMP temporal pole,Left TMP temporal pole,0.5481834716554328,0.5481834716554328
+AZ,AC15,4,4,0.0,True,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,0.25885337857459456,0.25885337857459456
+AZ,AC14,4,4,0.0,True,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,0.47402448530423213,0.47402448530423213
+AZ,AC13,4,4,0.0,True,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,0.7240741589863512,0.7240741589863512
+AZ,AC12,4,4,0.0,True,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,0.9238082137343909,0.9238082137343909
+AZ,AC11,4,4,0.0,True,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,0.9999847157901172,0.9999847157901172
+AZ,AC10,4,4,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,1.0,1.0
+AZ,AC9,4,4,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,1.0,1.0
+AZ,AC8,4,4,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,0.9999999999999999,0.9999999999999999
+AZ,AC7,3,3,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,1.0,1.0
+AZ,AC6,3,3,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,0.9999999999999999,0.9999999999999999
+AZ,AC5,2,2,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,1.0,1.0
+AZ,AC4,7,7,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,1.0000000000000002,1.0000000000000002
+AZ,AC3,7,7,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,1.0,1.0
+AZ,AC2,7,7,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,1.0,1.0
+AZ,AC1,7,7,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,0.9998930105308207,0.9998930105308207
+AZ,Y18,3,3,0.0,True,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,1.0,1.0
+AZ,Y17,3,3,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,1.0,1.0
+AZ,Y16,3,3,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,1.0,1.0
+AZ,Y15,3,3,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,1.0,1.0
+AZ,Y14,4,4,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,1.0,1.0
+AZ,Y13,3,3,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,1.0,1.0
+AZ,Y12,6,6,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,1.0,1.0
+AZ,Y11,7,7,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,1.0,1.0
+AZ,Y10,6,6,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,1.0,1.0
+AZ,Y9,6,6,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,1.0,1.0
+AZ,Y8,6,6,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,1.0,1.0
+AZ,Y7,5,5,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,1.0,1.0
+AZ,Y6,5,5,0.0,True,Left Putamen,Left Putamen,1.0,1.0
+AZ,Y5,5,5,0.0,True,Left Putamen,Left Putamen,1.0,1.0
+AZ,Y4,9,9,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,0.9997401684319929,0.9997401684319929
+AZ,Y3,10,10,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,0.9591758754031211,0.9591758754031211
+AZ,Y2,11,11,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,0.9038470356274931,0.9038470356274931
+AZ,Y1,11,11,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,0.8694881318110259,0.8694881318110259
+AZ,A12,5,5,0.0,True,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,0.6283491524905619,0.6283491524905619
+AZ,A11,5,5,0.0,True,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,0.8410747856389564,0.8410747856389564
+AZ,A10,6,6,0.0,True,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,0.9737264432115181,0.9737264432115181
+AZ,A9,6,6,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,1.0,1.0
+AZ,A8,7,7,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,0.9999999999999999,0.9999999999999999
+AZ,A7,10,10,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,0.9999694315802344,0.9999694315802344
+AZ,A6,13,13,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,0.9999082947407034,0.9999082947407034
+AZ,A5,11,11,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,0.9987925474192612,0.9987925474192612
+AZ,A4,10,10,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,0.9957357054427071,0.9957357054427071
+AZ,A3,8,8,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,0.990493221452917,0.990493221452917
+AZ,A2,8,8,0.0,True,Left Ent entorhinal area,Left Ent entorhinal area,0.9761260641631131,0.9761260641631131
+AZ,A1,6,6,0.0,True,Left Ent entorhinal area,Left Ent entorhinal area,0.8236966390022469,0.8236966390022469
+AZ,B15,1,1,0.0,True,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,0.2171733382242805,0.2171733382242805
+AZ,B14,3,3,0.0,True,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,0.4369755605483974,0.4369755605483974
+AZ,B13,4,4,0.0,True,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,0.643908478151222,0.643908478151222
+AZ,B12,4,4,0.0,True,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,0.8658504898589268,0.8658504898589268
+AZ,B11,4,4,0.0,True,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,0.9897137267488958,0.9897137267488958
+AZ,B10,4,4,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,1.0,1.0
+AZ,B9,6,6,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,1.0,1.0
+AZ,B8,7,7,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,1.0000000000000002,1.0000000000000002
+AZ,B7,9,9,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,1.0000000000000002,1.0000000000000002
+AZ,B6,10,10,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,1.0,1.0
+AZ,B5,11,11,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,1.0,1.0
+AZ,B4,10,10,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,1.0,1.0
+AZ,B3,8,8,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,1.0,1.0
+AZ,B2,8,8,0.0,True,Left Hippocampus,Left Hippocampus,0.999403915814572,0.999403915814572
+AZ,B1,9,9,0.0,True,Left Hippocampus,Left Hippocampus,0.9554770966114905,0.9554770966114905
+AZ,L10,2,2,0.0,True,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,0.1732465190211992,0.1732465190211992
+AZ,L9,3,3,0.0,True,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,0.40435905665856603,0.40435905665856603
+AZ,L8,4,4,0.0,True,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,0.66232595105996,0.66232595105996
+AZ,L7,4,4,0.0,True,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,0.8742873737142158,0.8742873737142158
+AZ,L6,4,4,0.0,True,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,0.9918993687621318,0.9918993687621318
+AZ,L5,4,4,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,1.0,1.0
+AZ,L4,5,5,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,0.9974628211594601,0.9974628211594601
+AZ,L3,6,6,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,0.9961178106897763,0.9961178106897763
+AZ,L2,9,9,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,0.9979519158757086,0.9979519158757086
+AZ,L1,9,9,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,0.9998318736912896,0.9998318736912896
+AZ,S10,3,3,0.0,True,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,0.5477249453589497,0.5477249453589497
+AZ,S9,3,3,0.0,True,Left ITG inferior temporal gyrus,Left ITG inferior temporal gyrus,0.7604352942974614,0.7604352942974614
+AZ,S8,3,3,0.0,True,Left ITG inferior temporal gyrus,Left ITG inferior temporal gyrus,0.9026395830467544,0.9026395830467544
+AZ,S7,4,4,0.0,True,Left ITG inferior temporal gyrus,Left ITG inferior temporal gyrus,0.9800999587326333,0.9800999587326333
+AZ,S6,4,4,0.0,True,Left ITG inferior temporal gyrus,Left ITG inferior temporal gyrus,0.9828358323016491,0.9828358323016491
+AZ,S5,5,5,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,0.9788925061518945,0.9788925061518945
+AZ,S4,6,6,0.0,True,Left FuG fusiform gyrus,Left FuG fusiform gyrus,0.957326486007306,0.957326486007306
+AZ,S3,6,6,0.0,True,Left FuG fusiform gyrus,Left FuG fusiform gyrus,0.9341709080349091,0.9341709080349091
+AZ,S2,7,7,0.0,True,Left FuG fusiform gyrus,Left FuG fusiform gyrus,0.8965258990936463,0.8965258990936463
+AZ,S1,5,5,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,0.8171397129625384,0.8171397129625384
+AZ,C12,3,3,0.0,True,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,0.6649548351597965,0.6649548351597965
+AZ,C11,4,4,0.0,True,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,0.8789949103581092,0.8789949103581092
+AZ,C10,4,4,0.0,True,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,0.9988842526785578,0.9988842526785578
+AZ,C9,4,4,0.0,True,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,1.0,1.0
+AZ,C8,5,5,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,1.0,1.0
+AZ,C7,6,6,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,0.9999999999999999,0.9999999999999999
+AZ,C6,8,8,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,1.0,1.0
+AZ,C5,10,10,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,1.0000000000000002,1.0000000000000002
+AZ,C4,8,8,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,0.9999999999999999,0.9999999999999999
+AZ,C3,10,10,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,0.9999999999999999,0.9999999999999999
+AZ,C2,7,7,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,0.9996331789628136,0.9996331789628136
+AZ,C1,7,7,0.0,True,Left Hippocampus,Left Hippocampus,0.9879101899827288,0.9879101899827288
+AZ,Z18,4,4,0.0,True,Left PrG precentral gyrus,Left PrG precentral gyrus,0.9748421905329603,0.9748421905329603
+AZ,Z17,4,4,0.0,True,Left PrG precentral gyrus,Left PrG precentral gyrus,0.9964846317269628,0.9964846317269628
+AZ,Z16,5,5,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,1.0,1.0
+AZ,Z15,5,5,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,1.0,1.0
+AZ,Z14,5,5,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,1.0,1.0
+AZ,Z13,5,5,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,1.0,1.0
+AZ,Z12,3,3,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,1.0,1.0
+AZ,Z11,2,2,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,1.0,1.0
+AZ,Z10,4,4,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,0.9999999999999999,0.9999999999999999
+AZ,Z9,4,4,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,1.0,1.0
+AZ,Z8,5,5,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,1.0,1.0
+AZ,Z7,5,5,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,1.0,1.0
+AZ,Z6,6,6,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,0.9999999999999999,0.9999999999999999
+AZ,Z5,6,6,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,1.0,1.0
+AZ,Z4,6,6,0.0,True,Left Putamen,Left Putamen,1.0,1.0
+AZ,Z3,6,6,0.0,True,Left Putamen,Left Putamen,1.0,1.0
+AZ,Z2,7,7,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,1.0,1.0
+AZ,Z1,11,11,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,1.0000000000000002,1.0000000000000002
+AZ,D12,4,4,0.0,True,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,0.6438931939413391,0.6438931939413391
+AZ,D11,4,4,0.0,True,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,0.855793479756064,0.855793479756064
+AZ,D10,4,4,0.0,True,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,0.995277179146224,0.995277179146224
+AZ,D9,4,4,0.0,True,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,1.0,1.0
+AZ,D8,4,4,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,0.9999999999999999,0.9999999999999999
+AZ,D7,5,5,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,0.9999999999999999,0.9999999999999999
+AZ,D6,6,6,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,1.0,1.0
+AZ,D5,9,9,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,0.9999999999999999,0.9999999999999999
+AZ,D4,10,10,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,1.0,1.0
+AZ,D3,7,7,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,1.0,1.0
+AZ,D2,8,8,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,1.0000000000000002,1.0000000000000002
+AZ,D1,8,8,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,0.9999999999999999,0.9999999999999999
+AZ,PC15,6,6,0.0,True,Left STG superior temporal gyrus,Left STG superior temporal gyrus,0.6850230027358735,0.6850230027358735
+AZ,PC14,6,6,0.0,True,Left STG superior temporal gyrus,Left STG superior temporal gyrus,0.8990325095144205,0.8990325095144205
+AZ,PC13,6,6,0.0,True,Left STG superior temporal gyrus,Left STG superior temporal gyrus,0.9955981475537621,0.9955981475537621
+AZ,PC12,6,6,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,1.0,1.0
+AZ,PC11,6,6,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,1.0000000000000002,1.0000000000000002
+AZ,PC10,6,6,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,0.9999999999999999,0.9999999999999999
+AZ,PC9,7,7,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,1.0,1.0
+AZ,PC8,5,5,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,0.9999999999999999,0.9999999999999999
+AZ,PC7,4,4,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,1.0,1.0
+AZ,PC6,2,2,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,1.0,1.0
+AZ,PC5,2,2,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,1.0,1.0
+AZ,PC4,3,3,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,1.0,1.0
+AZ,PC3,4,4,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,1.0,1.0
+AZ,PC2,4,4,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,1.0,1.0
+AZ,PC1,4,4,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,1.0,1.0
+SE,AC12,3,3,0.0,True,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,0.7373611132279648,0.7373611132279648
+SE,AC11,3,3,0.0,True,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,0.9155172151011263,0.9155172151011263
+SE,AC10,3,3,0.0,True,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,0.9996646903720413,0.9996646903720413
+SE,AC9,4,4,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,1.0,1.0
+SE,AC8,4,4,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,1.0,1.0
+SE,AC7,4,4,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,1.0,1.0
+SE,AC6,5,5,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,1.0,1.0
+SE,AC5,4,4,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,1.0,1.0
+SE,AC4,4,4,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,1.0,1.0
+SE,AC3,5,5,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,0.9960829738915731,0.9960829738915731
+SE,AC2,5,5,0.0,True,Left ACgG anterior cingulate gyrus,Left ACgG anterior cingulate gyrus,0.9892700919053207,0.9892700919053207
+SE,AC1,5,5,0.0,True,Left ACgG anterior cingulate gyrus,Left ACgG anterior cingulate gyrus,0.9887976101568334,0.9887976101568334
+SE,O15,3,3,0.0,True,Left TrIFG triangular part of the inferior frontal gyrus,Left TrIFG triangular part of the inferior frontal gyrus,0.16427123500632518,0.16427123500632518
+SE,O14,4,4,0.0,True,Left TrIFG triangular part of the inferior frontal gyrus,Left TrIFG triangular part of the inferior frontal gyrus,0.35708951242931825,0.35708951242931825
+SE,O13,5,5,0.0,True,Left TrIFG triangular part of the inferior frontal gyrus,Left TrIFG triangular part of the inferior frontal gyrus,0.5621618326195302,0.5621618326195302
+SE,O12,6,6,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,0.7750072396396944,0.7750072396396944
+SE,O11,7,7,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,0.9364283428083705,0.9364283428083705
+SE,O10,7,7,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,0.9884165764886985,0.9884165764886985
+SE,O9,7,7,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,0.9622319428144672,0.9622319428144672
+SE,O8,6,6,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,0.9169499016933136,0.9169499016933136
+SE,O7,6,6,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,0.8612580207587143,0.8612580207587143
+SE,O6,5,5,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,0.8373900717867431,0.8373900717867431
+SE,O5,5,5,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,0.8046669003673166,0.8046669003673166
+SE,O4,5,5,0.0,True,Left MOrG medial orbital gyrus,Left MOrG medial orbital gyrus,0.7857828717745501,0.7857828717745501
+SE,O3,5,5,0.0,True,Left MOrG medial orbital gyrus,Left MOrG medial orbital gyrus,0.7782993705323801,0.7782993705323801
+SE,O2,5,5,0.0,True,Left MOrG medial orbital gyrus,Left MOrG medial orbital gyrus,0.7484872963375043,0.7484872963375043
+SE,O1,7,7,0.0,True,Left MOrG medial orbital gyrus,Left MOrG medial orbital gyrus,0.7056591120391398,0.7056591120391398
+SE,Q12,4,4,0.0,True,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,0.8740759933547728,0.8740759933547728
+SE,Q11,4,4,0.0,True,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,0.9816799012360732,0.9816799012360732
+SE,Q10,4,4,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,1.0000000000000002,1.0000000000000002
+SE,Q9,4,4,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,1.0,1.0
+SE,Q8,5,5,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,1.0,1.0
+SE,Q7,3,3,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,1.0,1.0
+SE,Q6,5,5,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,1.0,1.0
+SE,Q5,7,7,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,0.9999999999999999,0.9999999999999999
+SE,Q4,7,7,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,1.0,1.0
+SE,Q3,6,6,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,1.0,1.0
+SE,Q2,9,9,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,0.9947569767264637,0.9947569767264637
+SE,Q1,9,9,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,0.990626571763881,0.990626571763881
+SE,F8,5,5,0.0,True,Left TrIFG triangular part of the inferior frontal gyrus,Left TrIFG triangular part of the inferior frontal gyrus,0.636387191172212,0.636387191172212
+SE,F7,5,5,0.0,True,Left TrIFG triangular part of the inferior frontal gyrus,Left TrIFG triangular part of the inferior frontal gyrus,0.8583011994939872,0.8583011994939872
+SE,F6,6,6,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,0.9981100730060508,0.9981100730060508
+SE,F5,7,7,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,0.9999999999999999,0.9999999999999999
+SE,F4,7,7,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,1.0,1.0
+SE,F3,7,7,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,0.9999999999999999,0.9999999999999999
+SE,F2,6,6,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,1.0,1.0
+SE,F1,7,7,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,1.0,1.0
+SE,Y15,3,3,0.0,True,Left SFG superior frontal gyrus,Left SFG superior frontal gyrus,0.10784776942890674,0.10784776942890674
+SE,Y14,3,3,0.0,True,Left SFG superior frontal gyrus,Left SFG superior frontal gyrus,0.280958985535962,0.280958985535962
+SE,Y13,3,3,0.0,True,Left SFG superior frontal gyrus,Left SFG superior frontal gyrus,0.5057383670421118,0.5057383670421118
+SE,Y12,3,3,0.0,True,Left SFG superior frontal gyrus,Left SFG superior frontal gyrus,0.7652680190821661,0.7652680190821661
+SE,Y11,3,3,0.0,True,Left SFG superior frontal gyrus,Left SFG superior frontal gyrus,0.9334410388501928,0.9334410388501928
+SE,Y10,7,7,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,1.0000000000000002,1.0000000000000002
+SE,Y9,7,7,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,1.0,1.0
+SE,Y8,7,7,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,1.0,1.0
+SE,Y7,6,6,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,0.9999999999999999,0.9999999999999999
+SE,Y6,4,4,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,0.9999999999999999,0.9999999999999999
+SE,Y5,5,5,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,0.9999999999999999,0.9999999999999999
+SE,Y4,6,6,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,1.0,1.0
+SE,Y3,5,5,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,1.0,1.0
+SE,Y2,6,6,0.0,True,Left AIns anterior insula,Left AIns anterior insula,1.0,1.0
+SE,Y1,9,9,0.0,True,Left AIns anterior insula,Left AIns anterior insula,0.9978357287649937,0.9978357287649937
+SE,M10,3,3,0.0,True,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,0.6670222980902593,0.6670222980902593
+SE,M9,3,3,0.0,True,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,0.8467482586761367,0.8467482586761367
+SE,M8,3,3,0.0,True,Left MFG middle frontal gyrus,Left MFG middle frontal gyrus,0.951044794318026,0.951044794318026
+SE,M7,3,3,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,0.9855207206108731,0.9855207206108731
+SE,M6,4,4,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,0.9984911066741856,0.9984911066741856
+SE,M5,5,5,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,0.999542759598238,0.999542759598238
+SE,M4,5,5,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,1.0,1.0
+SE,M3,6,6,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,0.9710871652619226,0.9710871652619226
+SE,M2,5,5,0.0,True,Left SMC supplementary motor cortex,Left SMC supplementary motor cortex,0.9210345826157199,0.9210345826157199
+SE,M1,6,6,0.0,True,Left SMC supplementary motor cortex,Left SMC supplementary motor cortex,0.9071039917087074,0.9071039917087074
+SE,N12,4,4,0.0,True,Left SFG superior frontal gyrus,Left SFG superior frontal gyrus,0.3956653609912972,0.3956653609912972
+SE,N11,4,4,0.0,True,Left SFG superior frontal gyrus,Left SFG superior frontal gyrus,0.6480010973769642,0.6480010973769642
+SE,N10,5,5,0.0,True,Left SFG superior frontal gyrus,Left SFG superior frontal gyrus,0.8478761183338159,0.8478761183338159
+SE,N9,5,5,0.0,True,Left SFG superior frontal gyrus,Left SFG superior frontal gyrus,0.9881422322476416,0.9881422322476416
+SE,N8,5,5,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,1.0,1.0
+SE,N7,4,4,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,1.0,1.0
+SE,N6,6,6,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,0.9999542759598239,0.9999542759598239
+SE,N5,6,6,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,0.9925012574111048,0.9925012574111048
+SE,N4,6,6,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,0.9805368002316684,0.9805368002316684
+SE,N3,7,7,0.0,True,Left MCgG middle cingulate gyrus,Left MCgG middle cingulate gyrus,0.9753395009983081,0.9753395009983081
+SE,N2,8,8,0.0,True,Left MCgG middle cingulate gyrus,Left MCgG middle cingulate gyrus,0.9739220557528464,0.9739220557528464
+SE,N1,8,8,0.0,True,Left MCgG middle cingulate gyrus,Left MCgG middle cingulate gyrus,0.980094801176632,0.980094801176632
+SE,J12,9,9,0.0,True,Left TMP temporal pole,Left TMP temporal pole,0.5301702458429227,0.5301702458429227
+SE,J11,8,8,0.0,True,Left TMP temporal pole,Left TMP temporal pole,0.6823703342427336,0.6823703342427336
+SE,J10,8,8,0.0,True,Left TMP temporal pole,Left TMP temporal pole,0.804682141714042,0.804682141714042
+SE,J9,7,7,0.0,True,Left TMP temporal pole,Left TMP temporal pole,0.8791818445077807,0.8791818445077807
+SE,J8,7,7,0.0,True,Left TMP temporal pole,Left TMP temporal pole,0.8757982655347427,0.8757982655347427
+SE,J7,8,8,0.0,True,Left TMP temporal pole,Left TMP temporal pole,0.8594290591516666,0.8594290591516666
+SE,J6,9,9,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,0.8367194525308258,0.8367194525308258
+SE,J5,10,10,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,0.8410632363475637,0.8410632363475637
+SE,J4,8,8,0.0,True,Left TMP temporal pole,Left TMP temporal pole,0.8500403895688223,0.8500403895688223
+SE,J3,8,8,0.0,True,Left TMP temporal pole,Left TMP temporal pole,0.8415662007895017,0.8415662007895017
+SE,J2,6,6,0.0,True,Left TMP temporal pole,Left TMP temporal pole,0.7646736065598756,0.7646736065598756
+SE,J1,6,6,0.0,True,Left TMP temporal pole,Left TMP temporal pole,0.595159348280014,0.595159348280014
+SE,A12,4,4,0.0,True,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,0.6696742924204783,0.6696742924204783
+SE,A11,5,5,0.0,True,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,0.8917254728627821,0.8917254728627821
+SE,A10,6,6,0.0,True,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,0.991739190074835,0.991739190074835
+SE,A9,7,7,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,0.9975156604837604,0.9975156604837604
+SE,A8,8,8,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,0.9793936992272638,0.9793936992272638
+SE,A7,12,12,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,0.9567602993400498,0.9567602993400498
+SE,A6,14,14,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,0.942479157458353,0.942479157458353
+SE,A5,13,13,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,0.9205621008672327,0.9205621008672327
+SE,A4,14,14,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,0.9025315876910885,0.9025315876910885
+SE,A3,12,12,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,0.8641996006767158,0.8641996006767158
+SE,A2,11,11,0.0,True,Left Ent entorhinal area,Left Ent entorhinal area,0.7920165825852372,0.7920165825852372
+SE,A1,13,13,0.0,True,Left Ent entorhinal area,Left Ent entorhinal area,0.6695980856868512,0.6695980856868512
+SE,S10,3,3,0.0,True,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,0.8323451860206368,0.8323451860206368
+SE,S9,4,4,0.0,True,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,0.9662861410434226,0.9662861410434226
+SE,S8,5,5,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,0.9999695173065491,0.9999695173065491
+SE,S7,5,5,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,1.0,1.0
+SE,S6,7,7,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,1.0,1.0
+SE,S5,8,8,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,0.9999390346130984,0.9999390346130984
+SE,S4,8,8,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,0.9909618813918397,0.9909618813918397
+SE,S3,8,8,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,0.952584170337291,0.952584170337291
+SE,S2,7,7,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,0.9023334501836582,0.9023334501836582
+SE,S1,8,8,0.0,True,Left PHG parahippocampal gyrus,Left PHG parahippocampal gyrus,0.8142079834174148,0.8142079834174148
+SE,B12,3,3,0.0,True,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,0.8059471734922498,0.8059471734922498
+SE,B11,4,4,0.0,True,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,0.9754614317721114,0.9754614317721114
+SE,B10,5,5,0.0,True,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,1.0,1.0
+SE,B9,6,6,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,0.9999847586532745,0.9999847586532745
+SE,B8,8,8,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,0.9995427595982381,0.9995427595982381
+SE,B7,9,9,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,0.9995122769047873,0.9995122769047873
+SE,B6,10,10,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,0.9999542759598238,0.9999542759598238
+SE,B5,10,10,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,1.0,1.0
+SE,B4,11,11,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,1.0,1.0
+SE,B3,8,8,0.0,True,Left Hippocampus,Left Hippocampus,0.9976223499108383,0.9976223499108383
+SE,B2,8,8,0.0,True,Left Hippocampus,Left Hippocampus,0.9787992867049732,0.9787992867049732
+SE,B1,9,9,0.0,True,Left Hippocampus,Left Hippocampus,0.9321455243785343,0.9321455243785343
+SE,L8,8,8,0.0,True,Left STG superior temporal gyrus,Left STG superior temporal gyrus,0.8224383106491291,0.8224383106491291
+SE,L7,7,7,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,0.9731447470698512,0.9731447470698512
+SE,L6,8,8,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,0.9942235295910745,0.9942235295910745
+SE,L5,9,9,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,0.9936443584155095,0.9936443584155095
+SE,L4,8,8,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,0.9933700141744526,0.9933700141744526
+SE,L3,8,8,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,0.9961286979317493,0.9961286979317493
+SE,L2,10,10,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,0.9989331057292223,0.9989331057292223
+SE,L1,10,10,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,0.9997561384523937,0.9997561384523937
+SE,C12,3,3,0.0,True,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,0.7494017771410282,0.7494017771410282
+SE,C11,4,4,0.0,True,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,0.9452378412156498,0.9452378412156498
+SE,C10,4,4,0.0,True,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,1.0,1.0
+SE,C9,4,4,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,1.0,1.0
+SE,C8,5,5,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,1.0,1.0
+SE,C7,10,10,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,1.0,1.0
+SE,C6,10,10,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,1.0000000000000002,1.0000000000000002
+SE,C5,12,12,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,0.9999999999999998,0.9999999999999998
+SE,C4,10,10,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,1.0000000000000002,1.0000000000000002
+SE,C3,10,10,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,0.9978966941518953,0.9978966941518953
+SE,C2,8,8,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,0.9849567907820337,0.9849567907820337
+SE,C1,9,9,0.0,True,Left Hippocampus,Left Hippocampus,0.948011766319672,0.948011766319672
+SE,T12,3,3,0.0,True,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,0.7525110118730092,0.7525110118730092
+SE,T11,3,3,0.0,True,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,0.9497797625398181,0.9497797625398181
+SE,T10,3,3,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,1.0,1.0
+SE,T9,4,4,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,1.0,1.0
+SE,T8,4,4,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,1.0,1.0
+SE,T7,5,5,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,1.0,1.0
+SE,T6,7,7,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,0.9999999999999999,0.9999999999999999
+SE,T5,6,6,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,1.0,1.0
+SE,T4,8,8,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,0.9999695173065491,0.9999695173065491
+SE,T3,7,7,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,0.9936138757220588,0.9936138757220588
+SE,T2,8,8,0.0,True,Left PHG parahippocampal gyrus,Left PHG parahippocampal gyrus,0.9684351709317036,0.9684351709317036
+SE,T1,10,10,0.0,True,Left PHG parahippocampal gyrus,Left PHG parahippocampal gyrus,0.8695188306838793,0.8695188306838793
+SE,W18,3,3,0.0,True,Left SMG supramarginal gyrus,Left SMG supramarginal gyrus,0.5357180960509671,0.5357180960509671
+SE,W17,4,4,0.0,True,Left SMG supramarginal gyrus,Left SMG supramarginal gyrus,0.7663958787398454,0.7663958787398454
+SE,W16,5,5,0.0,True,Left SMG supramarginal gyrus,Left SMG supramarginal gyrus,0.9416104006950055,0.9416104006950055
+SE,W15,5,5,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,1.0,1.0
+SE,W14,5,5,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,1.0,1.0
+SE,W13,6,6,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,1.0,1.0
+SE,W12,6,6,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,1.0,1.0
+SE,W11,7,7,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,1.0,1.0
+SE,W10,4,4,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,1.0,1.0
+SE,W9,5,5,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,1.0000000000000002,1.0000000000000002
+SE,W8,3,3,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,1.0,1.0
+SE,W7,3,3,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,1.0,1.0
+SE,W6,4,4,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,1.0,1.0
+SE,W5,5,5,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,1.0,1.0
+SE,W4,5,5,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,1.0,1.0
+SE,W3,6,6,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,0.9927298776119858,0.9927298776119858
+SE,W2,6,6,0.0,True,Left PCu precuneus,Left PCu precuneus,0.9359406197131579,0.9359406197131579
+SE,W1,12,12,0.0,True,Left PCu precuneus,Left PCu precuneus,0.8867415524835774,0.8867415524835774
+PV,O15,5,5,0.0,True,Left TrIFG triangular part of the inferior frontal gyrus,Left TrIFG triangular part of the inferior frontal gyrus,0.46663107314468766,0.46663107314468766
+PV,O14,6,6,0.0,True,Left OrIFG orbital part of the inferior frontal gyrus,Left OrIFG orbital part of the inferior frontal gyrus,0.6121424757836932,0.6121424757836932
+PV,O13,6,6,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,0.7382503241552894,0.7382503241552894
+PV,O12,6,6,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,0.8269392113492486,0.8269392113492486
+PV,O11,7,7,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,0.8654412325528181,0.8654412325528181
+PV,O10,6,6,0.0,True,Left POrG posterior orbital gyrus,Left POrG posterior orbital gyrus,0.8545953779269316,0.8545953779269316
+PV,O9,6,6,0.0,True,Left POrG posterior orbital gyrus,Left POrG posterior orbital gyrus,0.828556174204866,0.828556174204866
+PV,O8,5,5,0.0,True,Left POrG posterior orbital gyrus,Left POrG posterior orbital gyrus,0.8050949584318512,0.8050949584318512
+PV,O7,5,5,0.0,True,Left POrG posterior orbital gyrus,Left POrG posterior orbital gyrus,0.7821218823888338,0.7821218823888338
+PV,O6,5,5,0.0,True,Left MOrG medial orbital gyrus,Left MOrG medial orbital gyrus,0.7655556403020365,0.7655556403020365
+PV,O5,4,4,0.0,True,Left MOrG medial orbital gyrus,Left MOrG medial orbital gyrus,0.7583250705514455,0.7583250705514455
+PV,O4,5,5,0.0,True,Left MOrG medial orbital gyrus,Left MOrG medial orbital gyrus,0.7597742353748759,0.7597742353748759
+PV,O3,4,4,0.0,True,Left MOrG medial orbital gyrus,Left MOrG medial orbital gyrus,0.7597437266417512,0.7597437266417512
+PV,O2,6,6,0.0,True,Left GRe gyrus rectus,Left GRe gyrus rectus,0.7239417283197316,0.7239417283197316
+PV,O1,6,6,0.0,True,Left GRe gyrus rectus,Left GRe gyrus rectus,0.6599038974906567,0.6599038974906567
+PV,Y15,2,2,0.0,True,Left SFG superior frontal gyrus,Left SFG superior frontal gyrus,0.44724277324384104,0.44724277324384104
+PV,Y14,3,3,0.0,True,Left SFG superior frontal gyrus,Left SFG superior frontal gyrus,0.6327968881092213,0.6327968881092213
+PV,Y13,3,3,0.0,True,Left SFG superior frontal gyrus,Left SFG superior frontal gyrus,0.8158035237586759,0.8158035237586759
+PV,Y12,3,3,0.0,True,Left SFG superior frontal gyrus,Left SFG superior frontal gyrus,0.9454046220730684,0.9454046220730684
+PV,Y11,3,3,0.0,True,Left SFG superior frontal gyrus,Left SFG superior frontal gyrus,0.9970711616200137,0.9970711616200137
+PV,Y10,3,3,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,1.0,1.0
+PV,Y9,3,3,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,1.0,1.0
+PV,Y8,3,3,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,1.0,1.0
+PV,Y7,4,4,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,1.0,1.0
+PV,Y6,5,5,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,1.0,1.0
+PV,Y5,5,5,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,1.0,1.0
+PV,Y4,5,5,0.0,True,Left AIns anterior insula,Left AIns anterior insula,0.9999999999999999,0.9999999999999999
+PV,Y3,5,5,0.0,True,Left AIns anterior insula,Left AIns anterior insula,1.0,1.0
+PV,Y2,6,6,0.0,True,Left AIns anterior insula,Left AIns anterior insula,0.9990084661734422,0.9990084661734422
+PV,Y1,9,9,0.0,True,Left AIns anterior insula,Left AIns anterior insula,0.9225688353291129,0.9225688353291129
+PV,K8,5,5,0.0,True,Left STG superior temporal gyrus,Left STG superior temporal gyrus,0.6763633590115171,0.6763633590115171
+PV,K7,4,4,0.0,True,Left STG superior temporal gyrus,Left STG superior temporal gyrus,0.8736938448630921,0.8736938448630921
+PV,K6,4,4,0.0,True,Left STG superior temporal gyrus,Left STG superior temporal gyrus,0.9691404164442072,0.9691404164442072
+PV,K5,4,4,0.0,True,Left STG superior temporal gyrus,Left STG superior temporal gyrus,0.9991915185721914,0.9991915185721914
+PV,K4,5,5,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,0.9907711082297308,0.9907711082297308
+PV,K3,5,5,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,0.9864388681260009,0.9864388681260009
+PV,K2,6,6,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,0.9854320799328808,0.9854320799328808
+PV,K1,12,12,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,0.992281290519411,0.992281290519411
+PV,L10,5,5,0.0,True,Left STG superior temporal gyrus,Left STG superior temporal gyrus,0.6167950575852338,0.6167950575852338
+PV,L9,6,6,0.0,True,Left STG superior temporal gyrus,Left STG superior temporal gyrus,0.8435512165357334,0.8435512165357334
+PV,L8,6,6,0.0,True,Left STG superior temporal gyrus,Left STG superior temporal gyrus,0.9850202120356952,0.9850202120356952
+PV,L7,5,5,0.0,True,Left STG superior temporal gyrus,Left STG superior temporal gyrus,1.0,1.0
+PV,L6,5,5,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,1.0,1.0
+PV,L5,6,6,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,0.9999999999999999,0.9999999999999999
+PV,L4,7,7,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,0.9991457554725041,0.9991457554725041
+PV,L3,8,8,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,0.9990999923728169,0.9990999923728169
+PV,L2,9,9,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,0.9991305011059417,0.9991305011059417
+PV,L1,9,9,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,0.9995118602700023,0.9995118602700023
+PV,A12,4,4,0.0,True,Left TMP temporal pole,Left TMP temporal pole,0.8545496148272442,0.8545496148272442
+PV,A11,6,6,0.0,True,Left TMP temporal pole,Left TMP temporal pole,0.9896880482037984,0.9896880482037984
+PV,A10,6,6,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,1.0,1.0
+PV,A9,7,7,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,0.9956067424300206,0.9956067424300206
+PV,A8,9,9,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,0.9840896956753871,0.9840896956753871
+PV,A7,13,13,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,0.9750743650369919,0.9750743650369919
+PV,A6,12,12,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,0.9715658607276333,0.9715658607276333
+PV,A5,12,12,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,0.9697200823735793,0.9697200823735793
+PV,A4,8,8,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,0.9723590877888797,0.9723590877888797
+PV,A3,7,7,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,0.9662115780642208,0.9662115780642208
+PV,A2,8,8,0.0,True,Left Amygdala,Left Amygdala,0.9454503851727556,0.9454503851727556
+PV,A1,8,8,0.0,True,Left Amygdala,Left Amygdala,0.8462512394172831,0.8462512394172831
+PV,B12,4,4,0.0,True,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,0.8333612996720311,0.8333612996720311
+PV,B11,4,4,0.0,True,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,0.9839829151094501,0.9839829151094501
+PV,B10,4,4,0.0,True,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,1.0,1.0
+PV,B9,5,5,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,1.0,1.0
+PV,B8,6,6,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,1.0,1.0
+PV,B7,8,8,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,1.0,1.0
+PV,B6,9,9,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,1.0,1.0
+PV,B5,8,8,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,0.9999999999999999,0.9999999999999999
+PV,B4,7,7,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,0.9999999999999999,0.9999999999999999
+PV,B3,6,6,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,1.0,1.0
+PV,B2,6,6,0.0,True,Left Hippocampus,Left Hippocampus,0.9933185874456562,0.9933185874456562
+PV,B1,8,8,0.0,True,Left Hippocampus,Left Hippocampus,0.8920753565708186,0.8920753565708186
+PV,C12,4,4,0.0,True,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,0.8224849363130194,0.8224849363130194
+PV,C11,4,4,0.0,True,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,0.9836625734116391,0.9836625734116391
+PV,C10,4,4,0.0,True,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,1.0,1.0
+PV,C9,4,4,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,1.0,1.0
+PV,C8,5,5,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,0.9999999999999999,0.9999999999999999
+PV,C7,6,6,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,0.9999999999999999,0.9999999999999999
+PV,C6,7,7,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,1.0000000000000002,1.0000000000000002
+PV,C5,8,8,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,0.9999999999999999,0.9999999999999999
+PV,C4,6,6,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,1.0000000000000002,1.0000000000000002
+PV,C3,7,7,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,1.0,1.0
+PV,C2,6,6,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,0.9985355808100069,0.9985355808100069
+PV,C1,8,8,0.0,True,Left Hippocampus,Left Hippocampus,0.9671268400579666,0.9671268400579666
+PV,S12,3,3,0.0,True,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,0.7542674090458394,0.7542674090458394
+PV,S11,3,3,0.0,True,Left ITG inferior temporal gyrus,Left ITG inferior temporal gyrus,0.9289604149187706,0.9289604149187706
+PV,S10,3,3,0.0,True,Left ITG inferior temporal gyrus,Left ITG inferior temporal gyrus,0.982167645488521,0.982167645488521
+PV,S9,4,4,0.0,True,Left ITG inferior temporal gyrus,Left ITG inferior temporal gyrus,0.9781557470826023,0.9781557470826023
+PV,S8,4,4,0.0,True,Left ITG inferior temporal gyrus,Left ITG inferior temporal gyrus,0.9635115551826711,0.9635115551826711
+PV,S7,5,5,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,0.963297994050797,0.963297994050797
+PV,S6,6,6,0.0,True,Left FuG fusiform gyrus,Left FuG fusiform gyrus,0.9560216612005187,0.9560216612005187
+PV,S5,6,6,0.0,True,Left FuG fusiform gyrus,Left FuG fusiform gyrus,0.9521775608267868,0.9521775608267868
+PV,S4,6,6,0.0,True,Left FuG fusiform gyrus,Left FuG fusiform gyrus,0.9109450080085424,0.9109450080085424
+PV,S3,5,5,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,0.8593547402944093,0.8593547402944093
+PV,S2,4,4,0.0,True,Left PHG parahippocampal gyrus,Left PHG parahippocampal gyrus,0.7627793455876745,0.7627793455876745
+PV,S1,8,8,0.0,True,Left PHG parahippocampal gyrus,Left PHG parahippocampal gyrus,0.6473953169094655,0.6473953169094655
+PV,T15,2,2,0.0,True,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,0.25180382884600716,0.25180382884600716
+PV,T14,3,3,0.0,True,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,0.4971092975364198,0.4971092975364198
+PV,T13,3,3,0.0,True,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,0.7443520707802609,0.7443520707802609
+PV,T12,3,3,0.0,True,Left MTG middle temporal gyrus,Left MTG middle temporal gyrus,0.923102738158798,0.923102738158798
+PV,T11,3,3,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,0.999572877736252,0.999572877736252
+PV,T10,4,4,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,0.9999999999999999,0.9999999999999999
+PV,T9,4,4,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,1.0,1.0
+PV,T8,4,4,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,1.0,1.0
+PV,T7,3,3,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,1.0,1.0
+PV,T6,8,8,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,1.0,1.0
+PV,T5,9,9,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,1.0,1.0
+PV,T4,8,8,0.0,True,Left Cerebral White Matter,Left Cerebral White Matter,1.0,1.0
+PV,T3,8,8,0.0,True,Left FuG fusiform gyrus,Left FuG fusiform gyrus,1.0,1.0
+PV,T2,7,7,0.0,True,Left FuG fusiform gyrus,Left FuG fusiform gyrus,1.0,1.0
+PV,T1,6,6,0.0,True,Left Cerebellum Exterior,Left Cerebellum Exterior,0.9812676378613379,0.9812676378613379
+PV,RA15,2,2,0.0,True,Right MTG middle temporal gyrus,Right MTG middle temporal gyrus,0.17966592937228282,0.17966592937228282
+PV,RA14,4,4,0.0,True,Right MTG middle temporal gyrus,Right MTG middle temporal gyrus,0.3912897566928533,0.3912897566928533
+PV,RA13,4,4,0.0,True,Right MTG middle temporal gyrus,Right MTG middle temporal gyrus,0.6370528563801388,0.6370528563801388
+PV,RA12,4,4,0.0,True,Right MTG middle temporal gyrus,Right MTG middle temporal gyrus,0.8614293341468995,0.8614293341468995
+PV,RA11,5,5,0.0,True,Right MTG middle temporal gyrus,Right MTG middle temporal gyrus,0.9835252841125772,0.9835252841125772
+PV,RA10,6,6,0.0,True,Right Cerebral White Matter,Right Cerebral White Matter,1.0,1.0
+PV,RA9,7,7,0.0,True,Right Cerebral White Matter,Right Cerebral White Matter,0.9999237281671878,0.9999237281671878
+PV,RA8,9,9,0.0,True,Right Cerebral White Matter,Right Cerebral White Matter,0.9973609945846998,0.9973609945846998
+PV,RA7,11,11,0.0,True,Right Cerebral White Matter,Right Cerebral White Matter,0.9972084509190757,0.9972084509190757
+PV,RA6,11,11,0.0,True,Right Cerebral White Matter,Right Cerebral White Matter,0.9992830447715658,0.9992830447715658
+PV,RA5,11,11,0.0,True,Right Cerebral White Matter,Right Cerebral White Matter,1.0000000000000002,1.0000000000000002
+PV,RA4,9,9,0.0,True,Right Cerebral White Matter,Right Cerebral White Matter,0.9999847456334376,0.9999847456334376
+PV,RA3,8,8,0.0,True,Right Cerebral White Matter,Right Cerebral White Matter,0.994691480436275,0.994691480436275
+PV,RA2,8,8,0.0,True,Right Amygdala,Right Amygdala,0.970376020135764,0.970376020135764
+PV,RA1,8,8,0.0,True,Right Amygdala,Right Amygdala,0.8806040729158722,0.8806040729158722
+PV,RB12,3,3,0.0,True,Right MTG middle temporal gyrus,Right MTG middle temporal gyrus,0.6581191366028526,0.6581191366028526
+PV,RB11,4,4,0.0,True,Right MTG middle temporal gyrus,Right MTG middle temporal gyrus,0.8900160170848905,0.8900160170848905
+PV,RB10,4,4,0.0,True,Right MTG middle temporal gyrus,Right MTG middle temporal gyrus,0.9938219815422165,0.9938219815422165
+PV,RB9,4,4,0.0,True,Right MTG middle temporal gyrus,Right MTG middle temporal gyrus,1.0,1.0
+PV,RB8,4,4,0.0,True,Right Cerebral White Matter,Right Cerebral White Matter,1.0,1.0
+PV,RB7,5,5,0.0,True,Right Cerebral White Matter,Right Cerebral White Matter,1.0,1.0
+PV,RB6,7,7,0.0,True,Right Cerebral White Matter,Right Cerebral White Matter,1.0,1.0
+PV,RB5,9,9,0.0,True,Right Cerebral White Matter,Right Cerebral White Matter,1.0,1.0
+PV,RB4,10,10,0.0,True,Right Cerebral White Matter,Right Cerebral White Matter,1.0,1.0
+PV,RB3,8,8,0.0,True,Right Cerebral White Matter,Right Cerebral White Matter,1.0,1.0
+PV,RB2,8,8,0.0,True,Right Cerebral White Matter,Right Cerebral White Matter,1.0,1.0
+PV,RB1,8,8,0.0,True,Right Hippocampus,Right Hippocampus,0.9940507970406529,0.9940507970406529

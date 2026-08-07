@@ -6,6 +6,7 @@
     python -m electrode_labeling.cli dk           # the DK surface comparison (secondary)
     python -m electrode_labeling.cli figures      # cohort + per-participant figures
     python -m electrode_labeling.cli crosscheck   # validate against LeGUI's own numbers
+    python -m electrode_labeling.cli writeback    # labels -> main/data/*channels.pkl
 
 Every stage after `extract` reads the staged parquet, so only `extract` and the
 per-participant figures need the share mounted.  `dk` is the one stage that reaches the
@@ -22,7 +23,7 @@ import sys
 import pandas as pd
 
 from . import (concord, config, crosscheck as crosscheck_mod, label as label_mod,
-               legui, palette, relocate, report, subdivide, surface, viz)
+               legui, palette, relocate, report, subdivide, surface, viz, writeback)
 from .atlas import Atlas
 
 RAW = "contacts_raw.parquet"
@@ -234,6 +235,45 @@ def do_figures(args):
     print(report.native_label_disagreement(contacts))
 
 
+def do_writeback(args):
+    """Add `nmm_roi` / `dk_roi` to every `channels.pkl` in `main/data/`.
+
+    The one stage that writes outside this project -- see `writeback.py` for the contract it
+    holds to.  Runs dry by default: it prints exactly what it would write and touches
+    nothing without ``--write``, the same shape as `repin`, because neither destination is
+    version controlled.
+
+    ``--target share`` writes to the lab's shared pickled-data tree instead, and writes
+    **new files** (`<stem>_new.pkl`) rather than editing anything.  Other people's analyses
+    read that tree; adding a file is additive, replacing one is not.
+    """
+    contacts = pd.read_parquet(config.OUTPUT / LABELED)
+    root = writeback._root(args.target)
+    if not root.exists():
+        raise SystemExit(f"{args.target} tree not reachable: {root}")
+    coverage = writeback.task_coverage(args.target)
+    written = writeback.write_all(contacts, dry_run=not args.write, target=args.target)
+    if written.empty:
+        raise SystemExit(f"no channels.pkl found under {root}")
+
+    print(f"target: {args.target}  ->  {root}")
+    print(writeback.summarise(written, coverage))
+    print()
+    print(written.to_string(index=False))
+    if args.write:
+        # Top level, not under an atlas: the log carries both atlases' columns and is about
+        # the write itself -- which files, where, how many rows -- not about a parcellation.
+        path = config.OUTPUT / f"writeback_log_{args.target}.csv"
+        written.to_csv(path, index=False)
+        print(f"\nwrote {path.relative_to(config.OUTPUT).as_posix()}")
+    elif args.target == "share":
+        print(f"\n(nothing written -- re-run with --write. Every original stays exactly "
+              f"as it is; each gets a sibling `*{writeback.NEW_SUFFIX}.pkl`.)")
+    else:
+        print(f"\n(nothing written -- re-run with --write. Originals are backed up to "
+              f"*.pkl{writeback.BACKUP_SUFFIX} on the first write and never overwritten.)")
+
+
 def do_crosscheck(args):
     contacts = pd.read_parquet(config.OUTPUT / RAW)
     result = crosscheck_mod.compare(contacts)
@@ -430,11 +470,19 @@ def main(argv=None):
     sub = parser.add_subparsers(dest="stage", required=True)
     for name, fn in [("run", do_run), ("extract", do_extract), ("label", do_label),
                      ("dk", do_dk), ("figures", do_figures), ("crosscheck", do_crosscheck),
-                     ("repin", do_repin)]:
+                     ("repin", do_repin), ("writeback", do_writeback)]:
         sub.add_parser(name).set_defaults(func=fn)
     sub.choices["repin"].add_argument(
         "--write", action="store_true",
         help="actually update the pinned palette file (default: show the diff only)")
+    sub.choices["writeback"].add_argument(
+        "--write", action="store_true",
+        help="actually write (default: show what would change)")
+    sub.choices["writeback"].add_argument(
+        "--target", default="main", choices=sorted(writeback.TARGETS),
+        help="`main` edits main/data/*channels.pkl in place, backing each original up to "
+             "*.pkl.bak first. `share` writes NEW files (*_new.pkl) into the lab's shared "
+             "pickled-data tree and modifies nothing there.")
     sub.choices["repin"].add_argument("--n-named", type=int, default=16)
     sub.choices["repin"].add_argument(
         "--scheme", default="nmm", choices=list(palette.SCHEMES),

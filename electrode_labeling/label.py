@@ -45,7 +45,11 @@ from .atlas import Atlas
 
 #: Written where no grey-matter label exists within the cap.  A real, reportable outcome:
 #: the contact is in white matter and the atlas says so.  Never silently dropped.
-UNASSIGNED = "unassigned"
+#:
+#: Defined in :mod:`config` and aliased here: `config.exclusion_reason` has to recognise the
+#: sentinel too, so that the scope whitelist does not report "no grey matter found" as
+#: "region out of scope".  One definition, two readers.
+UNASSIGNED = config.UNASSIGNED
 
 #: The four states a contact can be in, in precedence order.  One taxonomy, computed once,
 #: used by every table and every figure -- otherwise a coverage count and a figure can

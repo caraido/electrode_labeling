@@ -30,6 +30,20 @@ MAIN = Path(os.environ.get(
     Path(__file__).resolve().parents[2] / "main",
 ))
 
+#: The lab's shared pickled-data tree, laid out as `<PAT>/<PAT>_<task>_channels.pkl`.
+#:
+#: **Not a copy of `main/data/`, and not interchangeable with it.**  It carries 26
+#: `*channels.pkl` against 21 locally -- AA, AZ, LH and WBH have auditory files here that do
+#: not exist in `main/data/` at all -- and where the two differ the share is the cleaner and
+#: usually the newer one (its LH picture file has 108 rows against the local 109, the local
+#: copy having picked up a duplicate `A1`).  Treat it as the fuller source, never as a
+#: destination to mirror `main/data/` onto.
+PICKLE_SHARE = Path(os.environ.get(
+    "SPEECH_PICKLE_SHARE",
+    r"\\fsmresfiles.fsm.northwestern.edu\fsmresfiles\Neurology\Slutzky_Lab"
+    r"\ECoG speech project\iEEG pickled data",
+))
+
 PROJECT = Path(__file__).resolve().parents[1]
 OUTPUT = PROJECT / "output"
 ATLAS_CACHE = PROJECT / "atlases"
@@ -92,31 +106,26 @@ PATIENT_IMAGING: dict[str, str | None] = {
     "DR":  "2026-01-15 DR/DR_imaging/Registered",
     "KAW": "2026-03-05 KAW/KAW_imaging/Registered",
 
-    # -- deferred, deliberately not processed -----------------------------------
-    # Each of these is one line away from joining the cohort; what is missing is named
-    # rather than left to be rediscovered.
-    "AZ":  None,
-    "SE":  None,
-    "PV":  None,
+    # Added 2026-08-07, once the last three coregistrations landed.  Note AZ's directory is
+    # dated 2025-11-05, not the 2026 date its old deferral note implied -- LeGUI's
+    # electrode-assignment step re-ran on 2026-08-06 into the original 2025 folder.  Pinned
+    # from what is actually on the share, never globbed.
+    "AZ":  "2025-11-05 AZ/AZ_Imaging/Registered",
+    "SE":  "2026-06-09 SE/SE_imaging/Registered",
+    "PV":  "2026-04-29 PV/PV_imaging/Registered",
 }
 
-#: Reason each deferred participant is absent, surfaced in every coverage report.
+#: Participants with LeGUI output that are deliberately not processed.
 #:
-#: AZ was re-checked on 2026-08-06: `AZ_Imaging/Registered` had been rebuilt the previous
-#: day with MR.nii, y_MR.nii, iy_MR.nii and all five segmentations, but still has no
-#: ChannelMap.mat, Electrodes.mat, Surfaces.mat or lw*.nii.  The normalisation re-ran; the
-#: electrode-assignment step did not.
-#:
-#: SE (2026-06-09) and PV (2026-04-29) have *complete* LeGUI output under
-#: `<PAT>_imaging/Registered`.  What they lack is on the `main/` side: no
-#: `main/data/<PAT>/` directory, so no `*channels.pkl` and therefore no clinical
-#: grey/white call, and no `display_id` in `figures_for_paper/participants.json`, so
-#: nothing that could be labelled in a figure.
-DEFERRED = {
-    "AZ": "no ChannelMap.mat -- LeGUI electrode assignment never ran",
-    "SE": "LeGUI output ready, but no main/data/SE channels.pkl and no display_id",
-    "PV": "LeGUI output ready, but no main/data/PV channels.pkl and no display_id",
-}
+#: **Empty since 2026-08-07** -- AZ, SE and PV all joined the cohort.  The dict and the
+#: machinery around it stay: `report.cohort_note()` reads it, every coverage report names
+#: whatever is in it, and the next participant to arrive incomplete belongs here rather than
+#: being left out silently.  What each of the three was waiting on, for the record: AZ had no
+#: `ChannelMap.mat` (the electrode-assignment step had never run, only the normalisation);
+#: SE and PV had complete LeGUI output but no `display_id` in
+#: `figures_for_paper/participants.json`, so nothing about them could be labelled in a figure
+#: without shipping their initials.
+DEFERRED: dict[str, str] = {}
 
 #: Contacts that exist in the recording but that LeGUI never localised, so they cannot be
 #: labelled.  Excluded by name rather than by relaxing the join check: the check exists to
@@ -128,15 +137,66 @@ DEFERRED = {
 #: `IPL` with `clean=True`.  LeGUI's `W` shank stops at W15 in *both* ChannelMap.mat and
 #: Electrodes.mat, so there is no coordinate to recover them from.  Localising them means
 #: assigning the distal W contacts in LeGUI.
+#: PV RA/RB: **PV is the one bilateral participant.**  Sixteen of its 92 surgeon-kept
+#: contacts sit on the right hemisphere, on two shanks named for it.  Every other
+#: participant is left-only and the whole project asserts that -- the palette keys, the
+#: subdivision parcels and the cohort views are all `Left ...`, so a right-hemisphere parcel
+#: would silently skip a/p splitting and fall through to grey.  They are set aside rather
+#: than half-supported.  The cost is 7 right-MTG contacts that would otherwise have entered
+#: the analysis; the other 9 are amygdala/hippocampus and the `subcortical` rule drops them
+#: anyway.  Reinstating them means making `palette.LABEL_FAMILY` and
+#: `subdivide.SUBDIVISIONS` hemisphere-agnostic first, not just deleting this entry.
 EXCLUDED_CONTACTS: dict[str, tuple[str, ...]] = {
     "EH": ("W16", "W17", "W18"),
+    "PV": ("RA1", "RA2", "RA3", "RA4", "RA5", "RA10", "RA11", "RA12", "RA13",
+           "RB1", "RB2", "RB3", "RB4", "RB10", "RB11", "RB12"),
 }
 
 EXCLUDED_REASON = {
     "EH": "W16-W18 recorded but not localised: LeGUI's W shank stops at W15",
+    "PV": "RA/RB shanks are right-hemisphere; this cohort is left-only",
 }
 
-#: Regions excluded from the analysis on anatomical grounds -- reason -> atlas labels.
+#: **The analysis is temporal-parietal surface cortex, and this list is the authority.**
+#:
+#: Decided 2026-08-07: the main analysis covers the lateral and ventral temporal lobe plus
+#: lateral parietal cortex, and nothing else -- no medial or deep structure, no frontal, no
+#: occipital, no auditory belt, no sensorimotor.  On the 12-participant cohort that stood
+#: before this change it took the analysis set from 847 to 530.
+#:
+#: A **whitelist**, not just a longer blacklist, and the reason is specific.  Three
+#: participants joined at the same time as this change, and a new participant can carry
+#: contacts in NMM parcels nobody has hit before.  Under a pure blacklist those land in the
+#: analysis silently, because nothing names them; under a whitelist they cannot.
+#: :data:`EXCLUDED_REGIONS` still exists and still does real work -- it supplies the *reason*
+#: a region was dropped, which is what `excluded_regions.csv` and `cohort_note()` report --
+#: but a region absent from both lists is excluded, not included, and is reported as
+#: `not_temporal_parietal` so it gets noticed.
+#:
+#: Names are the **post-merge, post-subdivision** ones, because that is what
+#: `label.primary_label` holds by the time `exclusion_reason` sees it.  Hemisphere prefixes
+#: are stripped before matching.
+ANALYSIS_REGIONS: tuple[str, ...] = (
+    # lateral temporal.  The parent parcels are listed beside their halves: `primary_label`
+    # always carries the subdivided name, but `exclusion_reason` is also asked about raw
+    # parcels, and answering "not temporal parietal" for `MTG middle temporal gyrus` would
+    # be plainly false.
+    "aMTG", "pMTG", "MTG middle temporal gyrus",
+    "aSTG", "pSTG", "STG superior temporal gyrus",
+    "aITG", "pITG", "ITG inferior temporal gyrus",
+    # ventral temporal.  Fusiform is what much of this paper is about; it is lateral to
+    # parahippocampal and entorhinal, which are excluded as medial.
+    "aFus", "pFus", "FuG fusiform gyrus",
+    "TMP temporal pole",
+    # lateral parietal.  Precuneus is deliberately absent -- it is medial.
+    "SMG supramarginal gyrus",
+    "AnG angular gyrus",
+    "SPL superior parietal lobule",
+)
+
+#: Why a region is set aside -- reason -> atlas labels.  Read with :data:`ANALYSIS_REGIONS`,
+#: which is what actually decides inclusion; this names the groups so a reader is told *why*
+#: rather than just that something is missing.
 #:
 #: These are **well-localised contacts being set aside deliberately**, which is a different
 #: thing from `EXCLUDED_CONTACTS` above (recorded channels LeGUI never localised).  They
@@ -149,12 +209,19 @@ EXCLUDED_REASON = {
 #: **`lingual gyrus` is the one judgement call here.**  DK and NMM both place it in the
 #: occipital lobe, but it is ventromedial and abuts fusiform, which is central to this
 #: paper.  It accounts for 10 of the 29 occipital contacts (VB 4, LH 4, RB 2).  Moving it
-#: out of this list is a one-line change if it should count as ventral temporal instead.
+#: out of this list is a one-line change if it should count as ventral temporal instead --
+#: but it would also have to be added to :data:`ANALYSIS_REGIONS` to have any effect.
 EXCLUDED_REGIONS: dict[str, tuple[str, ...]] = {
     "sensorimotor": (
         "PrG precentral gyrus",
         "PoG postcentral gyrus",
         "CO central operculum",
+        # Added 2026-08-07.  SE arrived with 6 contacts in a parcel no earlier participant
+        # had touched, and the whitelist reported them as `not_temporal_parietal` rather
+        # than letting them into the analysis unnamed -- which is the whole reason the
+        # whitelist is the authority.  SMA is medial premotor cortex; filed with the motor
+        # areas rather than with `frontal` because that is what it is.
+        "SMC supplementary motor cortex",
     ),
     "occipital": (
         "MOG middle occipital gyrus",
@@ -190,7 +257,55 @@ EXCLUDED_REGIONS: dict[str, tuple[str, ...]] = {
         "Thalamus Proper",
         "Basal Forebrain",
     ),
+    # Medial and deep cortex.  Grouped and named the way the meeting grouped it -- insula is
+    # in here because that is where the decision put it, though anatomically it is deep and
+    # opercular rather than medial.  Recorded as-decided rather than quietly reclassified.
+    #
+    # Both the raw NMM parcels and the merged ROI names appear, because `exclusion_reason` is
+    # applied to `primary_label`, i.e. after `subdivide.MERGES` has run.  Miss the merged name
+    # and the exclusion silently does nothing.
+    "medial": (
+        "ACgG anterior cingulate gyrus",
+        "MCgG middle cingulate gyrus",
+        "PCgG posterior cingulate gyrus",
+        "cingulate",                        # the merged ROI
+        "PCu precuneus",
+        "AIns anterior insula",
+        "PIns posterior insula",
+        "insula",                           # the merged ROI
+        "PHG parahippocampal gyrus",
+        "parahippocampal",                  # the merged ROI
+        "Ent entorhinal area",
+    ),
+    "frontal": (
+        "MFG middle frontal gyrus",
+        "SFG superior frontal gyrus",
+        "FO frontal operculum",
+        "FRP frontal pole",
+        "AOrG anterior orbital gyrus",
+        "GRe gyrus rectus",
+        "LOrG lateral orbital gyrus",
+        "MFC medial frontal cortex",
+        "MOrG medial orbital gyrus",
+        "POrG posterior orbital gyrus",
+        "orbitofrontal",                    # the merged ROI
+        "OpIFG opercular part of the inferior frontal gyrus",
+        "OrIFG orbital part of the inferior frontal gyrus",
+        "TrIFG triangular part of the inferior frontal gyrus",
+        "IFG",                              # the merged ROI
+    ),
 }
+
+#: Reason reported for a region that is in neither list.  Not an error -- a parcel nobody has
+#: hit before is a normal consequence of adding a participant -- but it must be visible, so
+#: it gets its own reason string rather than being folded into one of the named groups.
+UNSCOPED_REASON = "not_temporal_parietal"
+
+#: Written where no grey-matter label exists within the relocation cap.  Lives here rather
+#: than only in :mod:`label` because :func:`exclusion_reason` has to recognise it: "the atlas
+#: found white matter" is not "this region is out of scope", and the whitelist would
+#: otherwise report it as the latter.  `label.UNASSIGNED` is an alias for this.
+UNASSIGNED = "unassigned"
 
 
 def strip_hemisphere(label: str) -> str:
@@ -201,12 +316,21 @@ def strip_hemisphere(label: str) -> str:
 
 
 def exclusion_reason(label: str) -> str:
-    """Why this region is set aside, or ``""`` if it is part of the analysis."""
+    """Why this region is set aside, or ``""`` if it is part of the analysis.
+
+    :data:`ANALYSIS_REGIONS` decides; :data:`EXCLUDED_REGIONS` only supplies the wording.
+    A region in neither list is **excluded**, and reported as
+    :data:`UNSCOPED_REASON` so that it is noticed rather than assumed.
+    """
     bare = strip_hemisphere(str(label))
+    if bare in ANALYSIS_REGIONS:
+        return ""
+    if bare in (UNASSIGNED, ""):
+        return ""                     # no grey matter found -- a different state entirely
     for reason, labels in EXCLUDED_REGIONS.items():
         if bare in labels:
             return reason
-    return ""
+    return UNSCOPED_REASON
 
 #: Subdural grid/strip participants.  Everyone else is sEEG.  This drives the
 #: relocation rule (a grid has no shank axis) and the tissue-discordance reporting

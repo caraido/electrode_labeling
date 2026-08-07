@@ -50,12 +50,15 @@ def test_repin_keeps_a_surviving_region_in_its_family():
                     f"{member} changed family, so its hue would change"
 
 
-#: Parietal is split across two hue families now -- ventral (`parietal`) and dorsal
+#: Parietal is split across two hue families -- ventral (`parietal`) and dorsal
 #: (`dorsal parietal`) -- because a four-member family held the palette's worst pairs.  The
-#: original requirement was never about *one* family, it was that none of these four regions
-#: silently loses its colour, so both tests below check the four regions, not the family.
+#: original requirement was never about *one* family, it was that none of these regions
+#: silently loses its colour, so both tests below check the regions, not the family.
+#:
+#: Precuneus left on 2026-08-07: it is medial, and the analysis is now temporal-parietal
+#: *surface* only, so `dorsal parietal` is down to superior parietal lobule alone.
 _PARIETAL = {"Left SMG supramarginal gyrus", "Left AnG angular gyrus",
-             "Left SPL superior parietal lobule", "Left PCu precuneus"}
+             "Left SPL superior parietal lobule"}
 
 
 def test_parietal_regions_are_named_in_full():
@@ -65,12 +68,13 @@ def test_parietal_regions_are_named_in_full():
     families = {label: family for family, (_, members) in palette.families().items()
                 for label in members}
     assert {families[label] for label in _PARIETAL} == {"parietal", "dorsal parietal"}
+    assert "Left PCu precuneus" not in palette.named(), "precuneus is medial, and out"
 
 
 def test_always_named_families_survive_a_low_count():
     """A forced family must not be crowded out by high-count regions elsewhere."""
     counts = {"Left SMG supramarginal gyrus": 1, "Left AnG angular gyrus": 1,
-              "Left SPL superior parietal lobule": 1, "Left PCu precuneus": 1,
+              "Left SPL superior parietal lobule": 1,
               "aMTG": 500, "pMTG": 400, "aSTG": 300}
     proposed, _ = palette.propose(counts, n_named=1)
     assert _PARIETAL <= {m for members in proposed.values() for m in members}
@@ -89,18 +93,60 @@ def test_no_family_holds_more_than_the_ladder_separates_well():
 
 
 def test_excluded_regions_are_never_named():
-    """Sensorimotor and occipital are set aside, so they must not hold a legend slot."""
+    """A region the analysis sets aside must not hold a legend slot.
+
+    This used to also assert that an excluded label had *no family entry at all*, which was
+    a proxy for the real property.  The proxy stopped being true on 2026-08-07: insula,
+    cingulate, entorhinal, parahippocampal, precuneus and the whole frontal set left the
+    analysis but keep their `LABEL_FAMILY` entries on purpose, so that re-widening the scope
+    is a one-line change in `config` rather than an archaeology exercise in `palette`.
+
+    What is asserted instead is the property itself, both ways round: nothing excluded is in
+    the pinned set, and `propose()` will not name one **even if handed a count for it**.
+    That second half is why `propose` filters on `exclusion_reason` directly rather than
+    trusting `cli repin` to pass analysis-set counts -- the guarantee has to belong to the
+    function, not to one of its callers.
+    """
+    # NMM only: `config.exclusion_reason` speaks the NMM vocabulary, and the DK scheme has
+    # its own names for the same cortex (`angular` against `AnG angular gyrus`) plus regions
+    # NMM has no parcel for at all (`pSTS`).  Asking it about a DK label answers a different
+    # question.  The DK side is checked against its own list, below.
     for label in palette.named():
         assert config.exclusion_reason(label) == "", f"{label} is excluded but named"
-    for reason, labels in config.EXCLUDED_REGIONS.items():
-        for bare in labels:
-            assert palette.LABEL_FAMILY.get("Left " + bare) is None, \
-                f"{bare} has a family, so a re-pin could name an excluded region"
+
+    surface = pytest.importorskip("electrode_labeling.surface")
+    dk_named = set(palette.named(scheme="dk"))
+    for reason, labels in surface.DK_EXCLUDED_REGIONS.items():
+        assert not (dk_named & set(labels)), f"{reason}: {dk_named & set(labels)}"
+
+    excluded = {"insula", "cingulate", "parahippocampal", "orbitofrontal", "IFG",
+                "Left PCu precuneus", "Left Ent entorhinal area",
+                "Left MFG middle frontal gyrus", "Left PrG precentral gyrus"}
+    counts = {label: 999 for label in excluded}
+    counts.update({"aMTG": 10, "pMTG": 9})
+    proposed, _ = palette.propose(counts, n_named=16)
+    named = {m for members in proposed.values() for m in members}
+    assert not (named & excluded), named & excluded
 
 
-def test_repin_warns_rather_than_inventing_a_family():
-    _, warnings = palette.propose({"Left Nonexistent Gyrus": 999}, n_named=4)
+def test_repin_warns_rather_than_inventing_a_family(monkeypatch):
+    """The warning that keeps growing the palette a deliberate act.
+
+    It has to be probed with a region that is **in scope but unfamilied**, which is the only
+    case that now matters: an out-of-scope region is dropped before it can reach the warning,
+    and that is the right order -- a region the analysis does not use needs no colour and no
+    complaint.  Both halves are asserted, because getting the order backwards would either
+    spam the warning or hide it.
+    """
+    monkeypatch.setattr(config, "ANALYSIS_REGIONS",
+                        config.ANALYSIS_REGIONS + ("Newly Scoped Gyrus",))
+    _, warnings = palette.propose({"Left Newly Scoped Gyrus": 999}, n_named=4)
     assert any("no family" in w for w in warnings)
+
+    proposed, warnings = palette.propose({"Left Nonexistent Gyrus": 999}, n_named=4)
+    assert not any("no family" in w for w in warnings), \
+        "an out-of-scope region needs no colour and no warning"
+    assert not any(proposed.values())
 
 
 def test_every_named_region_has_a_distinct_colour():

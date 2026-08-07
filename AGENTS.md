@@ -31,9 +31,25 @@ reported result.
   template surface. `usage`, `analysis_set()`, the coverage tables and the primary label all
   stay NMM-defined. If a DK column starts driving an inclusion decision, that is a
   regression, not a feature.
-- **`main/` is read-only from here.** Never write into `main/data/` (raw and read-only even
-  within `main/`), and do not modify `main/` source as a side effect of work here. Wiring
-  these labels into `main/_elec_to_region` is a separate, explicitly-scoped change.
+- **`main/` is read-only from here, with exactly two authorised exceptions.** Do not modify
+  `main/` source as a side effect of work here; wiring these labels into
+  `main/_elec_to_region` is still a separate, explicitly-scoped change. The exceptions,
+  both granted explicitly on 2026-08-07:
+  - `cli writeback` adds `nmm_roi` and `dk_roi` to `main/data/{PAT}/{PAT}_*channels.pkl`.
+    **Nothing else about those files may change** — see "Writing back" below. `main/data/`
+    is not version controlled, so the `.pkl.bak` this makes is the only undo.
+  - `main/figures_for_paper/participants.json` gains a row when a participant enters the
+    cohort. It is the single source of truth for `display_id` and plotting colour, and a
+    participant cannot appear in a figure without one.
+- **The scope is a whitelist.** `config.ANALYSIS_REGIONS` decides what is in the analysis;
+  `config.EXCLUDED_REGIONS` only supplies the *reason* something was dropped. A region in
+  neither is excluded and reported as `not_temporal_parietal`. Do not invert this into a
+  pure blacklist: a new participant can carry parcels nobody has hit before, and under a
+  blacklist those enter the analysis silently. That is not hypothetical — SE arrived with
+  six supplementary-motor contacts on the day the whitelist went in.
+- **Merging renames a label, and `exclusion_reason` sees the merged name.** Adding the
+  parcels to an exclusion group without the merged ROI name is a silent miss; a test checks
+  every merged name resolves to a deliberate answer rather than to the unscoped fallback.
 - **`ElecTypeProj` is not the tissue authority.** See "Tissue type" below. Using it to
   decide grey vs. not-grey is a correctness bug, not a style choice.
 - **Never overwrite a coordinate.** Relocation writes `*_snap` columns alongside the
@@ -133,6 +149,43 @@ Group by anatomy, not by the label string. `OrIFG` reads as "orbital part of ...
 pars orbitalis of the **inferior frontal gyrus**; grouping it with the orbital parcels would
 put 14 contacts in the wrong ROI. Include parcels that carry no contacts yet (`AOrG`,
 `MCgG`): leaving them out means a future participant's contacts fall silently to grey.
+
+## Writing back into `main/data/*channels.pkl`
+
+The only code here that writes outside the project, into directories with no version control
+behind them. **Two destinations, and they are not the same tree.**
+
+`--target main` edits `main/data/{PAT}/*channels.pkl` in place. `--target share` writes to
+`config.PICKLE_SHARE` and **modifies nothing there** — each file gets a sibling
+`<stem>_new.pkl`. Other people's analyses read that tree; adding a file is additive,
+replacing one is not, and no amount of backing up makes the second safe to do on someone
+else's behalf. Do not add an in-place mode for the share without being asked for one.
+
+**Never mirror `main/data/` onto the share.** The share has 25 `*channels.pkl` against 21
+locally — AA, AZ, LH and WBH have auditory files that do not exist in `main/data/` at all —
+and where the two differ the share is cleaner (its LH picture file has 108 rows against the
+local 109, the local copy having picked up a duplicate `A1`) and often newer. Copying across
+would push that duplicate over, skip five files, and revert newer content. `channels_files()`
+globs per tree for this reason; it does not assume the two match.
+
+Four rules, all enforced in `writeback.py` rather than trusted:
+
+- **Two columns, `nmm_roi` and `dk_roi`, and nothing else.** Every other column, every row
+  and the row order pass through untouched. The test reads the file back off disk and
+  compares against the `.bak` — not against the frame the writer returned.
+- **The `.bak` is written once and never overwritten**, so it always holds the original
+  rather than the previous run's output. A second run must not destroy the only undo.
+- **Assign by `channel_name` lookup, never `DataFrame.merge`.** LH's picture file has two
+  rows for `A1` differing only in `clean`; a merge reorders or duplicates around it.
+- **Dry by default.** `--write` is required, the same shape as `repin`.
+
+Values are **figure vocabulary** — the legend name when the contact is in the analysis,
+`other` when it is not, `white matter` for the atlas finding none, `unassigned` for a
+contact with no localisation. `white matter` can only ever come from the atlas: presence in
+`channels.pkl` *is* the surgeon's grey call.
+
+A participant with no auditory `channels.pkl` is a fact about what was recorded. Report it;
+never synthesise a file.
 
 ## Usage: one taxonomy, four states
 

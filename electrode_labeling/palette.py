@@ -278,7 +278,7 @@ LABEL_FAMILY_DK: dict[str, str] = {
     "temporalpole": "temporal pole",
     "insula": "insula",
     "supramarginal": "parietal",
-    "inferiorparietal": "parietal",
+    "angular": "parietal",
     "superiorparietal": "dorsal parietal",
     "precuneus": "dorsal parietal",
 }
@@ -295,7 +295,7 @@ LABEL_ORDER_DK: dict[str, int] = {
     "temporalpole": 0,
     "insula": 0,
     "cingulate": 0,
-    "supramarginal": 0, "inferiorparietal": 1, "superiorparietal": 0, "precuneus": 1,
+    "supramarginal": 0, "angular": 1, "superiorparietal": 0, "precuneus": 1,
 }
 
 DISPLAY_NAME_DK: dict[str, str] = {
@@ -312,7 +312,7 @@ DISPLAY_NAME_DK: dict[str, str] = {
     "temporalpole": "temporal pole",
     "insula": "insula",
     "supramarginal": "supramarginal",
-    "inferiorparietal": "inferior parietal",
+    "angular": "angular",
     "superiorparietal": "superior parietal",
     "precuneus": "precuneus",
     "transversetemporal": "Heschl's",
@@ -468,7 +468,23 @@ def propose(counts: dict[str, int], n_named: int = 16,
     ``n_named`` budget, so a deliberately-named family cannot be crowded out by a
     high-count region from elsewhere.
     """
+    from . import config
+
     family_of = _maps(scheme)["family"]
+    # A region the analysis sets aside can never take a legend slot, and that is enforced
+    # here rather than assumed of the caller.  It used to rest on two softer things: that
+    # `cli repin` passes counts from the analysis set, and that an excluded region has no
+    # `LABEL_FAMILY` entry.  The first is a property of the caller, not of this function;
+    # the second stopped being true when the scope narrowed on 2026-08-07 and nine regions
+    # left the analysis while keeping their family entries, deliberately, so that widening
+    # the scope again is a one-line change in `config`.
+    #
+    # NMM vocabulary only: `exclusion_reason` does not speak DK's names, and the DK figures
+    # colour the NMM-defined analysis set, so a DK label outside the DK legend is greyed by
+    # `region_colors` rather than filtered here.
+    if scheme == "nmm":
+        counts = {label: n for label, n in counts.items()
+                  if not config.exclusion_reason(label)}
     ranked = sorted(counts.items(), key=lambda kv: -kv[1])
     chosen, warnings = [], []
 
