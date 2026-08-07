@@ -317,10 +317,16 @@ def _draw_panel(ax, surface, view, xyz, colors, size=17, half=None, cues=None,
 #: *why* a contact is unused is the whole point of that panel: "the surgeons excluded this
 #: shank" and "this contact is in occipital cortex we chose to drop" are different facts,
 #: and one flat grey hides which is which.
+#: **Region uses hue; QC uses lightness.**  With 22 chromatic categories in the region
+#: palette there is no hue left that a QC figure could borrow without meaning two things
+#: across a pair of figures a reader sees side by side -- red used to mean "set aside" here
+#: and now means dorsal frontal in `00_cohort_used`.  Splitting the two kinds of information
+#: onto different channels is the fix, and it has a side benefit: an achromatic ramp is the
+#: one encoding that is exactly as legible to a colourblind reader as to anyone else.
 USAGE_COLORS = {
-    label_mod.CLINICAL_WHITE_MATTER: "#9a9a9a",
-    label_mod.NO_GREY_LABEL: "#3d3d3d",
-    label_mod.EXCLUDED_REGION: "#d62728",
+    label_mod.CLINICAL_WHITE_MATTER: "#c4c4c4",
+    label_mod.NO_GREY_LABEL: "#7a7a7a",
+    label_mod.EXCLUDED_REGION: "#1a1a1a",
 }
 USAGE_LABELS = {
     label_mod.CLINICAL_WHITE_MATTER: "clinically excluded (white matter)",
@@ -624,7 +630,8 @@ def cohort_tissue_discordance(contacts: pd.DataFrame, outdir=None):
     grid = fig.add_gridspec(1, 3, wspace=0.03, top=0.92, bottom=0.16)
     ordered = df.sort_values("discordant")                  # discordant drawn last
     xyz = ordered[MNI_COLUMNS].to_numpy(float)
-    colors = ["#d62728" if d else "#b8b8b8" for d in ordered["discordant"]]
+    # Achromatic, like the other QC figures -- see USAGE_COLORS.
+    colors = ["#1a1a1a" if d else "#c9c9c9" for d in ordered["discordant"]]
     for column, view in enumerate(COHORT_VIEWS):
         ax = fig.add_subplot(grid[0, column])
         _draw_panel(ax, surface, view, xyz, colors, half=half, cues=view["cues"])
@@ -632,8 +639,8 @@ def cohort_tissue_discordance(contacts: pd.DataFrame, outdir=None):
 
     handles = [plt.Line2D([], [], marker="o", ls="", markersize=5, markerfacecolor=c,
                           markeredgecolor="white", markeredgewidth=0.4, label=l)
-               for c, l in [("#b8b8b8", "agree"),
-                            ("#d62728", "clinical grey, LeGUI not")]]
+               for c, l in [("#c9c9c9", "agree"),
+                            ("#1a1a1a", "clinical grey, LeGUI not")]]
     fig.legend(handles=handles, loc="lower center", ncol=2, frameon=False, fontsize=8,
                bbox_to_anchor=(0.5, 0.02))
     n = int(df.discordant.sum())
@@ -652,10 +659,13 @@ def cohort_tissue_discordance(contacts: pd.DataFrame, outdir=None):
 #: be compared on at all.  Three states, not two: folding "no counterpart in the other
 #: atlas" into "disagree" would score a difference between the atlases as an error in the
 #: labels.
+#: Achromatic for the same reason as :data:`USAGE_COLORS` -- green and red are both region
+#: hues now.  Salience runs the right way regardless: the disagreements are the darkest
+#: thing on the panel and the agreements recede.
 AGREEMENT_COLORS = {
-    "agree": "#1baf7a",
-    "disagree": "#d62728",
-    "not comparable": "#b0b0b0",
+    "agree": "#c9c9c9",
+    "disagree": "#1a1a1a",
+    "not comparable": "#8a8a8a",
 }
 
 
@@ -728,7 +738,7 @@ def cohort_agreement(contacts: pd.DataFrame, outdir=None):
              ha="left", fontsize=9)
     fig.text(0.5, 0.015,
              "'Not comparable' means one atlas has no counterpart for the other's parcel "
-             "(e.g. DK's bankssts, which NMM splits between STG and MTG) — a difference "
+             "(e.g. DK's pSTS, which NMM splits between STG and MTG) — a difference "
              "between the atlases, not an error in a label.",
              ha="center", fontsize=6.8, color="0.35")
     _source_data(df, outdir, "06_nmm_vs_dk_agreement",

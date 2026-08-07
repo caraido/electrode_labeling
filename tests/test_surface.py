@@ -19,6 +19,8 @@ actually rule out:
 """
 from __future__ import annotations
 
+import itertools
+
 import numpy as np
 import pytest
 
@@ -149,15 +151,106 @@ def test_canonical_keys_are_ones_the_nmm_side_can_produce(surf):
         assert not unknown, f"{roi}: {sorted(unknown)} is not a key label._CANONICAL uses"
 
 
-def test_bankssts_is_comparable_to_both_banks(surf):
+def test_psts_is_comparable_to_both_banks(surf):
     """It is the banks of the STS; NMM divides that cortex between STG and MTG.
 
     Scoring it against either alone would count a difference between the atlases as an
     error in a label.
     """
-    assert surf.agrees("Left STG superior temporal gyrus", "bankssts")
-    assert surf.agrees("Left MTG middle temporal gyrus", "bankssts")
-    assert not surf.agrees("Left FuG fusiform gyrus", "bankssts")
+    assert surf.agrees("Left STG superior temporal gyrus", "pSTS")
+    assert surf.agrees("Left MTG middle temporal gyrus", "pSTS")
+    assert not surf.agrees("Left FuG fusiform gyrus", "pSTS")
+
+
+def test_dk_inferiorparietal_is_not_the_inferior_parietal_lobule(surf, lh):
+    """DK's `inferiorparietal` excludes supramarginal, despite the name.
+
+    Classically the IPL is supramarginal + angular.  DK carves supramarginal out as its own
+    parcel and what is left is essentially the angular gyrus -- disjoint from supramarginal
+    and ~28 mm further posterior.  Encoding the *classical* containment made the scoring
+    asymmetric: NMM-SMG/DK-inferiorparietal counted as agreement while the mirror-image
+    NMM-AnG/DK-supramarginal counted as disagreement.  Both are boundary disagreements.
+    """
+    smg, ipar = lh.parcel_points("supramarginal"), lh.parcel_points("inferiorparietal")
+    assert ipar[:, 1].mean() < smg[:, 1].mean() - 15, "expected DK inferiorparietal to be " \
+                                                      "well posterior to supramarginal"
+    assert "SMG" not in surf.DK_CANONICAL["inferiorparietal"]
+
+    matched = ("Left SMG supramarginal gyrus", "Left AnG angular gyrus")
+    assert surf.agrees(matched[0], "supramarginal")
+    assert surf.agrees(matched[1], "inferiorparietal")
+    # ...and the two crossings are disagreements, in both directions.
+    assert not surf.agrees(matched[0], "inferiorparietal")
+    assert not surf.agrees(matched[1], "supramarginal")
+
+
+def test_two_dk_parcels_never_share_a_structure_undeclared(surf):
+    """The guard for the class of error `inferiorparietal` fell into.
+
+    Two different DK ROIs resolving to the same canonical structure turns a boundary
+    disagreement into an agreement -- and typically only in one direction, which is what
+    makes it hard to notice.  Every real exception is declared in `DK_MAY_SHARE`.
+    """
+    subdivisions = {label: parcel
+                    for parcel, spec in surf.DK_SUBDIVISIONS.items()
+                    for label in (*spec["labels"], parcel)}
+    rois = sorted(surf.DK_CANONICAL)
+    for a, b in itertools.combinations(rois, 2):
+        if not set(surf.DK_CANONICAL[a]) & set(surf.DK_CANONICAL[b]):
+            continue
+        if subdivisions.get(a) and subdivisions.get(a) == subdivisions.get(b):
+            continue                      # a/p halves of one parcel -- meant to share
+        assert frozenset({a, b}) in surf.DK_MAY_SHARE, (
+            f"{a} and {b} both resolve to "
+            f"{sorted(set(surf.DK_CANONICAL[a]) & set(surf.DK_CANONICAL[b]))}; "
+            f"declare it in DK_MAY_SHARE with a reason, or fix the mapping")
+
+
+def test_declared_sharing_is_symmetric(surf):
+    """A containment holds whichever atlas said which, so it must be scored both ways."""
+    for pair in surf.DK_MAY_SHARE:
+        a, b = sorted(pair)
+        shared = set(surf.DK_CANONICAL[a]) & set(surf.DK_CANONICAL[b])
+        assert shared, f"{a}/{b} is declared as sharing but shares nothing"
+
+
+def test_every_merged_roi_name_still_resolves(surf):
+    """The bug class that cost 55 contacts a verdict.
+
+    `Left POrG posterior orbital gyrus` matched the `orbital` pattern and resolved fine;
+    the moment `MERGES` collapsed it to `orbitofrontal` -- which does not contain the
+    substring `orbital` -- it resolved to nothing, and every contact carrying it was scored
+    "not comparable" against DK, including 51 where **both atlases had said orbitofrontal**.
+    Merging renames a label, and a rename can silently break a substring match.
+    """
+    for roi in subdivide.MERGES:
+        assert label_mod.canonical(roi), f"NMM merged ROI {roi!r} resolves to nothing"
+    for roi in surf.DK_MERGES:
+        assert roi in surf.DK_CANONICAL, f"DK merged ROI {roi!r} has no canonical mapping"
+    for spec in list(subdivide.SUBDIVISIONS.values()) + list(surf.DK_SUBDIVISIONS.values()):
+        for name in spec["labels"]:
+            assert label_mod.canonical(name), f"subdivided label {name!r} resolves to nothing"
+
+
+def test_orbitofrontal_agrees_with_itself(surf):
+    """The specific case: the same word on both sides must be an agreement."""
+    assert surf.comparable("orbitofrontal", "orbitofrontal")
+    assert surf.agrees("orbitofrontal", "orbitofrontal")
+
+
+def test_no_dk_counterpart_is_declared_not_accidental(surf):
+    """`not comparable` must mean "the other atlas has no such parcel", never "we forgot".
+
+    NMM's frontal operculum has no DK parcel -- that cortex falls inside parsopercularis or
+    insula -- so those contacts get no verdict.  The label still resolves in
+    `label._CANONICAL` (AnatMacro needs it); what makes it uncomparable is the explicit
+    declaration, so a future edit to the canonical map cannot flip the behaviour by accident.
+    """
+    assert label_mod.canonical("Left FO frontal operculum") == {"FO"}
+    assert "FO" in surf.NMM_WITHOUT_DK_COUNTERPART
+    assert surf.NMM_WITHOUT_DK_COUNTERPART["FO"]
+    assert not surf.comparable("Left FO frontal operculum", "insula")
+    assert surf.agrees("Left FO frontal operculum", "insula")      # no verdict, not a miss
 
 
 def test_agreement_is_not_scored_when_one_side_has_no_counterpart(surf):

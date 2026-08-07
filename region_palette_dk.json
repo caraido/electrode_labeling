@@ -9,7 +9,7 @@
     "superior temporal": [
       "aSTG",
       "pSTG",
-      "bankssts"
+      "pSTS"
     ],
     "inferior temporal": [
       "aITG",
@@ -25,7 +25,9 @@
     ],
     "frontal": [
       "orbitofrontal",
-      "IFG",
+      "IFG"
+    ],
+    "dorsal frontal": [
       "middlefrontal",
       "superiorfrontal"
     ],
@@ -37,7 +39,9 @@
     ],
     "parietal": [
       "supramarginal",
-      "inferiorparietal",
+      "inferiorparietal"
+    ],
+    "dorsal parietal": [
       "superiorparietal",
       "precuneus"
     ],

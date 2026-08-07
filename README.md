@@ -40,7 +40,7 @@ parcels are split anterior/posterior.
 (~8.7 MB) from TemplateFlow under `atlases/fsaverage/` and verifies their SHA-256 against
 hashes pinned in `surface.py`; after the first run it is offline.
 
-Tests: `conda run -n Speech python -m pytest tests/ -q` (138 tests; those needing the
+Tests: `conda run -n Speech python -m pytest tests/ -q` (147 tests; those needing the
 share skip rather than fail when it is not mounted).
 
 `cli repin [--write]` recomputes which regions get a colour — see "Colour" below.
@@ -303,6 +303,23 @@ names (`aMTG`…`pFus`), through the same `subdivide.build()` — which now take
 cloud**, so voxels serve the volume and vertices serve the surface with no second copy of
 the geometry.
 
+**`inferiorparietal` is a trap, and it caught this project once.** Classically the inferior
+parietal lobule *is* supramarginal + angular — but DK carves supramarginal out as its own
+parcel, and what keeps the name `inferiorparietal` is disjoint from it (0 shared vertices)
+with a centroid 28 mm further posterior: (−40, **−66**, 30) against (−51, −38, 34) in
+MNI152. It is essentially the angular gyrus. Encoding the classical containment made
+`agrees()` asymmetric — an NMM-supramarginal contact that DK called `inferiorparietal`
+scored as agreement, while the mirror-image crossing scored as disagreement. Both atlases
+draw an SMG/angular boundary; they just draw it in different places, so a crossing is a real
+boundary disagreement of the same kind as aMTG/pMTG. Fixed, and
+`surface.DK_MAY_SHARE` now lists every pair of DK ROIs allowed to resolve to the same
+structure, each with its reason, with a test rejecting any undeclared sharing.
+
+Two contacts changed verdict, in opposite directions, so the headline agreement was unmoved: NUEx045 `W11` (NMM supramarginal / DK inferiorparietal) went agree → disagree,
+and NUEx047 `S3` (NMM parahippocampal / DK entorhinal) went disagree → agree, since
+entorhinal cortex genuinely sits *on* the parahippocampal gyrus and that containment was
+only being scored in one direction.
+
 **The two a/p splits are not the same construction.** NMM's plane is the centroid of that
 *participant's own* warped parcel; DK's is the centroid on fsaverage, one plane for the whole
 cohort. `aMTG` therefore does not mean quite the same thing in the two label sets, and any
@@ -333,21 +350,59 @@ and none go the other way.
 Treat 88% as a **floor on how far an a/p label transfers between the two label sets**, not
 as a defect in either.
 
-**`bankssts` is kept separate**, not folded into either neighbour: it is the banks of the
-superior temporal sulcus, NMM has no such parcel and divides that cortex between STG and
-MTG. It is scored as compatible with *both*, because calling it a disagreement with either
-would count a difference between the atlases as an error in a label. 19 contacts land there.
+**`pSTS` is kept separate**, not folded into either neighbour. FreeSurfer calls this parcel
+`bankssts` — the banks of the superior temporal sulcus — which is a file-format name rather
+than one anybody says out loud, so the analysis vocabulary renames it `pSTS` through the
+same one-member merge `parahippocampal` already uses. **`dk_parcel` keeps `bankssts`**: that
+column is the published atlas's own word and has to stay checkable against it.
+
+It is DK's one *sulcal* parcel — every other one is gyral — and it is small: 2137 fsaverage
+vertices, 1.4% of the cortical surface, centroid about (−54, −44, +7) in MNI152. NMM has no
+counterpart, because in a gyral scheme the STS *is* the STG/MTG boundary. It is therefore
+scored as compatible with **both**, since calling it a disagreement with either would count
+a difference between the atlases as an error in a label — and the data says that is the
+right call: of the 19 contacts (7 of 12 participants), NMM calls **11 pMTG and 8 pSTG**, a
+near-even split straight down the sulcus.
+
+Worth knowing before using it as an ROI: `bankssts` has a reputation as one of DK's less
+reliable parcels — defined by convention along a sulcus whose posterior extent varies
+between people. That is recollection, not something verified against the literature here.
 
 ### What the comparison says
 
-Over the 847-contact analysis set: **658 of 785 comparable contacts name the same structure
-(83.8%)**. The remaining 62 pairs are not comparable — one atlas has no counterpart for the
+Over the 847-contact analysis set: **709 of 840 comparable contacts name the same structure
+(84.4%)**. The remaining 7 pairs are not comparable — one atlas has no counterpart for the
 other's parcel — and are reported as their own state rather than folded into "disagree".
 
+**Where the 131 disagreements come from.** 108 of 131 stay within a lobe, so this is mostly
+boundary placement rather than gross mislocalisation:
+
+| NMM says | DK says | n | what it is |
+|---|---|---|---|
+| temporal pole | aMTG 19, aITG 9, entorhinal 5, aFus 4, aSTG 1 | **38** | DK's `temporalpole` is tiny |
+| aMTG / pMTG | aITG 10, pITG 9, aSTG 7, pSTG 2 | 28 | STS and ITS boundary placement |
+| entorhinal | insula 6 | 6 | deep contacts, nearest cortex is insula |
+| angular | supramarginal 6, pMTG 2 | 8 | the IPL boundary (see above) |
+| superior frontal | middlefrontal 7, precentral 1 | 8 | superior frontal sulcus placement |
+| everything else | — | 43 | scattered, ≤4 each |
+
+**One label produces 29% of all disagreements.** DK's `temporalpole` is 839 vertices
+spanning y = +1.4 to +20.8; NMM's TMP reaches much further back, so 38 NMM-temporal-pole
+contacts land in DK's anterior MTG/ITG/entorhinal/fusiform instead. That is a vocabulary
+difference between the atlases, not a localisation error — but it means "temporal pole" is
+the ROI where the two label sets are least interchangeable, and any claim resting on it
+should say which atlas defined it.
+
+The disagreeing contacts are also measurably worse-supported: median DK vote 0.75 against
+1.00 for agreeing contacts, 26.7% more than 5 mm from the pial surface against 15.8%, and
+50.4% needed the sphere grown to reach cortex against 43.3%. Per participant the rate runs
+11.6%–20.0%, with no participant standing out as an outlier — consistent with a boundary
+effect rather than a bad registration in one brain.
+
 Disagreement is a boundary effect more than a scatter: median distance to the nearest DK
-parcel boundary is **4.72 mm among disagreeing contacts against 6.20 mm among agreeing**.
-It is also worse where the surface assumption is weakest — 85.4% agreement for the 638
-contacts within 5 mm of the pial surface, 76.9% for the 147 beyond it.
+parcel boundary is **4.72 mm among disagreeing contacts against 6.18 mm among agreeing**.
+It is also worse where the surface assumption is weakest — 86.1% agreement for the 693
+contacts within 5 mm of the pial surface, 76.2% for the 147 beyond it.
 
 `three_condition_labels.csv` separates space from atlas: native NMM, MNI NMM (94.5%
 structure agreement with native over the analysis set — the space effect alone), DK surface
@@ -586,7 +641,7 @@ in the NMM figure is blue in the DK figure, so the two read side by side. Only w
 strings belong to which family differs, because the atlases spell and carve things
 differently (`Left MFG middle frontal gyrus` against `middlefrontal`). Shades are *not*
 guaranteed to match — the ladder re-spreads with family size, so DK's three-member
-superior-temporal family (aSTG, pSTG, bankssts) lightens differently from NMM's two-member
+superior-temporal family (aSTG, pSTG, pSTS) lightens differently from NMM's two-member
 one. That is the same behaviour a re-pin already has within a scheme.
 
 What keeps that safe to repeat: **families are fixed in code, membership is data.** A region
@@ -595,30 +650,55 @@ surviving region never changes hue; only its shade can shift if the family gains
 and `repin` reports exactly that. A region with no entry in `palette.LABEL_FAMILY` cannot be
 named — `repin` warns instead of inventing a family.
 
-Ten hue families, grouped anatomically, with lighter = anterior within a family. Both
-schemes use the same ten.
+Twelve hue families, grouped anatomically, with lighter = anterior within a family. Both
+schemes use the same twelve.
 
-**The palette is not colourblind-safe, and the figure should not be read as if it were.** A
-brain scatter is an all-pairs form — every colour is on screen at once — and `dataviz`'s
-validator fails such a form past about three hues no matter how they are chosen. On the ten
-base hues actually used:
+#### What actually limits the palette — measured, not assumed
 
-```
-[PASS] Lightness band     all 9 inside L 0.43–0.77
-[PASS] Chroma floor       all 9 >= 0.1
-[PASS] Lightness band     all 10 inside L 0.43–0.77
-[PASS] Chroma floor       all 10 >= 0.1
-[FAIL] CVD separation     worst all-pairs #eb6834↔#008300 ΔE 3.2 (protan) · tritan 5.8
-[FAIL] Normal-vision      worst all-pairs #00b8d4↔#1baf7a ΔE 12.7
-[WARN] Contrast vs surface  below 3:1 for 4 hues — relief required
-```
+A brain scatter is an all-pairs form: every colour is on screen at once, and no 22-category
+palette is colourblind-safe. But the colourblind constraint is **not** what bounds the
+normal-vision separation, and the intuitive answer is wrong, so the measurement is recorded.
+CIEDE2000 over the pinned colours (ΔE ≈ 2.3 is roughly a just-noticeable difference):
 
-Two candidate hues were dropped outright for failing the chroma floor (brown `#8c564b`,
-mauve `#b07aa1` read as grey, which is reserved for `other`). What *is* controllable is
-where the confusable hues land: green and orange sit on parietal and medial temporal, aqua
-and cyan on superior temporal and frontal, so each bad pair is separated by most of a
-hemisphere and position resolves what hue cannot. An earlier assignment had green on
-fusiform beside orange on medial temporal — adjacent ventral structures, the worst case.
+| palette | worst ΔE | protan |
+|---|---|---|
+| four-member `frontal` and `parietal` families | 4.11 | 2.86 |
+| same, colourblind constraint dropped, LCh shade ladder | 5.01 | 1.59 |
+| same + red added as an eleventh *hue* | 4.57 | 0.52 |
+| **families capped at two/three (current)** | **7.84** DK · **9.15** NMM | **3.41** |
+| 22 colours chosen purely for separation, no families | 16.95 | 0.69 |
+| theoretical ceiling for 22 colours | ~19.2 | — |
+
+Three things follow.
+
+- **Dropping the colourblind constraint buys almost nothing** — about one ΔE — while costing
+  protan viewers most of what they had. The hue assignment was always a *mitigation* (put
+  confusable pairs far apart on the brain), never a sacrifice of normal-vision separation.
+- **Red does not help as an extra hue.** It is perceptually adjacent to the parietal orange
+  already in use, so adding it to the four-member families made things *worse* (4.57). It
+  pays its way only once it carries a family of its own — which is what it now does.
+- **The real bound was members per family.** With four members, all four of the palette's
+  worst pairs sat inside `frontal` or `parietal`. Splitting each into a ventral and a dorsal
+  family took the worst pair from 4.11 to 7.84 and *improved* protan from 2.86 to 3.41,
+  because the gain comes from lightness spread rather than from hue.
+
+Real headroom remains — 7.84 against a ceiling of ~19 — but claiming it means giving up
+hue = anatomy, which is what lets a reader parse the figure without the legend. That is a
+deliberate trade. A test pins the current separation so a future re-pin cannot give it back
+silently, and another caps any family at three members.
+
+**Region uses hue; QC uses lightness.** With twelve chromatic families there is no hue left
+for a QC figure to borrow — red used to mean "set aside" in three of them and now means
+dorsal frontal in the coverage figures, which a reader sees side by side. So
+`01_cohort_unused`, `05_cohort_tissue_discordance` and `06_nmm_vs_dk_agreement` are now
+achromatic ramps, which incidentally makes them the only figures here that *are* genuinely
+colourblind-safe. A test asserts no region colour comes within ΔE 8 of a QC one.
+
+Where the confusable hues land still matters and is still controlled: green and orange sit
+on parietal and medial temporal, aqua and cyan on superior temporal and frontal, so each bad
+pair is separated by most of a hemisphere and position resolves what hue cannot. An earlier
+assignment had green on fusiform beside orange on medial temporal — adjacent ventral
+structures, the worst case.
 
 The cingulate hue was picked by testing candidates against the validator rather than by
 eye. A purple `#7b3fd4` became the new worst normal-vision pair (ΔE 11.2 against the ITG
@@ -674,7 +754,7 @@ is in one atlas parcel:
 - The DK query uses the **pial** surface. White, pial and midthickness share vertex indices,
   so the parcel field is identical on all three; only `dk_dist_to_surface_mm` would change,
   by roughly half a cortical thickness.
-- The palette now draws five green-ish shades (aSTG, pSTG, bankssts, entorhinal,
+- The palette now draws five green-ish shades (aSTG, pSTG, pSTS, entorhinal,
   parahippocampal) in the DK scheme against four in the NMM one. Same intrinsic limitation
   the section above documents; the facet figure and the coverage tables are the relief.
 

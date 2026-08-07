@@ -24,7 +24,9 @@
     ],
     "frontal": [
       "orbitofrontal",
-      "IFG",
+      "IFG"
+    ],
+    "dorsal frontal": [
       "Left MFG middle frontal gyrus",
       "Left SFG superior frontal gyrus"
     ],
@@ -36,7 +38,9 @@
     ],
     "parietal": [
       "Left SMG supramarginal gyrus",
-      "Left AnG angular gyrus",
+      "Left AnG angular gyrus"
+    ],
+    "dorsal parietal": [
       "Left SPL superior parietal lobule",
       "Left PCu precuneus"
     ],

@@ -16,21 +16,50 @@ region entering the named set joins its anatomical family and takes that family'
 surviving region never changes hue.  Its *shade* can shift if the family gains a member (a
 two-rung ladder re-spreads to three), and ``repin`` reports exactly that.
 
-## Colour is not sufficient identity here, and the figure should not pretend otherwise
+## What actually limits this palette -- measured, not assumed
 
-A brain scatter is an *all-pairs* form -- every colour is on screen simultaneously -- and
-`dataviz`'s validator is unambiguous that such a form cannot clear the colourblind floors
-past about three hues.  Even a six-hue set fails (`green`/`orange` protan dE 3.2;
-`red`/`orange` normal-vision dE 7.1).  Sixteen categories certainly cannot.  Two otherwise
-appealing hues were dropped outright for failing the chroma floor -- brown `#8c564b` and
-mauve `#b07aa1` read as grey, and grey is reserved for `other`.
+A brain scatter is an *all-pairs* form: every colour is on screen simultaneously, and no
+22-category palette clears the colourblind floors.  But the colourblind constraint is **not**
+what bounds the normal-vision separation, and it is worth recording how that was established,
+because the intuitive answer is wrong.
+
+Measured with CIEDE2000 over the pinned colours (ΔE ≈ 2.3 is roughly a just-noticeable
+difference):
+
+======================================================  ==========  ========
+ palette                                                 worst ΔE    protan
+======================================================  ==========  ========
+ four-member `frontal` and `parietal` families                4.11      2.86
+ same, colourblind constraint dropped, LCh shade ladder       5.01      1.59
+ same + red added as an eleventh *hue*                        4.57      0.52
+ **families capped at two/three (current)**                 **7.84**  **3.41**
+ 22 colours chosen purely for separation, no families        16.95      0.69
+ theoretical ceiling for 22 colours                          ~19.2         -
+======================================================  ==========  ========
+
+Three things follow.  **Dropping the colourblind constraint buys almost nothing** -- about
+one ΔE -- while costing protan viewers most of what they had; the hue assignment was always
+a mitigation (put confusable pairs far apart *on the brain*), never a sacrifice of
+normal-vision separation.  **Red does not help as an extra hue**, because it is perceptually
+adjacent to the parietal orange; it only pays its way carrying a family of its own.  And the
+real bound was **members per family** -- with four, every one of the four worst pairs in the
+palette sat inside `frontal` or `parietal`.
+
+Real headroom does exist -- 7.84 against a ceiling of ~19 -- but claiming it means giving up
+hue = anatomy, which is what lets a reader parse the figure without the legend.  That is a
+deliberate trade, not an oversight.
 
 Three things carry identity instead of relying on hue alone:
 
-1. **Anatomical hue families** reduce the categories to ten base hues, and grouping by
+1. **Anatomical hue families** reduce 22 categories to twelve base hues, and grouping by
    anatomy makes the family itself informative rather than decorative.
 2. **A facet figure** (`viz.cohort_regions_facet`) shows one region per panel against grey.
 3. **A table view** already exists and is tracked -- `coverage.csv`, `roi_summary.csv`.
+
+**Region uses hue; QC uses lightness.**  With twelve chromatic families there is no hue left
+for a QC figure to borrow, so `viz.USAGE_COLORS` and `viz.AGREEMENT_COLORS` are achromatic
+ramps -- which also makes them the only figures here that are genuinely colourblind-safe.
+A test asserts no region colour comes within ΔE 8 of a QC one.
 
 ## Two schemes, one hue language
 
@@ -42,7 +71,7 @@ because the two atlases spell things differently (`Left MFG middle frontal gyrus
 `middlefrontal`) and carve some regions differently.
 
 Shades are not guaranteed to match across schemes: the ladder re-spreads with family size,
-so DK's three-member superior-temporal family (aSTG, pSTG, bankssts) lightens differently
+so DK's three-member superior-temporal family (aSTG, pSTG, pSTS) lightens differently
 from NMM's two-member one.  That is the same behaviour a re-pin already has within a scheme,
 and it is why the hue -- not the shade -- is the thing that carries meaning.
 """
@@ -79,6 +108,21 @@ PINNED_PATH_DK = _ROOT / "region_palette_dk.json"
 #: hue from both of its neighbours (aqua STG, blue MTG), and medial temporal on green is
 #: still most of a hemisphere away from the parietal orange, so the protan-confusable pair
 #: stays split.
+#: **A family holds at most two members wherever the anatomy allows it.**  That constraint,
+#: not the choice of hues, is what sets the palette's worst pair.  Measured with CIEDE2000
+#: over the 22 pinned DK colours: with `frontal` and `parietal` holding four members each,
+#: the four worst pairs in the whole palette were all *within* those two families
+#: (middlefrontal/superiorfrontal 4.11, IFG/middlefrontal 4.60, orbitofrontal/IFG 5.17,
+#: superiorparietal/precuneus 7.38).  Splitting each into two took the worst pair to **7.84**
+#: -- and improved the protan worst pair too, 2.86 -> 3.41, because the gain comes from
+#: lightness spread rather than from hue.
+#:
+#: Two experiments that did *not* work, recorded so they are not repeated: re-deriving the
+#: shades along an LCh arc with the colourblind constraint dropped entirely reached only
+#: 5.01 while collapsing protan to 1.59, and adding red as an eleventh *hue* to the
+#: four-member families made it **worse** (4.57), because red is perceptually adjacent to
+#: the parietal orange already in use.  Red only pays its way once it is carrying a
+#: two-member family of its own.
 FAMILY_HUES: dict[str, str] = {
     "middle temporal":   "#2a78d6",
     "superior temporal": "#1baf7a",
@@ -86,11 +130,17 @@ FAMILY_HUES: dict[str, str] = {
     "fusiform":          "#b5176b",
     "medial temporal":   "#008300",
     "frontal":           "#00b8d4",
+    "dorsal frontal":    "#d62728",
     "temporal pole":     "#eda100",
     "insula":            "#e87ba4",
     "parietal":          "#eb6834",
+    "dorsal parietal":   "#7f5539",
     "cingulate":         "#9b30b5",
 }
+#: `dorsal frontal` takes the red the palette never had room for, and `dorsal parietal` a
+#: brown.  Brown was rejected once before for failing a chroma floor -- it reads as grey, and
+#: grey is reserved for `other` -- so this one is dark enough (`#7f5539`, L 41) to stay clear
+#: of the `other` grey; a test asserts the margin.
 #: The cingulate hue was chosen by testing candidates against the validator rather than by
 #: eye.  A purple `#7b3fd4` became the new worst normal-vision pair (dE 11.2 against the
 #: ITG violet); `#9b30b5` introduces no new worst pair at all, leaving the pre-existing
@@ -124,8 +174,8 @@ LABEL_FAMILY: dict[str, str] = {
     # (subdivide.MERGES), so only the merged names appear here.
     "orbitofrontal": "frontal",
     "IFG": "frontal",
-    "Left MFG middle frontal gyrus": "frontal",
-    "Left SFG superior frontal gyrus": "frontal",
+    "Left MFG middle frontal gyrus": "dorsal frontal",
+    "Left SFG superior frontal gyrus": "dorsal frontal",
     # cingulate and parahippocampal likewise arrive merged
     "cingulate": "cingulate",
     "parahippocampal": "medial temporal",
@@ -134,8 +184,8 @@ LABEL_FAMILY: dict[str, str] = {
     "insula": "insula",
     "Left SMG supramarginal gyrus": "parietal",
     "Left AnG angular gyrus": "parietal",
-    "Left SPL superior parietal lobule": "parietal",
-    "Left PCu precuneus": "parietal",
+    "Left SPL superior parietal lobule": "dorsal parietal",
+    "Left PCu precuneus": "dorsal parietal",
 }
 
 #: Position within a family, anterior/ventral first -- and therefore lightest first.
@@ -155,12 +205,12 @@ LABEL_ORDER: dict[str, int] = {
     "Left Ent entorhinal area": 0, "parahippocampal": 1,
     # frontal, ventral/anterior to dorsal/posterior
     "orbitofrontal": 0, "IFG": 1,
-    "Left MFG middle frontal gyrus": 2, "Left SFG superior frontal gyrus": 3,
+    "Left MFG middle frontal gyrus": 0, "Left SFG superior frontal gyrus": 1,
     "Left TMP temporal pole": 0,
     "insula": 0,
     "cingulate": 0,
     "Left SMG supramarginal gyrus": 0, "Left AnG angular gyrus": 1,
-    "Left SPL superior parietal lobule": 2, "Left PCu precuneus": 3,
+    "Left SPL superior parietal lobule": 0, "Left PCu precuneus": 1,
 }
 
 #: Short names for the legend.  Pinned rather than parsed from the atlas string: NMM labels
@@ -194,11 +244,17 @@ DISPLAY_NAME: dict[str, str] = {
 #: The families are the same ten and take the same hues; only the label strings differ,
 #: because the two atlases spell and carve some regions differently.
 #:
-#: The regions DK carries that NMM does not are the interesting entries.  **`bankssts`** is
-#: the banks of the superior temporal sulcus -- NMM has no such parcel and divides that
-#: cortex between STG and MTG -- so it is named rather than folded into either, and joins
-#: the superior-temporal family.  Its appearance in a figure is a finding about the two
-#: atlases, not an artifact to hide.
+#: The regions DK carries that NMM does not are the interesting entries.  **`pSTS`** (DK's
+#: `bankssts`) is the banks of the posterior superior temporal sulcus -- NMM has no such
+#: parcel and divides that cortex between STG and MTG -- so it is named rather than folded
+#: into either, and joins the superior-temporal family.  Its appearance in a figure is a
+#: finding about the two atlases, not an artifact to hide.
+#:
+#: **`pSTS` and `pSTG` are one letter apart and two shades of the same green**, and they are
+#: neighbours on the brain.  That is the worst legibility pair in either scheme and the
+#: facet figure is the only reliable way to tell them apart; moving `pSTS` to another family
+#: would fix the shade at the cost of putting a superior-temporal region in a non-temporal
+#: hue, which is a worse lie.
 #:
 #: `precentral`, `postcentral`, `paracentral`, the occipital parcels and
 #: `transversetemporal` are deliberately absent, mirroring :data:`config.EXCLUDED_REGIONS`:
@@ -208,7 +264,7 @@ LABEL_FAMILY_DK: dict[str, str] = {
     "middletemporal": "middle temporal",
     "aSTG": "superior temporal", "pSTG": "superior temporal",
     "superiortemporal": "superior temporal",
-    "bankssts": "superior temporal",
+    "pSTS": "superior temporal",
     "aITG": "inferior temporal", "pITG": "inferior temporal",
     "inferiortemporal": "inferior temporal",
     "aFus": "fusiform", "pFus": "fusiform", "fusiform": "fusiform",
@@ -216,36 +272,36 @@ LABEL_FAMILY_DK: dict[str, str] = {
     "parahippocampal": "medial temporal",
     "orbitofrontal": "frontal",
     "IFG": "frontal",
-    "middlefrontal": "frontal",
-    "superiorfrontal": "frontal",
+    "middlefrontal": "dorsal frontal",
+    "superiorfrontal": "dorsal frontal",
     "cingulate": "cingulate",
     "temporalpole": "temporal pole",
     "insula": "insula",
     "supramarginal": "parietal",
     "inferiorparietal": "parietal",
-    "superiorparietal": "parietal",
-    "precuneus": "parietal",
+    "superiorparietal": "dorsal parietal",
+    "precuneus": "dorsal parietal",
 }
 
 #: Same rule as :data:`LABEL_ORDER`, and deliberately the same ranks where the two
 #: vocabularies correspond, so a region keeps its position in the ladder across schemes.
 LABEL_ORDER_DK: dict[str, int] = {
     "aMTG": 0, "pMTG": 1, "middletemporal": 2,
-    "aSTG": 0, "pSTG": 1, "bankssts": 2, "superiortemporal": 3,
+    "aSTG": 0, "pSTG": 1, "pSTS": 2, "superiortemporal": 3,
     "aITG": 0, "pITG": 1, "inferiortemporal": 2,
     "aFus": 0, "pFus": 1, "fusiform": 2,
     "entorhinal": 0, "parahippocampal": 1,
-    "orbitofrontal": 0, "IFG": 1, "middlefrontal": 2, "superiorfrontal": 3,
+    "orbitofrontal": 0, "IFG": 1, "middlefrontal": 0, "superiorfrontal": 1,
     "temporalpole": 0,
     "insula": 0,
     "cingulate": 0,
-    "supramarginal": 0, "inferiorparietal": 1, "superiorparietal": 2, "precuneus": 3,
+    "supramarginal": 0, "inferiorparietal": 1, "superiorparietal": 0, "precuneus": 1,
 }
 
 DISPLAY_NAME_DK: dict[str, str] = {
     "aMTG": "aMTG", "pMTG": "pMTG", "aSTG": "aSTG", "pSTG": "pSTG",
     "aITG": "aITG", "pITG": "pITG", "aFus": "aFus", "pFus": "pFus",
-    "bankssts": "bankssts",
+    "pSTS": "pSTS",
     "entorhinal": "entorhinal",
     "parahippocampal": "parahippocampal",
     "orbitofrontal": "orbitofrontal",

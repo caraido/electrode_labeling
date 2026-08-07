@@ -252,7 +252,14 @@ _CANONICAL: dict[str, tuple[str, ...]] = {
     "PoG":  (r"\bpog\b", "postcentral"),
     "Ins":  ("insula", r"\bains\b", r"\bpins\b"),
     "Cing": ("cingulate", r"\b[apm]cgg\b"),
-    "Orb":  ("orbital",),
+    # `orbitofrontal` is here as well as `orbital` because the **merged ROI name** has to
+    # resolve, not just the raw parcels it was built from.  `Left POrG posterior orbital
+    # gyrus` matched `orbital` and resolved fine; the moment `subdivide.MERGES` collapsed it
+    # to `orbitofrontal` -- which does not contain the substring `orbital` -- it stopped
+    # resolving, and 55 contacts were silently scored "not comparable" against DK, 51 of them
+    # cases where both atlases had said `orbitofrontal`.  A test now checks every merged name.
+    "Orb":  ("orbital", "orbitofrontal"),
+    "FO":   (r"\bfo\b", "frontal operculum"),
     "Occ":  ("occipital", "calcarine", r"\bcalc\b", r"\bcun\b", "cuneus"),
     "Ling": ("lingual",),
 }

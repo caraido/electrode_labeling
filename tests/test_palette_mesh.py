@@ -50,14 +50,21 @@ def test_repin_keeps_a_surviving_region_in_its_family():
                     f"{member} changed family, so its hue would change"
 
 
-def test_parietal_family_is_named_in_full():
+#: Parietal is split across two hue families now -- ventral (`parietal`) and dorsal
+#: (`dorsal parietal`) -- because a four-member family held the palette's worst pairs.  The
+#: original requirement was never about *one* family, it was that none of these four regions
+#: silently loses its colour, so both tests below check the four regions, not the family.
+_PARIETAL = {"Left SMG supramarginal gyrus", "Left AnG angular gyrus",
+             "Left SPL superior parietal lobule", "Left PCu precuneus"}
+
+
+def test_parietal_regions_are_named_in_full():
     """Requested explicitly: parietal coverage sits in few participants, so a count-based
     cutoff kept dropping it and left those participants half-anonymous."""
-    parietal = palette.load_pinned().get("parietal", [])
-    assert set(parietal) == {
-        "Left SMG supramarginal gyrus", "Left AnG angular gyrus",
-        "Left SPL superior parietal lobule", "Left PCu precuneus",
-    }
+    assert _PARIETAL <= set(palette.named())
+    families = {label: family for family, (_, members) in palette.families().items()
+                for label in members}
+    assert {families[label] for label in _PARIETAL} == {"parietal", "dorsal parietal"}
 
 
 def test_always_named_families_survive_a_low_count():
@@ -66,10 +73,19 @@ def test_always_named_families_survive_a_low_count():
               "Left SPL superior parietal lobule": 1, "Left PCu precuneus": 1,
               "aMTG": 500, "pMTG": 400, "aSTG": 300}
     proposed, _ = palette.propose(counts, n_named=1)
-    assert set(proposed.get("parietal", [])) == {
-        "Left SMG supramarginal gyrus", "Left AnG angular gyrus",
-        "Left SPL superior parietal lobule", "Left PCu precuneus",
-    }
+    assert _PARIETAL <= {m for members in proposed.values() for m in members}
+
+
+def test_no_family_holds_more_than_the_ladder_separates_well():
+    """The constraint the split exists to enforce.
+
+    Four members in one family put the palette's four worst pairs inside `frontal` and
+    `parietal` (worst 4.11); splitting them took the worst pair to 7.84.  A family growing
+    back past three would undo that silently, so it is asserted rather than remembered.
+    """
+    for scheme in palette.SCHEMES:
+        for family, (_, members) in palette.families(scheme=scheme).items():
+            assert len(members) <= 3, f"{scheme} {family} holds {len(members)}: {members}"
 
 
 def test_excluded_regions_are_never_named():
@@ -93,6 +109,58 @@ def test_every_named_region_has_a_distinct_colour():
     assert palette.OTHER_COLOR not in colors, "a named region must never take the other grey"
 
 
+def _lab(hexes):
+    from skimage.color import rgb2lab
+    rgb = np.array([[int(h[i:i + 2], 16) / 255 for i in (1, 3, 5)] for h in hexes])
+    return rgb2lab(rgb.reshape(-1, 1, 3)).reshape(-1, 3)
+
+
+def _dE(one, other):
+    from skimage.color import deltaE_ciede2000
+    return float(deltaE_ciede2000(one[None], other[None])[0])
+
+
+def _worst_pair(hexes):
+    """Worst CIEDE2000 separation over all pairs -- the number the palette is tuned on."""
+    import itertools
+    lab = _lab(hexes)
+    return min(_dE(lab[i], lab[j]) for i, j in itertools.combinations(range(len(hexes)), 2))
+
+
+def test_the_palette_keeps_the_separation_the_split_bought():
+    """Guards the measured gain, so a future re-pin cannot quietly give it back.
+
+    Capping families at two took the worst pair from 4.11 to 7.84.  The floor here is 6.5,
+    below the achieved value but well above where it started -- a regression means someone
+    grew a family or changed a hue without re-measuring.
+    """
+    for scheme in palette.SCHEMES:
+        colors = palette.region_colors(scheme=scheme)
+        hexes = [colors[label] for label in palette.named(scheme=scheme)]
+        worst = _worst_pair(hexes)
+        assert worst > 6.5, f"{scheme}: worst pair is {worst:.2f}"
+
+
+def test_region_colours_never_collide_with_the_qc_colours():
+    """Region uses hue, QC uses lightness -- and they must not meet in the middle.
+
+    Red used to mean "set aside" in three QC figures and now means dorsal frontal in the
+    coverage figures, which a reader sees side by side.  The QC figures moved to an
+    achromatic ramp for exactly that reason; this asserts they stayed there.
+    """
+    qc = sorted(set(list(viz.USAGE_COLORS.values()) + list(viz.AGREEMENT_COLORS.values())
+                    + [viz.UNUSED_COLOR, palette.OTHER_COLOR]))
+    qc_lab = _lab(qc)
+    for scheme in palette.SCHEMES:
+        colors = palette.region_colors(scheme=scheme)
+        named = list(palette.named(scheme=scheme))
+        region_lab = _lab([colors[label] for label in named])
+        for label, one in zip(named, region_lab):
+            nearest = min(zip((_dE(one, q) for q in qc_lab), qc))
+            assert nearest[0] > 8.0, (f"{scheme} {label} ({colors[label]}) is only "
+                                      f"{nearest[0]:.1f} from the QC colour {nearest[1]}")
+
+
 def test_unnamed_regions_fall_through_to_grey():
     for label in ("Left Caudate", "Left ACgG anterior cingulate gyrus",
                   "Left Putamen", "unassigned", ""):
@@ -112,14 +180,22 @@ def test_anterior_shade_is_lighter_within_a_family():
 
 
 def test_family_members_share_a_hue():
-    """A family's shades must be the same hue, or the grouping conveys nothing."""
+    """A family's shades must be the same hue, or the grouping conveys nothing.
+
+    Compared **circularly**: hue wraps at 0/1, so the red family's two shades come out as
+    0.000 and 0.999, which a linear `max - min` reads as a full-circle drift.  That is not a
+    hypothetical -- it is what happened the moment red entered the palette.
+    """
     import colorsys
-    for family, (_, members) in palette.families().items():
-        hues = []
-        for member in members:
-            rgb = tuple(int(palette.color_of(member)[i:i + 2], 16) / 255 for i in (1, 3, 5))
-            hues.append(colorsys.rgb_to_hls(*rgb)[0])
-        assert max(hues) - min(hues) < 0.02, f"{family}: hues drift across shades"
+    for scheme in palette.SCHEMES:
+        for family, (_, members) in palette.families(scheme=scheme).items():
+            hues = []
+            for member in members:
+                color = palette.color_of(member, scheme)
+                rgb = tuple(int(color[i:i + 2], 16) / 255 for i in (1, 3, 5))
+                hues.append(colorsys.rgb_to_hls(*rgb)[0])
+            spread = max(min(abs(a - b), 1 - abs(a - b)) for a in hues for b in hues)
+            assert spread < 0.02, f"{scheme} {family}: hues drift across shades ({hues})"
 
 
 def test_every_named_region_has_a_display_name():

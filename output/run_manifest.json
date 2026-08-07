@@ -211,6 +211,9 @@
         "caudalanteriorcingulate",
         "posteriorcingulate",
         "isthmuscingulate"
+      ],
+      "pSTS": [
+        "bankssts"
       ]
     },
     "transform_check": {
@@ -224,9 +227,9 @@
     },
     "agreement": {
       "n_analysis": 847,
-      "n_comparable": 785,
-      "n_agree": 658,
-      "rate": 0.8382,
+      "n_comparable": 840,
+      "n_agree": 709,
+      "rate": 0.844,
       "n_far_from_surface": 147,
       "n_unrepresentable": 0,
       "boundary_margin_mm_median": 5.849

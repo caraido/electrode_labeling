@@ -173,6 +173,15 @@ survive any change:
   file and asserts the mapping, because nothing downstream can catch it.
 - **`dk_prob` is a vertex-count fraction, `primary_prob` a voxel-count fraction.** The
   fsaverage mesh is denser in sulci. Comparing the two as numbers is meaningless.
+- **Two DK parcels must never resolve to the same structure unless it is declared.** A
+  shared canonical key turns a boundary disagreement into an agreement, and usually only in
+  one direction, which is what makes it invisible. This is not hypothetical: DK's
+  `inferiorparietal` is *not* the classical inferior parietal lobule — supramarginal is a
+  separate, disjoint parcel and what keeps the name is essentially the angular gyrus, 28 mm
+  posterior — and encoding the classical containment silently excused one crossing while
+  penalising its mirror image. Every real exception is in `surface.DK_MAY_SHARE` with a
+  reason, and a test rejects anything not on that list. Do not add to it to make a number
+  move; DK parcel names are not reliable descriptions of DK parcel extents.
 
 There is **no outside cross-check for this path** — nothing has computed DK labels for these
 electrodes but us. Do not present the two labellings as equally verified.
@@ -214,10 +223,25 @@ A region with no entry in `palette.LABEL_FAMILY` cannot be named — `repin` war
 inventing a family, so growing the palette stays a decision someone makes on purpose.
 
 The palette is **not** colourblind-safe and must never be described as if it were — a brain
-scatter is an all-pairs form and no 16-category palette clears the floors. Two things carry
+scatter is an all-pairs form and no 22-category palette clears the floors. Two things carry
 the difference instead, and both must survive any redesign: confusable hues are assigned to
 anatomically *distant* families, and the facet figure plus the coverage tables give a
 colour-free route to the same information.
+
+**A family holds at most three members, and that — not the choice of hues — is what sets the
+worst pair.** Measured with CIEDE2000: four-member `frontal` and `parietal` families put all
+four of the palette's worst pairs inside themselves (worst 4.11); splitting each into a
+ventral and a dorsal family took the worst pair to 7.84 (DK) / 9.15 (NMM) *and* improved
+protan, 2.86 → 3.41. Two things that were tried and did not work, so they are not retried:
+dropping the colourblind constraint entirely and re-deriving the shades along an LCh arc
+reached only 5.01 while collapsing protan to 1.59, and adding red as an extra *hue* to the
+four-member families made it **worse** (4.57), because red is perceptually adjacent to the
+parietal orange. A test pins the achieved separation and another caps family size.
+
+**Region uses hue; QC uses lightness.** `viz.USAGE_COLORS` and `viz.AGREEMENT_COLORS` are
+achromatic ramps because there is no hue left for them to borrow — red now means dorsal
+frontal in the coverage figures, and a reader sees those beside the QC ones. Do not
+reintroduce a chromatic QC colour; a test asserts the ΔE 8 margin.
 
 Brain surfaces come from the volume the labels come from — the NMM atlas for MNI, the
 participant's own `BrainSurfRaw` for native. Do not substitute fsaverage or another

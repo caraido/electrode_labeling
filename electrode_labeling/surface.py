@@ -370,6 +370,16 @@ DK_MERGES: dict[str, tuple[str, ...]] = {
     "middlefrontal": ("rostralmiddlefrontal", "caudalmiddlefrontal"),
     "cingulate": ("rostralanteriorcingulate", "caudalanteriorcingulate",
                   "posteriorcingulate", "isthmuscingulate"),
+    # A one-member "merge", used purely to rename -- the same device
+    # `subdivide.MERGES["parahippocampal"]` already uses.  FreeSurfer's parcel is called
+    # `bankssts`, which is a file-format name rather than one anybody says out loud; this is
+    # the posterior superior temporal sulcus, and the analysis vocabulary should say so.
+    #
+    # The rename lands in `dk_label` only.  **`dk_parcel` keeps `bankssts`**, because that
+    # column is the published atlas's own word for the parcel and must stay checkable
+    # against it.  Same split the rest of the vocabulary already has: `dk_parcel` is what
+    # the atlas said, `dk_label` is what this project calls it.
+    "pSTS": ("bankssts",),
 }
 
 #: The same four gyri NMM splits, split the same way and given the same names -- so a
@@ -414,22 +424,37 @@ def dk_exclusion_reason(label: str) -> str:
 #: DK ROI -> the structures it could reasonably be, in :func:`label.canonical`'s vocabulary.
 #:
 #: A tuple rather than one key where the correspondence is genuinely many-to-one.
-#: `bankssts` is the clearest case: it is the banks of the superior temporal sulcus, which
-#: NMM has no parcel for and divides between STG and MTG, so counting it as a disagreement
-#: with either would be counting a difference in the atlases as an error in the labels.
+#: `pSTS` (DK's `bankssts`) is the clearest case: it is the banks of the superior temporal
+#: sulcus, which NMM has no parcel for and divides between STG and MTG, so counting it as a
+#: disagreement with either would be counting a difference in the atlases as an error in the
+#: labels.  Measured on this cohort the split is 11 pMTG / 8 pSTG, i.e. genuinely both.
 DK_CANONICAL: dict[str, tuple[str, ...]] = {
     "aMTG": ("MTG",), "pMTG": ("MTG",), "middletemporal": ("MTG",),
     "aSTG": ("STG",), "pSTG": ("STG",), "superiortemporal": ("STG",),
-    "bankssts": ("STG", "MTG"),
+    "pSTS": ("STG", "MTG"),
     "aITG": ("ITG",), "pITG": ("ITG",), "inferiortemporal": ("ITG",),
     "aFus": ("Fus",), "pFus": ("Fus",), "fusiform": ("Fus",),
-    "entorhinal": ("Ent",),
+    # Entorhinal cortex sits *on* the parahippocampal gyrus, so a `parahippocampal` label on
+    # an entorhinal contact is coarse but not wrong.  Declared in both directions -- the
+    # containment does not care which atlas said which.
+    "entorhinal": ("Ent", "PHG"),
     "parahippocampal": ("PHG", "Ent"),
     "temporalpole": ("TMP",),
     "transversetemporal": ("TTG",),
     "insula": ("Ins",),
-    "supramarginal": ("SMG",),
-    "inferiorparietal": ("AnG", "IPL", "SMG"),
+    # **DK's `inferiorparietal` is not the inferior parietal lobule.**  Classically the IPL
+    # is supramarginal + angular, but DK carves supramarginal out as its own parcel and what
+    # is left -- disjoint from it, centroid 28 mm further posterior at y = -66 against -38 --
+    # is essentially the angular gyrus.  So `SMG` must NOT appear here: both atlases draw an
+    # SMG/angular boundary, they just draw it in different places, and a crossing is a real
+    # boundary disagreement of exactly the aMTG/pMTG kind.  Listing SMG made the scoring
+    # asymmetric -- NMM-SMG/DK-inferiorparietal counted as agreement while the mirror-image
+    # NMM-AnG/DK-supramarginal counted as disagreement.
+    #
+    # `IPL` stays on both, and only on both: it is AnatMacro's combined inferior parietal
+    # lobule, which genuinely contains each of them.
+    "supramarginal": ("SMG", "IPL"),
+    "inferiorparietal": ("AnG", "IPL"),
     "superiorparietal": ("SPL",),
     "precuneus": ("PCu",),
     "IFG": ("IFG",),
@@ -447,6 +472,52 @@ DK_CANONICAL: dict[str, tuple[str, ...]] = {
 }
 
 
+#: Pairs of DK ROIs that are *allowed* to share a canonical key, each with the reason.
+#:
+#: Two different DK parcels resolving to the same structure is almost always a mistake -- it
+#: silently converts a boundary disagreement into an agreement, and only in one direction,
+#: which is how `inferiorparietal` came to claim `SMG`.  The exceptions are real and few, so
+#: they are declared rather than left to inspection, and a test rejects any sharing that is
+#: not on this list.
+DK_MAY_SHARE: dict[frozenset, str] = {
+    frozenset({"parahippocampal", "entorhinal"}):
+        "entorhinal cortex sits on the parahippocampal gyrus -- genuine containment",
+    frozenset({"supramarginal", "inferiorparietal"}):
+        "both are inside AnatMacro's combined inferior parietal lobule (IPL)",
+    frozenset({"pSTS", "aSTG"}): "the STS banks: NMM divides this cortex between STG and MTG",
+    frozenset({"pSTS", "pSTG"}): "the STS banks: NMM divides this cortex between STG and MTG",
+    frozenset({"pSTS", "superiortemporal"}): "the STS banks",
+    frozenset({"pSTS", "aMTG"}): "the STS banks",
+    frozenset({"pSTS", "pMTG"}): "the STS banks",
+    frozenset({"pSTS", "middletemporal"}): "the STS banks",
+    frozenset({"paracentral", "precentral"}): "paracentral lobule spans the central sulcus",
+    frozenset({"paracentral", "postcentral"}): "paracentral lobule spans the central sulcus",
+    frozenset({"paracentral", "superiorfrontal"}): "paracentral abuts SFG on the medial wall",
+    frozenset({"lingual", "lateraloccipital"}): "both occipital",
+    frozenset({"lingual", "cuneus"}): "both occipital",
+    frozenset({"lingual", "pericalcarine"}): "both occipital",
+    frozenset({"lateraloccipital", "cuneus"}): "both occipital",
+    frozenset({"lateraloccipital", "pericalcarine"}): "both occipital",
+    frozenset({"cuneus", "pericalcarine"}): "both occipital",
+}
+
+
+#: Structures NMM names that DK has no parcel for at all, so no verdict is possible.
+#:
+#: Declared rather than left to a gap in `label._CANONICAL`, because "we never wrote a
+#: mapping" and "the other atlas genuinely has no such parcel" look identical from the
+#: outside and mean opposite things.  A contact here is `not comparable`, the same state
+#: DK's `pSTS` produces in the other direction.
+NMM_WITHOUT_DK_COUNTERPART: dict[str, str] = {
+    "FO": "DK has no frontal-operculum parcel; that cortex falls inside parsopercularis "
+          "or insula depending on where the contact sits",
+}
+
+
+def _nmm_keys(nmm_label: str) -> set:
+    return label_mod.canonical(str(nmm_label)) - set(NMM_WITHOUT_DK_COUNTERPART)
+
+
 def agrees(nmm_label: str, dk_label: str) -> bool:
     """Whether the two atlases name the same structure.
 
@@ -456,7 +527,7 @@ def agrees(nmm_label: str, dk_label: str) -> bool:
     information, and scoring it as a mismatch would inflate the disagreement rate with
     cases nobody can act on.  :func:`agreement_summary` counts those separately.
     """
-    left = label_mod.canonical(str(nmm_label))
+    left = _nmm_keys(nmm_label)
     right = set(DK_CANONICAL.get(str(dk_label), ()))
     if not left or not right:
         return True
@@ -465,8 +536,7 @@ def agrees(nmm_label: str, dk_label: str) -> bool:
 
 def comparable(nmm_label: str, dk_label: str) -> bool:
     """Whether :func:`agrees` had anything to work with for this pair."""
-    return bool(label_mod.canonical(str(nmm_label))
-                and DK_CANONICAL.get(str(dk_label), ()))
+    return bool(_nmm_keys(nmm_label) and DK_CANONICAL.get(str(dk_label), ()))
 
 
 # ------------------------------------------------------------------------ labelling
