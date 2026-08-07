@@ -67,7 +67,7 @@ def test_every_manual_channel_is_localised(raw_contacts):
 
 def test_excluded_regions_have_reasons():
     assert set(config.EXCLUDED_REGIONS) == {"sensorimotor", "occipital",
-                                            "auditory_belt", "basal_ganglia"}
+                                            "auditory_belt", "subcortical"}
     for reason, labels in config.EXCLUDED_REGIONS.items():
         assert labels, f"{reason} lists no regions"
 
@@ -149,13 +149,25 @@ def test_no_merged_roi_is_also_excluded():
         assert config.exclusion_reason(roi) == "", f"{roi} is both merged and excluded"
 
 
-def test_deep_grey_nuclei_stay_in_the_analysis():
-    """Hippocampus and amygdala are recording targets; the basal-ganglia group must not
-    sweep them up."""
-    for label in ("Left Hippocampus", "Left Amygdala", "Left Ent entorhinal area"):
+def test_deep_grey_nuclei_leave_the_analysis():
+    """The `subcortical` group takes every non-cortical grey structure.
+
+    Hippocampus and amygdala are recording targets and were kept until the DK surface
+    comparison was added; they leave now because `aparc` is a *surface* parcellation and
+    has no parcel for either, so keeping them would mean comparing the two atlases on a set
+    only one of them can represent.  They stay in the table, flagged -- see
+    `tests/test_surface.py` for the invariant that none survives into the analysis set.
+
+    They remain **grey matter** for the assignment rule (`config.NON_GRAY` does not list
+    them), so a contact in hippocampus is still labelled hippocampus rather than falling to
+    `unassigned` and being relocated somewhere it is not.  Grey-ness and inclusion are
+    separate decisions recorded in separate places.
+    """
+    for label in ("Left Hippocampus", "Left Amygdala", "Left Putamen",
+                  "Left Caudate", "Left Thalamus Proper", "Left Basal Forebrain"):
+        assert config.exclusion_reason(label) == "subcortical", label
+    for label in ("Left Ent entorhinal area", "Left PHG parahippocampal gyrus"):
         assert config.exclusion_reason(label) == "", label
-    for label in ("Left Putamen", "Left Caudate", "Left Thalamus Proper"):
-        assert config.exclusion_reason(label) == "basal_ganglia", label
 
 
 def test_auditory_belt_is_excluded():

@@ -1,0 +1,6 @@
+gyrus,n_same_gyrus,n_same_side,n_nmm_anterior_dk_posterior,n_nmm_posterior_dk_anterior,agreement
+MTG,162,148,14,0,0.9136
+STG,58,37,21,0,0.6379
+ITG,62,61,0,1,0.9839
+Fus,57,51,0,6,0.8947
+ALL,339,297,35,7,0.8761

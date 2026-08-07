@@ -1,0 +1,8 @@
+NMM (native volume) vs DK (fsaverage surface) over the 847-contact analysis set: 658/785 comparable contacts name the same structure (83.8%); 62 pairs are not comparable because one side has no counterpart in the other atlas.
+  distance to the pial surface, mm: median 2.59, p90 5.90, max 9.38; 147 contacts are more than 5 mm out and 0 have no DK label at all (further than 10 mm from any cortex)
+  agreement split by that: 85.4% for the 638 contacts within 5 mm of the surface, 76.9% for the 147 beyond it
+  query: 473 labelled from the 3 mm sphere as-is, 374 from a sphere grown to reach the nearest cortex
+  distance to the nearest DK parcel boundary, mm: median 5.85, p10 2.22, 329 of 847 within 5 mm of a boundary
+  boundary margin among disagreeing contacts: median 4.72 mm (vs 6.20 mm among agreeing) -- if disagreement is a boundary effect this should be lower
+  anterior/posterior, among contacts both atlases put in the same gyrus: 297/339 on the same side (88%) -- MTG 91% (n=162), STG 64% (n=58), ITG 98% (n=62), Fus 89% (n=57).
+  The two splits are built differently (NMM per participant, DK once on fsaverage), so this is a floor on how far a/p labels transfer between them, not a defect in either.

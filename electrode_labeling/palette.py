@@ -31,6 +31,20 @@ Three things carry identity instead of relying on hue alone:
    anatomy makes the family itself informative rather than decorative.
 2. **A facet figure** (`viz.cohort_regions_facet`) shows one region per panel against grey.
 3. **A table view** already exists and is tracked -- `coverage.csv`, `roi_summary.csv`.
+
+## Two schemes, one hue language
+
+`scheme="nmm"` (the default) covers the primary native-space labels; `scheme="dk"` covers
+the fsaverage surface labels from :mod:`surface`.  What is shared is :data:`FAMILY_HUES`
+itself -- so a region drawn blue in the NMM figure is drawn blue in the DK one, and the two
+can be read side by side.  What differs is only which label strings belong to which family,
+because the two atlases spell things differently (`Left MFG middle frontal gyrus` against
+`middlefrontal`) and carve some regions differently.
+
+Shades are not guaranteed to match across schemes: the ladder re-spreads with family size,
+so DK's three-member superior-temporal family (aSTG, pSTG, bankssts) lightens differently
+from NMM's two-member one.  That is the same behaviour a re-pin already has within a scheme,
+and it is why the hue -- not the shade -- is the thing that carries meaning.
 """
 from __future__ import annotations
 
@@ -42,7 +56,9 @@ from pathlib import Path
 OTHER = "other"
 OTHER_COLOR = "#9a9a9a"
 
-PINNED_PATH = Path(__file__).resolve().parents[1] / "region_palette.json"
+_ROOT = Path(__file__).resolve().parents[1]
+PINNED_PATH = _ROOT / "region_palette.json"
+PINNED_PATH_DK = _ROOT / "region_palette_dk.json"
 
 #: family -> base hue.  **Fixed in code.**  Membership changes with the cohort; these do
 #: not, which is what keeps a surviving region's colour stable across a re-pin.
@@ -81,9 +97,10 @@ FAMILY_HUES: dict[str, str] = {
 #: aqua/cyan 12.7 and green/orange protan 3.2 as the binding constraints.  A sienna
 #: `#a0522d` looked plausible and would have been a deutan dE of 1.4 against green.
 
-#: Which family an atlas label belongs to.  A label absent from this map can never be
-#: named -- it falls to `other` -- and ``repin`` *warns* rather than inventing a family, so
-#: a new region entering the top N is a deliberate decision, not a silent one.
+#: Which family an atlas label belongs to, for the **NMM** vocabulary.  A label absent from
+#: this map can never be named -- it falls to `other` -- and ``repin`` *warns* rather than
+#: inventing a family, so a new region entering the top N is a deliberate decision, not a
+#: silent one.
 LABEL_FAMILY: dict[str, str] = {
     # lateral temporal
     "aMTG": "middle temporal", "pMTG": "middle temporal",
@@ -98,9 +115,10 @@ LABEL_FAMILY: dict[str, str] = {
     # ventral temporal
     "aFus": "fusiform", "pFus": "fusiform",
     "Left FuG fusiform gyrus": "fusiform",
-    # medial temporal
-    "Left Amygdala": "medial temporal",
-    "Left Hippocampus": "medial temporal",
+    # medial temporal.  Amygdala and hippocampus are deliberately absent: they are in
+    # config.EXCLUDED_REGIONS["subcortical"], and a family entry would let a re-pin name an
+    # excluded region.  A test asserts the two sets stay disjoint.  Entorhinal and
+    # parahippocampal are cortex and stay.
     "Left Ent entorhinal area": "medial temporal",
     # frontal -- the orbital parcels and the three IFG parts arrive already merged
     # (subdivide.MERGES), so only the merged names appear here.
@@ -134,8 +152,7 @@ LABEL_ORDER: dict[str, int] = {
     "aITG": 0, "pITG": 1, "Left ITG inferior temporal gyrus": 2,
     "aFus": 0, "pFus": 1, "Left FuG fusiform gyrus": 2,
     # medial temporal, front to back
-    "Left Amygdala": 0, "Left Ent entorhinal area": 1,
-    "parahippocampal": 2, "Left Hippocampus": 3,
+    "Left Ent entorhinal area": 0, "parahippocampal": 1,
     # frontal, ventral/anterior to dorsal/posterior
     "orbitofrontal": 0, "IFG": 1,
     "Left MFG middle frontal gyrus": 2, "Left SFG superior frontal gyrus": 3,
@@ -151,8 +168,6 @@ LABEL_ORDER: dict[str, int] = {
 DISPLAY_NAME: dict[str, str] = {
     "aMTG": "aMTG", "pMTG": "pMTG", "aSTG": "aSTG", "pSTG": "pSTG",
     "aITG": "aITG", "pITG": "pITG", "aFus": "aFus", "pFus": "pFus",
-    "Left Amygdala": "amygdala",
-    "Left Hippocampus": "hippocampus",
     "Left Ent entorhinal area": "entorhinal",
     "orbitofrontal": "orbitofrontal",
     "IFG": "IFG",
@@ -171,6 +186,104 @@ DISPLAY_NAME: dict[str, str] = {
     "Left TTG transverse temporal gyrus": "Heschl's",
     OTHER: "other",
 }
+
+
+# ---------------------------------------------------- the DK (fsaverage surface) scheme
+
+#: DK's ROI vocabulary after :data:`surface.DK_MERGES` and :data:`surface.DK_SUBDIVISIONS`.
+#: The families are the same ten and take the same hues; only the label strings differ,
+#: because the two atlases spell and carve some regions differently.
+#:
+#: The regions DK carries that NMM does not are the interesting entries.  **`bankssts`** is
+#: the banks of the superior temporal sulcus -- NMM has no such parcel and divides that
+#: cortex between STG and MTG -- so it is named rather than folded into either, and joins
+#: the superior-temporal family.  Its appearance in a figure is a finding about the two
+#: atlases, not an artifact to hide.
+#:
+#: `precentral`, `postcentral`, `paracentral`, the occipital parcels and
+#: `transversetemporal` are deliberately absent, mirroring :data:`config.EXCLUDED_REGIONS`:
+#: a family entry would let a re-pin give a colour to a region the analysis sets aside.
+LABEL_FAMILY_DK: dict[str, str] = {
+    "aMTG": "middle temporal", "pMTG": "middle temporal",
+    "middletemporal": "middle temporal",
+    "aSTG": "superior temporal", "pSTG": "superior temporal",
+    "superiortemporal": "superior temporal",
+    "bankssts": "superior temporal",
+    "aITG": "inferior temporal", "pITG": "inferior temporal",
+    "inferiortemporal": "inferior temporal",
+    "aFus": "fusiform", "pFus": "fusiform", "fusiform": "fusiform",
+    "entorhinal": "medial temporal",
+    "parahippocampal": "medial temporal",
+    "orbitofrontal": "frontal",
+    "IFG": "frontal",
+    "middlefrontal": "frontal",
+    "superiorfrontal": "frontal",
+    "cingulate": "cingulate",
+    "temporalpole": "temporal pole",
+    "insula": "insula",
+    "supramarginal": "parietal",
+    "inferiorparietal": "parietal",
+    "superiorparietal": "parietal",
+    "precuneus": "parietal",
+}
+
+#: Same rule as :data:`LABEL_ORDER`, and deliberately the same ranks where the two
+#: vocabularies correspond, so a region keeps its position in the ladder across schemes.
+LABEL_ORDER_DK: dict[str, int] = {
+    "aMTG": 0, "pMTG": 1, "middletemporal": 2,
+    "aSTG": 0, "pSTG": 1, "bankssts": 2, "superiortemporal": 3,
+    "aITG": 0, "pITG": 1, "inferiortemporal": 2,
+    "aFus": 0, "pFus": 1, "fusiform": 2,
+    "entorhinal": 0, "parahippocampal": 1,
+    "orbitofrontal": 0, "IFG": 1, "middlefrontal": 2, "superiorfrontal": 3,
+    "temporalpole": 0,
+    "insula": 0,
+    "cingulate": 0,
+    "supramarginal": 0, "inferiorparietal": 1, "superiorparietal": 2, "precuneus": 3,
+}
+
+DISPLAY_NAME_DK: dict[str, str] = {
+    "aMTG": "aMTG", "pMTG": "pMTG", "aSTG": "aSTG", "pSTG": "pSTG",
+    "aITG": "aITG", "pITG": "pITG", "aFus": "aFus", "pFus": "pFus",
+    "bankssts": "bankssts",
+    "entorhinal": "entorhinal",
+    "parahippocampal": "parahippocampal",
+    "orbitofrontal": "orbitofrontal",
+    "IFG": "IFG",
+    "middlefrontal": "middle frontal",
+    "superiorfrontal": "superior frontal",
+    "cingulate": "cingulate",
+    "temporalpole": "temporal pole",
+    "insula": "insula",
+    "supramarginal": "supramarginal",
+    "inferiorparietal": "inferior parietal",
+    "superiorparietal": "superior parietal",
+    "precuneus": "precuneus",
+    "transversetemporal": "Heschl's",
+    OTHER: "other",
+}
+
+#: The two schemes.  :data:`FAMILY_HUES` is **not** here on purpose -- it is shared, which
+#: is what makes the two figure sets readable together.
+SCHEMES = ("nmm", "dk")
+
+_SCHEME_MAPS = {
+    "nmm": dict(pinned=PINNED_PATH, family=LABEL_FAMILY,
+                order=LABEL_ORDER, display=DISPLAY_NAME),
+    "dk": dict(pinned=PINNED_PATH_DK, family=LABEL_FAMILY_DK,
+               order=LABEL_ORDER_DK, display=DISPLAY_NAME_DK),
+}
+
+
+def _maps(scheme: str) -> dict:
+    try:
+        return _SCHEME_MAPS[scheme]
+    except KeyError:
+        raise ValueError(f"unknown palette scheme {scheme!r}; have {SCHEMES}") from None
+
+
+def label_family(scheme: str = "nmm") -> dict[str, str]:
+    return _maps(scheme)["family"]
 
 #: How far each member of a family is blended towards white, by family size.  The last
 #: member is always 0.0, i.e. exactly the base hue, so the *between-family* separations the
@@ -200,57 +313,60 @@ def _lighten(hex_color: str, amount: float) -> str:
 
 # ------------------------------------------------------------------------ the pinned set
 
-def load_pinned(path: Path | None = None) -> dict[str, list[str]]:
+def load_pinned(path: Path | None = None, scheme: str = "nmm") -> dict[str, list[str]]:
     """family -> ordered members, from the tracked JSON."""
-    path = path or PINNED_PATH
+    path = path or _maps(scheme)["pinned"]
     data = json.loads(path.read_text(encoding="utf-8"))
     return {f: list(members) for f, members in data["families"].items() if members}
 
 
-def families(path: Path | None = None) -> dict[str, tuple[str, tuple[str, ...]]]:
-    """family -> (base hue, ordered members)."""
-    return {f: (FAMILY_HUES[f], tuple(m)) for f, m in load_pinned(path).items()}
+def families(path: Path | None = None,
+             scheme: str = "nmm") -> dict[str, tuple[str, tuple[str, ...]]]:
+    """family -> (base hue, ordered members).  Hues are shared across schemes."""
+    return {f: (FAMILY_HUES[f], tuple(m))
+            for f, m in load_pinned(path, scheme).items()}
 
 
-def region_colors(path: Path | None = None) -> dict[str, str]:
+def region_colors(path: Path | None = None, scheme: str = "nmm") -> dict[str, str]:
     out: dict[str, str] = {}
-    for family, (base, members) in families(path).items():
+    for family, (base, members) in families(path, scheme).items():
         for member, amount in zip(members, _blend_for(family, len(members))):
             out[member] = _lighten(base, amount)
     out[OTHER] = OTHER_COLOR
     return out
 
 
-def named(path: Path | None = None) -> tuple[str, ...]:
+def named(path: Path | None = None, scheme: str = "nmm") -> tuple[str, ...]:
     """The pinned named set, in legend order."""
-    return tuple(m for _, members in families(path).values() for m in members)
+    return tuple(m for _, members in families(path, scheme).values() for m in members)
 
 
-def base_hues(path: Path | None = None) -> tuple[str, ...]:
-    return tuple(base for base, _ in families(path).values())
+def base_hues(path: Path | None = None, scheme: str = "nmm") -> tuple[str, ...]:
+    return tuple(base for base, _ in families(path, scheme).values())
 
 
-def color_of(label: str) -> str:
-    return region_colors().get(label, OTHER_COLOR)
+def color_of(label: str, scheme: str = "nmm") -> str:
+    return region_colors(scheme=scheme).get(label, OTHER_COLOR)
 
 
-def display(label: str) -> str:
-    return DISPLAY_NAME.get(label, label)
+def display(label: str, scheme: str = "nmm") -> str:
+    return _maps(scheme)["display"].get(label, label)
 
 
-def assign(labels) -> list[str]:
+def assign(labels, scheme: str = "nmm") -> list[str]:
     """Map atlas labels to colours; anything unnamed goes to the `other` grey."""
-    lookup = region_colors()
+    lookup = region_colors(scheme=scheme)
     return [lookup.get(str(label), OTHER_COLOR) for label in labels]
 
 
-def legend_entries(path: Path | None = None) -> list[tuple[str, str, str]]:
+def legend_entries(path: Path | None = None,
+                   scheme: str = "nmm") -> list[tuple[str, str, str]]:
     """`(family, display name, hex)` in legend order, ending with `other`."""
     entries = []
-    for family, (base, members) in families(path).items():
+    for family, (base, members) in families(path, scheme).items():
         for member, amount in zip(members, _blend_for(family, len(members))):
-            entries.append((family, display(member), _lighten(base, amount)))
-    entries.append(("", display(OTHER), OTHER_COLOR))
+            entries.append((family, display(member, scheme), _lighten(base, amount)))
+    entries.append(("", display(OTHER, scheme), OTHER_COLOR))
     return entries
 
 
@@ -262,9 +378,10 @@ def luminance(hex_color: str) -> float:
 
 # --------------------------------------------------------------------------- re-pinning
 
-def _order_within_family(members: list[str]) -> list[str]:
+def _order_within_family(members: list[str], scheme: str = "nmm") -> list[str]:
     """Anterior/ventral first, by the fixed rank in :data:`LABEL_ORDER`."""
-    return sorted(members, key=lambda m: (LABEL_ORDER.get(m, 99), m))
+    order = _maps(scheme)["order"]
+    return sorted(members, key=lambda m: (order.get(m, 99), m))
 
 
 #: Families named in full whenever their members appear, regardless of contact count.
@@ -282,17 +399,20 @@ def _order_within_family(members: list[str]) -> list[str]:
 ALWAYS_NAMED_FAMILIES: tuple[str, ...] = tuple(FAMILY_HUES)
 
 
-def propose(counts: dict[str, int], n_named: int = 16) -> tuple[dict[str, list[str]], list[str]]:
+def propose(counts: dict[str, int], n_named: int = 16,
+            scheme: str = "nmm") -> tuple[dict[str, list[str]], list[str]]:
     """Recompute the named set from contact counts.
 
-    Returns ``(families, warnings)``.  A region with no entry in :data:`LABEL_FAMILY`
-    cannot be named -- it is reported as a warning rather than being given an invented
-    family, so growing the palette stays a decision someone makes on purpose.
+    Returns ``(families, warnings)``.  A region with no entry in the scheme's
+    :data:`LABEL_FAMILY` cannot be named -- it is reported as a warning rather than being
+    given an invented family, so growing the palette stays a decision someone makes on
+    purpose.
 
     Members of :data:`ALWAYS_NAMED_FAMILIES` are taken first and do not consume the
     ``n_named`` budget, so a deliberately-named family cannot be crowded out by a
     high-count region from elsewhere.
     """
+    family_of = _maps(scheme)["family"]
     ranked = sorted(counts.items(), key=lambda kv: -kv[1])
     chosen, warnings = [], []
 
@@ -302,7 +422,7 @@ def propose(counts: dict[str, int], n_named: int = 16) -> tuple[dict[str, list[s
     forced: set[str] = set()
     by_family: dict[str, list[str]] = {}
     for label, n in counts.items():
-        family = LABEL_FAMILY.get(label)
+        family = family_of.get(label)
         if n > 0 and family in ALWAYS_NAMED_FAMILIES:
             by_family.setdefault(family, []).append(label)
     for family, members in by_family.items():
@@ -312,18 +432,18 @@ def propose(counts: dict[str, int], n_named: int = 16) -> tuple[dict[str, list[s
             warnings.append(
                 f"family {family!r} has {len(members)} members but the shade ladder holds "
                 f"{max(_BLEND)}; keeping the largest and leaving grey: "
-                + ", ".join(f"{display(d)} ({counts[d]})" for d in dropped))
+                + ", ".join(f"{display(d, scheme)} ({counts[d]})" for d in dropped))
             members = members[:max(_BLEND)]
         forced.update(members)
     for label in sorted(forced, key=lambda x: -counts[x]):
-        chosen.append((LABEL_FAMILY[label], label))
+        chosen.append((family_of[label], label))
 
     for label, n in ranked:
         if len(chosen) - len(forced) >= n_named:
             break
-        if label == "unassigned" or label in forced:
+        if label in ("unassigned", "") or label in forced:
             continue
-        family = LABEL_FAMILY.get(label)
+        family = family_of.get(label)
         if family is None:
             warnings.append(f"{label!r} ({n} contacts) has no family in LABEL_FAMILY -- "
                             f"it will stay grey; add it there to make it nameable")
@@ -334,41 +454,45 @@ def propose(counts: dict[str, int], n_named: int = 16) -> tuple[dict[str, list[s
     for family, label in chosen:
         grouped[family].append(label)
     for family, members in grouped.items():
-        grouped[family] = _order_within_family(members)
+        grouped[family] = _order_within_family(members, scheme)
         if len(members) > max(_BLEND):
             warnings.append(f"family {family!r} would hold {len(members)} members; the "
                             f"shade ladder only defines up to {max(_BLEND)}")
     return {f: m for f, m in grouped.items() if m}, warnings
 
 
-def diff(new: dict[str, list[str]], path: Path | None = None) -> list[str]:
+def diff(new: dict[str, list[str]], path: Path | None = None,
+         scheme: str = "nmm") -> list[str]:
     """Human-readable description of what re-pinning would change."""
-    old = load_pinned(path)
+    old = load_pinned(path, scheme)
     old_named, new_named = set(sum(old.values(), [])), set(sum(new.values(), []))
     lines = []
     for label in sorted(new_named - old_named):
-        lines.append(f"  + {display(label)}  (enters the named set)")
+        lines.append(f"  + {display(label, scheme)}  (enters the named set)")
     for label in sorted(old_named - new_named):
-        lines.append(f"  - {display(label)}  (leaves, folds into grey)")
+        lines.append(f"  - {display(label, scheme)}  (leaves, folds into grey)")
 
-    old_colors = region_colors(path)
+    old_colors = region_colors(path, scheme)
     new_colors = {}
     for family, members in new.items():
         for member, amount in zip(members, _blend_for(family, len(members))):
             new_colors[member] = _lighten(FAMILY_HUES[family], amount)
     for label in sorted(old_named & new_named):
         if old_colors.get(label) != new_colors.get(label):
-            lines.append(f"  ~ {display(label)}  shade {old_colors.get(label)} -> "
+            lines.append(f"  ~ {display(label, scheme)}  shade {old_colors.get(label)} -> "
                          f"{new_colors.get(label)} (family membership changed)")
     return lines or ["  (no change)"]
 
 
-def write_pinned(new: dict[str, list[str]], path: Path | None = None) -> Path:
-    path = path or PINNED_PATH
+def write_pinned(new: dict[str, list[str]], path: Path | None = None,
+                 scheme: str = "nmm") -> Path:
+    path = path or _maps(scheme)["pinned"]
     payload = {
-        "_comment": "Pinned named regions for the coverage figures. Regenerate with "
-                    "`python -m electrode_labeling.cli repin --write`; hues live in "
-                    "electrode_labeling/palette.py and do not change with the cohort.",
+        "_comment": f"Pinned named regions for the {scheme} coverage figures. Regenerate "
+                    f"with `python -m electrode_labeling.cli repin --scheme {scheme} "
+                    f"--write`; hues live in electrode_labeling/palette.py, are shared "
+                    f"between schemes, and do not change with the cohort.",
+        "scheme": scheme,
         "families": {f: list(m) for f, m in new.items()},
     }
     path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")

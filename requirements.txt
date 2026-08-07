@@ -8,7 +8,13 @@ h5py==3.14.0
 scikit-learn==1.6.1
 scikit-image==0.24.0     # marching cubes for the MNI brain mesh
 matplotlib==3.3.4        # old: fig.supxlabel/supylabel do not exist, use fig.text
-nibabel==5.3.3
+nibabel==5.3.3           # also reads the fsaverage GIFTI surface + DK annotation
 nilearn==0.12.1
 pyarrow                  # parquet writer for the staged extract
 pytest
+
+# No `mne` and no FreeSurfer install. The Desikan-Killiany comparison needs four small
+# files (`{L,R}` pial + aparc annotation, ~8.7 MB) which `surface.fetch()` pulls from
+# TemplateFlow's `tpl-fsaverage` and verifies against SHA-256 hashes pinned in surface.py.
+# `mne.datasets.fetch_fsaverage` would be a new dependency and a ~1 GB download for the
+# same four files.

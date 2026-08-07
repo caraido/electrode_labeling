@@ -1,5 +1,6 @@
 {
-  "_comment": "Pinned named regions for the coverage figures. Regenerate with `python -m electrode_labeling.cli repin --write`; hues live in electrode_labeling/palette.py and do not change with the cohort.",
+  "_comment": "Pinned named regions for the nmm coverage figures. Regenerate with `python -m electrode_labeling.cli repin --scheme nmm --write`; hues live in electrode_labeling/palette.py, are shared between schemes, and do not change with the cohort.",
+  "scheme": "nmm",
   "families": {
     "middle temporal": [
       "aMTG",
@@ -18,10 +19,8 @@
       "pFus"
     ],
     "medial temporal": [
-      "Left Amygdala",
       "Left Ent entorhinal area",
-      "parahippocampal",
-      "Left Hippocampus"
+      "parahippocampal"
     ],
     "frontal": [
       "orbitofrontal",

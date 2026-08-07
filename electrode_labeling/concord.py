@@ -77,7 +77,8 @@ def agreement(contacts: pd.DataFrame) -> pd.DataFrame:
 
 
 def write_all(contacts: pd.DataFrame, outdir=None) -> dict[str, str]:
-    outdir = outdir or config.OUTPUT
+    """Concordance lives with the primary atlas: it is *those* labels against the hand ones."""
+    outdir = outdir or config.output_dir()
     outdir.mkdir(parents=True, exist_ok=True)
     written = {}
     for name, frame in [
@@ -87,5 +88,5 @@ def write_all(contacts: pd.DataFrame, outdir=None) -> dict[str, str]:
     ]:
         path = outdir / name
         frame.to_csv(path, index=False)
-        written[name] = str(path)
+        written[path.relative_to(config.OUTPUT).as_posix()] = str(path)
     return written

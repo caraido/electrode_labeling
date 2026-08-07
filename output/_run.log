@@ -1,4 +1,4 @@
-extracted 1547 contacts (1050 surgeon-kept) from 12 participants
+﻿extracted 1547 contacts (1050 surgeon-kept) from 12 participants
 relocating in native space (per-participant warped atlas)...
 -> contacts_raw.parquet
 contacts compared            : 1547
@@ -29,7 +29,7 @@ radius sensitivity (label agreement vs the 3 mm primary):
   agreement_r3_vs_r5: 0.9695
   agreement_r3_vs_r10: 0.8867
 
-N = 12 of 13 participants: VB, CP, RB, EM, AP, MM, WBH, LH, AA, EH, DR, KAW. Deferred: AZ (no ChannelMap.mat -- LeGUI electrode assignment never ran); SE (LeGUI output ready, but no main/data/SE channels.pkl and no display_id); PV (LeGUI output ready, but no main/data/PV channels.pkl and no display_id). Recorded but unlocalised, so excluded: EH: W16, W17, W18 (W16-W18 recorded but not localised: LeGUI's W shank stops at W15). Regions set aside from the analysis on anatomical grounds: sensorimotor (PrG precentral gyrus, PoG postcentral gyrus, CO central operculum); occipital (MOG middle occipital gyrus, IOG inferior occipital gyrus, SOG superior occipital gyrus, Calc calcarine cortex, Cun cuneus, LiG lingual gyrus); auditory_belt (PP planum polare, PT planum temporale, TTG transverse temporal gyrus); basal_ganglia (Putamen, Caudate, Pallidum, Accumbens Area, Thalamus Proper). Those contacts stay in contacts_labeled.csv flagged `analysis_excluded`, and are listed in excluded_regions.csv. Labels are derived in each participant's native space (lwNMM.nii); no label comes from the MNI brain.
+N = 12 of 13 participants: VB, CP, RB, EM, AP, MM, WBH, LH, AA, EH, DR, KAW. Deferred: AZ (no ChannelMap.mat -- LeGUI electrode assignment never ran); SE (LeGUI output ready, but no main/data/SE channels.pkl and no display_id); PV (LeGUI output ready, but no main/data/PV channels.pkl and no display_id). Recorded but unlocalised, so excluded: EH: W16, W17, W18 (W16-W18 recorded but not localised: LeGUI's W shank stops at W15). Regions set aside from the analysis on anatomical grounds: sensorimotor (PrG precentral gyrus, PoG postcentral gyrus, CO central operculum); occipital (MOG middle occipital gyrus, IOG inferior occipital gyrus, SOG superior occipital gyrus, Calc calcarine cortex, Cun cuneus, LiG lingual gyrus); auditory_belt (PP planum polare, PT planum temporale, TTG transverse temporal gyrus); subcortical (Hippocampus, Amygdala, Putamen, Caudate, Pallidum, Accumbens Area, Thalamus Proper, Basal Forebrain). Those contacts stay in contacts_labeled.csv flagged `analysis_excluded`, and are listed in excluded_regions.csv. Labels are derived in each participant's native space (lwNMM.nii); no label comes from the MNI brain.
 labels: 38 distinct, 3 unassigned (was 45 before relocation)
   wrote cohort.txt
   wrote concordance_agreement.csv
@@ -44,6 +44,33 @@ labels: 38 distinct, 3 unassigned (was 45 before relocation)
   wrote tissue_discordance.csv
   wrote usage_summary.csv
   wrote run_manifest.json
+checking the MNI152 <-> MNI305 transform against NMM ...
+  n_vertices: 163842
+  in_nmm_grey_identity: 0.8537
+  in_nmm_grey_305_to_152: 0.8808
+  in_nmm_grey_152_to_305: 0.7326
+  shift_mm_median: 2.215
+  shift_mm_p90: 2.613
+  matrices_are_inverses_max_abs_error: 4.5009999999998974e-05
+
+labelling against the fsaverage DK surface ...
+
+NMM (native volume) vs DK (fsaverage surface) over the 847-contact analysis set: 658/785 comparable contacts name the same structure (83.8%); 62 pairs are not comparable because one side has no counterpart in the other atlas.
+  distance to the pial surface, mm: median 2.59, p90 5.90, max 9.38; 147 contacts are more than 5 mm out and 0 have no DK label at all (further than 10 mm from any cortex)
+  agreement split by that: 85.4% for the 638 contacts within 5 mm of the surface, 76.9% for the 147 beyond it
+  query: 473 labelled from the 3 mm sphere as-is, 374 from a sphere grown to reach the nearest cortex
+  distance to the nearest DK parcel boundary, mm: median 5.85, p10 2.22, 329 of 847 within 5 mm of a boundary
+  boundary margin among disagreeing contacts: median 4.72 mm (vs 6.20 mm among agreeing) -- if disagreement is a boundary effect this should be lower
+  anterior/posterior, among contacts both atlases put in the same gyrus: 297/339 on the same side (88%) -- MTG 91% (n=162), STG 64% (n=58), ITG 98% (n=62), Fus 89% (n=57).
+  The two splits are built differently (NMM per participant, DK once on fsaverage), so this is a floor on how far a/p labels transfer between them, not a defect in either.
+
+  wrote dk_agreement.txt
+  wrote dk_ap_agreement.csv
+  wrote dk_subdivision_planes.csv
+  wrote dk_summary.csv
+  wrote dk_surface_labels.csv
+  wrote nmm_vs_dk.csv
+  wrote three_condition_labels.csv
 used        : D:\OneDrive - Northwestern University\PycharmProjects\Speech\electrode_labeling\output\figures\00_cohort_used.png
 unused      : D:\OneDrive - Northwestern University\PycharmProjects\Speech\electrode_labeling\output\figures\01_cohort_unused.png
 all         : D:\OneDrive - Northwestern University\PycharmProjects\Speech\electrode_labeling\output\figures\02_cohort_all.png
@@ -51,5 +78,14 @@ region facet: D:\OneDrive - Northwestern University\PycharmProjects\Speech\elect
 by particip.: D:\OneDrive - Northwestern University\PycharmProjects\Speech\electrode_labeling\output\figures\04_cohort_by_participant.png
 tissue QC   : D:\OneDrive - Northwestern University\PycharmProjects\Speech\electrode_labeling\output\figures\05_cohort_tissue_discordance.png
 per-participant: 12 figures -> D:\OneDrive - Northwestern University\PycharmProjects\Speech\electrode_labeling\output\figures\patient_native
+
+Desikan-Killiany mirror (secondary labels, same contacts):
+  used        : D:\OneDrive - Northwestern University\PycharmProjects\Speech\electrode_labeling\output\figures\dk\00_cohort_used.png
+  unused      : D:\OneDrive - Northwestern University\PycharmProjects\Speech\electrode_labeling\output\figures\dk\01_cohort_unused.png
+  all         : D:\OneDrive - Northwestern University\PycharmProjects\Speech\electrode_labeling\output\figures\dk\02_cohort_all.png
+  region facet: D:\OneDrive - Northwestern University\PycharmProjects\Speech\electrode_labeling\output\figures\dk\03_cohort_regions_facet.png
+  by particip.: D:\OneDrive - Northwestern University\PycharmProjects\Speech\electrode_labeling\output\figures\dk\04_cohort_by_participant.png
+  agreement   : D:\OneDrive - Northwestern University\PycharmProjects\Speech\electrode_labeling\output\figures\06_nmm_vs_dk_agreement.png
+  per-participant: 12 figures -> D:\OneDrive - Northwestern University\PycharmProjects\Speech\electrode_labeling\output\figures\dk\patient_native
 
 native vs MNI parcel at the snapped position: 33 of 1035 comparable contacts differ (3.2%)

@@ -1,0 +1,48 @@
+{
+  "_comment": "Pinned named regions for the dk coverage figures. Regenerate with `python -m electrode_labeling.cli repin --scheme dk --write`; hues live in electrode_labeling/palette.py, are shared between schemes, and do not change with the cohort.",
+  "scheme": "dk",
+  "families": {
+    "middle temporal": [
+      "aMTG",
+      "pMTG"
+    ],
+    "superior temporal": [
+      "aSTG",
+      "pSTG",
+      "bankssts"
+    ],
+    "inferior temporal": [
+      "aITG",
+      "pITG"
+    ],
+    "fusiform": [
+      "aFus",
+      "pFus"
+    ],
+    "medial temporal": [
+      "entorhinal",
+      "parahippocampal"
+    ],
+    "frontal": [
+      "orbitofrontal",
+      "IFG",
+      "middlefrontal",
+      "superiorfrontal"
+    ],
+    "temporal pole": [
+      "temporalpole"
+    ],
+    "insula": [
+      "insula"
+    ],
+    "parietal": [
+      "supramarginal",
+      "inferiorparietal",
+      "superiorparietal",
+      "precuneus"
+    ],
+    "cingulate": [
+      "cingulate"
+    ]
+  }
+}

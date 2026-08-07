@@ -34,6 +34,39 @@ PROJECT = Path(__file__).resolve().parents[1]
 OUTPUT = PROJECT / "output"
 ATLAS_CACHE = PROJECT / "atlases"
 
+#: The **primary** atlas: the one whose labels every table, figure and count is about
+#: unless it says otherwise.  Named here rather than spelled `"nmm"` in a dozen places, so
+#: the layout says which atlas is primary instead of leaving it to be inferred.
+PRIMARY_ATLAS = "nmm"
+
+#: Output is laid out **by atlas**, both here and under `figures/`.  Anything whose content
+#: would change if you changed the atlas lives in that atlas's directory; anything about the
+#: cohort, the run or the staged data stays at the top; and a *comparison* between two
+#: atlases belongs to neither, so it also stays at the top.
+#:
+#: Names inside an atlas directory carry no atlas prefix, since the directory already does:
+#: `nmm/subdivision_planes.csv` and `dk/subdivision_planes.csv` are counterparts, and
+#: `nmm/00_cohort_used.png` and `dk/00_cohort_used.png` are the same figure twice.
+#:
+#: ::
+#:
+#:     output/           cohort.txt, run_manifest.json, the parquets, nmm_vs_dk_*
+#:     ├── nmm/          the primary labels and everything derived from them
+#:     ├── dk/           the Desikan-Killiany surface comparison
+#:     └── figures/      06_nmm_vs_dk_agreement
+#:         ├── nmm/
+#:         └── dk/
+
+
+def output_dir(atlas: str | None = PRIMARY_ATLAS) -> Path:
+    """`output/<atlas>/`, or `output/` itself for cross-atlas and run-level artifacts."""
+    return OUTPUT if atlas is None else OUTPUT / atlas.lower()
+
+
+def figures_dir(atlas: str | None = PRIMARY_ATLAS) -> Path:
+    """`output/figures/<atlas>/`, or `output/figures/` for a cross-atlas figure."""
+    return OUTPUT / "figures" if atlas is None else OUTPUT / "figures" / atlas.lower()
+
 # ------------------------------------------------------------------------- cohort
 
 # Per-patient LeGUI output directory, relative to SHARE.  Pinned rather than globbed:
@@ -107,7 +140,7 @@ EXCLUDED_REASON = {
 #:
 #: These are **well-localised contacts being set aside deliberately**, which is a different
 #: thing from `EXCLUDED_CONTACTS` above (recorded channels LeGUI never localised).  They
-#: stay in `contacts_labeled.csv` flagged with `analysis_excluded` and `exclusion_reason`,
+#: stay in `nmm/contacts_labeled.csv` flagged with `analysis_excluded` and `exclusion_reason`,
 #: so nothing disappears -- they are only omitted from coverage tables and figures.
 #:
 #: Matched with the hemisphere prefix stripped, so a future right-hemisphere participant is
@@ -139,15 +172,23 @@ EXCLUDED_REGIONS: dict[str, tuple[str, ...]] = {
         "PT planum temporale",
         "TTG transverse temporal gyrus",
     ),
-    # Only putamen has contacts today; the rest are listed so a future participant does not
-    # land in the analysis unnoticed.  Hippocampus and amygdala are deliberately NOT here --
-    # they are deep grey matter that stays in.
-    "basal_ganglia": (
+    # Every non-cortical grey structure.  Hippocampus (72 contacts) and amygdala (29) are
+    # the only two that carry contacts today besides putamen; the rest are listed so a
+    # future participant does not land in the analysis unnoticed.
+    #
+    # This is the group that makes the analysis set **entirely cortical**, which is what
+    # lets the DK surface parcellation label the same contacts NMM does -- `aparc` is a
+    # surface atlas and has no hippocampus or amygdala at all (those live in FreeSurfer's
+    # volumetric `aseg`).  Entorhinal, parahippocampal and insula are cortex and stay.
+    "subcortical": (
+        "Hippocampus",
+        "Amygdala",
         "Putamen",
         "Caudate",
         "Pallidum",
         "Accumbens Area",
         "Thalamus Proper",
+        "Basal Forebrain",
     ),
 }
 
@@ -212,6 +253,12 @@ def channels_pkl(patient: str) -> Path:
 
 # ---------------------------------------------------------------- atlases on disk
 
+#: FreeSurfer's `fsaverage` surface + Desikan-Killiany annotation, cached locally the same
+#: way the warped volumes are.  Four small files (~15 MB): `{lh,rh}.pial` and
+#: `{lh,rh}.aparc.annot`.  See `surface.py` -- this is a **secondary, comparison-only**
+#: labelling and never replaces the native-space NMM label.
+FSAVERAGE_CACHE = ATLAS_CACHE / "fsaverage"
+
 #: Atlases shipped with the LeGUI distribution, natively in SPM's MNI152 (IXI549)
 #: space -- the same space as ElecXYZMNIProj, so no resampling is involved.
 LEGUI_ATLASES = {
@@ -224,10 +271,13 @@ LEGUI_ATLASES = {
 #: drives both the assignment rule and relocation.  Matched case-insensitively as
 #: substrings because the three LUTs word things differently.
 #:
-#: Exclusion-based rather than a cortical whitelist on purpose: hippocampus and amygdala
-#: are legitimate targets here (57 and 27 contacts) and must remain assignable.
-#: Deep grey nuclei (hippocampus, amygdala, caudate, putamen, pallidum, thalamus, basal
-#: forebrain) are deliberately NOT listed -- they stay assignable.  Every token below was
+#: Exclusion-based rather than a cortical whitelist on purpose.  Deep grey nuclei
+#: (hippocampus, amygdala, caudate, putamen, pallidum, thalamus, basal forebrain) are
+#: deliberately NOT listed -- they are grey matter and stay *assignable*, so a contact in
+#: hippocampus gets the label "Left Hippocampus" rather than falling to `unassigned` and
+#: being relocated somewhere it is not.  They are then dropped downstream by the
+#: `subcortical` entry in :data:`EXCLUDED_REGIONS`, which is a different decision recorded
+#: in a different place.  Every token below was
 #: checked against the actual NMM/Anat/AnatMacro tables, not guessed: `inf lat vent` and
 #: `cerebell` in particular are needed because NMM writes "Left Inf Lat Vent" and
 #: "Cerebellar Vermal Lobules I-V", which "ventricle" and "cerebellum" do not match.

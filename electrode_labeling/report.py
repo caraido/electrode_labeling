@@ -196,15 +196,21 @@ def cohort_note() -> str:
                         for reason, labels in config.EXCLUDED_REGIONS.items())
     if regions:
         note += (f" Regions set aside from the analysis on anatomical grounds: {regions}. "
-                 f"Those contacts stay in contacts_labeled.csv flagged "
-                 f"`analysis_excluded`, and are listed in excluded_regions.csv.")
+                 f"Those contacts stay in nmm/contacts_labeled.csv flagged "
+                 f"`analysis_excluded`, and are listed in nmm/excluded_regions.csv.")
     note += (" Labels are derived in each participant's native space (lwNMM.nii); "
              "no label comes from the MNI brain.")
     return note
 
 
 def write_all(contacts: pd.DataFrame, outdir=None) -> dict[str, str]:
-    outdir = outdir or config.OUTPUT
+    """The primary-atlas tables.
+
+    They go in `output/<primary atlas>/` because every one of them would change if the
+    labels came from a different atlas.  `cohort.txt` is the exception and stays at the top
+    of `output/`: it describes the participants, not the parcellation.
+    """
+    outdir = outdir or config.output_dir()
     outdir.mkdir(parents=True, exist_ok=True)
     written = {}
     for name, frame in [
@@ -218,7 +224,7 @@ def write_all(contacts: pd.DataFrame, outdir=None) -> dict[str, str]:
     ]:
         path = outdir / name
         frame.to_csv(path, index=False)
-        written[name] = str(path)
-    (outdir / "cohort.txt").write_text(cohort_note() + "\n", encoding="utf-8")
-    written["cohort.txt"] = str(outdir / "cohort.txt")
+        written[path.relative_to(config.OUTPUT).as_posix()] = str(path)
+    (config.OUTPUT / "cohort.txt").write_text(cohort_note() + "\n", encoding="utf-8")
+    written["cohort.txt"] = str(config.OUTPUT / "cohort.txt")
     return written

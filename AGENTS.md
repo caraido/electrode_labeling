@@ -26,6 +26,11 @@ reported result.
   the recorded native coordinate. MNI coordinates exist only to position the aggregate
   illustration figure. Reintroducing an MNI-derived label column is a correctness
   regression, and a test checks for it.
+- **The `dk_*` columns are secondary and nothing may come to depend on them.** They are a
+  comparison (see "The DK surface path" below), computed from the MNI coordinate against a
+  template surface. `usage`, `analysis_set()`, the coverage tables and the primary label all
+  stay NMM-defined. If a DK column starts driving an inclusion decision, that is a
+  regression, not a feature.
 - **`main/` is read-only from here.** Never write into `main/data/` (raw and read-only even
   within `main/`), and do not modify `main/` source as a side effect of work here. Wiring
   these labels into `main/_elec_to_region` is a separate, explicitly-scoped change.
@@ -33,7 +38,14 @@ reported result.
   decide grey vs. not-grey is a correctness bug, not a style choice.
 - **Never overwrite a coordinate.** Relocation writes `*_snap` columns alongside the
   originals, never in place. Any transformation that moves a contact must be recorded in
-  `output/relocation_log.csv` and parameterised in `output/run_manifest.json`.
+  `output/nmm/relocation_log.csv` and parameterised in `output/run_manifest.json`.
+- **Output is laid out by atlas, and paths are built by `config.output_dir(atlas)` /
+  `config.figures_dir(atlas)` — never by hand.** The rule: anything whose content would
+  change if you changed the atlas goes in that atlas's directory (`nmm/`, `dk/`); anything
+  about the cohort, the run or the staged data stays at the top of `output/`; and a
+  *comparison* between two atlases belongs to neither, so it stays at the top too. Names
+  inside an atlas directory carry no atlas prefix — the directory already does. Adding a
+  third atlas must be a new directory, not a rename of the other two.
 - **Never report a bare "all patients".** The cohort is 12; AZ, SE and PV are deferred and
   must be named wherever an N is stated, as must EH's three unlocalised contacts and the
   regions excluded on anatomical grounds. `report.cohort_note()` assembles all of it —
@@ -65,7 +77,8 @@ reported result.
   `labels_Neuromorphometrics.nii`, 1.5 mm MNI152), `Anat.nii` and `AnatMacro.nii` (1 mm).
   These are natively in the same SPM/IXI549 space as `ElecXYZMNIProj`, so **no resampling and
   no MNI305 transform is involved**. Atlases fetched through nilearn are in FSL's MNI152,
-  ~1–2 mm away; that offset is a stated limitation, never silently resampled away.
+  ~1–2 mm away; that offset is a stated limitation, never silently resampled away. The one
+  exception is `surface.py`, which *is* in MNI305 and says so at every step.
 - **Build sphere stencils in world mm, not voxel counts.** NMM is 1.5 mm and Anat/AnatMacro
   are 1 mm, so a voxel-count radius means a different physical radius per atlas.
 - **All contacts are left-hemisphere** (x ∈ [−73, −3]). A right-hemisphere label is a bug.
@@ -85,7 +98,7 @@ matter, ref, etc.)"* — is identical to the 24 contacts LeGUI localised that ar
 
 `ElecTypeProj` is a threshold on SPM's segmentation (`GrayWhiteThresh` = 0.1) and disagrees
 with the clinical call on ~30% of kept contacts. It is retained **only** to regenerate
-`output/tissue_discordance.csv`, which is why the extracted column is named `legui_type` and
+`output/nmm/tissue_discordance.csv`, which is why the extracted column is named `legui_type` and
 not `gray_white`. Two mechanisms drive the disagreement and must not be pooled: for the ECoG
 grids (MM, VB) the tissue call is *undefined* rather than wrong, because surface contacts sit
 outside the segmented volume; for sEEG the disagreement is real, and LeGUI's segmentation
@@ -113,6 +126,8 @@ relocation is the displacement distribution, not an assertion that it is small.
 `subdivide.MERGES` collapses several atlas parcels into one ROI; `SUBDIVISIONS` splits one
 parcel into two. **A parcel may be one or the other, never both** — merging runs first, so a
 merged parcel never reaches the subdivision step. A test asserts the two sets are disjoint.
+`surface.DK_MERGES` / `DK_SUBDIVISIONS` do the same job for the DK vocabulary, through the
+same functions, and carry the same invariant.
 
 Group by anatomy, not by the label string. `OrIFG` reads as "orbital part of ..." but is the
 pars orbitalis of the **inferior frontal gyrus**; grouping it with the orbital parcels would
@@ -130,6 +145,38 @@ and a figure come to disagree without anyone noticing.
 `no_grey_label` ranks above `excluded_region` on purpose: it is the atlas reporting white
 matter, not a region anyone chose to drop, and merging the two would blur different facts.
 
+## The DK surface path
+
+`surface.py` labels every contact a second time, against the Desikan–Killiany annotation on
+FreeSurfer's `fsaverage` pial surface. It is a **comparison**, and four things about it must
+survive any change:
+
+- **It is not the primary label and nothing downstream may treat it as one.** See "Critical
+  boundaries" above.
+- **The transform is FreeSurfer's MNI152↔MNI305 affine, and only that.** `icbm_spm2tal` and
+  Brett's `mni2tal` both target *Talairach*; MNI305 was built to approximate Talairach, so
+  applying either before an fsaverage lookup adds several millimetres rather than removing
+  any. `transform_check()` runs at the start of every `cli dk` and **fails the stage** if
+  pushing fsaverage into MNI152 does not put more of it inside NMM's cortical ribbon than
+  leaving it alone. Do not weaken that to a warning.
+- **The nearest-cortex fallback must stay capped.** The insula is the deepest cortical sheet
+  in the brain, so an uncapped "nearest cortex" rule labels deep white-matter contacts insula
+  from 15–20 mm away — silently, and plausibly enough that nobody checks. Same failure mode
+  as an uncapped relocation, same fix.
+- **Never read a surface annotation positionally.** FreeSurfer writes `-1` for a vertex with
+  no label — 8.5% of fsaverage vertices, the medial wall — and it is *not* the table's
+  `unknown` row, which never occurs in the data. `names[-1]` is the last row of the DK table,
+  `insula`, so a positional lookup invents ~13 900 insula vertices with no symptom
+  whatsoever: every contact still gets a label and every count stays plausible. Map through
+  the table's own **keys**, and send anything outside the table to `UNLABELLED`. This bug was
+  in the first working version and cost 0.7 points of agreement; a test now reads the raw
+  file and asserts the mapping, because nothing downstream can catch it.
+- **`dk_prob` is a vertex-count fraction, `primary_prob` a voxel-count fraction.** The
+  fsaverage mesh is denser in sulci. Comparing the two as numbers is meaningless.
+
+There is **no outside cross-check for this path** — nothing has computed DK labels for these
+electrodes but us. Do not present the two labellings as equally verified.
+
 ## Subdivision boundaries are per participant
 
 Because subdivisions are built from each participant's own warped atlas, the
@@ -137,9 +184,19 @@ anterior/posterior split plane is that participant's parcel centroid. `aMTG` the
 denotes a slightly different division in each brain — the same anatomical landmark
 expressed in each anatomy. A cross-participant a/p contrast rests on each participant's own
 centroid, not one shared plane, and that has to be said wherever such a contrast is
-reported. Every plane is written to `output/subdivision_planes.csv`; a test asserts they
+reported. Every plane is written to `output/nmm/subdivision_planes.csv`; a test asserts they
 actually differ between participants, since identical planes would mean the geometry was
 not rebuilt.
+
+**DK's split is not.** `fsaverage` is a template, so there is one plane for the whole
+cohort, written to `output/dk/subdivision_planes.csv` — one row per parcel, not one per
+participant per parcel. The two `aMTG`s therefore do not mean quite the same thing, and any
+a/p comparison across the two label sets has to carry that caveat rather than assume it away.
+
+`subdivide.build()` takes a **point cloud**, not an atlas, which is what lets one piece of
+geometry serve voxels and surface vertices. The two clouds have different density — voxels
+are a uniform grid, vertices are denser in sulci — so a volume centroid and an area centroid
+are different quantities even when they land close together.
 
 ## Figure colour
 
@@ -164,7 +221,13 @@ colour-free route to the same information.
 
 Brain surfaces come from the volume the labels come from — the NMM atlas for MNI, the
 participant's own `BrainSurfRaw` for native. Do not substitute fsaverage or another
-template: that would draw the brain in MNI305 while the contacts are in MNI152.
+template: that would draw the brain in MNI305 while the contacts are in MNI152. (The
+fsaverage surface in `surface.py` is queried, never drawn, for exactly this reason.)
+
+There are **two palette schemes**, `nmm` and `dk`, differing only in which label strings
+belong to which family. `FAMILY_HUES` is shared and must stay shared — a region drawn blue
+in one figure set must be blue in the other, or the two cannot be read together. Shades may
+differ where a family has a different number of members; hues may not, and a test asserts it.
 
 ## Validation
 

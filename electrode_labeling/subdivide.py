@@ -151,9 +151,16 @@ def _parcel_voxels_world(atlas: Atlas, parcel: str) -> np.ndarray:
     return world
 
 
-def build(atlas: Atlas, parcel: str, axis: str = "y", n: int = 2,
+def build(points: np.ndarray, parcel: str, axis: str = "y", n: int = 2,
           labels: tuple[str, ...] | None = None) -> Subdivision:
-    """Derive a parcel's split plane from the atlas volume.
+    """Derive a parcel's split plane from a cloud of points belonging to it.
+
+    ``points`` is an ``(N, 3)`` array of **world coordinates** -- the parcel's own voxel
+    centres for a volumetric atlas (:func:`build_from_atlas`), or its surface vertices for
+    a surface parcellation (:mod:`surface`).  Taking a point cloud rather than an
+    :class:`~.atlas.Atlas` is what lets one piece of geometry serve both: the rule is
+    "split at the centroid of the parcel's own geometry", and what represents that geometry
+    is the caller's business.
 
     ``axis="y"``    split on MNI y at the parcel's centroid -- the simplest rule to state
                     in a methods section.
@@ -164,11 +171,21 @@ def build(atlas: Atlas, parcel: str, axis: str = "y", n: int = 2,
     ``axis="z"``    dorsal/ventral.
 
     For ``n == 2`` the boundary is the centroid, i.e. the geometric centre.  For ``n > 2``
-    the boundaries are evenly spaced quantiles of the projected voxels, which is a
+    the boundaries are evenly spaced quantiles of the projected points, which is a
     different (equal-count, not equal-extent) rule -- stated here because the two coincide
     only for a symmetric parcel.
+
+    Note the two point clouds are **not** the same density.  Voxels are a uniform grid, so
+    their centroid is the centroid of the parcel's *volume*; surface vertices are denser in
+    sulci, so their centroid is the centroid of the parcel's *area* weighted by folding.
+    The two agree closely for the elongated temporal gyri split here, but they are
+    different quantities and a comparison of the resulting planes has to say so.
     """
-    world = _parcel_voxels_world(atlas, parcel)
+    world = np.asarray(points, dtype=float)
+    if world.ndim != 2 or world.shape[1] != 3:
+        raise ValueError(f"{parcel!r}: expected an (N, 3) point cloud, got {world.shape}")
+    if len(world) == 0:
+        raise ValueError(f"{parcel!r} has no points to split")
     centroid = world.mean(axis=0)
 
     if axis == "pc1":
@@ -195,6 +212,11 @@ def build(atlas: Atlas, parcel: str, axis: str = "y", n: int = 2,
     return Subdivision(parcel, centroid, normal, labels, edges, axis)
 
 
+def build_from_atlas(atlas: Atlas, parcel: str, **spec) -> Subdivision:
+    """:func:`build` over a volumetric parcel's own voxel centres."""
+    return build(_parcel_voxels_world(atlas, parcel), parcel, **spec)
+
+
 def build_all(atlas: Atlas, subdivisions: dict[str, dict] | None = None,
               axis_override: str | None = None) -> dict[str, Subdivision]:
     subdivisions = SUBDIVISIONS if subdivisions is None else subdivisions
@@ -203,7 +225,7 @@ def build_all(atlas: Atlas, subdivisions: dict[str, dict] | None = None,
         spec = dict(spec)
         if axis_override:
             spec["axis"] = axis_override
-        out[parcel] = build(atlas, parcel, **spec)
+        out[parcel] = build_from_atlas(atlas, parcel, **spec)
     return out
 
 

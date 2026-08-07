@@ -14,7 +14,7 @@ MTG = "Left MTG middle temporal gyrus"
 
 def test_halves_partition_the_parcel_exactly(nmm):
     for parcel, spec in subdivide.SUBDIVISIONS.items():
-        sub = subdivide.build(nmm, parcel, **spec)
+        sub = subdivide.build_from_atlas(nmm,parcel, **spec)
         voxels = subdivide._parcel_voxels_world(nmm, parcel)
         assigned = np.array([sub.assign(v) for v in voxels])
         counts = {label: int((assigned == label).sum()) for label in sub.labels}
@@ -24,7 +24,7 @@ def test_halves_partition_the_parcel_exactly(nmm):
 
 def test_anterior_half_is_anterior(nmm):
     for parcel, spec in subdivide.SUBDIVISIONS.items():
-        sub = subdivide.build(nmm, parcel, **spec)
+        sub = subdivide.build_from_atlas(nmm,parcel, **spec)
         voxels = subdivide._parcel_voxels_world(nmm, parcel)
         assigned = np.array([sub.assign(v) for v in voxels])
         posterior, anterior = sub.labels
@@ -33,14 +33,14 @@ def test_anterior_half_is_anterior(nmm):
 
 
 def test_split_plane_passes_through_the_centroid(nmm):
-    sub = subdivide.build(nmm, MTG, axis="y", n=2, labels=("pMTG", "aMTG"))
+    sub = subdivide.build_from_atlas(nmm,MTG, axis="y", n=2, labels=("pMTG", "aMTG"))
     assert sub.signed_distance(sub.centroid) == pytest.approx(0.0)
     voxels = subdivide._parcel_voxels_world(nmm, MTG)
     assert np.allclose(sub.centroid, voxels.mean(axis=0))
 
 
 def test_signed_distance_sign_matches_the_label(nmm):
-    sub = subdivide.build(nmm, MTG, axis="y", n=2, labels=("pMTG", "aMTG"))
+    sub = subdivide.build_from_atlas(nmm,MTG, axis="y", n=2, labels=("pMTG", "aMTG"))
     for point in subdivide._parcel_voxels_world(nmm, MTG)[::500]:
         distance = sub.signed_distance(point)
         assert sub.assign(point) == ("aMTG" if distance >= 0 else "pMTG")
@@ -49,13 +49,13 @@ def test_signed_distance_sign_matches_the_label(nmm):
 def test_pc1_axis_points_anteriorly(nmm):
     """The SVD sign is arbitrary; without the flip, which half is 'anterior' is a coin toss."""
     for parcel in subdivide.SUBDIVISIONS:
-        sub = subdivide.build(nmm, parcel, axis="pc1", n=2, labels=("p", "a"))
+        sub = subdivide.build_from_atlas(nmm,parcel, axis="pc1", n=2, labels=("p", "a"))
         assert sub.normal[1] > 0, parcel
 
 
 def test_unknown_parcel_raises(nmm):
     with pytest.raises(KeyError):
-        subdivide.build(nmm, "Left Nonexistent Gyrus")
+        subdivide.build_from_atlas(nmm,"Left Nonexistent Gyrus")
 
 
 # ------------------------------------------------------------------------- relocation

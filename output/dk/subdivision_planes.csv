@@ -1,0 +1,5 @@
+patient,parcel,axis,centroid_x,centroid_y,centroid_z,normal_x,normal_y,normal_z,labels
+fsaverage,middletemporal,y,-57.863091330001296,-30.982047701843257,-12.676576741703204,0.0,1.0,0.0,pMTG | aMTG
+fsaverage,superiortemporal,y,-53.129250664016496,-16.77235053969522,-3.5413568766236616,0.0,1.0,0.0,pSTG | aSTG
+fsaverage,inferiortemporal,y,-49.807964023404324,-35.40002786385197,-24.409763577833587,0.0,1.0,0.0,pITG | aITG
+fsaverage,fusiform,y,-35.11572726560843,-43.57015462706832,-21.66175047806071,0.0,1.0,0.0,pFus | aFus

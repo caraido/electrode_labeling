@@ -331,28 +331,59 @@ USAGE_LABELS = {
 #: Grey for a contact that is drawn but not part of the analysis.
 UNUSED_COLOR = "#c4c4c4"
 
+#: Which label column each palette scheme draws.
+#:
+#: `usage` is **NMM-defined in both schemes** -- there is one definition of which contacts
+#: the analysis uses, and the DK figures recolour exactly those contacts.  That is what
+#: makes the two sets comparable: a contact NMM calls MFG and DK calls precentral becomes a
+#: visible colour change between two figures over the same dots, rather than a difference in
+#: which dots are drawn at all.
+_LABEL_COLUMN = {"nmm": "primary_label", "dk": "dk_label"}
 
-def _region_colors(df: pd.DataFrame) -> list[str]:
+#: The provenance sentence each scheme's figures carry.  Different in kind, so it is stated
+#: on the figure rather than left to the caption of a paper that may not repeat it.
+_SCHEME_NOTE = {
+    "nmm": "Labels are from each participant's own brain; positions are MNI, for display.",
+    "dk": "Labels are Desikan-Killiany on the fsaverage surface (one template for "
+          "everyone), from each contact's MNI position; secondary, for comparison.",
+}
+
+
+def _label_column(df: pd.DataFrame, scheme: str) -> str:
+    column = _LABEL_COLUMN[scheme]
+    if column not in df.columns:
+        raise KeyError(f"{column!r} is not in the frame; run `cli dk` before the "
+                       f"{scheme!r} figures")
+    return column
+
+
+def _region_colors(df: pd.DataFrame, scheme: str = "nmm") -> list[str]:
     """Region colour for analysis contacts, grey for everything else.
 
     Used by the per-participant panels, which now draw *every* localised contact: an
     electrode in white matter or in a region we set aside still gets plotted, just without
     an identity.
     """
+    column = _label_column(df, scheme)
     if "usage" not in df.columns:
-        return palette.assign(df["primary_label"])
-    return [palette.color_of(label) if usage == label_mod.ANALYSIS else UNUSED_COLOR
-            for label, usage in zip(df["primary_label"], df["usage"])]
+        return palette.assign(df[column], scheme=scheme)
+    return [palette.color_of(label, scheme) if usage == label_mod.ANALYSIS else UNUSED_COLOR
+            for label, usage in zip(df[column], df["usage"])]
 
 
-def cohort_unused(contacts: pd.DataFrame, outdir=None):
+def cohort_unused(contacts: pd.DataFrame, outdir=None, scheme: str = "nmm"):
     """The contacts the analysis does *not* use, coloured by why.
 
     A coverage figure that shows only what was kept invites the reader to assume the rest
     was never recorded.  Splitting the reason apart matters too: a clinically excluded
     shank and a contact in a region we chose to drop are different facts about the data.
+
+    The panels are **identical in both schemes** and that is deliberate: `usage` is
+    NMM-defined, so which contacts are unused does not depend on DK.  What the DK copy adds
+    is in its header and its source data -- how many of these contacts sit outside the
+    cortical surface entirely, which is a fact only the surface path knows.
     """
-    outdir = outdir or config.OUTPUT / "figures"
+    outdir = outdir or config.figures_dir(scheme)
     outdir.mkdir(parents=True, exist_ok=True)
 
     df = report.with_display_id(contacts[contacts.usage != label_mod.ANALYSIS])
@@ -379,16 +410,24 @@ def cohort_unused(contacts: pd.DataFrame, outdir=None):
                for s in order if counts.get(s, 0)]
     fig.legend(handles=handles, loc="lower center", ncol=len(handles), frameon=False,
                fontsize=8, bbox_to_anchor=(0.5, 0.02))
-    fig.text(0.012, 0.965,
-             f"{len(df)} contacts not used, of {len(contacts)} localised",
+    fig.text(0.012, 0.965, f"{len(df)} contacts not used, of {len(contacts)} localised",
              ha="left", fontsize=9)
-    _source_data(df, outdir, "01_cohort_unused", extra=["usage", "exclusion_reason"])
+    if scheme == "dk" and "dk_dist_to_surface_mm" in df.columns:
+        fig.text(0.5, 0.008,
+                 f"Panels are identical to the NMM copy of this figure by construction — "
+                 f"`usage` is NMM-defined, so which contacts are unused does not depend on "
+                 f"DK. What the surface path adds: "
+                 f"{int((df.dk_dist_to_surface_mm > 5).sum())} of these {len(df)} contacts "
+                 f"sit more than 5 mm outside the fsaverage cortical surface.",
+                 ha="center", fontsize=6.8, color="0.35")
+    _source_data(df, outdir, "01_cohort_unused", extra=["usage", "exclusion_reason"],
+                 scheme=scheme)
     return _save(fig, outdir / "01_cohort_unused")
 
 
-def cohort_all(contacts: pd.DataFrame, outdir=None):
+def cohort_all(contacts: pd.DataFrame, outdir=None, scheme: str = "nmm"):
     """Every localised contact: analysis contacts by region, the rest grey."""
-    outdir = outdir or config.OUTPUT / "figures"
+    outdir = outdir or config.figures_dir(scheme)
     outdir.mkdir(parents=True, exist_ok=True)
 
     df = report.with_display_id(contacts)
@@ -397,7 +436,7 @@ def cohort_all(contacts: pd.DataFrame, outdir=None):
     # Unused first, so the analysis contacts are never hidden underneath them.
     df = pd.concat([df[df.usage != label_mod.ANALYSIS], df[df.usage == label_mod.ANALYSIS]])
     xyz = df[MNI_COLUMNS].to_numpy(float)
-    colors = _region_colors(df)
+    colors = _region_colors(df, scheme)
 
     fig = plt.figure(figsize=(12.0, 4.6))
     grid = fig.add_gridspec(1, 3, wspace=0.02, left=0.01, right=0.99, top=0.92, bottom=0.26)
@@ -407,44 +446,48 @@ def cohort_all(contacts: pd.DataFrame, outdir=None):
         ax.set_title(view["title"], fontsize=9, pad=4)
 
     n_used = int((df.usage == label_mod.ANALYSIS).sum())
-    _region_legend(fig, n_other_regions=None, unused_swatch=True)
+    _region_legend(fig, n_other_regions=None, unused_swatch=True, scheme=scheme)
     fig.text(0.012, 0.965,
              f"all {len(df)} localised contacts — {n_used} used, {len(df) - n_used} not",
              ha="left", fontsize=9)
-    _source_data(df, outdir, "02_cohort_all", extra=["usage", "exclusion_reason"])
+    _source_data(df, outdir, "02_cohort_all", extra=["usage", "exclusion_reason"],
+                 scheme=scheme)
     return _save(fig, outdir / "02_cohort_all")
 
 
-def cohort_mni(contacts: pd.DataFrame, outdir=None):
+def cohort_mni(contacts: pd.DataFrame, outdir=None, scheme: str = "nmm"):
     """The contacts the analysis uses, on one translucent MNI brain, coloured by region."""
-    outdir = outdir or config.OUTPUT / "figures"
+    outdir = outdir or config.figures_dir(scheme)
     outdir.mkdir(parents=True, exist_ok=True)
 
     df = report.with_display_id(report.analysis_set(contacts))
+    column = _label_column(df, scheme)
     surface = mesh_mod.mni_surface()
     half = _common_half_width(surface[0], COHORT_VIEWS)
     xyz = df[MNI_COLUMNS].to_numpy(float)
-    colors = _region_colors(df)
+    colors = _region_colors(df, scheme)
 
     fig = plt.figure(figsize=(12.0, 4.6))
     grid = fig.add_gridspec(1, 3, wspace=0.02, left=0.01, right=0.99, top=0.92, bottom=0.26)
-    for column, view in enumerate(COHORT_VIEWS):
-        ax = fig.add_subplot(grid[0, column])
+    for column_index, view in enumerate(COHORT_VIEWS):
+        ax = fig.add_subplot(grid[0, column_index])
         _draw_panel(ax, surface, view, xyz, colors, half=half, cues=view["cues"])
         ax.set_title(view["title"], fontsize=9, pad=4)
 
-    n_unnamed = int((~df["primary_label"].isin(palette.named())).sum())
-    n_other_regions = df.loc[~df["primary_label"].isin(palette.named()),
-                             "primary_label"].nunique()
-    _region_legend(fig, n_other_regions=n_other_regions, n_other_contacts=n_unnamed)
+    named = palette.named(scheme=scheme)
+    n_unnamed = int((~df[column].isin(named)).sum())
+    n_other_regions = df.loc[~df[column].isin(named), column].nunique()
+    _region_legend(fig, n_other_regions=n_other_regions, n_other_contacts=n_unnamed,
+                   scheme=scheme)
     fig.text(0.012, 0.965, f"{len(df)} contacts, {df.display_id.nunique()} participants",
              ha="left", fontsize=9)
-    _source_data(df, outdir, "00_cohort_used")
+    _source_data(df, outdir, "00_cohort_used", scheme=scheme)
     return _save(fig, outdir / "00_cohort_used")
 
 
 def _region_legend(fig, ncol: int = 6, n_other_regions: int | None = None,
-                   n_other_contacts: int | None = None, unused_swatch: bool = False):
+                   n_other_contacts: int | None = None, unused_swatch: bool = False,
+                   scheme: str = "nmm"):
     """Legend grouped by hue family, with the shading rule stated.
 
     The `other` counts are computed from what was actually plotted rather than written
@@ -452,7 +495,7 @@ def _region_legend(fig, ncol: int = 6, n_other_regions: int | None = None,
     hard-coded number goes stale silently.
     """
     handles, labels = [], []
-    for _, name, color in palette.legend_entries():
+    for _, name, color in palette.legend_entries(scheme=scheme):
         handles.append(plt.Line2D([], [], marker="o", ls="", markersize=5.5,
                                   markerfacecolor=color, markeredgecolor="white",
                                   markeredgewidth=0.4))
@@ -470,54 +513,65 @@ def _region_legend(fig, ncol: int = 6, n_other_regions: int | None = None,
         plural = "region" if n_other_regions == 1 else "regions"
         note += (f" Grey = {n_other_contacts} contacts in {n_other_regions} {plural} "
                  f"not named individually.")
-    note += " Labels are from each participant's own brain; positions are MNI, for display."
+    note += " " + _SCHEME_NOTE[scheme]
     fig.text(0.5, 0.008, note, ha="center", fontsize=6.8, color="0.35")
 
 
 # ------------------------------------------------------------------------ facet figure
 
-def cohort_regions_facet(contacts: pd.DataFrame, outdir=None, view=None):
+def cohort_regions_facet(contacts: pd.DataFrame, outdir=None, view=None,
+                         scheme: str = "nmm"):
     """One panel per named region -- the region coloured, every other contact grey.
 
     A brain scatter puts every colour on screen at once, and no 16-hue palette survives
     that (see :mod:`palette`).  This figure is where a reader actually resolves "where is
     pFus", without having to separate sixteen hues by eye.
     """
-    outdir = outdir or config.OUTPUT / "figures"
+    outdir = outdir or config.figures_dir(scheme)
     outdir.mkdir(parents=True, exist_ok=True)
     view = view or COHORT_VIEWS[0]
 
     df = report.analysis_set(contacts)
+    column = _label_column(df, scheme)
     surface = mesh_mod.mni_surface()
     half = _common_half_width(surface[0], [view])
     xyz = df[MNI_COLUMNS].to_numpy(float)
-    colors = palette.region_colors()
+    colors = palette.region_colors(scheme=scheme)
 
-    named = list(palette.named())
+    named = list(palette.named(scheme=scheme))
     ncol, nrow = 4, int(np.ceil(len(named) / 4))
     fig, axes = plt.subplots(nrow, ncol, figsize=(2.5 * ncol, 2.2 * nrow))
     for ax, label in zip(axes.ravel(), named):
-        hit = (df["primary_label"] == label).to_numpy()
+        hit = (df[column] == label).to_numpy()
         panel_colors = [colors[label] if h else "#dcdcdc" for h in hit]
         # Highlighted contacts last so they are never hidden under the grey ones.
         _draw_panel(ax, surface, view, xyz[np.argsort(hit)],
                     list(np.asarray(panel_colors, dtype=object)[np.argsort(hit)]),
                     size=9, half=half, edge="none", alpha_front=0.16)
-        ax.set_title(f"{palette.display(label)}  (n={int(hit.sum())})", fontsize=8, pad=3)
+        ax.set_title(f"{palette.display(label, scheme)}  (n={int(hit.sum())})",
+                     fontsize=8, pad=3)
     for ax in axes.ravel()[len(named):]:
         ax.axis("off")
-    fig.suptitle("Contacts by region — one region highlighted per panel, "
+    atlas_name = "Desikan-Killiany (fsaverage surface)" if scheme == "dk" else "NMM (native)"
+    fig.suptitle(f"Contacts by region, {atlas_name} — one region highlighted per panel, "
                  f"{view['title']} view", fontsize=10)
     fig.tight_layout(rect=(0, 0, 1, 0.97))
-    _source_data(report.with_display_id(df), outdir, "03_cohort_regions_facet")
+    _source_data(report.with_display_id(df), outdir, "03_cohort_regions_facet",
+                 scheme=scheme)
     return _save(fig, outdir / "03_cohort_regions_facet")
 
 
 # ------------------------------------------------------- cohort by participant, and QC
 
-def cohort_by_participant(contacts: pd.DataFrame, outdir=None):
-    """The same coverage coloured by participant, using the paper's fixed colours."""
-    outdir = outdir or config.OUTPUT / "figures"
+def cohort_by_participant(contacts: pd.DataFrame, outdir=None, scheme: str = "nmm"):
+    """The same coverage coloured by participant, using the paper's fixed colours.
+
+    Colour comes from the participant, not the atlas, so the DK copy of this figure is
+    identical to the NMM one by construction -- ``scheme`` reaches only the source-data
+    CSV, which then carries the DK label for each dot.  Emitted anyway so the DK folder is
+    a complete set rather than one a reader has to cross-reference.
+    """
+    outdir = outdir or config.figures_dir(scheme)
     outdir.mkdir(parents=True, exist_ok=True)
 
     df = report.with_display_id(report.analysis_set(contacts))
@@ -544,7 +598,7 @@ def cohort_by_participant(contacts: pd.DataFrame, outdir=None):
     fig.text(0.012, 0.965, f"{len(df)} contacts, {df.display_id.nunique()} participants",
              ha="left", fontsize=9)
     _source_data(df, outdir, "04_cohort_by_participant", extra=["color_participant"],
-                 assign={"color_participant": colors})
+                 assign={"color_participant": colors}, scheme=scheme)
     return _save(fig, outdir / "04_cohort_by_participant")
 
 
@@ -554,8 +608,11 @@ def cohort_tissue_discordance(contacts: pd.DataFrame, outdir=None):
     The spatial pattern is the point: discordance clustered along one shank means a
     localisation problem on that electrode, whereas discordance scattered across the brain
     is a segmentation threshold behaving as expected near grey/white boundaries.
+
+    Lives with the primary atlas: `analysis_set` is NMM-defined and `legui_type` comes from
+    the same SPM segmentation the NMM path uses, so this figure has no DK counterpart.
     """
-    outdir = outdir or config.OUTPUT / "figures"
+    outdir = outdir or config.figures_dir()
     outdir.mkdir(parents=True, exist_ok=True)
 
     df = report.analysis_set(contacts).copy()
@@ -587,6 +644,97 @@ def cohort_tissue_discordance(contacts: pd.DataFrame, outdir=None):
                  "05_cohort_tissue_discordance",
                  extra=["legui_type", "discordant"])
     return _save(fig, outdir / "05_cohort_tissue_discordance")
+
+
+# ------------------------------------------------------------- NMM against DK, together
+
+#: Green/red for agree/disagree, plus a third state for pairs the two vocabularies cannot
+#: be compared on at all.  Three states, not two: folding "no counterpart in the other
+#: atlas" into "disagree" would score a difference between the atlases as an error in the
+#: labels.
+AGREEMENT_COLORS = {
+    "agree": "#1baf7a",
+    "disagree": "#d62728",
+    "not comparable": "#b0b0b0",
+}
+
+
+def cohort_agreement(contacts: pd.DataFrame, outdir=None):
+    """Where NMM and DK name the same structure, and where they do not.
+
+    The only figure that puts the two labellings on the same brain.  It answers the
+    question a single agreement percentage cannot: does disagreement *cluster* -- along one
+    shank, or in one region, which would point at a localisation or a warp problem -- or
+    does it scatter along parcel boundaries, which is what two atlases drawing lines in
+    slightly different places looks like.
+
+    The second panel row is the quantitative version of the same question: the distribution
+    of distance-to-nearest-DK-boundary, split by whether the two agreed.
+
+    Belongs to neither atlas, so it sits at the top of `figures/` rather than in `nmm/` or
+    `dk/` -- the same rule the tables follow.
+    """
+    outdir = outdir or config.figures_dir(None)
+    outdir.mkdir(parents=True, exist_ok=True)
+
+    df = report.with_display_id(report.analysis_set(contacts)).copy()
+    if "dk_agrees" not in df.columns:
+        raise KeyError("dk_agrees is not in the frame; run `cli dk` first")
+    df["state"] = np.where(~df.dk_comparable, "not comparable",
+                           np.where(df.dk_agrees, "agree", "disagree"))
+    surface = mesh_mod.mni_surface()
+    half = _common_half_width(surface[0], COHORT_VIEWS)
+
+    fig = plt.figure(figsize=(12.0, 7.2))
+    grid = fig.add_gridspec(2, 3, height_ratios=[2.5, 1.0], wspace=0.02, hspace=0.28,
+                            left=0.06, right=0.98, top=0.86, bottom=0.10)
+    # Agreeing contacts first, so the disagreements are never hidden underneath them.
+    order = ["agree", "not comparable", "disagree"]
+    ordered = pd.concat([df[df.state == s] for s in order if (df.state == s).any()])
+    for column, view in enumerate(COHORT_VIEWS):
+        ax = fig.add_subplot(grid[0, column])
+        _draw_panel(ax, surface, view, ordered[MNI_COLUMNS].to_numpy(float),
+                    [AGREEMENT_COLORS[s] for s in ordered.state], half=half,
+                    cues=view["cues"])
+        ax.set_title(view["title"], fontsize=9, pad=4)
+
+    ax = fig.add_subplot(grid[1, :])
+    bins = np.arange(0, 21, 1.0)
+    for state in ("agree", "disagree"):
+        values = df.loc[df.state == state, "dk_boundary_margin_mm"].dropna()
+        ax.hist(values, bins=bins, color=AGREEMENT_COLORS[state], alpha=0.62,
+                label=f"{state} (n={len(values)}, median {values.median():.1f} mm)")
+    ax.set_xlabel("distance from the contact to the nearest DK parcel boundary, mm",
+                  fontsize=8)
+    ax.set_ylabel("contacts", fontsize=8)
+    ax.tick_params(labelsize=7)
+    ax.legend(frameon=False, fontsize=7.5)
+    for spine in ("top", "right"):
+        ax.spines[spine].set_visible(False)
+
+    counts = df.state.value_counts()
+    handles = [plt.Line2D([], [], marker="o", ls="", markersize=5,
+                          markerfacecolor=AGREEMENT_COLORS[s], markeredgecolor="white",
+                          markeredgewidth=0.4, label=f"{s}  ({int(counts.get(s, 0))})")
+               for s in order if counts.get(s, 0)]
+    fig.legend(handles=handles, loc="upper center", ncol=len(handles), frameon=False,
+               fontsize=8, bbox_to_anchor=(0.5, 0.955))
+    n_comparable = int(df.dk_comparable.sum())
+    n_agree = int(df.loc[df.dk_comparable, "dk_agrees"].sum())
+    fig.text(0.012, 0.972,
+             f"NMM (native volume) vs DK (fsaverage surface): {n_agree}/{n_comparable} "
+             f"comparable contacts agree ({n_agree / max(n_comparable, 1):.1%}) "
+             f"of {len(df)} in the analysis set",
+             ha="left", fontsize=9)
+    fig.text(0.5, 0.015,
+             "'Not comparable' means one atlas has no counterpart for the other's parcel "
+             "(e.g. DK's bankssts, which NMM splits between STG and MTG) — a difference "
+             "between the atlases, not an error in a label.",
+             ha="center", fontsize=6.8, color="0.35")
+    _source_data(df, outdir, "06_nmm_vs_dk_agreement",
+                 extra=["dk_label", "dk_agrees", "dk_comparable", "state",
+                        "dk_boundary_margin_mm", "dk_dist_to_surface_mm"])
+    return _save(fig, outdir / "06_nmm_vs_dk_agreement")
 
 
 # --------------------------------------------------------------- per-participant figure
@@ -656,15 +804,21 @@ def best_view(points: np.ndarray, azimuths=np.arange(0, 360, 5.0),
     return best
 
 
-def patient_native(contacts: pd.DataFrame, patient: str, outdir=None, view=None):
+def patient_native(contacts: pd.DataFrame, patient: str, outdir=None, view=None,
+                   scheme: str = "nmm"):
     """One participant's contacts on their own surface, in native space, by region.
 
     Positions are the **native-space** snapped coordinates, so what is drawn is where the
     label says the contact is.  The label itself comes from the MNI run; the two are
     computed in spaces related by a nonlinear warp, so they can in principle disagree near
     a parcel boundary -- `report.native_label_disagreement` counts how often.
+
+    Under ``scheme="dk"`` the geometry is unchanged and only the colour changes -- so the
+    dots sit at native-space positions while their colour comes from a label derived on
+    fsaverage.  That is a legitimate figure, but the mismatch is real and the panel says so
+    in its subtitle rather than leaving a reader to assume the DK atlas was warped here.
     """
-    outdir = outdir or config.OUTPUT / "figures" / "patient_native"
+    outdir = outdir or config.figures_dir(scheme) / "patient_native"
     outdir.mkdir(parents=True, exist_ok=True)
 
     # Every localised contact, not just the analysis set: an electrode in white matter or
@@ -678,21 +832,25 @@ def patient_native(contacts: pd.DataFrame, patient: str, outdir=None, view=None)
     azim, elev = view if view is not None else best_view(xyz)
     right, up, _ = _basis((azim, elev))
 
+    column = _label_column(df, scheme)
     fig, ax = plt.subplots(figsize=(5.6, 6.3))
-    _draw_panel(ax, surface, (azim, elev), xyz, _region_colors(df), size=26,
+    _draw_panel(ax, surface, (azim, elev), xyz, _region_colors(df, scheme), size=26,
                 cues=_cues_for_basis(right, up))
+    provenance = ("colour = Desikan-Killiany on fsaverage, position = native space"
+                  if scheme == "dk" else "native space")
     ax.set_title(f"{display_id} — {len(df)} contacts\n"
-                 f"azim {azim:.0f}°, elev {elev:.0f}° (native space)", fontsize=9)
+                 f"azim {azim:.0f}°, elev {elev:.0f}° ({provenance})", fontsize=9)
 
     # Only the regions this participant actually has: a full 17-entry legend on a
     # single-participant panel is mostly entries with nothing to point at.
-    colors = palette.region_colors()
+    colors = palette.region_colors(scheme=scheme)
     used = df[df.usage == label_mod.ANALYSIS]
-    present = [label for label in palette.named() if (used["primary_label"] == label).any()]
+    present = [label for label in palette.named(scheme=scheme)
+               if (used[column] == label).any()]
     handles = [plt.Line2D([], [], marker="o", ls="", markersize=5,
                           markerfacecolor=colors.get(label, palette.OTHER_COLOR),
                           markeredgecolor="white", markeredgewidth=0.4,
-                          label=palette.display(label))
+                          label=palette.display(label, scheme))
                for label in present]
     if (df.usage != label_mod.ANALYSIS).any():
         handles.append(plt.Line2D([], [], marker="o", ls="", markersize=5,
@@ -703,15 +861,23 @@ def patient_native(contacts: pd.DataFrame, patient: str, outdir=None, view=None)
                handletextpad=0.3, columnspacing=1.0, bbox_to_anchor=(0.5, 0.005))
     fig.subplots_adjust(bottom=0.16, top=0.93)
 
-    _source_data(df, outdir, f"{display_id}_native")
+    _source_data(df, outdir, f"{display_id}_native", scheme=scheme)
     paths = _save(fig, outdir / f"{display_id}_native")
     return paths, (azim, elev)
 
 
-def all_patients_native(contacts: pd.DataFrame, outdir=None) -> pd.DataFrame:
+def all_patients_native(contacts: pd.DataFrame, outdir=None,
+                        scheme: str = "nmm", views: dict | None = None) -> pd.DataFrame:
+    """Every participant's panel.
+
+    ``views`` reuses the angles chosen for another scheme.  The DK panels must be drawn at
+    the *same* angle as the NMM ones or the two cannot be compared by eye, and the angle
+    search maximises separation of the dots, which does not depend on their colour anyway.
+    """
     rows = []
     for patient in config.patients():
-        paths, (azim, elev) = patient_native(contacts, patient, outdir)
+        paths, (azim, elev) = patient_native(contacts, patient, outdir, scheme=scheme,
+                                             view=(views or {}).get(patient))
         rows.append({"patient": patient, "azim_deg": azim, "elev_deg": elev,
                      "png": paths[0], "pdf": paths[1]})
     return report.with_display_id(pd.DataFrame(rows))
@@ -719,14 +885,21 @@ def all_patients_native(contacts: pd.DataFrame, outdir=None) -> pd.DataFrame:
 
 # ------------------------------------------------------------------------------ output
 
-def _source_data(df: pd.DataFrame, outdir, stem: str, extra=None, assign=None):
+def _source_data(df: pd.DataFrame, outdir, stem: str, extra=None, assign=None,
+                 scheme: str = "nmm"):
     """The arrays actually plotted, so each figure is reproducible from its own data."""
     directory = outdir / "source_data"
     directory.mkdir(parents=True, exist_ok=True)
-    columns = (["display_id", "contact", "primary_label"] + MNI_COLUMNS
+    column = _LABEL_COLUMN[scheme]
+    columns = (["display_id", "contact", "primary_label", column] + MNI_COLUMNS
                + ["x_native_snap", "y_native_snap", "z_native_snap"] + list(extra or []))
-    out = df[[c for c in columns if c in df.columns]].copy()
-    out["color_region"] = palette.assign(df["primary_label"])
+    seen, ordered = set(), []
+    for name in columns:
+        if name in df.columns and name not in seen:
+            seen.add(name)
+            ordered.append(name)
+    out = df[ordered].copy()
+    out["color_region"] = palette.assign(df[column], scheme=scheme)
     for name, values in (assign or {}).items():
         out[name] = list(values)
     out.to_csv(directory / f"{stem}.csv", index=False)

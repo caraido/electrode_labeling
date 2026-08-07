@@ -272,6 +272,16 @@ def _canonical(label: str) -> set[str]:
             if any(re.search(p, low) if "\\b" in p else p in low for p in patterns)}
 
 
+def canonical(label: str) -> set[str]:
+    """Which structure(s) an atlas label names, in a vocabulary shared across atlases.
+
+    Public because the DK surface comparison in :mod:`surface` needs the same reduction:
+    "does NMM's `Left MTG middle temporal gyrus` name the same thing as DK's
+    `middletemporal`" is the same question as the NMM-vs-AnatMacro one already asked here.
+    """
+    return _canonical(label)
+
+
 #: Pairs where one atlas's parcel *contains* the other's rather than contradicting it.
 #: AnatMacro's inferior parietal lobule subsumes supramarginal and angular gyri; its
 #: superior temporal gyrus subsumes planum temporale, planum polare and Heschl's gyrus;

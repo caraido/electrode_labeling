@@ -1,0 +1,201 @@
+display_id,patient,contact,primary_label,exclusion_reason
+NUEx031,RB,L1,Left PP planum polare,auditory_belt
+NUEx031,RB,L2,Left PP planum polare,auditory_belt
+NUEx031,RB,L5,Left TTG transverse temporal gyrus,auditory_belt
+NUEx033,AP,A7,Left PP planum polare,auditory_belt
+NUEx033,AP,L4,Left PT planum temporale,auditory_belt
+NUEx036,WBH,L1,Left PP planum polare,auditory_belt
+NUEx036,WBH,L2,Left PP planum polare,auditory_belt
+NUEx036,WBH,L3,Left PP planum polare,auditory_belt
+NUEx036,WBH,L4,Left PP planum polare,auditory_belt
+NUEx036,WBH,L5,Left PP planum polare,auditory_belt
+NUEx036,WBH,L7,Left PP planum polare,auditory_belt
+NUEx036,WBH,W5,Left PT planum temporale,auditory_belt
+NUEx036,WBH,W6,Left PT planum temporale,auditory_belt
+NUEx036,WBH,W7,Left PT planum temporale,auditory_belt
+NUEx036,WBH,W8,Left PT planum temporale,auditory_belt
+NUEx041,AA,A6,Left PP planum polare,auditory_belt
+NUEx042,EH,L1,Left PP planum polare,auditory_belt
+NUEx042,EH,L2,Left PP planum polare,auditory_belt
+NUEx042,EH,W11,Left PT planum temporale,auditory_belt
+NUEx042,EH,W12,Left PT planum temporale,auditory_belt
+NUEx045,DR,L3,Left PT planum temporale,auditory_belt
+NUEx045,DR,L4,Left PT planum temporale,auditory_belt
+NUEx045,DR,L5,Left PT planum temporale,auditory_belt
+NUEx047,KAW,B6,Left PP planum polare,auditory_belt
+NUEx047,KAW,L3,Left PP planum polare,auditory_belt
+NUEx047,KAW,L4,Left TTG transverse temporal gyrus,auditory_belt
+NUEx047,KAW,L6,Left TTG transverse temporal gyrus,auditory_belt
+NUEx047,KAW,L7,Left PT planum temporale,auditory_belt
+NUEx047,KAW,L8,Left PT planum temporale,auditory_belt
+NUEx027,VB,B11,Left LiG lingual gyrus,occipital
+NUEx027,VB,B12,Left LiG lingual gyrus,occipital
+NUEx027,VB,B5,Left LiG lingual gyrus,occipital
+NUEx027,VB,B6,Left LiG lingual gyrus,occipital
+NUEx031,RB,V1,Left LiG lingual gyrus,occipital
+NUEx031,RB,V2,Left LiG lingual gyrus,occipital
+NUEx038,LH,L1,Left LiG lingual gyrus,occipital
+NUEx038,LH,L2,Left LiG lingual gyrus,occipital
+NUEx038,LH,L3,Left LiG lingual gyrus,occipital
+NUEx038,LH,L4,Left LiG lingual gyrus,occipital
+NUEx038,LH,O1,Left Cun cuneus,occipital
+NUEx038,LH,O10,Left MOG middle occipital gyrus,occipital
+NUEx038,LH,O11,Left MOG middle occipital gyrus,occipital
+NUEx038,LH,O2,Left Cun cuneus,occipital
+NUEx038,LH,O5,Left SOG superior occipital gyrus,occipital
+NUEx038,LH,O6,Left SOG superior occipital gyrus,occipital
+NUEx038,LH,O7,Left MOG middle occipital gyrus,occipital
+NUEx038,LH,O8,Left MOG middle occipital gyrus,occipital
+NUEx038,LH,O9,Left MOG middle occipital gyrus,occipital
+NUEx038,LH,V1,Left Calc calcarine cortex,occipital
+NUEx038,LH,V10,Left IOG inferior occipital gyrus,occipital
+NUEx038,LH,V11,Left IOG inferior occipital gyrus,occipital
+NUEx038,LH,V12,Left IOG inferior occipital gyrus,occipital
+NUEx038,LH,V2,Left Calc calcarine cortex,occipital
+NUEx038,LH,V3,Left Calc calcarine cortex,occipital
+NUEx038,LH,V4,Left Calc calcarine cortex,occipital
+NUEx038,LH,V5,Left Calc calcarine cortex,occipital
+NUEx038,LH,V8,Left IOG inferior occipital gyrus,occipital
+NUEx038,LH,V9,Left IOG inferior occipital gyrus,occipital
+NUEx027,VB,C1,Left PrG precentral gyrus,sensorimotor
+NUEx027,VB,C2,Left PoG postcentral gyrus,sensorimotor
+NUEx027,VB,C3,Left PoG postcentral gyrus,sensorimotor
+NUEx033,AP,P8,Left PoG postcentral gyrus,sensorimotor
+NUEx033,AP,P9,Left PoG postcentral gyrus,sensorimotor
+NUEx035,MM,A10,Left PoG postcentral gyrus,sensorimotor
+NUEx035,MM,A11,Left PoG postcentral gyrus,sensorimotor
+NUEx035,MM,A12,Left PrG precentral gyrus,sensorimotor
+NUEx035,MM,A13,Left PrG precentral gyrus,sensorimotor
+NUEx035,MM,A14,Left PrG precentral gyrus,sensorimotor
+NUEx035,MM,A15,Left PrG precentral gyrus,sensorimotor
+NUEx035,MM,A17,Left PrG precentral gyrus,sensorimotor
+NUEx035,MM,A18,Left PrG precentral gyrus,sensorimotor
+NUEx035,MM,A19,Left PrG precentral gyrus,sensorimotor
+NUEx035,MM,A2,Left PoG postcentral gyrus,sensorimotor
+NUEx035,MM,A20,Left PrG precentral gyrus,sensorimotor
+NUEx035,MM,A21,Left PrG precentral gyrus,sensorimotor
+NUEx035,MM,A25,Left PrG precentral gyrus,sensorimotor
+NUEx035,MM,A26,Left PrG precentral gyrus,sensorimotor
+NUEx035,MM,A3,Left PoG postcentral gyrus,sensorimotor
+NUEx035,MM,A4,Left PoG postcentral gyrus,sensorimotor
+NUEx035,MM,A5,Left PoG postcentral gyrus,sensorimotor
+NUEx035,MM,A6,Left PrG precentral gyrus,sensorimotor
+NUEx035,MM,A7,Left PrG precentral gyrus,sensorimotor
+NUEx035,MM,A8,Left PrG precentral gyrus,sensorimotor
+NUEx035,MM,A9,Left PoG postcentral gyrus,sensorimotor
+NUEx035,MM,B21,Left PoG postcentral gyrus,sensorimotor
+NUEx035,MM,B29,Left PoG postcentral gyrus,sensorimotor
+NUEx035,MM,B30,Left PoG postcentral gyrus,sensorimotor
+NUEx035,MM,B31,Left PrG precentral gyrus,sensorimotor
+NUEx035,MM,B32,Left CO central operculum,sensorimotor
+NUEx030,CP,B1,Left Hippocampus,subcortical
+NUEx030,CP,B2,Left Hippocampus,subcortical
+NUEx030,CP,B3,Left Hippocampus,subcortical
+NUEx030,CP,B4,Left Hippocampus,subcortical
+NUEx030,CP,D1,Left Hippocampus,subcortical
+NUEx030,CP,D2,Left Hippocampus,subcortical
+NUEx030,CP,D3,Left Hippocampus,subcortical
+NUEx030,CP,Y7,Left Putamen,subcortical
+NUEx031,RB,A1,Left Amygdala,subcortical
+NUEx031,RB,A2,Left Amygdala,subcortical
+NUEx031,RB,A3,Left Amygdala,subcortical
+NUEx031,RB,A4,Left Amygdala,subcortical
+NUEx031,RB,B1,Left Hippocampus,subcortical
+NUEx031,RB,B2,Left Hippocampus,subcortical
+NUEx031,RB,B3,Left Hippocampus,subcortical
+NUEx031,RB,B4,Left Hippocampus,subcortical
+NUEx031,RB,C1,Left Hippocampus,subcortical
+NUEx031,RB,C2,Left Hippocampus,subcortical
+NUEx031,RB,D1,Left Hippocampus,subcortical
+NUEx031,RB,D2,Left Hippocampus,subcortical
+NUEx031,RB,D3,Left Hippocampus,subcortical
+NUEx032,EM,A3,Left Amygdala,subcortical
+NUEx032,EM,A4,Left Amygdala,subcortical
+NUEx032,EM,A5,Left Amygdala,subcortical
+NUEx032,EM,B1,Left Hippocampus,subcortical
+NUEx032,EM,B2,Left Hippocampus,subcortical
+NUEx032,EM,B3,Left Hippocampus,subcortical
+NUEx032,EM,B4,Left Hippocampus,subcortical
+NUEx032,EM,D1,Left Hippocampus,subcortical
+NUEx032,EM,D2,Left Hippocampus,subcortical
+NUEx033,AP,A2,Left Amygdala,subcortical
+NUEx033,AP,B1,Left Hippocampus,subcortical
+NUEx033,AP,B2,Left Hippocampus,subcortical
+NUEx033,AP,B3,Left Hippocampus,subcortical
+NUEx033,AP,B4,Left Hippocampus,subcortical
+NUEx033,AP,C1,Left Hippocampus,subcortical
+NUEx033,AP,C2,Left Hippocampus,subcortical
+NUEx033,AP,C3,Left Hippocampus,subcortical
+NUEx033,AP,D1,Left Hippocampus,subcortical
+NUEx033,AP,D2,Left Hippocampus,subcortical
+NUEx033,AP,Z5,Left Putamen,subcortical
+NUEx036,WBH,D1,Left Hippocampus,subcortical
+NUEx036,WBH,D2,Left Hippocampus,subcortical
+NUEx036,WBH,D3,Left Hippocampus,subcortical
+NUEx036,WBH,U1,Left Hippocampus,subcortical
+NUEx036,WBH,U2,Left Hippocampus,subcortical
+NUEx036,WBH,U3,Left Hippocampus,subcortical
+NUEx036,WBH,U4,Left Hippocampus,subcortical
+NUEx036,WBH,U5,Left Hippocampus,subcortical
+NUEx038,LH,A1,Left Amygdala,subcortical
+NUEx038,LH,A2,Left Amygdala,subcortical
+NUEx038,LH,A3,Left Amygdala,subcortical
+NUEx038,LH,A4,Left Amygdala,subcortical
+NUEx038,LH,A5,Left Amygdala,subcortical
+NUEx038,LH,B1,Left Hippocampus,subcortical
+NUEx038,LH,B2,Left Hippocampus,subcortical
+NUEx038,LH,B3,Left Hippocampus,subcortical
+NUEx038,LH,D1,Left Hippocampus,subcortical
+NUEx038,LH,D2,Left Hippocampus,subcortical
+NUEx041,AA,A1,Left Amygdala,subcortical
+NUEx041,AA,A2,Left Amygdala,subcortical
+NUEx041,AA,A3,Left Amygdala,subcortical
+NUEx041,AA,A4,Left Amygdala,subcortical
+NUEx041,AA,A5,Left Amygdala,subcortical
+NUEx041,AA,C2,Left Hippocampus,subcortical
+NUEx041,AA,C3,Left Hippocampus,subcortical
+NUEx041,AA,C5,Left Hippocampus,subcortical
+NUEx042,EH,A1,Left Hippocampus,subcortical
+NUEx042,EH,A2,Left Hippocampus,subcortical
+NUEx042,EH,A6,Left Hippocampus,subcortical
+NUEx042,EH,B1,Left Hippocampus,subcortical
+NUEx042,EH,B2,Left Hippocampus,subcortical
+NUEx042,EH,B3,Left Hippocampus,subcortical
+NUEx042,EH,C1,Left Hippocampus,subcortical
+NUEx042,EH,C2,Left Hippocampus,subcortical
+NUEx042,EH,C3,Left Hippocampus,subcortical
+NUEx045,DR,A1,Left Amygdala,subcortical
+NUEx045,DR,A2,Left Amygdala,subcortical
+NUEx045,DR,A3,Left Amygdala,subcortical
+NUEx045,DR,A4,Left Amygdala,subcortical
+NUEx045,DR,B1,Left Hippocampus,subcortical
+NUEx045,DR,B2,Left Hippocampus,subcortical
+NUEx045,DR,B3,Left Hippocampus,subcortical
+NUEx045,DR,B4,Left Hippocampus,subcortical
+NUEx045,DR,B5,Left Hippocampus,subcortical
+NUEx045,DR,D1,Left Hippocampus,subcortical
+NUEx045,DR,D2,Left Hippocampus,subcortical
+NUEx045,DR,D3,Left Hippocampus,subcortical
+NUEx045,DR,D4,Left Hippocampus,subcortical
+NUEx045,DR,Y2,Left Putamen,subcortical
+NUEx045,DR,Z1,Left Putamen,subcortical
+NUEx045,DR,Z2,Left Putamen,subcortical
+NUEx045,DR,Z3,Left Putamen,subcortical
+NUEx045,DR,Z4,Left Putamen,subcortical
+NUEx045,DR,Z5,Left Putamen,subcortical
+NUEx047,KAW,A1,Left Amygdala,subcortical
+NUEx047,KAW,A2,Left Amygdala,subcortical
+NUEx047,KAW,B1,Left Amygdala,subcortical
+NUEx047,KAW,B2,Left Amygdala,subcortical
+NUEx047,KAW,B3,Left Amygdala,subcortical
+NUEx047,KAW,B4,Left Amygdala,subcortical
+NUEx047,KAW,B5,Left Amygdala,subcortical
+NUEx047,KAW,C1,Left Hippocampus,subcortical
+NUEx047,KAW,C2,Left Hippocampus,subcortical
+NUEx047,KAW,C3,Left Hippocampus,subcortical
+NUEx047,KAW,D1,Left Hippocampus,subcortical
+NUEx047,KAW,D2,Left Hippocampus,subcortical
+NUEx047,KAW,D3,Left Hippocampus,subcortical
+NUEx047,KAW,S1,Left Hippocampus,subcortical
+NUEx047,KAW,Y4,Left Putamen,subcortical
+NUEx047,KAW,Y5,Left Putamen,subcortical

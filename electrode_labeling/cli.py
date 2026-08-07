@@ -3,11 +3,13 @@
     python -m electrode_labeling.cli run          # everything, in order
     python -m electrode_labeling.cli extract      # share -> output/contacts_raw.parquet
     python -m electrode_labeling.cli label        # relocate + label + tables
+    python -m electrode_labeling.cli dk           # the DK surface comparison (secondary)
     python -m electrode_labeling.cli figures      # cohort + per-participant figures
     python -m electrode_labeling.cli crosscheck   # validate against LeGUI's own numbers
 
 Every stage after `extract` reads the staged parquet, so only `extract` and the
-per-participant figures need the share mounted.
+per-participant figures need the share mounted.  `dk` is the one stage that reaches the
+network, to cache four fsaverage files (~8.7 MB) the first time it runs.
 """
 from __future__ import annotations
 
@@ -20,7 +22,7 @@ import sys
 import pandas as pd
 
 from . import (concord, config, crosscheck as crosscheck_mod, label as label_mod,
-               legui, palette, relocate, report, subdivide, viz)
+               legui, palette, relocate, report, subdivide, surface, viz)
 from .atlas import Atlas
 
 RAW = "contacts_raw.parquet"
@@ -59,8 +61,8 @@ def _manifest(contacts: pd.DataFrame, radius_mm: float, subdivision_axis: str) -
         },
         "excluded_regions": {
             "rule": "well-localised contacts set aside on anatomical grounds; flagged as "
-                    "`analysis_excluded` in contacts_labeled.csv and listed in "
-                    "excluded_regions.csv, never dropped from the table",
+                    "`analysis_excluded` in nmm/contacts_labeled.csv and listed in "
+                    "nmm/excluded_regions.csv, never dropped from the table",
             "regions": {r: list(v) for r, v in config.EXCLUDED_REGIONS.items()},
             "n_excluded": {
                 reason: int((kept.exclusion_reason == reason).sum())
@@ -106,7 +108,7 @@ def _manifest(contacts: pd.DataFrame, radius_mm: float, subdivision_axis: str) -
         "subdivision": {
             "rule": "split at the centroid of the parcel's own voxels, in EACH "
                     "PARTICIPANT'S warped atlas -- so the anterior/posterior boundary is "
-                    "patient-specific. Every plane is written to subdivision_planes.csv.",
+                    "patient-specific. Every plane is written to nmm/subdivision_planes.csv.",
             "axis": subdivision_axis,
             "parcels": {k: v["labels"] for k, v in subdivide.SUBDIVISIONS.items()},
         },
@@ -155,14 +157,17 @@ def do_label(args) -> pd.DataFrame:
         contacts, radius_mm=args.radius, subdivision_axis=args.subdivision_axis,
         secondary_name=None if args.no_secondary else "AnatMacro")
     contacts.to_parquet(config.OUTPUT / LABELED)
-    planes.to_csv(config.OUTPUT / "subdivision_planes.csv", index=False)
+    primary = config.output_dir()
+    primary.mkdir(parents=True, exist_ok=True)
+    planes.to_csv(primary / "subdivision_planes.csv", index=False)
 
     written = {**report.write_all(contacts), **concord.write_all(contacts)}
 
     # How much the choice of 3 mm actually matters.  Reported rather than asserted: a
     # radius is a free parameter, and a reader is entitled to see what moving it does.
-    sweep.to_csv(config.OUTPUT / "radius_sensitivity.csv", index=False)
-    written["radius_sensitivity.csv"] = str(config.OUTPUT / "radius_sensitivity.csv")
+    sweep.to_csv(primary / "radius_sensitivity.csv", index=False)
+    written[f"{config.PRIMARY_ATLAS}/radius_sensitivity.csv"] = \
+        str(primary / "radius_sensitivity.csv")
     agreement = label_mod.radius_agreement(sweep)
     print("\nradius sensitivity (label agreement vs the 3 mm primary):")
     for key, value in agreement.items():
@@ -184,19 +189,47 @@ def do_label(args) -> pd.DataFrame:
     return contacts
 
 
+#: The five label-dependent cohort figures, mirrored for both palette schemes.
+_COHORT_FIGURES = [
+    ("used        ", viz.cohort_mni),
+    ("unused      ", viz.cohort_unused),
+    ("all         ", viz.cohort_all),
+    ("region facet", viz.cohort_regions_facet),
+    ("by particip.", viz.cohort_by_participant),
+]
+
+
 def do_figures(args):
     contacts = pd.read_parquet(config.OUTPUT / LABELED)
-    for label, fn in [("used        ", viz.cohort_mni),
-                      ("unused      ", viz.cohort_unused),
-                      ("all         ", viz.cohort_all),
-                      ("region facet", viz.cohort_regions_facet),
-                      ("by particip.", viz.cohort_by_participant),
-                      ("tissue QC   ", viz.cohort_tissue_discordance)]:
+
+    for label, fn in _COHORT_FIGURES:
         print(f"{label}: {fn(contacts)[0]}")
+    # Tissue QC has no label colour at all, so it has no DK counterpart.
+    print(f"tissue QC   : {viz.cohort_tissue_discordance(contacts)[0]}")
+
     angles = viz.all_patients_native(contacts)
-    outdir = config.OUTPUT / "figures" / "patient_native"
+    outdir = config.figures_dir() / "patient_native"
     angles.to_csv(outdir / "view_angles.csv", index=False)
     print(f"per-participant: {len(angles)} figures -> {outdir}")
+
+    if "dk_label" in contacts.columns:
+        print("\nDesikan-Killiany mirror (secondary labels, same contacts):")
+        dk_dir = config.figures_dir("dk")
+        for label, fn in _COHORT_FIGURES:
+            print(f"  {label}: {fn(contacts, outdir=dk_dir, scheme='dk')[0]}")
+        print(f"  agreement   : {viz.cohort_agreement(contacts)[0]}")
+        # Same viewing angle per participant as the NMM panels, so the two are comparable
+        # by eye; the angle maximises separation of the dots and does not depend on colour.
+        views = {row.patient: (row.azim_deg, row.elev_deg)
+                 for row in angles.itertuples()}
+        dk_angles = viz.all_patients_native(contacts, outdir=dk_dir / "patient_native",
+                                            scheme="dk", views=views)
+        (dk_dir / "patient_native").mkdir(parents=True, exist_ok=True)
+        dk_angles.to_csv(dk_dir / "patient_native" / "view_angles.csv", index=False)
+        print(f"  per-participant: {len(dk_angles)} figures -> {dk_dir / 'patient_native'}")
+    else:
+        print("\n(no dk_label column -- run `cli dk` for the Desikan-Killiany figures)")
+
     print()
     print(report.native_label_disagreement(contacts))
 
@@ -204,7 +237,11 @@ def do_figures(args):
 def do_crosscheck(args):
     contacts = pd.read_parquet(config.OUTPUT / RAW)
     result = crosscheck_mod.compare(contacts)
-    result.to_csv(config.OUTPUT / "crosscheck_legui.csv", index=False)
+    # Validates the NMM lookup specifically -- LeGUI computed its numbers on NMM -- so it
+    # belongs with the primary atlas, not at the top of `output/`.
+    outdir = config.output_dir()
+    outdir.mkdir(parents=True, exist_ok=True)
+    result.to_csv(outdir / "crosscheck_legui.csv", index=False)
     print(crosscheck_mod.summarise(result))
 
 
@@ -214,17 +251,24 @@ def do_repin(args):
     Writes nothing without ``--write``.  Re-pinning has to stay a deliberate act -- colour
     follows the region, never its rank -- but the cohort is still growing, so it should not
     also be a hand-edit.
+
+    ``--scheme dk`` re-pins the fsaverage-surface palette instead.  Both schemes draw from
+    the same :data:`palette.FAMILY_HUES`, so a region keeps its hue across the two figure
+    sets; only which label strings belong to which family differs.
     """
     contacts = pd.read_parquet(config.OUTPUT / LABELED)
     # Rank over the analysis set: a region excluded on anatomical grounds must not
     # influence which of the remaining regions get a colour, nor the coverage denominator.
     kept = report.analysis_set(contacts)
-    counts = kept.primary_label.value_counts().to_dict()
+    column = "dk_label" if args.scheme == "dk" else "primary_label"
+    if column not in kept.columns:
+        raise SystemExit(f"{column} is not in {LABELED}; run `cli dk` first")
+    counts = kept[column].value_counts().to_dict()
 
-    proposed, warnings = palette.propose(counts, n_named=args.n_named)
-    print(f"proposed {sum(len(m) for m in proposed.values())} named regions "
+    proposed, warnings = palette.propose(counts, n_named=args.n_named, scheme=args.scheme)
+    print(f"[{args.scheme}] proposed {sum(len(m) for m in proposed.values())} named regions "
           f"from {len(counts)} labels over {len(kept)} contacts\n")
-    for line in palette.diff(proposed):
+    for line in palette.diff(proposed, scheme=args.scheme):
         print(line)
     if warnings:
         print("\nwarnings:")
@@ -236,16 +280,138 @@ def do_repin(args):
           f"({covered / len(kept):.1%}); the rest are grey")
 
     if args.write:
-        path = palette.write_pinned(proposed)
+        path = palette.write_pinned(proposed, scheme=args.scheme)
         print(f"\nwrote {path}")
     else:
         print("\n(nothing written -- re-run with --write to pin)")
+
+
+def do_dk(args):
+    """The Desikan-Killiany surface comparison.
+
+    Adds the ``dk_*`` columns to the labelled frame in place and writes the comparison
+    tables.  Kept as its own stage rather than folded into `label` because it is a
+    *secondary* labelling -- it must be possible to see, in the stage list, that the primary
+    labels do not depend on it.
+    """
+    contacts = pd.read_parquet(config.OUTPUT / LABELED)
+    surface.fetch(refetch=args.refetch)
+
+    print("checking the MNI152 <-> MNI305 transform against NMM ...", flush=True)
+    check = surface.transform_check()
+    for key, value in check.items():
+        print(f"  {key}: {value}")
+    if not (check["in_nmm_grey_305_to_152"] > check["in_nmm_grey_identity"]
+            > check["in_nmm_grey_152_to_305"]):
+        raise SystemExit(
+            "the transform-direction check failed: bringing fsaverage into MNI152 should "
+            "put MORE of its surface inside NMM's cortical ribbon than leaving it alone, "
+            "and the reverse direction fewer. Do not trust the DK labels until this holds.")
+
+    print("\nlabelling against the fsaverage DK surface ...", flush=True)
+    contacts = surface.label_dk(contacts, radius_mm=args.radius,
+                               subdivision_axis=args.subdivision_axis)
+    contacts.to_parquet(config.OUTPUT / LABELED)
+
+    # Laid out by atlas, mirroring `output/figures/`: what DK alone produces goes in
+    # `output/dk/` under the same names the NMM tables use, and a comparison between the two
+    # belongs to neither so it stays at the top level.
+    dk_dir = config.output_dir("dk")
+    dk_dir.mkdir(parents=True, exist_ok=True)
+    written = {}
+    for directory, name, frame in [
+        (dk_dir, "surface_labels.csv", surface.labels_table(contacts)),
+        (dk_dir, "summary.csv", surface.dk_summary(contacts)),
+        (dk_dir, "subdivision_planes.csv", surface.planes_table(axis=args.subdivision_axis)),
+        (config.OUTPUT, "nmm_vs_dk_crosstab.csv", surface.crosstab(contacts)),
+        (config.OUTPUT, "nmm_vs_dk_anterior_posterior.csv", surface.ap_agreement(contacts)),
+        (config.OUTPUT, "three_condition_labels.csv", surface.three_condition_table(contacts)),
+    ]:
+        path = directory / name
+        frame.to_csv(path, index=False)
+        written[path.relative_to(config.OUTPUT).as_posix()] = str(path)
+
+    summary = surface.agreement_summary(contacts)
+    agreement_path = config.OUTPUT / "nmm_vs_dk_agreement.txt"
+    agreement_path.write_text(summary + "\n", encoding="utf-8")
+    written["nmm_vs_dk_agreement.txt"] = str(agreement_path)
+
+    manifest_path = config.OUTPUT / "run_manifest.json"
+    if manifest_path.exists():
+        manifest = json.loads(manifest_path.read_text())
+        manifest["dk_surface"] = _dk_manifest(contacts, check, args)
+        manifest_path.write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+
+    print()
+    print(summary)
+    print()
+    for name in sorted(written):
+        print(f"  wrote {name}")
+    return contacts
+
+
+def _dk_manifest(contacts: pd.DataFrame, check: dict, args) -> dict:
+    analysis = report.analysis_set(contacts)
+    comparable = analysis[analysis.dk_comparable]
+    return {
+        "role": "SECONDARY, comparison only. The primary label is the native-space NMM "
+                "one; nothing downstream of `label` depends on these columns.",
+        "atlas": "Desikan-Killiany (aparc), FreeSurfer fsaverage, 164k vertices per "
+                 "hemisphere, via TemplateFlow tpl-fsaverage desc-original",
+        "files": surface.FSAVERAGE_FILES,
+        "space": "MNI305. Contacts are taken from their MNI152 coordinate through the "
+                 "FreeSurfer MNI152->MNI305 affine. NOT icbm_spm2tal and NOT mni2tal: "
+                 "both of those target Talairach, and applying one before an MNI305 "
+                 "lookup adds error rather than removing it.",
+        "space_limitation": "the affine relates FSL's MNI152 to MNI305; our coordinates "
+                            "are in SPM's MNI152 (IXI549), ~1-2 mm away. That residual is "
+                            "uncorrected.",
+        "surface": "pial. White, pial and midthickness share vertex indices, so the "
+                   "parcel field is identical on all three; only the geometry, and "
+                   "therefore dk_dist_to_surface_mm, would change.",
+        "position": "the UNRELOCATED MNI coordinate. Relocation was defined against NMM "
+                    "grey matter, and reusing it here would make DK partly a function of "
+                    "NMM instead of an independent second opinion.",
+        "assignment": {
+            "rule": "argmax over cortical vertices within a sphere; when the sphere is "
+                    "empty the same-width sphere is recentred on the nearest cortex "
+                    "(radius d + r); past DK_MAX_DIST_MM there is no label",
+            "radius_mm": args.radius,
+            "max_dist_mm": surface.DK_MAX_DIST_MM,
+            "prob_is": "a VERTEX-COUNT fraction on a mesh of non-uniform density -- not "
+                       "comparable as a number to NMM's voxel-count primary_prob",
+        },
+        "subdivision": {
+            "rule": "same centroid split as NMM, but computed once on fsaverage rather "
+                    "than per participant -- there is no participant-specific DK surface "
+                    "without a FreeSurfer reconstruction, which we do not have",
+            "axis": args.subdivision_axis,
+            "parcels": {k: v["labels"] for k, v in surface.DK_SUBDIVISIONS.items()},
+        },
+        "merges": {k: list(v) for k, v in surface.DK_MERGES.items()},
+        "transform_check": check,
+        "agreement": {
+            "n_analysis": int(len(analysis)),
+            "n_comparable": int(len(comparable)),
+            "n_agree": int(comparable.dk_agrees.sum()),
+            "rate": round(float(comparable.dk_agrees.mean()), 4) if len(comparable) else None,
+            "n_far_from_surface": int(analysis.dk_far_from_surface.sum()),
+            "n_unrepresentable": int(analysis.dk_unrepresentable.sum()),
+            "boundary_margin_mm_median": round(float(analysis.dk_boundary_margin_mm.median()), 3),
+        },
+        "validation_limitation":
+            "there is no equivalent of the LeGUI cross-check here. The NMM path reproduces "
+            "LeGUI's own MATLAB ElecAtlasProbProj exactly (1547/1547); this path rests on "
+            "the transform-direction check, ground-truth coordinates, and internal "
+            "consistency. The two labellings are not equally verified.",
+    }
 
 
 def do_run(args):
     do_extract(args)
     do_crosscheck(args)
     do_label(args)
+    do_dk(args)
     do_figures(args)
 
 
@@ -259,15 +425,21 @@ def main(argv=None):
                         help="skip the second atlas used only for the atlas_disagree flag; "
                              "halves the label stage, which loads one ~230 MB volume per "
                              "participant per atlas from the share")
+    parser.add_argument("--refetch", action="store_true",
+                        help="re-download the cached fsaverage files even if present")
     sub = parser.add_subparsers(dest="stage", required=True)
     for name, fn in [("run", do_run), ("extract", do_extract), ("label", do_label),
-                     ("figures", do_figures), ("crosscheck", do_crosscheck),
+                     ("dk", do_dk), ("figures", do_figures), ("crosscheck", do_crosscheck),
                      ("repin", do_repin)]:
         sub.add_parser(name).set_defaults(func=fn)
     sub.choices["repin"].add_argument(
         "--write", action="store_true",
-        help="actually update region_palette.json (default: show the diff only)")
+        help="actually update the pinned palette file (default: show the diff only)")
     sub.choices["repin"].add_argument("--n-named", type=int, default=16)
+    sub.choices["repin"].add_argument(
+        "--scheme", default="nmm", choices=list(palette.SCHEMES),
+        help="which palette to re-pin: `nmm` (the primary labels) or `dk` (the "
+             "fsaverage-surface comparison). Both draw from the same FAMILY_HUES.")
     args = parser.parse_args(argv)
     args.func(args)
 

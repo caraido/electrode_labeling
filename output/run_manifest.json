@@ -32,7 +32,7 @@
     },
     "n_contacts_localised": 1547,
     "n_contacts_surgeon_kept": 1050,
-    "n_contacts_analysis": 948
+    "n_contacts_analysis": 847
   },
   "excluded_regions": {
     "rule": "well-localised contacts set aside on anatomical grounds; flagged as `analysis_excluded` in contacts_labeled.csv and listed in excluded_regions.csv, never dropped from the table",
@@ -55,19 +55,22 @@
         "PT planum temporale",
         "TTG transverse temporal gyrus"
       ],
-      "basal_ganglia": [
+      "subcortical": [
+        "Hippocampus",
+        "Amygdala",
         "Putamen",
         "Caudate",
         "Pallidum",
         "Accumbens Area",
-        "Thalamus Proper"
+        "Thalamus Proper",
+        "Basal Forebrain"
       ]
     },
     "n_excluded": {
       "sensorimotor": 31,
       "occipital": 29,
       "auditory_belt": 29,
-      "basal_ganglia": 10
+      "subcortical": 111
     },
     "note": "lingual gyrus is counted as occipital (DK/NMM convention) though it abuts fusiform; moving it is a one-line change in config"
   },
@@ -143,8 +146,91 @@
     }
   },
   "provenance": {
-    "git_commit": "6c3c242ce3713ab9ecee7d76fccf5933a3e7b7c2",
+    "git_commit": "cda828167ad1bb70e6d70d46f55484dd987a3565",
     "python": "3.9.25",
     "pandas": "2.3.3"
+  },
+  "dk_surface": {
+    "role": "SECONDARY, comparison only. The primary label is the native-space NMM one; nothing downstream of `label` depends on these columns.",
+    "atlas": "Desikan-Killiany (aparc), FreeSurfer fsaverage, 164k vertices per hemisphere, via TemplateFlow tpl-fsaverage desc-original",
+    "files": {
+      "tpl-fsaverage_hemi-L_den-164k_pial.surf.gii": "1885260c528e462a5bc16817647d46edff3a2a97551af113ea52c72966803317",
+      "tpl-fsaverage_hemi-R_den-164k_pial.surf.gii": "c17beab77759792ae3b3527338509aa4834b22252896a6c568d0b32364518463",
+      "tpl-fsaverage_hemi-L_den-164k_atlas-Desikan2006_seg-aparc_desc-original_dseg.label.gii": "c9d232617ef831e171825cd72bd0f3c19fde58dd876237130706b54a126457c3",
+      "tpl-fsaverage_hemi-R_den-164k_atlas-Desikan2006_seg-aparc_desc-original_dseg.label.gii": "778d5d66819697f4e1d866dd401f89c78f5d15bee934ef5e4920d45397ed1d45"
+    },
+    "space": "MNI305. Contacts are taken from their MNI152 coordinate through the FreeSurfer MNI152->MNI305 affine. NOT icbm_spm2tal and NOT mni2tal: both of those target Talairach, and applying one before an MNI305 lookup adds error rather than removing it.",
+    "space_limitation": "the affine relates FSL's MNI152 to MNI305; our coordinates are in SPM's MNI152 (IXI549), ~1-2 mm away. That residual is uncorrected.",
+    "surface": "pial. White, pial and midthickness share vertex indices, so the parcel field is identical on all three; only the geometry, and therefore dk_dist_to_surface_mm, would change.",
+    "position": "the UNRELOCATED MNI coordinate. Relocation was defined against NMM grey matter, and reusing it here would make DK partly a function of NMM instead of an independent second opinion.",
+    "assignment": {
+      "rule": "argmax over cortical vertices within a sphere; when the sphere is empty the same-width sphere is recentred on the nearest cortex (radius d + r); past DK_MAX_DIST_MM there is no label",
+      "radius_mm": 3.0,
+      "max_dist_mm": 10.0,
+      "prob_is": "a VERTEX-COUNT fraction on a mesh of non-uniform density -- not comparable as a number to NMM's voxel-count primary_prob"
+    },
+    "subdivision": {
+      "rule": "same centroid split as NMM, but computed once on fsaverage rather than per participant -- there is no participant-specific DK surface without a FreeSurfer reconstruction, which we do not have",
+      "axis": "y",
+      "parcels": {
+        "middletemporal": [
+          "pMTG",
+          "aMTG"
+        ],
+        "superiortemporal": [
+          "pSTG",
+          "aSTG"
+        ],
+        "inferiortemporal": [
+          "pITG",
+          "aITG"
+        ],
+        "fusiform": [
+          "pFus",
+          "aFus"
+        ]
+      }
+    },
+    "merges": {
+      "orbitofrontal": [
+        "lateralorbitofrontal",
+        "medialorbitofrontal",
+        "frontalpole"
+      ],
+      "IFG": [
+        "parsopercularis",
+        "parsorbitalis",
+        "parstriangularis"
+      ],
+      "middlefrontal": [
+        "rostralmiddlefrontal",
+        "caudalmiddlefrontal"
+      ],
+      "cingulate": [
+        "rostralanteriorcingulate",
+        "caudalanteriorcingulate",
+        "posteriorcingulate",
+        "isthmuscingulate"
+      ]
+    },
+    "transform_check": {
+      "n_vertices": 163842,
+      "in_nmm_grey_identity": 0.8537,
+      "in_nmm_grey_305_to_152": 0.8808,
+      "in_nmm_grey_152_to_305": 0.7326,
+      "shift_mm_median": 2.215,
+      "shift_mm_p90": 2.613,
+      "matrices_are_inverses_max_abs_error": 4.5009999999998974e-05
+    },
+    "agreement": {
+      "n_analysis": 847,
+      "n_comparable": 785,
+      "n_agree": 658,
+      "rate": 0.8382,
+      "n_far_from_surface": 147,
+      "n_unrepresentable": 0,
+      "boundary_margin_mm_median": 5.849
+    },
+    "validation_limitation": "there is no equivalent of the LeGUI cross-check here. The NMM path reproduces LeGUI's own MATLAB ElecAtlasProbProj exactly (1547/1547); this path rests on the transform-direction check, ground-truth coordinates, and internal consistency. The two labellings are not equally verified."
   }
 }

@@ -1,0 +1,23 @@
+primary_label,n_participants,n_contacts,median_prob,n_relocated,n_flagged
+aMTG,12,137,1.0,2,62
+Left MFG middle frontal gyrus,10,74,1.0,6,19
+pMTG,11,69,1.0,4,26
+orbitofrontal,8,55,0.8714733542319749,1,8
+Left TMP temporal pole,10,54,1.0,1,27
+insula,9,50,0.9744359842075578,0,6
+pITG,9,40,0.9646519198548315,0,6
+Left SMG supramarginal gyrus,7,40,1.0,5,10
+IFG,10,39,1.0,1,5
+aSTG,10,39,0.994475138121547,4,29
+pFus,9,35,1.0,0,11
+aITG,10,30,0.9966378128839035,1,6
+aFus,9,30,0.9307780016664704,1,17
+pSTG,7,28,0.986274347821716,2,19
+Left Ent entorhinal area,8,20,0.8134672209700605,1,13
+cingulate,6,19,1.0,2,5
+Left PCu precuneus,2,19,1.0,1,1
+parahippocampal,7,18,0.8758601361270519,0,6
+Left AnG angular gyrus,4,16,1.0,1,11
+Left SFG superior frontal gyrus,6,16,0.981654431500123,0,12
+Left SPL superior parietal lobule,2,12,1.0,1,4
+Left FO frontal operculum,4,7,0.6726190476190476,0,3

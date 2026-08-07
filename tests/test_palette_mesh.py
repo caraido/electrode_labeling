@@ -288,7 +288,7 @@ def test_no_mni_derived_label_survives(labeled_contacts):
 
 def test_subdivision_planes_are_per_participant():
     """The a/p boundary is now patient-specific, so it has to be written out."""
-    path = config.OUTPUT / "subdivision_planes.csv"
+    path = config.output_dir() / "subdivision_planes.csv"
     if not path.exists():
         pytest.skip("subdivision_planes.csv not written; run `cli label`")
     planes = pd.read_csv(path)
@@ -324,14 +324,25 @@ def test_split_distance_sign_matches_the_label(labeled_contacts):
 # -------------------------------------------------------------------- figure geometry
 
 def test_every_patient_view_puts_anterior_left():
-    path = config.OUTPUT / "figures" / "patient_native" / "view_angles.csv"
-    if not path.exists():
-        pytest.skip("view_angles.csv not written; run `cli figures`")
-    angles = pd.read_csv(path)
-    for _, row in angles.iterrows():
-        assert viz.anterior_is_left((row.azim_deg, row.elev_deg)), \
-            f"{row.display_id}: anterior is not on the left at " \
-            f"azim {row.azim_deg}, elev {row.elev_deg}"
+    """Checked for **both** atlas figure sets, which must use the same angles.
+
+    The DK panels are drawn at the NMM panels' angles on purpose -- the search maximises
+    separation of the dots and does not depend on their colour -- so a divergence here would
+    mean the two sets can no longer be compared by eye.
+    """
+    frames = {}
+    for atlas in ("nmm", "dk"):
+        path = config.figures_dir(atlas) / "patient_native" / "view_angles.csv"
+        if not path.exists():
+            pytest.skip(f"{atlas} view_angles.csv not written; run `cli figures`")
+        frames[atlas] = pd.read_csv(path).set_index("display_id").sort_index()
+        for _, row in frames[atlas].iterrows():
+            assert viz.anterior_is_left((row.azim_deg, row.elev_deg)), \
+                f"{atlas} {row.name}: anterior is not on the left at " \
+                f"azim {row.azim_deg}, elev {row.elev_deg}"
+    assert frames["nmm"][["azim_deg", "elev_deg"]].equals(
+        frames["dk"][["azim_deg", "elev_deg"]]), \
+        "the DK panels are drawn at different angles from the NMM ones"
 
 
 def test_best_view_respects_the_constraint():
