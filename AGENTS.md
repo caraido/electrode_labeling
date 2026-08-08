@@ -26,11 +26,31 @@ reported result.
   the recorded native coordinate. MNI coordinates exist only to position the aggregate
   illustration figure. Reintroducing an MNI-derived label column is a correctness
   regression, and a test checks for it.
-- **The `dk_*` columns are secondary and nothing may come to depend on them.** They are a
-  comparison (see "The DK surface path" below), computed from the MNI coordinate against a
-  template surface. `usage`, `analysis_set()`, the coverage tables and the primary label all
-  stay NMM-defined. If a DK column starts driving an inclusion decision, that is a
-  regression, not a feature.
+- **Neither atlas may depend on the other's labels.** NMM and DK are **peers**, as of
+  2026-08-08. Each labels every contact in its own vocabulary, maps that vocabulary into the
+  shared ROI names in `roi.py`, and scopes and classifies itself from its own information
+  only. There is no primary: `config.PRIMARY_ATLAS` is gone and `output_dir()` /
+  `figures_dir()` / `analysis_set()` take the atlas explicitly, with no default — a default
+  is how DK came to be reported against NMM's analysis set without anything saying so.
+
+  This replaces the older rule that the `dk_*` columns were *secondary*. It is the stronger
+  statement and it binds in both directions: a DK column driving an NMM decision is a
+  regression, and so is an NMM column driving a DK one. The latter is not hypothetical —
+  `writeback` used to force `dk_roi` to `white matter` whenever NMM found no grey matter, so
+  the column said something about NMM while its docstring claimed it was about DK.
+
+  **They are peers in design, not in evidence, and that distinction must survive.** The NMM
+  path reproduces LeGUI's independently-written MATLAB `ElecAtlasProbProj` exactly
+  (1547/1547). Nothing outside this project has ever computed DK labels for these
+  electrodes, so that path rests on `transform_check()`, ground-truth coordinates and
+  internal consistency. Do not present the two labellings as equally verified.
+- **The two analysis sets differ, and that is a result.** Each atlas applies the shared
+  whitelist through its own map, so they disagree about membership: 643 contacts for NMM,
+  693 for DK, 627 in both, out of 1340 surgeon-kept. Cross-atlas artifacts run over the
+  **union** (709) with `in_nmm_analysis` / `in_dk_analysis` flags, never over one atlas's
+  set — running the comparison over NMM's would show DK only where NMM already agreed it
+  belonged. `nmm_vs_dk_scope.csv` names the 16 NMM-only and 66 DK-only contacts. Every N
+  must say which set it came from.
 - **`main/` is read-only from here, with exactly two authorised exceptions.** Do not modify
   `main/` source as a side effect of work here; wiring these labels into
   `main/_elec_to_region` is still a separate, explicitly-scoped change. The exceptions,
@@ -41,12 +61,32 @@ reported result.
   - `main/figures_for_paper/participants.json` gains a row when a participant enters the
     cohort. It is the single source of truth for `display_id` and plotting colour, and a
     participant cannot appear in a figure without one.
-- **The scope is a whitelist.** `config.ANALYSIS_REGIONS` decides what is in the analysis;
-  `config.EXCLUDED_REGIONS` only supplies the *reason* something was dropped. A region in
-  neither is excluded and reported as `not_temporal_parietal`. Do not invert this into a
-  pure blacklist: a new participant can carry parcels nobody has hit before, and under a
-  blacklist those enter the analysis silently. That is not hypothetical — SE arrived with
-  six supplementary-motor contacts on the day the whitelist went in.
+- **The scope is a whitelist, and it lives in `roi.py`.** `roi.IN_ANALYSIS` — 13 ROIs in the
+  shared vocabulary — decides what is in the analysis, for **both** atlases; each `roi.ROI`
+  row carries the `reason` it was dropped. A region in neither is excluded and reported as
+  `not_temporal_parietal`. Do not invert this into a pure blacklist: a new participant can
+  carry parcels nobody has hit before, and under a blacklist those enter the analysis
+  silently. That is not hypothetical — SE arrived with six supplementary-motor contacts on
+  the day the whitelist went in.
+
+  It used to be `config.ANALYSIS_REGIONS` / `config.EXCLUDED_REGIONS`, written in NMM's own
+  label strings — which is what made it NMM's scope rather than the analysis's. DK had only
+  a reporting-only blacklist and was filtered by NMM's verdict. Both are gone; do not
+  reintroduce a per-atlas scope list.
+- **An unsplit parent parcel is not an ROI.** The vocabulary is `aMTG`/`pMTG`, so
+  `MTG middle temporal gyrus` maps to nothing and is out of scope. This is load-bearing:
+  `subdivide.SUBDIVISIONS` is keyed on `Left …`, so a right-hemisphere parcel skips
+  subdivision, and under the old whitelist `strip_hemisphere` made it match anyway and
+  return an *empty* exclusion reason. Only the clinical exclusion kept those 27 contacts out.
+- **Left is the default side and carries no prefix; a right-hemisphere region is written
+  `Right <roi>`.** The cohort is left-only, so a bare name means left and the prefix appears
+  only where there is something to flag. A `Right …` name is deliberately absent from the ROI
+  table, so it is excluded and visibly so — right-hemisphere contacts cannot enter the
+  analysis by accident. Supporting them means adding those regions on purpose, not relaxing
+  `roi.roi_of`. Never merge the two sides: that would put PV's right contacts into a
+  left-hemisphere region's counts. Equally, never let one region acquire two spellings —
+  `roi._index` keys hemisphere-agnostically so `Right PP planum polare` resolves to
+  `Right planum polare` rather than falling through to the raw atlas string.
 - **Merging renames a label, and `exclusion_reason` sees the merged name.** Adding the
   parcels to an exclusion group without the merged ROI name is a silent miss; a test checks
   every merged name resolves to a deliberate answer rather than to the unscoped fallback.
@@ -62,10 +102,12 @@ reported result.
   *comparison* between two atlases belongs to neither, so it stays at the top too. Names
   inside an atlas directory carry no atlas prefix — the directory already does. Adding a
   third atlas must be a new directory, not a rename of the other two.
-- **Never report a bare "all patients".** The cohort is 12; AZ, SE and PV are deferred and
-  must be named wherever an N is stated, as must EH's three unlocalised contacts and the
-  regions excluded on anatomical grounds. `report.cohort_note()` assembles all of it —
-  use it rather than writing an N by hand.
+- **Never report a bare "all patients".** The cohort is **15** and `config.DEFERRED` is
+  empty — AZ, SE and PV joined on 2026-08-07. The deferral machinery stays for the next
+  participant who arrives incomplete. EH's three unlocalised contacts, PV's sixteen
+  right-hemisphere ones, and the regions excluded on anatomical grounds must be named
+  wherever an N is stated. `report.cohort_note()` assembles all of it — use it rather than
+  writing an N by hand, and state **which atlas's** analysis set any count came from.
 - **Participant initials never ship.** `AA`, `WBH` … are internal keys. Figures, captions and
   any shipped table use `display_id` (`NUEx041`) from
   `main/figures_for_paper/participants.json`, which also fixes each participant's plotting
@@ -133,7 +175,7 @@ already surface-projected those contacts).
 Relocation is capped (`config.SNAP_MAX_MM`). Uncapped, "nearest grey matter" always succeeds
 and manufactures coverage. A contact needing more than the cap stays put and is flagged.
 
-Both label sets are always carried: `primary_label_raw` (unmoved) and `primary_label`
+Both label sets are always carried: `nmm_label_raw` (unmoved) and `nmm_label`
 (after). Reporting one without the other overstates coverage — the honest defence of
 relocation is the displacement distribution, not an assertion that it is small.
 
@@ -153,20 +195,32 @@ put 14 contacts in the wrong ROI. Include parcels that carry no contacts yet (`A
 ## Writing back into `main/data/*channels.pkl`
 
 The only code here that writes outside the project, into directories with no version control
-behind them. **Two destinations, and they are not the same tree.**
+behind them. **Three destinations across two trees.**
 
 `--target main` edits `main/data/{PAT}/*channels.pkl` in place. `--target share` writes to
 `config.PICKLE_SHARE` and **modifies nothing there** — each file gets a sibling
 `<stem>_new.pkl`. Other people's analyses read that tree; adding a file is additive,
 replacing one is not, and no amount of backing up makes the second safe to do on someone
-else's behalf. Do not add an in-place mode for the share without being asked for one.
+else's behalf.
 
-**Never mirror `main/data/` onto the share.** The share has 25 `*channels.pkl` against 21
-locally — AA, AZ, LH and WBH have auditory files that do not exist in `main/data/` at all —
-and where the two differ the share is cleaner (its LH picture file has 108 rows against the
-local 109, the local copy having picked up a duplicate `A1`) and often newer. Copying across
-would push that duplicate over, skip five files, and revert newer content. `channels_files()`
-globs per tree for this reason; it does not assume the two match.
+`--target share-inplace` edits that shared tree in place, backing each original up first. It
+**was asked for explicitly** and has been run; this paragraph records that rather than
+forbidding it. It remains the one mode that changes what other people's next run reads, so
+it is spelled out in full rather than hidden behind a flag on `share` — the difference
+between the two is the difference between adding a file and changing everyone's input. Do
+not add a fourth mode without being asked.
+
+Every run appends to a single `output/writeback_log.csv`, keyed by `target`, **merged rather
+than overwritten**: a `main` run must not erase the record that the share was written to.
+
+**Never mirror `main/data/` onto the share.** The two trees are not the same, and the counts
+move — take them from `writeback_log.csv` after a run rather than from prose. As of
+2026-08-08 it is 26 files under `main/data/` against 25 on the share; `main/data/AA/` holds
+`AA_channels.pkl` *and* both task files. AZ, LH and WBH have auditory files the share has and
+`main/data/` does not, and where the two differ the share is often cleaner (its LH picture
+file has 108 rows against the local 109, the local copy having picked up a duplicate `A1`)
+and newer. Copying across would push that duplicate over and revert newer content.
+`channels_files()` globs per tree for this reason; it does not assume the two match.
 
 Four rules, all enforced in `writeback.py` rather than trusted:
 
@@ -179,24 +233,42 @@ Four rules, all enforced in `writeback.py` rather than trusted:
   rows for `A1` differing only in `clean`; a merge reorders or duplicates around it.
 - **Dry by default.** `--write` is required, the same shape as `repin`.
 
-Values are **figure vocabulary** — the legend name when the contact is in the analysis,
-`other` when it is not, `white matter` for the atlas finding none, `unassigned` for a
-contact with no localisation. `white matter` can only ever come from the atlas: presence in
+Values are **the shared ROI name, always** — `aMTG`, but equally `Hippocampus`,
+`middle frontal`, `precentral`, and `Right planum polare` for the one bilateral participant.
+`white matter` where that atlas found nothing, `unassigned` where the contact has no
+localisation at all. `white matter` can only ever come from the atlas: presence in
 `channels.pkl` *is* the surgeon's grey call.
+
+**The scoping decision is deliberately not in these columns.** An earlier version wrote
+`other` for anything out of scope, which put 53% of rows into one bucket, destroyed the
+distinction between a hippocampus contact and a precentral one, and made the column a
+function of the current scope — narrow the analysis and every label would have to be
+re-derived. Which regions are in scope lives in `output/region_scope.csv` (join on the
+region name), in the `usage_nmm` / `usage_dk` and `exclusion_reason` columns of each atlas's
+`contacts_labeled.csv`, and in `roi.IN_ANALYSIS`.
 
 A participant with no auditory `channels.pkl` is a fact about what was recorded. Report it;
 never synthesise a file.
 
-## Usage: one taxonomy, four states
+## Usage: one taxonomy, four states, computed once **per atlas**
 
-`label.usage` classifies every localised contact as `clinical_white_matter`,
-`no_grey_label`, `excluded_region` or `analysis`, in that precedence, and
-`report.analysis_set()` is defined as `usage == "analysis"`. **Every table and figure must
-go through it.** Two independent notions of "which contacts are in" is how a coverage count
-and a figure come to disagree without anyone noticing.
+`label.usage_for(frame, atlas)` classifies every localised contact as
+`clinical_white_matter`, `no_grey_label`, `excluded_region` or `analysis`, in that
+precedence, writing `usage_nmm` and `usage_dk`. `report.analysis_set(contacts, atlas)` is
+defined as that atlas's column being `analysis`. **Every table and figure must go through
+it, naming its atlas.** Two independent notions of "which contacts are in" is how a coverage
+count and a figure come to disagree without anyone noticing.
 
-`no_grey_label` ranks above `excluded_region` on purpose: it is the atlas reporting white
-matter, not a region anyone chose to drop, and merging the two would blur different facts.
+`clinical_white_matter` is the only shared input: presence in `channels.pkl` is the
+surgeons' call, a clinical fact rather than a parcellation's opinion, so it outranks both
+atlases. Everything below it is computed from that atlas's own ROI column.
+
+`no_grey_label` ranks above `excluded_region` on purpose: it is the atlas reporting it has
+nothing to say, not a region anyone chose to drop, and merging the two would blur different
+facts. What it *means* differs by atlas, and each says it in its own terms — for NMM, no
+grey matter within the relocation cap; for DK, no cortex within `DK_MAX_DIST_MM`.
+`roi.exclusion_reason` recognises the `unassigned` sentinel for the same reason: "the atlas
+found white matter" must never be reported as "this region is out of scope".
 
 ## The DK surface path
 
@@ -204,8 +276,9 @@ matter, not a region anyone chose to drop, and merging the two would blur differ
 FreeSurfer's `fsaverage` pial surface. It is a **comparison**, and four things about it must
 survive any change:
 
-- **It is not the primary label and nothing downstream may treat it as one.** See "Critical
-  boundaries" above.
+- **It is a peer, not a subordinate — and not a primary either.** See "Critical boundaries"
+  above. It scopes and classifies itself; nothing about it may be defined in terms of NMM's
+  labels, and nothing of NMM's in terms of its.
 - **The transform is FreeSurfer's MNI152↔MNI305 affine, and only that.** `icbm_spm2tal` and
   Brett's `mni2tal` both target *Talairach*; MNI305 was built to approximate Talairach, so
   applying either before an fsaverage lookup adds several millimetres rather than removing
@@ -224,17 +297,36 @@ survive any change:
   the table's own **keys**, and send anything outside the table to `UNLABELLED`. This bug was
   in the first working version and cost 0.7 points of agreement; a test now reads the raw
   file and asserts the mapping, because nothing downstream can catch it.
-- **`dk_prob` is a vertex-count fraction, `primary_prob` a voxel-count fraction.** The
-  fsaverage mesh is denser in sulci. Comparing the two as numbers is meaningless.
-- **Two DK parcels must never resolve to the same structure unless it is declared.** A
-  shared canonical key turns a boundary disagreement into an agreement, and usually only in
-  one direction, which is what makes it invisible. This is not hypothetical: DK's
+- **`dk_prob` is a vertex-count fraction, `nmm_prob` a voxel-count fraction.** The fsaverage
+  mesh is denser in sulci. Comparing the two as numbers is meaningless — they appear under
+  one `median_prob` column in the two `roi_summary.csv` files and are still not the same
+  quantity.
+- **`dk_far_from_surface` (> `DK_FAR_MM`, 5 mm) is a flag, never a filter.**
+  `dk_dist_to_surface_mm` is the gap to the *fsaverage template* surface, so it mixes genuine
+  depth with normalisation error and with fsaverage not being this participant's brain. The
+  ECoG grids sit on the cortex by construction and still read a 3.43 mm median, with 34 of
+  118 over 5 mm. Excluding on it would drop contacts for a registration reason — one ECoG
+  participant alone would lose 27. `DK_MAX_DIST_MM` (10 mm) is the structural cap and binds
+  on nobody today; report the distribution beside every DK number rather than trimming it.
+- **Two parcels must never resolve to the same ROI unless it is declared.** This is now
+  structural — the ROI each parcel maps to is written down in `roi._TABLE`, and `_index`
+  raises if two rows claim one label — but the reason still holds: a shared name turns a
+  boundary disagreement into an agreement, usually in only one direction, which is what
+  makes it invisible. This is not hypothetical: DK's
   `inferiorparietal` is *not* the classical inferior parietal lobule — supramarginal is a
   separate, disjoint parcel and what keeps the name is essentially the angular gyrus, 28 mm
   posterior — and encoding the classical containment silently excused one crossing while
-  penalising its mirror image. Every real exception is in `surface.DK_MAY_SHARE` with a
-  reason, and a test rejects anything not on that list. Do not add to it to make a number
-  move; DK parcel names are not reliable descriptions of DK parcel extents.
+  penalising its mirror image. `supramarginal` and `angular` are therefore deliberately
+  *not* related to each other in `roi.RELATED`: both atlases draw that boundary, they just
+  draw it in different places, so a crossing is a real disagreement of the aMTG/pMTG kind.
+  Every genuine containment is in `roi.RELATED` with a reason. Do not add to it to make a
+  number move; DK parcel names are not reliable descriptions of DK parcel extents.
+- **A region only one atlas can express is `not comparable`, never a disagreement.** DK's
+  `pSTS` (the STS banks, which NMM divides between STG and MTG) and NMM's
+  `frontal operculum` (which DK splits between `parsopercularis` and `insula`) are excused
+  structurally — `roi.comparable` requires both ROIs to be expressible by both atlases — so
+  neither needs listing as a special case. "The other atlas has no such parcel" and "the two
+  atlases disagree" are different facts and are never pooled; both counts are reported.
 
 There is **no outside cross-check for this path** — nothing has computed DK labels for these
 electrodes but us. Do not present the two labellings as equally verified.
@@ -301,10 +393,17 @@ participant's own `BrainSurfRaw` for native. Do not substitute fsaverage or anot
 template: that would draw the brain in MNI305 while the contacts are in MNI152. (The
 fsaverage surface in `surface.py` is queried, never drawn, for exactly this reason.)
 
-There are **two palette schemes**, `nmm` and `dk`, differing only in which label strings
-belong to which family. `FAMILY_HUES` is shared and must stay shared — a region drawn blue
-in one figure set must be blue in the other, or the two cannot be read together. Shades may
-differ where a family has a different number of members; hues may not, and a test asserts it.
+There is **one palette**, keyed on the shared ROI vocabulary and used by both figure sets.
+A region is the same colour in the `nmm` and `dk` figures because it is the same entry, not
+because a test checks that two tables agree. Family and rank live on `roi.ROI`, so adding a
+region colours it in both sets at once and cannot colour it in only one.
+
+This replaced two schemes (`region_palette_dk.json`, `LABEL_FAMILY_DK`, a `scheme` parameter
+threaded through `palette.py` and `viz.py`). That design had a real defect, not just
+duplication: `repin --scheme dk` ranked DK regions over **NMM's** analysis set, and the
+excluded-region filter was NMM-only because `exclusion_reason` did not speak DK's names — so
+`entorhinal` and `parahippocampal` held named colours in the DK palette while the scope
+excluded them. Do not reintroduce a per-atlas palette.
 
 ## Validation
 
@@ -321,5 +420,15 @@ differ where a family has a different number of members; hues may not, and a tes
 4. Relocation: displacement collinear with the shank axis, never over the cap, `label_before`
    non-cortical and `label_after` cortical, idempotent on re-run.
 5. Subdivision: a parcel's halves partition it exactly; centroid y of `a*` > `p*`.
+6. **The ROI map is a re-expression, not a re-scoping.** NMM's analysis set is 643 and the
+   surgeon-kept count 1340; both are asserted. Mapping NMM's parcels into the shared
+   vocabulary was 1:1, so any change to either number is a bug in `roi._TABLE`, not a
+   result. DK's 693 is asserted for the same reason — to catch a silent scope change.
+7. Symmetry: agreement and comparability are the same in both directions; no atlas label
+   maps to two ROIs; a right-hemisphere region never merges into its left counterpart and
+   never enters the analysis.
 
-State what was run and what it printed, including checks that were skipped.
+State what was run and what it printed, including checks that were skipped. **A skipped
+test is not a passing one** — `conftest._share_available()` swallows `OSError`, so a
+transient `N:` dropout silently converts ~45 tests into skips and reads as "share not
+mounted". If a run reports unexpected skips, re-run before concluding anything.

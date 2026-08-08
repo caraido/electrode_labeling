@@ -1,6 +1,5 @@
 {
-  "_comment": "Pinned named regions for the nmm coverage figures. Regenerate with `python -m electrode_labeling.cli repin --scheme nmm --write`; hues live in electrode_labeling/palette.py, are shared between schemes, and do not change with the cohort.",
-  "scheme": "nmm",
+  "_comment": "Pinned named regions for the coverage figures, in the shared ROI vocabulary -- ONE palette, used by both atlases, so a region is the same colour in the nmm and dk figure sets by construction. Regenerate with `python -m electrode_labeling.cli repin --write`; hues live in electrode_labeling/palette.py and do not change with the cohort.",
   "families": {
     "middle temporal": [
       "aMTG",
@@ -8,7 +7,8 @@
     ],
     "superior temporal": [
       "aSTG",
-      "pSTG"
+      "pSTG",
+      "pSTS"
     ],
     "inferior temporal": [
       "aITG",
@@ -19,14 +19,14 @@
       "pFus"
     ],
     "temporal pole": [
-      "Left TMP temporal pole"
+      "temporal pole"
     ],
     "parietal": [
-      "Left SMG supramarginal gyrus",
-      "Left AnG angular gyrus"
+      "supramarginal",
+      "angular"
     ],
     "dorsal parietal": [
-      "Left SPL superior parietal lobule"
+      "superior parietal"
     ]
   }
 }

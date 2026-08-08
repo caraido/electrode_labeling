@@ -38,7 +38,7 @@ quantitative handle on error this method offers:
                             Talairach correction crept in.  ~2.2 mm is right.
 
 The winner's ``dk_prob`` is a **vertex-count** fraction on a mesh whose vertex density
-varies with folding.  NMM's ``primary_prob`` is a voxel-count fraction on a uniform grid.
+varies with folding.  NMM's ``nmm_prob`` is a voxel-count fraction on a uniform grid.
 They are not the same quantity and must not be compared as numbers.
 """
 from __future__ import annotations
@@ -51,7 +51,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from . import config, label as label_mod, subdivide
+from . import config, label as label_mod, roi as roi_mod, subdivide
 
 # --------------------------------------------------------------- MNI152 <-> MNI305
 
@@ -406,145 +406,26 @@ DK_SUBDIVISIONS: dict[str, dict] = {
     "fusiform":         dict(axis="y", n=2, labels=("pFus", "aFus")),
 }
 
-#: DK's counterpart to :data:`config.EXCLUDED_REGIONS`.  **Reporting only** -- `usage` stays
-#: NMM-defined, so the DK figures draw the same contacts the NMM figures do and a
-#: disagreement shows up as a visible colour change rather than a different denominator.
+#: **Retired -- the scope now lives in :mod:`roi`, once, for both atlases.**
 #:
-#: Two asymmetries are real and are not papered over.  DK has no planum polare or planum
-#: temporale -- both are inside `superiortemporal` -- so the auditory-belt exclusion is
-#: narrower here than in NMM.  And DK has no subcortical parcels at all, which is the point:
-#: it is a surface atlas, and the `subcortical` exclusion is what makes the analysis set
-#: something DK can represent.
-DK_EXCLUDED_REGIONS: dict[str, tuple[str, ...]] = {
-    "sensorimotor": ("precentral", "postcentral", "paracentral"),
-    "occipital": ("lateraloccipital", "lingual", "cuneus", "pericalcarine"),
-    "auditory_belt": ("transversetemporal",),
-}
-
-
-def dk_exclusion_reason(label: str) -> str:
-    for reason, labels in DK_EXCLUDED_REGIONS.items():
-        if label in labels:
-            return reason
-    return ""
-
-
-#: DK ROI -> the structures it could reasonably be, in :func:`label.canonical`'s vocabulary.
+#: What used to be here: `DK_EXCLUDED_REGIONS` (a blacklist, reporting-only, because `usage`
+#: was NMM's), `DK_CANONICAL` (DK -> a third set of comparison keys), `DK_MAY_SHARE` (the
+#: guard for two DK parcels collapsing onto one key) and `NMM_WITHOUT_DK_COUNTERPART`.
 #:
-#: A tuple rather than one key where the correspondence is genuinely many-to-one.
-#: `pSTS` (DK's `bankssts`) is the clearest case: it is the banks of the superior temporal
-#: sulcus, which NMM has no parcel for and divides between STG and MTG, so counting it as a
-#: disagreement with either would be counting a difference in the atlases as an error in the
-#: labels.  Measured on this cohort the split is 11 pMTG / 8 pSTG, i.e. genuinely both.
-DK_CANONICAL: dict[str, tuple[str, ...]] = {
-    "aMTG": ("MTG",), "pMTG": ("MTG",), "middletemporal": ("MTG",),
-    "aSTG": ("STG",), "pSTG": ("STG",), "superiortemporal": ("STG",),
-    "pSTS": ("STG", "MTG"),
-    "aITG": ("ITG",), "pITG": ("ITG",), "inferiortemporal": ("ITG",),
-    "aFus": ("Fus",), "pFus": ("Fus",), "fusiform": ("Fus",),
-    # Entorhinal cortex sits *on* the parahippocampal gyrus, so a `parahippocampal` label on
-    # an entorhinal contact is coarse but not wrong.  Declared in both directions -- the
-    # containment does not care which atlas said which.
-    "entorhinal": ("Ent", "PHG"),
-    "parahippocampal": ("PHG", "Ent"),
-    "temporalpole": ("TMP",),
-    "transversetemporal": ("TTG",),
-    "insula": ("Ins",),
-    # **DK's `inferiorparietal` is not the inferior parietal lobule.**  Classically the IPL
-    # is supramarginal + angular, but DK carves supramarginal out as its own parcel and what
-    # is left -- disjoint from it, centroid 28 mm further posterior at y = -66 against -38 --
-    # is essentially the angular gyrus.  So `SMG` must NOT appear here: both atlases draw an
-    # SMG/angular boundary, they just draw it in different places, and a crossing is a real
-    # boundary disagreement of exactly the aMTG/pMTG kind.  Listing SMG made the scoring
-    # asymmetric -- NMM-SMG/DK-inferiorparietal counted as agreement while the mirror-image
-    # NMM-AnG/DK-supramarginal counted as disagreement.
-    #
-    # `IPL` stays on both, and only on both: it is AnatMacro's combined inferior parietal
-    # lobule, which genuinely contains each of them.
-    "supramarginal": ("SMG", "IPL"),
-    "angular": ("AnG", "IPL"),
-    "superiorparietal": ("SPL",),
-    "precuneus": ("PCu",),
-    "IFG": ("IFG",),
-    "middlefrontal": ("MFG",),
-    "superiorfrontal": ("SFG",),
-    "orbitofrontal": ("Orb",),
-    "cingulate": ("Cing",),
-    "precentral": ("PrG",),
-    "postcentral": ("PoG",),
-    "paracentral": ("PrG", "PoG", "SFG"),
-    "lateraloccipital": ("Occ",),
-    "lingual": ("Ling", "Occ"),
-    "cuneus": ("Occ",),
-    "pericalcarine": ("Occ",),
-}
-
-
-#: Pairs of DK ROIs that are *allowed* to share a canonical key, each with the reason.
+#: All four existed because the two atlases had no shared vocabulary and DK's answers were
+#: scored against NMM's.  With :mod:`roi` they are structural instead of policed:
 #:
-#: Two different DK parcels resolving to the same structure is almost always a mistake -- it
-#: silently converts a boundary disagreement into an agreement, and only in one direction,
-#: which is how `inferiorparietal` came to claim `SMG`.  The exceptions are real and few, so
-#: they are declared rather than left to inspection, and a test rejects any sharing that is
-#: not on this list.
-DK_MAY_SHARE: dict[frozenset, str] = {
-    frozenset({"parahippocampal", "entorhinal"}):
-        "entorhinal cortex sits on the parahippocampal gyrus -- genuine containment",
-    frozenset({"supramarginal", "angular"}):
-        "both are inside AnatMacro's combined inferior parietal lobule (IPL)",
-    frozenset({"pSTS", "aSTG"}): "the STS banks: NMM divides this cortex between STG and MTG",
-    frozenset({"pSTS", "pSTG"}): "the STS banks: NMM divides this cortex between STG and MTG",
-    frozenset({"pSTS", "superiortemporal"}): "the STS banks",
-    frozenset({"pSTS", "aMTG"}): "the STS banks",
-    frozenset({"pSTS", "pMTG"}): "the STS banks",
-    frozenset({"pSTS", "middletemporal"}): "the STS banks",
-    frozenset({"paracentral", "precentral"}): "paracentral lobule spans the central sulcus",
-    frozenset({"paracentral", "postcentral"}): "paracentral lobule spans the central sulcus",
-    frozenset({"paracentral", "superiorfrontal"}): "paracentral abuts SFG on the medial wall",
-    frozenset({"lingual", "lateraloccipital"}): "both occipital",
-    frozenset({"lingual", "cuneus"}): "both occipital",
-    frozenset({"lingual", "pericalcarine"}): "both occipital",
-    frozenset({"lateraloccipital", "cuneus"}): "both occipital",
-    frozenset({"lateraloccipital", "pericalcarine"}): "both occipital",
-    frozenset({"cuneus", "pericalcarine"}): "both occipital",
-}
-
-
-#: Structures NMM names that DK has no parcel for at all, so no verdict is possible.
+#: * scope          -- one whitelist, `roi.IN_ANALYSIS`, applied through `roi.DK_TO_ROI`
+#: * agreement      -- `roi.agrees`, ROI equality plus the declared `roi.RELATED`
+#: * comparability  -- `roi.comparable`: a region only one atlas can express is not compared,
+#:                     which covers DK's `pSTS` and NMM's `frontal operculum` without either
+#:                     needing to be listed as a special case
+#: * two parcels sharing a structure -- impossible to do silently, because the ROI each DK
+#:                     parcel maps to is written down in one table
 #:
-#: Declared rather than left to a gap in `label._CANONICAL`, because "we never wrote a
-#: mapping" and "the other atlas genuinely has no such parcel" look identical from the
-#: outside and mean opposite things.  A contact here is `not comparable`, the same state
-#: DK's `pSTS` produces in the other direction.
-NMM_WITHOUT_DK_COUNTERPART: dict[str, str] = {
-    "FO": "DK has no frontal-operculum parcel; that cortex falls inside parsopercularis "
-          "or insula depending on where the contact sits",
-}
-
-
-def _nmm_keys(nmm_label: str) -> set:
-    return label_mod.canonical(str(nmm_label)) - set(NMM_WITHOUT_DK_COUNTERPART)
-
-
-def agrees(nmm_label: str, dk_label: str) -> bool:
-    """Whether the two atlases name the same structure.
-
-    Same standard as the NMM-vs-AnatMacro check in :mod:`label`: resolve both to a shared
-    vocabulary and ask whether they overlap.  When either side resolves to nothing
-    comparable the answer is "not a disagreement" -- an unresolvable pair is missing
-    information, and scoring it as a mismatch would inflate the disagreement rate with
-    cases nobody can act on.  :func:`agreement_summary` counts those separately.
-    """
-    left = _nmm_keys(nmm_label)
-    right = set(DK_CANONICAL.get(str(dk_label), ()))
-    if not left or not right:
-        return True
-    return bool(left & right)
-
-
-def comparable(nmm_label: str, dk_label: str) -> bool:
-    """Whether :func:`agrees` had anything to work with for this pair."""
-    return bool(_nmm_keys(nmm_label) and DK_CANONICAL.get(str(dk_label), ()))
+#: The asymmetries DK_EXCLUDED_REGIONS documented are still real and are recorded in
+#: :mod:`roi` where the affected regions are defined: DK has no planum polare or planum
+#: temporale (both sit inside `superiortemporal`), and no subcortical parcels whatsoever.
 
 
 # ------------------------------------------------------------------------ labelling
@@ -629,13 +510,28 @@ def label_dk(contacts: pd.DataFrame, radius_mm: float = config.RADIUS_MM,
     out["dk_boundary_margin_mm"] = margin
     out["dk_split_distance_mm"] = split
     out["dk_radius_used_mm"] = radius_used
-    out["dk_exclusion_reason"] = [dk_exclusion_reason(v) for v in out["dk_parcel"]]
+    # DK's own words -> the shared vocabulary, through DK's own map.  Nothing here consults
+    # `nmm_roi`: an empty `dk_label` means DK found no cortex within `DK_MAX_DIST_MM`, which
+    # is DK's own "I have nothing to say", not NMM's.
+    out["dk_roi"] = [roi_mod.roi_of(v, "dk") if v else "" for v in out["dk_label"]]
+    out["dk_exclusion_reason"] = [roi_mod.exclusion_reason(v) if v else ""
+                                  for v in out["dk_roi"]]
+    # A quality flag, deliberately **not** an exclusion.  `dk_dist_to_surface_mm` is the gap
+    # to the *fsaverage template* surface, so it mixes genuine depth with normalisation error
+    # and with fsaverage not being this participant's brain -- the ECoG grids, which sit on
+    # the cortex by construction, read a 3.4 mm median.  Excluding on it would drop contacts
+    # for a registration reason.  `DK_MAX_DIST_MM` is the structural cap; this is a flag, and
+    # its distribution is reported beside every DK number.
     out["dk_far_from_surface"] = out["dk_dist_to_surface_mm"] > DK_FAR_MM
     out["dk_unrepresentable"] = out["dk_method"] == "too_far"
-    if "primary_label" in out.columns:
-        out["dk_agrees"] = [agrees(a, b) for a, b in zip(out["primary_label"], out["dk_label"])]
-        out["dk_comparable"] = [comparable(a, b)
-                                for a, b in zip(out["primary_label"], out["dk_label"])]
+    out[label_mod.USAGE_COLUMN["dk"]] = label_mod.usage_for(out, "dk")
+    if "nmm_roi" in out.columns:
+        # Agreement is ROI equality in the shared vocabulary -- symmetric, with neither
+        # atlas serving as the reference the other is scored against.
+        out["dk_agrees"] = [roi_mod.agrees(a, b)
+                            for a, b in zip(out["nmm_roi"], out["dk_roi"])]
+        out["dk_comparable"] = [roi_mod.comparable(a, b)
+                                for a, b in zip(out["nmm_roi"], out["dk_roi"])]
     return out
 
 
@@ -699,11 +595,52 @@ def transform_check(n_sample: int | None = None) -> dict:
     }
 
 
-def agreement_summary(contacts: pd.DataFrame) -> str:
-    """One paragraph: how often NMM and DK name the same structure, over the analysis set."""
+def comparison_set(contacts: pd.DataFrame) -> pd.DataFrame:
+    """The contacts either atlas puts in its analysis -- the **union**, not one atlas's set.
+
+    The two atlases scope themselves independently and therefore disagree about membership.
+    Running the comparison over NMM's set would reinstate exactly the asymmetry this design
+    removes: DK would be reported only where NMM already agreed it belonged, and the contacts
+    DK alone includes -- the most interesting rows -- would never appear.
+
+    Every row carries ``in_nmm_analysis`` and ``in_dk_analysis`` so any number taken from
+    here can say which set it came from.  :func:`scope_divergence` enumerates the difference.
+    """
     from . import report
 
-    analysis = report.analysis_set(contacts)
+    nmm_in = contacts.index.isin(report.analysis_set(contacts, "nmm").index)
+    dk_in = contacts.index.isin(report.analysis_set(contacts, "dk").index)
+    out = contacts[nmm_in | dk_in].copy()
+    out["in_nmm_analysis"] = nmm_in[nmm_in | dk_in]
+    out["in_dk_analysis"] = dk_in[nmm_in | dk_in]
+    return out
+
+
+def scope_divergence(contacts: pd.DataFrame) -> pd.DataFrame:
+    """The contacts one atlas includes and the other does not, named, with both verdicts.
+
+    **A result, not bookkeeping.**  It is the concrete form of "the two parcellations draw
+    the region boundaries in different places": each row is a contact where that difference
+    changed whether it entered the analysis at all.
+    """
+    from . import report
+
+    out = report.with_display_id(comparison_set(contacts)).copy()
+    out = out[out.in_nmm_analysis != out.in_dk_analysis]
+    out["included_by"] = np.where(out.in_nmm_analysis, "nmm", "dk")
+    columns = ["display_id", "patient", "contact", "included_by",
+               "nmm_label", "nmm_roi", "dk_label", "dk_roi",
+               "dk_dist_to_surface_mm", "dk_boundary_margin_mm"]
+    return (out[[c for c in columns if c in out.columns]]
+            .sort_values(["included_by", "dk_roi", "nmm_roi", "display_id", "contact"])
+            .reset_index(drop=True))
+
+
+def agreement_summary(contacts: pd.DataFrame) -> str:
+    """One paragraph: how often NMM and DK name the same structure, over the union set."""
+    from . import report
+
+    analysis = comparison_set(contacts)
     if "dk_agrees" not in analysis.columns:
         return "DK labels not computed (run `cli dk`)"
     comparable_rows = analysis[analysis.dk_comparable]
@@ -714,11 +651,18 @@ def agreement_summary(contacts: pd.DataFrame) -> str:
     disagree = comparable_rows[~comparable_rows.dk_agrees]
     near = comparable_rows[~comparable_rows.dk_far_from_surface]
     far = comparable_rows[comparable_rows.dk_far_from_surface]
+    n_nmm = int(analysis.in_nmm_analysis.sum())
+    n_dk = int(analysis.in_dk_analysis.sum())
+    n_both = int((analysis.in_nmm_analysis & analysis.in_dk_analysis).sum())
     return (
-        f"NMM (native volume) vs DK (fsaverage surface) over the {len(analysis)}-contact "
-        f"analysis set: {agree}/{n} comparable contacts name the same structure "
+        f"NMM (native volume) vs DK (fsaverage surface). The two atlases scope themselves "
+        f"independently: NMM's analysis set is {n_nmm} contacts, DK's is {n_dk}, "
+        f"{n_both} are in both, and this comparison runs over the union of "
+        f"{len(analysis)}. Neither is a subset of the other and neither is the reference.\n"
+        f"  {agree}/{n} comparable contacts name the same ROI "
         f"({agree / max(n, 1):.1%}); {len(analysis) - n} pairs are not comparable because "
-        f"one side has no counterpart in the other atlas.\n"
+        f"one side's region has no counterpart parcel in the other atlas (DK's pSTS, NMM's "
+        f"frontal operculum, and every contact one atlas could not label at all).\n"
         f"  distance to the pial surface, mm: median {distance.median():.2f}, "
         f"p90 {distance.quantile(0.9):.2f}, max {distance.max():.2f}; "
         f"{int(analysis.dk_far_from_surface.sum())} contacts are more than "
@@ -768,20 +712,20 @@ def ap_agreement(contacts: pd.DataFrame) -> pd.DataFrame:
     """
     from . import report
 
-    analysis = report.analysis_set(contacts)
+    analysis = comparison_set(contacts)
     rows = []
     for key in ("MTG", "STG", "ITG", "Fus"):
         anterior, posterior = f"a{key}", f"p{key}"
         pair = [anterior, posterior]
-        both = analysis[analysis.primary_label.isin(pair) & analysis.dk_label.isin(pair)]
+        both = analysis[analysis.nmm_roi.isin(pair) & analysis.dk_roi.isin(pair)]
         rows.append({
             "gyrus": key,
             "n_same_gyrus": len(both),
-            "n_same_side": int((both.primary_label == both.dk_label).sum()),
+            "n_same_side": int((both.nmm_roi == both.dk_roi).sum()),
             "n_nmm_anterior_dk_posterior":
-                int(((both.primary_label == anterior) & (both.dk_label == posterior)).sum()),
+                int(((both.nmm_roi == anterior) & (both.dk_roi == posterior)).sum()),
             "n_nmm_posterior_dk_anterior":
-                int(((both.primary_label == posterior) & (both.dk_label == anterior)).sum()),
+                int(((both.nmm_roi == posterior) & (both.dk_roi == anterior)).sum()),
         })
     out = pd.DataFrame(rows)
     out["agreement"] = (out.n_same_side / out.n_same_gyrus.clip(lower=1)).round(4)
@@ -801,17 +745,20 @@ def crosstab(contacts: pd.DataFrame) -> pd.DataFrame:
     """
     from . import report
 
-    analysis = report.analysis_set(contacts)
-    table = pd.crosstab(analysis["primary_label"], analysis["dk_label"])
+    analysis = comparison_set(contacts)
+    table = pd.crosstab(analysis["nmm_roi"], analysis["dk_roi"])
     table["_total"] = table.sum(axis=1)
     return table.sort_values("_total", ascending=False).reset_index()
 
 
 #: Per-contact DK columns worth publishing, in reading order.
 DK_COLUMNS = [
-    "display_id", "patient", "contact", "shank", "usage",
-    "primary_label", "dk_label", "dk_agrees", "dk_comparable",
-    "dk_parcel", "dk_point_label", "dk_prob", "dk_n_vertices", "dk_method",
+    "display_id", "patient", "contact", "shank", "usage_dk",
+    # `dk_parcel` is the annotation's own word, `dk_label` it post-merge/post-subdivision,
+    # `dk_roi` the shared vocabulary.  `nmm_roi` sits beside it so the two verdicts can be
+    # read on one line; it is the *other atlas's* answer, not an input to this one.
+    "dk_parcel", "dk_label", "dk_roi", "nmm_roi", "dk_agrees", "dk_comparable",
+    "dk_point_label", "dk_prob", "dk_n_vertices", "dk_method",
     "dk_radius_used_mm", "dk_dist_to_surface_mm", "dk_boundary_margin_mm",
     "dk_split_distance_mm", "dk_transform_mm", "dk_exclusion_reason",
     "dk_far_from_surface", "dk_unrepresentable",
@@ -828,16 +775,27 @@ def labels_table(contacts: pd.DataFrame) -> pd.DataFrame:
 
 
 def dk_summary(contacts: pd.DataFrame) -> pd.DataFrame:
-    """One row per DK ROI over the analysis set, with the mm quantities that qualify it."""
+    """One row per DK ROI over **DK's own** analysis set, with the mm that qualify it.
+
+    The counterpart of `nmm/roi_summary.csv`, and written to `dk/roi_summary.csv` under that
+    name because they are the same table computed from different atlases.  It used to run
+    over NMM's analysis set, which made "DK's coverage" a statement about NMM's scope.
+
+    `dk_far_from_surface` is reported per ROI rather than filtered on: the distance is to the
+    *fsaverage template* surface, so it carries normalisation and template error as well as
+    depth, and dropping rows on it would remove contacts for a registration reason. Reported
+    so the reader can weigh it; see `DK_FAR_MM`.
+    """
     from . import report
 
-    analysis = report.with_display_id(report.analysis_set(contacts))
-    grouped = analysis.groupby("dk_label").agg(
+    analysis = report.with_display_id(report.analysis_set(contacts, "dk"))
+    grouped = analysis.groupby("dk_roi").agg(
         n_participants=("display_id", "nunique"),
         n_contacts=("contact", "size"),
         median_prob=("dk_prob", "median"),
         median_dist_to_surface_mm=("dk_dist_to_surface_mm", "median"),
         median_boundary_margin_mm=("dk_boundary_margin_mm", "median"),
+        n_far_from_surface=("dk_far_from_surface", "sum"),
         n_agree_with_nmm=("dk_agrees", "sum"),
     )
     return grouped.sort_values("n_contacts", ascending=False).reset_index()
@@ -853,7 +811,7 @@ def three_condition_table(contacts: pd.DataFrame) -> pd.DataFrame:
     """
     from . import report
 
-    analysis = report.with_display_id(report.analysis_set(contacts)).copy()
+    analysis = report.with_display_id(comparison_set(contacts)).copy()
     mni_parcel = analysis.get("label_after")
     if mni_parcel is None:
         return pd.DataFrame()
@@ -866,8 +824,8 @@ def three_condition_table(contacts: pd.DataFrame) -> pd.DataFrame:
         "contact": analysis["contact"],
         "nmm_native_parcel": native_parcel.to_numpy(),
         "nmm_mni_parcel": mni_parcel.to_numpy(),
-        "nmm_native_roi": analysis["primary_label"].to_numpy(),
-        "dk_roi": analysis["dk_label"].to_numpy(),
+        "nmm_native_roi": analysis["nmm_roi"].to_numpy(),
+        "dk_roi": analysis["dk_roi"].to_numpy(),
     })
     out["native_vs_mni_same"] = [
         bool(a) and bool(b) and bool(label_mod.canonical(a) & label_mod.canonical(b))

@@ -21,16 +21,28 @@ rather than left to care:
 
 Re-running is idempotent: the two columns are recomputed and overwritten, nothing else moves.
 
-## What the labels say
+## What the labels say -- every region, not just the ones in scope
 
-Figure vocabulary, so the column and the figure agree:
-
-``<region>``      the display name the figures use, when the contact is in the main analysis
-``other``         a well-localised contact outside the analysis scope -- hippocampus,
-                  frontal, occipital, medial, whatever it is.  The atlas label still exists
-                  in `output/nmm/contacts_labeled.csv`; it is *this column* that is scoped.
-``white matter``  the atlas found no grey matter within the relocation cap
+``<region>``      the atlas's region for this contact.  **Always**, whatever the analysis
+                  does with it: `aMTG`, but equally `Hippocampus`, `middle frontal`,
+                  `insula`, `PrG precentral gyrus`.
+``white matter``  no grey matter within the relocation cap (NMM), or no cortex within
+                  `DK_MAX_DIST_MM` (DK)
 ``unassigned``    the contact has no localisation at all (EH's `W16`-`W18`)
+
+**The scoping decision is deliberately not in these columns.**  An earlier version wrote
+`other` for anything outside the analysis, which put 53% of rows into one bucket and
+destroyed the distinction between a hippocampus contact and a precentral one.  Worse, it
+made the column a function of the current scope: narrow the analysis and every label would
+have to be re-derived from the atlas.
+
+Which regions are in scope lives where a decision belongs, and is regenerated on every run:
+
+* `output/region_scope.csv` -- region -> `in_analysis`, reason, contact count.  The direct
+  companion to these columns; join on the region name.
+* `output/nmm/contacts_labeled.csv` -- per contact, `usage` and `exclusion_reason`.
+* `output/nmm/excluded_regions.csv` -- every set-aside contact, named, with its reason.
+* `output/run_manifest.json` -- the rule itself, and `config.ANALYSIS_REGIONS` in code.
 
 Note "white matter" can never come from the clinical side here: presence in `channels.pkl`
 *is* the surgeon's grey call, so every row in these files was designated grey by a human.
@@ -43,7 +55,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from . import config, label as label_mod, palette
+from . import config, label as label_mod, roi as roi_mod
 
 #: The two columns added.  Nothing else is written.
 NMM_COLUMN = "nmm_roi"
@@ -56,24 +68,30 @@ UNLOCALISED = "unassigned"
 
 BACKUP_SUFFIX = ".bak"
 
-#: Where a run writes.  Two shapes, because the two destinations want different things.
+#: Where a run writes, and how.  Three shapes, because the destinations differ in what is
+#: safe to do to them.
 #:
-#: ``main``   `main/data/{PAT}/` -- edited **in place**, original copied to `*.pkl.bak`
-#:            first.  This is the project's own working copy.
-#: ``share``  the lab's `PICKLE_SHARE` -- **nothing is modified**.  Each file is read and a
-#:            sibling `<stem>_new.pkl` is written beside it.  Other people's analyses read
-#:            that tree; adding a file is additive, replacing one is not, and no amount of
-#:            backing up makes the second safe to do on someone else's behalf.
+#: ``main``           `main/data/{PAT}/` -- edited **in place**, original copied to
+#:                    `*.pkl.bak` first.  This is the project's own working copy.
+#: ``share``          the lab's `PICKLE_SHARE` -- **nothing is modified**.  Each file gets a
+#:                    sibling `<stem>_new.pkl`.  Additive, so it cannot disturb anyone.
+#: ``share-inplace``  the same tree, edited **in place**, with a `*.pkl.bak` written first.
+#:                    Other people's analyses read that tree, so this changes what they get
+#:                    on their next run.  Spelled out in full rather than hidden behind a
+#:                    flag on ``share``: the difference between the two is the difference
+#:                    between adding a file and changing everyone's input.
 TARGETS = {
-    "main": dict(root=None, suffix="", backup=True),
-    "share": dict(root=None, suffix="_new", backup=False),
+    "main": dict(root="main", suffix="", backup=True),
+    "share": dict(root="share", suffix="_new", backup=False),
+    "share-inplace": dict(root="share", suffix="", backup=True),
 }
 
 NEW_SUFFIX = "_new"
 
 
 def _root(target: str) -> Path:
-    return config.MAIN / "data" if target == "main" else config.PICKLE_SHARE
+    return (config.MAIN / "data" if TARGETS[target]["root"] == "main"
+            else config.PICKLE_SHARE)
 
 
 def channels_files(patient: str, target: str = "main") -> list[Path]:
@@ -114,43 +132,46 @@ def task_coverage(target: str = "main") -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
-def _figure_name(label: str, scheme: str, named: set) -> str:
-    """What the figure legend calls this label, or ``other`` if the figure greys it.
+def _label_map(contacts: pd.DataFrame, patient: str) -> tuple[dict, dict, dict]:
+    """``channel_name -> ROI`` per atlas, plus which channels each atlas puts in its analysis.
 
-    "Figure vocabulary" has to mean exactly that.  A contact can be in the analysis --
-    which is NMM-defined -- while DK calls it something outside the DK legend: two contacts
-    in the current run are NMM-analysis but DK-`lingual` and DK-`postcentral`.  The DK
-    figure draws those grey, so this column says `other` rather than inventing a legend
-    entry that no figure shows.
+    **The two atlases are read independently.**  Each column comes from its own `*_roi`
+    column -- the shared vocabulary that :mod:`roi` produced from that atlas's own labels --
+    and neither branch consults the other.  This used to be untrue in one place: when NMM
+    could not assign a contact, *both* columns were written `white matter`, so `dk_roi` said
+    "NMM found no grey matter" while its docstring claimed it meant "no cortex within
+    DK_MAX_DIST_MM".  It affected one contact in the current cohort; the pattern was the
+    problem, and it is gone rather than corrected.
+
+    `white matter` means that atlas found nothing: no grey matter within the relocation cap
+    for NMM, no cortex within `surface.DK_MAX_DIST_MM` for DK.  Everything else is a region.
+
+    Analysis membership is returned **separately, and per atlas**.  It is not recoverable
+    from the label columns -- which is the point: the columns say what a contact *is*, and
+    `usage_nmm` / `usage_dk` say what each analysis does with it.  Conflating the two is what
+    once made 53% of rows read `other`.
     """
-    return palette.display(label, scheme) if label in named else OTHER
-
-
-def _label_map(contacts: pd.DataFrame, patient: str) -> tuple[dict, dict]:
-    """``channel_name -> label`` for one participant, in figure vocabulary."""
     subset = contacts[contacts.patient == patient]
-    nmm_named = set(palette.named())
-    dk_named = set(palette.named(scheme="dk"))
-    nmm, dk = {}, {}
-    for row in subset.itertuples():
-        analysis = row.usage == label_mod.ANALYSIS
-        if row.primary_label == label_mod.UNASSIGNED:
-            nmm[row.contact] = WHITE_MATTER
-            dk[row.contact] = WHITE_MATTER
-            continue
-        nmm[row.contact] = (_figure_name(row.primary_label, "nmm", nmm_named)
-                            if analysis else OTHER)
-        dk_label = getattr(row, "dk_label", "")
-        dk[row.contact] = (_figure_name(dk_label, "dk", dk_named)
-                           if analysis and dk_label else OTHER)
-    return nmm, dk
+    names = {"nmm": {}, "dk": {}}
+    analysis = {"nmm": set(), "dk": set()}
+    for atlas in ("nmm", "dk"):
+        roi_column = label_mod.ROI_COLUMN[atlas]
+        usage_column = label_mod.USAGE_COLUMN[atlas]
+        for row in subset.itertuples():
+            value = str(getattr(row, roi_column, "") or "")
+            names[atlas][row.contact] = (WHITE_MATTER
+                                         if value in ("", label_mod.UNASSIGNED)
+                                         else value)
+            if getattr(row, usage_column, "") == label_mod.ANALYSIS:
+                analysis[atlas].add(row.contact)
+    return names["nmm"], names["dk"], analysis
 
 
 def write_patient(contacts: pd.DataFrame, patient: str, dry_run: bool = False,
                   target: str = "main") -> list[dict]:
     """Add the two columns to every `channels.pkl` this participant has."""
     spec = TARGETS[target]
-    nmm, dk = _label_map(contacts, patient)
+    nmm, dk, analysis = _label_map(contacts, patient)
     written = []
     for path in channels_files(patient, target):
         frame = pd.read_pickle(path)
@@ -159,6 +180,11 @@ def write_patient(contacts: pd.DataFrame, patient: str, dry_run: bool = False,
         destination = output_path(path, spec["suffix"])
 
         record = {
+            # The target is on every row rather than in the filename.  One log covering all
+            # three destinations only works if a row says which one it came from, and a log
+            # per target meant three near-identical files each silently replaced by the next
+            # run of its own target.
+            "target": target,
             "patient": patient,
             "source": path.name,
             "written": destination.name,
@@ -166,13 +192,18 @@ def write_patient(contacts: pd.DataFrame, patient: str, dry_run: bool = False,
             # A channel in the pkl with no localisation at all -- EH's W16-W18.  Reported,
             # never silently blanked.
             "unlocalised": int((~names.isin(nmm)).sum()),
-            "in_analysis": 0,
+            "in_analysis_nmm": 0,
+            "in_analysis_dk": 0,
             "backup": "",
         }
         new_nmm = [nmm.get(n, UNLOCALISED) for n in names]
         new_dk = [dk.get(n, UNLOCALISED) for n in names]
-        record["in_analysis"] = int(sum(v not in (OTHER, WHITE_MATTER, UNLOCALISED)
-                                        for v in new_nmm))
+        # From `usage`, not from the label column -- the column no longer encodes scope,
+        # which is the whole point of writing every region rather than `other`.
+        # Per atlas, because the two analysis sets differ -- that difference is a result
+        # (see `nmm_vs_dk_scope.csv`), not something to reconcile into one number here.
+        record["in_analysis_nmm"] = int(names.isin(analysis["nmm"]).sum())
+        record["in_analysis_dk"] = int(names.isin(analysis["dk"]).sum())
 
         if not dry_run:
             if spec["backup"]:
@@ -208,22 +239,94 @@ def write_all(contacts: pd.DataFrame, dry_run: bool = False,
     return pd.DataFrame(rows)
 
 
+#: One log for every destination, at the top of `output/` -- it is about the write itself
+#: (which files, where, how many rows), not about anything a parcellation produced.
+LOG_PATH = config.OUTPUT / "writeback_log.csv"
+
+
+def merge_log(written: pd.DataFrame, target: str, path: Path | None = None) -> pd.DataFrame:
+    """Replace this target's rows in the log, leaving the other targets' rows alone.
+
+    One file rather than `writeback_log_{target}.csv` per destination, which produced three
+    near-identical files.  Merging rather than overwriting is the point: a `main` run must not
+    erase the record that the share was written to, and the share rows are the only trace of a
+    write into a tree this project does not own.
+    """
+    path = path or LOG_PATH
+    if path.exists():
+        previous = pd.read_csv(path)
+        # `target` is absent in logs written before the consolidation; those files were all
+        # single-target, so there is nothing to preserve from them.
+        if "target" in previous.columns:
+            written = pd.concat([previous[previous.target != target], written],
+                                ignore_index=True)
+    return written.sort_values(["target", "patient", "source"]).reset_index(drop=True)
+
+
+def region_scope(contacts: pd.DataFrame) -> pd.DataFrame:
+    """One row per region name that appears in `nmm_roi`, and whether it is in the analysis.
+
+    **The companion to the label columns, and the reason they can stay unfiltered.**  The
+    pkl says what a contact *is*; this says what the current analysis *does* with it.  Keep
+    the two apart and re-scoping is an edit to `config.ANALYSIS_REGIONS` plus a regenerated
+    table -- fold them together and it means re-deriving every label from the atlas again.
+
+    Written next to the other run-level artifacts rather than under an atlas, because it
+    describes a decision about the analysis rather than anything a parcellation produced.
+    """
+    rows = []
+    kept = contacts[contacts.surgeon_kept]
+    for atlas in ("nmm", "dk"):
+        column = label_mod.ROI_COLUMN[atlas]
+        if column not in contacts.columns:
+            continue
+        # Over **every localised contact**, not just the surgeon-kept ones: a region that
+        # only ever appears on an excluded contact still has to be in the table, or a name
+        # can be written into a pkl with nothing to join it against.
+        for name, n in contacts[column].value_counts().items():
+            if not name:
+                continue
+            if name == label_mod.UNASSIGNED:
+                region, reason, inside = WHITE_MATTER, "this atlas found nothing", False
+            else:
+                region = str(name)
+                # Both atlases get a real verdict now.  `in_analysis` used to be None for
+                # every DK row, because scope was defined on NMM's vocabulary; it is defined
+                # on the shared one, so the same question has an answer for each.
+                reason = roi_mod.exclusion_reason(region)
+                inside = (reason == "")
+            rows.append({"atlas": atlas, "region": region,
+                         "in_analysis": inside, "exclusion_reason": reason,
+                         "n_localised": int(n),
+                         "n_contacts": int((kept[column] == name).sum())})
+    out = pd.DataFrame(rows)
+    return out.sort_values(["atlas", "in_analysis", "n_contacts"],
+                           ascending=[True, False, False]).reset_index(drop=True)
+
+
 def summarise(written: pd.DataFrame, coverage: pd.DataFrame) -> str:
     missing_auditory = sorted(coverage.loc[~coverage.auditory_naming, "patient"])
     missing_picture = sorted(coverage.loc[~coverage.picture_naming, "patient"])
     # Per participant, not summed over files: six participants have two task files carrying
     # the same channels, so a row total counts them twice and would not match the analysis
     # set anybody else reports.
-    unique = written.groupby("patient")[["rows", "in_analysis"]].max().sum()
+    unique = written.groupby("patient")[
+        ["rows", "in_analysis_nmm", "in_analysis_dk"]].max().sum()
     renamed = int((written.source != written.written).sum())
     where = (f"{len(written)} new files beside the originals" if renamed
              else f"{len(written)} channels.pkl files")
     lines = [
         f"wrote {NMM_COLUMN} and {DK_COLUMN} into {where} "
         f"across {written.patient.nunique()} participants -- "
-        f"{int(unique.rows)} distinct channels, {int(unique.in_analysis)} in the main "
-        f"analysis ({int(written.rows.sum())} rows written in total, since a participant "
-        f"with two tasks has the same channels in both)",
+        f"{int(unique.rows)} distinct channels "
+        f"({int(written.rows.sum())} rows written in total, since a participant with two "
+        f"tasks has the same channels in both)",
+        # Two numbers, never one: the atlases scope themselves independently, so there is no
+        # single "in the analysis" count to report. Collapsing them would be the same error
+        # the whole symmetry change removed.
+        f"  in the analysis: {int(unique.in_analysis_nmm)} by NMM, "
+        f"{int(unique.in_analysis_dk)} by DK -- the two sets differ, and which contacts "
+        f"differ is in nmm_vs_dk_scope.csv",
     ]
     if renamed:
         lines.append("  nothing existing was modified -- every original is untouched")

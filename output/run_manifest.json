@@ -55,73 +55,47 @@
   "excluded_regions": {
     "rule": "well-localised contacts set aside on anatomical grounds; flagged as `analysis_excluded` in nmm/contacts_labeled.csv and listed in nmm/excluded_regions.csv, never dropped from the table",
     "regions": {
-      "sensorimotor": [
-        "PrG precentral gyrus",
-        "PoG postcentral gyrus",
-        "CO central operculum",
-        "SMC supplementary motor cortex"
-      ],
-      "occipital": [
-        "MOG middle occipital gyrus",
-        "IOG inferior occipital gyrus",
-        "SOG superior occipital gyrus",
-        "Calc calcarine cortex",
-        "Cun cuneus",
-        "LiG lingual gyrus"
-      ],
-      "auditory_belt": [
-        "PP planum polare",
-        "PT planum temporale",
-        "TTG transverse temporal gyrus"
-      ],
-      "subcortical": [
-        "Hippocampus",
-        "Amygdala",
-        "Putamen",
-        "Caudate",
-        "Pallidum",
-        "Accumbens Area",
-        "Thalamus Proper",
-        "Basal Forebrain"
-      ],
-      "medial": [
-        "ACgG anterior cingulate gyrus",
-        "MCgG middle cingulate gyrus",
-        "PCgG posterior cingulate gyrus",
-        "cingulate",
-        "PCu precuneus",
-        "AIns anterior insula",
-        "PIns posterior insula",
-        "insula",
-        "PHG parahippocampal gyrus",
-        "parahippocampal",
-        "Ent entorhinal area"
-      ],
-      "frontal": [
-        "MFG middle frontal gyrus",
-        "SFG superior frontal gyrus",
-        "FO frontal operculum",
-        "FRP frontal pole",
-        "AOrG anterior orbital gyrus",
-        "GRe gyrus rectus",
-        "LOrG lateral orbital gyrus",
-        "MFC medial frontal cortex",
-        "MOrG medial orbital gyrus",
-        "POrG posterior orbital gyrus",
-        "orbitofrontal",
-        "OpIFG opercular part of the inferior frontal gyrus",
-        "OrIFG orbital part of the inferior frontal gyrus",
-        "TrIFG triangular part of the inferior frontal gyrus",
-        "IFG"
-      ]
+      "precuneus": "medial",
+      "insula": "medial",
+      "cingulate": "medial",
+      "entorhinal": "medial",
+      "parahippocampal": "medial",
+      "orbitofrontal": "frontal",
+      "IFG": "frontal",
+      "middle frontal": "frontal",
+      "superior frontal": "frontal",
+      "frontal operculum": "frontal",
+      "precentral": "sensorimotor",
+      "postcentral": "sensorimotor",
+      "paracentral": "sensorimotor",
+      "central operculum": "sensorimotor",
+      "supplementary motor": "sensorimotor",
+      "planum polare": "auditory_belt",
+      "planum temporale": "auditory_belt",
+      "Heschl's": "auditory_belt",
+      "lingual": "occipital",
+      "calcarine": "occipital",
+      "cuneus": "occipital",
+      "lateral occipital": "occipital",
+      "middle occipital": "occipital",
+      "inferior occipital": "occipital",
+      "superior occipital": "occipital",
+      "Hippocampus": "subcortical",
+      "Amygdala": "subcortical",
+      "Putamen": "subcortical",
+      "Caudate": "subcortical",
+      "Pallidum": "subcortical",
+      "Accumbens Area": "subcortical",
+      "Thalamus": "subcortical",
+      "Basal Forebrain": "subcortical"
     },
     "n_excluded": {
-      "sensorimotor": 44,
-      "occipital": 29,
       "auditory_belt": 36,
-      "subcortical": 162,
+      "frontal": 257,
       "medial": 166,
-      "frontal": 257
+      "occipital": 29,
+      "sensorimotor": 44,
+      "subcortical": 162
     },
     "note": "lingual gyrus is counted as occipital (DK/NMM convention) though it abuts fusiform; moving it is a one-line change in config"
   },
@@ -197,7 +171,7 @@
     }
   },
   "provenance": {
-    "git_commit": "ee33877daeca9e43b8f3e3d6bd754fa8d31a5554",
+    "git_commit": "9c2e9ef5f0b1842ac10f62a085b3592cfa98e69e",
     "python": "3.9.25",
     "pandas": "2.3.3"
   },
@@ -218,7 +192,7 @@
       "rule": "argmax over cortical vertices within a sphere; when the sphere is empty the same-width sphere is recentred on the nearest cortex (radius d + r); past DK_MAX_DIST_MM there is no label",
       "radius_mm": 3.0,
       "max_dist_mm": 10.0,
-      "prob_is": "a VERTEX-COUNT fraction on a mesh of non-uniform density -- not comparable as a number to NMM's voxel-count primary_prob"
+      "prob_is": "a VERTEX-COUNT fraction on a mesh of non-uniform density -- not comparable as a number to NMM's voxel-count nmm_prob"
     },
     "subdivision": {
       "rule": "same centroid split as NMM, but computed once on fsaverage rather than per participant -- there is no participant-specific DK surface without a FreeSurfer reconstruction, which we do not have",
@@ -280,13 +254,13 @@
       "matrices_are_inverses_max_abs_error": 4.5009999999998974e-05
     },
     "agreement": {
-      "n_analysis": 643,
-      "n_comparable": 643,
-      "n_agree": 516,
-      "rate": 0.8025,
-      "n_far_from_surface": 95,
+      "n_analysis": 709,
+      "n_comparable": 631,
+      "n_agree": 442,
+      "rate": 0.7005,
+      "n_far_from_surface": 105,
       "n_unrepresentable": 0,
-      "boundary_margin_mm_median": 5.668
+      "boundary_margin_mm_median": 5.783
     },
     "validation_limitation": "there is no equivalent of the LeGUI cross-check here. The NMM path reproduces LeGUI's own MATLAB ElecAtlasProbProj exactly (1547/1547); this path rests on the transform-direction check, ground-truth coordinates, and internal consistency. The two labellings are not equally verified."
   }

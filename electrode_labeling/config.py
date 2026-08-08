@@ -13,6 +13,8 @@ from __future__ import annotations
 import os
 from pathlib import Path
 
+from . import roi as _roi
+
 # --------------------------------------------------------------------------- roots
 
 SHARE = Path(os.environ.get(
@@ -48,10 +50,16 @@ PROJECT = Path(__file__).resolve().parents[1]
 OUTPUT = PROJECT / "output"
 ATLAS_CACHE = PROJECT / "atlases"
 
-#: The **primary** atlas: the one whose labels every table, figure and count is about
-#: unless it says otherwise.  Named here rather than spelled `"nmm"` in a dozen places, so
-#: the layout says which atlas is primary instead of leaving it to be inferred.
-PRIMARY_ATLAS = "nmm"
+#: The two atlases, as **peers**.  There is no primary: each labels every contact in its own
+#: vocabulary, maps that vocabulary into the shared one in :mod:`roi`, and scopes and reports
+#: itself without consulting the other.  Order here is presentation only.
+#:
+#: They are *not* equally verified, and that must not be flattened away: the NMM path
+#: reproduces LeGUI's independently-written MATLAB `ElecAtlasProbProj` exactly (1547/1547),
+#: while nothing outside this project has ever computed DK labels for these electrodes, so
+#: that path rests on the transform-direction check and internal consistency.  A difference
+#: in evidence, not in rank.
+ATLASES: tuple[str, ...] = ("nmm", "dk")
 
 #: Output is laid out **by atlas**, both here and under `figures/`.  Anything whose content
 #: would change if you changed the atlas lives in that atlas's directory; anything about the
@@ -64,20 +72,24 @@ PRIMARY_ATLAS = "nmm"
 #:
 #: ::
 #:
-#:     output/           cohort.txt, run_manifest.json, the parquets, nmm_vs_dk_*
-#:     ├── nmm/          the primary labels and everything derived from them
-#:     ├── dk/           the Desikan-Killiany surface comparison
+#:     output/           cohort.txt, run_manifest.json, the parquets,
+#:                       tissue_discordance.csv, writeback_log.csv, nmm_vs_dk_*
+#:     ├── nmm/          the native-space Neuromorphometrics labels
+#:     ├── dk/           the fsaverage-surface Desikan-Killiany labels
 #:     └── figures/      06_nmm_vs_dk_agreement
 #:         ├── nmm/
 #:         └── dk/
+#:
+#: There is no default: every call names the atlas it means.  A default was how `dk` came to
+#: be reported against `nmm`'s analysis set without anything saying so.
 
 
-def output_dir(atlas: str | None = PRIMARY_ATLAS) -> Path:
+def output_dir(atlas: str | None) -> Path:
     """`output/<atlas>/`, or `output/` itself for cross-atlas and run-level artifacts."""
     return OUTPUT if atlas is None else OUTPUT / atlas.lower()
 
 
-def figures_dir(atlas: str | None = PRIMARY_ATLAS) -> Path:
+def figures_dir(atlas: str | None) -> Path:
     """`output/figures/<atlas>/`, or `output/figures/` for a cross-atlas figure."""
     return OUTPUT / "figures" if atlas is None else OUTPUT / "figures" / atlas.lower()
 
@@ -157,180 +169,36 @@ EXCLUDED_REASON = {
     "PV": "RA/RB shanks are right-hemisphere; this cohort is left-only",
 }
 
-#: **The analysis is temporal-parietal surface cortex, and this list is the authority.**
+#: **Moved to :mod:`roi`, and deliberately not re-exported.**
 #:
-#: Decided 2026-08-07: the main analysis covers the lateral and ventral temporal lobe plus
-#: lateral parietal cortex, and nothing else -- no medial or deep structure, no frontal, no
-#: occipital, no auditory belt, no sensorimotor.  On the 12-participant cohort that stood
-#: before this change it took the analysis set from 847 to 530.
+#: The scope used to be written in NMM's own label strings, which is what made it NMM's
+#: scope rather than the analysis's: DK had only a blacklist, reporting-only, and every DK
+#: table was filtered by whether *NMM* thought the contact was in.  It is now one whitelist
+#: in the shared ROI vocabulary -- `roi.IN_ANALYSIS` -- applied to each atlas through that
+#: atlas's own map, so neither is defined in terms of the other.
 #:
-#: A **whitelist**, not just a longer blacklist, and the reason is specific.  Three
-#: participants joined at the same time as this change, and a new participant can carry
-#: contacts in NMM parcels nobody has hit before.  Under a pure blacklist those land in the
-#: analysis silently, because nothing names them; under a whitelist they cannot.
-#: :data:`EXCLUDED_REGIONS` still exists and still does real work -- it supplies the *reason*
-#: a region was dropped, which is what `excluded_regions.csv` and `cohort_note()` report --
-#: but a region absent from both lists is excluded, not included, and is reported as
-#: `not_temporal_parietal` so it gets noticed.
+#: It is still a whitelist, for the reason it always was: a new participant can carry parcels
+#: nobody has hit before, and under a blacklist those enter the analysis silently. That is
+#: not hypothetical -- SE arrived with six supplementary-motor contacts on the day the
+#: whitelist went in.
 #:
-#: Names are the **post-merge, post-subdivision** ones, because that is what
-#: `label.primary_label` holds by the time `exclusion_reason` sees it.  Hemisphere prefixes
-#: are stripped before matching.
-ANALYSIS_REGIONS: tuple[str, ...] = (
-    # lateral temporal.  The parent parcels are listed beside their halves: `primary_label`
-    # always carries the subdivided name, but `exclusion_reason` is also asked about raw
-    # parcels, and answering "not temporal parietal" for `MTG middle temporal gyrus` would
-    # be plainly false.
-    "aMTG", "pMTG", "MTG middle temporal gyrus",
-    "aSTG", "pSTG", "STG superior temporal gyrus",
-    "aITG", "pITG", "ITG inferior temporal gyrus",
-    # ventral temporal.  Fusiform is what much of this paper is about; it is lateral to
-    # parahippocampal and entorhinal, which are excluded as medial.
-    "aFus", "pFus", "FuG fusiform gyrus",
-    "TMP temporal pole",
-    # lateral parietal.  Precuneus is deliberately absent -- it is medial.
-    "SMG supramarginal gyrus",
-    "AnG angular gyrus",
-    "SPL superior parietal lobule",
-)
+#: Use :func:`roi.in_analysis`, :func:`roi.exclusion_reason` and :data:`roi.IN_ANALYSIS`.
+#: The removed names, for anyone following a reference to them:
+#: ``ANALYSIS_REGIONS`` -> :data:`roi.IN_ANALYSIS`; ``EXCLUDED_REGIONS`` -> the ``reason``
+#: field on each :class:`roi.ROI`; ``exclusion_reason`` -> :func:`roi.exclusion_reason`,
+#: which now takes an ROI name rather than an atlas label.
 
-#: Why a region is set aside -- reason -> atlas labels.  Read with :data:`ANALYSIS_REGIONS`,
-#: which is what actually decides inclusion; this names the groups so a reader is told *why*
-#: rather than just that something is missing.
-#:
-#: These are **well-localised contacts being set aside deliberately**, which is a different
-#: thing from `EXCLUDED_CONTACTS` above (recorded channels LeGUI never localised).  They
-#: stay in `nmm/contacts_labeled.csv` flagged with `analysis_excluded` and `exclusion_reason`,
-#: so nothing disappears -- they are only omitted from coverage tables and figures.
-#:
-#: Matched with the hemisphere prefix stripped, so a future right-hemisphere participant is
-#: handled without editing this list.
-#:
-#: **`lingual gyrus` is the one judgement call here.**  DK and NMM both place it in the
-#: occipital lobe, but it is ventromedial and abuts fusiform, which is central to this
-#: paper.  It accounts for 10 of the 29 occipital contacts (VB 4, LH 4, RB 2).  Moving it
-#: out of this list is a one-line change if it should count as ventral temporal instead --
-#: but it would also have to be added to :data:`ANALYSIS_REGIONS` to have any effect.
-EXCLUDED_REGIONS: dict[str, tuple[str, ...]] = {
-    "sensorimotor": (
-        "PrG precentral gyrus",
-        "PoG postcentral gyrus",
-        "CO central operculum",
-        # Added 2026-08-07.  SE arrived with 6 contacts in a parcel no earlier participant
-        # had touched, and the whitelist reported them as `not_temporal_parietal` rather
-        # than letting them into the analysis unnamed -- which is the whole reason the
-        # whitelist is the authority.  SMA is medial premotor cortex; filed with the motor
-        # areas rather than with `frontal` because that is what it is.
-        "SMC supplementary motor cortex",
-    ),
-    "occipital": (
-        "MOG middle occipital gyrus",
-        "IOG inferior occipital gyrus",
-        "SOG superior occipital gyrus",
-        "Calc calcarine cortex",
-        "Cun cuneus",
-        "LiG lingual gyrus",
-    ),
-    # Excluding auditory cortex from a speech paper is a scope decision, not an oversight.
-    # It removes 29 contacts and is the kind of thing a reviewer asks about, so it should
-    # be argued in the methods rather than merely done.
-    "auditory_belt": (
-        "PP planum polare",
-        "PT planum temporale",
-        "TTG transverse temporal gyrus",
-    ),
-    # Every non-cortical grey structure.  Hippocampus (72 contacts) and amygdala (29) are
-    # the only two that carry contacts today besides putamen; the rest are listed so a
-    # future participant does not land in the analysis unnoticed.
-    #
-    # This is the group that makes the analysis set **entirely cortical**, which is what
-    # lets the DK surface parcellation label the same contacts NMM does -- `aparc` is a
-    # surface atlas and has no hippocampus or amygdala at all (those live in FreeSurfer's
-    # volumetric `aseg`).  Entorhinal, parahippocampal and insula are cortex and stay.
-    "subcortical": (
-        "Hippocampus",
-        "Amygdala",
-        "Putamen",
-        "Caudate",
-        "Pallidum",
-        "Accumbens Area",
-        "Thalamus Proper",
-        "Basal Forebrain",
-    ),
-    # Medial and deep cortex.  Grouped and named the way the meeting grouped it -- insula is
-    # in here because that is where the decision put it, though anatomically it is deep and
-    # opercular rather than medial.  Recorded as-decided rather than quietly reclassified.
-    #
-    # Both the raw NMM parcels and the merged ROI names appear, because `exclusion_reason` is
-    # applied to `primary_label`, i.e. after `subdivide.MERGES` has run.  Miss the merged name
-    # and the exclusion silently does nothing.
-    "medial": (
-        "ACgG anterior cingulate gyrus",
-        "MCgG middle cingulate gyrus",
-        "PCgG posterior cingulate gyrus",
-        "cingulate",                        # the merged ROI
-        "PCu precuneus",
-        "AIns anterior insula",
-        "PIns posterior insula",
-        "insula",                           # the merged ROI
-        "PHG parahippocampal gyrus",
-        "parahippocampal",                  # the merged ROI
-        "Ent entorhinal area",
-    ),
-    "frontal": (
-        "MFG middle frontal gyrus",
-        "SFG superior frontal gyrus",
-        "FO frontal operculum",
-        "FRP frontal pole",
-        "AOrG anterior orbital gyrus",
-        "GRe gyrus rectus",
-        "LOrG lateral orbital gyrus",
-        "MFC medial frontal cortex",
-        "MOrG medial orbital gyrus",
-        "POrG posterior orbital gyrus",
-        "orbitofrontal",                    # the merged ROI
-        "OpIFG opercular part of the inferior frontal gyrus",
-        "OrIFG orbital part of the inferior frontal gyrus",
-        "TrIFG triangular part of the inferior frontal gyrus",
-        "IFG",                              # the merged ROI
-    ),
-}
-
-#: Reason reported for a region that is in neither list.  Not an error -- a parcel nobody has
-#: hit before is a normal consequence of adding a participant -- but it must be visible, so
-#: it gets its own reason string rather than being folded into one of the named groups.
-UNSCOPED_REASON = "not_temporal_parietal"
-
-#: Written where no grey-matter label exists within the relocation cap.  Lives here rather
-#: than only in :mod:`label` because :func:`exclusion_reason` has to recognise it: "the atlas
-#: found white matter" is not "this region is out of scope", and the whitelist would
-#: otherwise report it as the latter.  `label.UNASSIGNED` is an alias for this.
+#: Written where no grey-matter label exists within the relocation cap.  A real, reportable
+#: outcome, and **not** an out-of-scope region: `roi.exclusion_reason` must not report "the
+#: atlas found white matter" as "this region is not temporal-parietal".
 UNASSIGNED = "unassigned"
 
+#: Re-exported so the many call sites that ask about a hemisphere prefix do not each have to
+#: know it lives in :mod:`roi` now.  One definition, two names.
+strip_hemisphere = _roi.strip_hemisphere
 
-def strip_hemisphere(label: str) -> str:
-    for prefix in ("Left ", "Right "):
-        if label.startswith(prefix):
-            return label[len(prefix):]
-    return label
-
-
-def exclusion_reason(label: str) -> str:
-    """Why this region is set aside, or ``""`` if it is part of the analysis.
-
-    :data:`ANALYSIS_REGIONS` decides; :data:`EXCLUDED_REGIONS` only supplies the wording.
-    A region in neither list is **excluded**, and reported as
-    :data:`UNSCOPED_REASON` so that it is noticed rather than assumed.
-    """
-    bare = strip_hemisphere(str(label))
-    if bare in ANALYSIS_REGIONS:
-        return ""
-    if bare in (UNASSIGNED, ""):
-        return ""                     # no grey matter found -- a different state entirely
-    for reason, labels in EXCLUDED_REGIONS.items():
-        if bare in labels:
-            return reason
-    return UNSCOPED_REASON
+#: Reported for a region in neither list.  See :data:`roi.UNSCOPED`.
+UNSCOPED_REASON = _roi.UNSCOPED
 
 #: Subdural grid/strip participants.  Everyone else is sEEG.  This drives the
 #: relocation rule (a grid has no shank axis) and the tissue-discordance reporting
@@ -400,7 +268,7 @@ LEGUI_ATLASES = {
 #: deliberately NOT listed -- they are grey matter and stay *assignable*, so a contact in
 #: hippocampus gets the label "Left Hippocampus" rather than falling to `unassigned` and
 #: being relocated somewhere it is not.  They are then dropped downstream by the
-#: `subcortical` entry in :data:`EXCLUDED_REGIONS`, which is a different decision recorded
+#: `subcortical` group in :mod:`roi`, which is a different decision recorded
 #: in a different place.  Every token below was
 #: checked against the actual NMM/Anat/AnatMacro tables, not guessed: `inf lat vent` and
 #: `cerebell` in particular are needed because NMM writes "Left Inf Lat Vent" and

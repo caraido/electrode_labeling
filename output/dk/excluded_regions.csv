@@ -1,0 +1,643 @@
+display_id,patient,contact,dk_label,dk_roi,exclusion_reason
+NUEx047,KAW,L4,transversetemporal,Heschl's,auditory_belt
+NUEx030,CP,AC10,middlefrontal,middle frontal,frontal
+NUEx030,CP,AC11,middlefrontal,middle frontal,frontal
+NUEx030,CP,AC12,middlefrontal,middle frontal,frontal
+NUEx030,CP,O1,orbitofrontal,orbitofrontal,frontal
+NUEx030,CP,O10,IFG,IFG,frontal
+NUEx030,CP,O11,IFG,IFG,frontal
+NUEx030,CP,O12,IFG,IFG,frontal
+NUEx030,CP,O13,IFG,IFG,frontal
+NUEx030,CP,O2,orbitofrontal,orbitofrontal,frontal
+NUEx030,CP,O4,orbitofrontal,orbitofrontal,frontal
+NUEx030,CP,O5,orbitofrontal,orbitofrontal,frontal
+NUEx030,CP,O6,orbitofrontal,orbitofrontal,frontal
+NUEx030,CP,O7,orbitofrontal,orbitofrontal,frontal
+NUEx030,CP,O8,orbitofrontal,orbitofrontal,frontal
+NUEx030,CP,O9,IFG,IFG,frontal
+NUEx030,CP,Y15,middlefrontal,middle frontal,frontal
+NUEx030,CP,Y16,middlefrontal,middle frontal,frontal
+NUEx030,CP,Y17,middlefrontal,middle frontal,frontal
+NUEx030,CP,Y18,middlefrontal,middle frontal,frontal
+NUEx031,RB,O1,orbitofrontal,orbitofrontal,frontal
+NUEx031,RB,O10,IFG,IFG,frontal
+NUEx031,RB,O11,IFG,IFG,frontal
+NUEx031,RB,O12,IFG,IFG,frontal
+NUEx031,RB,O13,IFG,IFG,frontal
+NUEx031,RB,O2,orbitofrontal,orbitofrontal,frontal
+NUEx031,RB,O8,orbitofrontal,orbitofrontal,frontal
+NUEx031,RB,O9,orbitofrontal,orbitofrontal,frontal
+NUEx031,RB,Y10,IFG,IFG,frontal
+NUEx031,RB,Y14,middlefrontal,middle frontal,frontal
+NUEx031,RB,Y15,middlefrontal,middle frontal,frontal
+NUEx031,RB,Y16,middlefrontal,middle frontal,frontal
+NUEx031,RB,Y18,middlefrontal,middle frontal,frontal
+NUEx031,RB,Z16,middlefrontal,middle frontal,frontal
+NUEx031,RB,Z17,middlefrontal,middle frontal,frontal
+NUEx031,RB,Z18,middlefrontal,middle frontal,frontal
+NUEx032,EM,AC10,middlefrontal,middle frontal,frontal
+NUEx032,EM,AC11,middlefrontal,middle frontal,frontal
+NUEx032,EM,AC2,superiorfrontal,superior frontal,frontal
+NUEx032,EM,AC8,middlefrontal,middle frontal,frontal
+NUEx032,EM,AC9,middlefrontal,middle frontal,frontal
+NUEx032,EM,O1,orbitofrontal,orbitofrontal,frontal
+NUEx032,EM,O10,IFG,IFG,frontal
+NUEx032,EM,O11,IFG,IFG,frontal
+NUEx032,EM,O3,orbitofrontal,orbitofrontal,frontal
+NUEx032,EM,O4,orbitofrontal,orbitofrontal,frontal
+NUEx032,EM,O5,orbitofrontal,orbitofrontal,frontal
+NUEx032,EM,O6,orbitofrontal,orbitofrontal,frontal
+NUEx032,EM,O7,orbitofrontal,orbitofrontal,frontal
+NUEx032,EM,O8,orbitofrontal,orbitofrontal,frontal
+NUEx032,EM,O9,IFG,IFG,frontal
+NUEx032,EM,Y12,middlefrontal,middle frontal,frontal
+NUEx032,EM,Y15,middlefrontal,middle frontal,frontal
+NUEx032,EM,Y16,middlefrontal,middle frontal,frontal
+NUEx032,EM,Y17,middlefrontal,middle frontal,frontal
+NUEx032,EM,Y18,middlefrontal,middle frontal,frontal
+NUEx033,AP,O10,IFG,IFG,frontal
+NUEx033,AP,O11,IFG,IFG,frontal
+NUEx033,AP,O12,IFG,IFG,frontal
+NUEx033,AP,O5,orbitofrontal,orbitofrontal,frontal
+NUEx033,AP,O6,orbitofrontal,orbitofrontal,frontal
+NUEx033,AP,Y10,IFG,IFG,frontal
+NUEx033,AP,Y15,middlefrontal,middle frontal,frontal
+NUEx033,AP,Y16,middlefrontal,middle frontal,frontal
+NUEx033,AP,Y17,middlefrontal,middle frontal,frontal
+NUEx033,AP,Y18,middlefrontal,middle frontal,frontal
+NUEx033,AP,Z14,middlefrontal,middle frontal,frontal
+NUEx033,AP,Z15,middlefrontal,middle frontal,frontal
+NUEx033,AP,Z17,middlefrontal,middle frontal,frontal
+NUEx033,AP,Z18,middlefrontal,middle frontal,frontal
+NUEx035,MM,A16,IFG,IFG,frontal
+NUEx035,MM,A22,middlefrontal,middle frontal,frontal
+NUEx035,MM,A23,middlefrontal,middle frontal,frontal
+NUEx035,MM,A24,IFG,IFG,frontal
+NUEx035,MM,A28,middlefrontal,middle frontal,frontal
+NUEx035,MM,A29,middlefrontal,middle frontal,frontal
+NUEx035,MM,A30,middlefrontal,middle frontal,frontal
+NUEx035,MM,A31,middlefrontal,middle frontal,frontal
+NUEx035,MM,A32,middlefrontal,middle frontal,frontal
+NUEx035,MM,C1,superiorfrontal,superior frontal,frontal
+NUEx035,MM,C2,middlefrontal,middle frontal,frontal
+NUEx035,MM,C3,middlefrontal,middle frontal,frontal
+NUEx035,MM,C4,middlefrontal,middle frontal,frontal
+NUEx036,WBH,AC10,middlefrontal,middle frontal,frontal
+NUEx036,WBH,AC11,middlefrontal,middle frontal,frontal
+NUEx036,WBH,AC12,middlefrontal,middle frontal,frontal
+NUEx036,WBH,AC3,superiorfrontal,superior frontal,frontal
+NUEx036,WBH,AC8,middlefrontal,middle frontal,frontal
+NUEx036,WBH,AC9,middlefrontal,middle frontal,frontal
+NUEx036,WBH,O1,orbitofrontal,orbitofrontal,frontal
+NUEx036,WBH,O10,orbitofrontal,orbitofrontal,frontal
+NUEx036,WBH,O11,orbitofrontal,orbitofrontal,frontal
+NUEx036,WBH,O12,IFG,IFG,frontal
+NUEx036,WBH,O13,IFG,IFG,frontal
+NUEx036,WBH,O14,IFG,IFG,frontal
+NUEx036,WBH,O2,orbitofrontal,orbitofrontal,frontal
+NUEx036,WBH,O3,orbitofrontal,orbitofrontal,frontal
+NUEx036,WBH,O4,orbitofrontal,orbitofrontal,frontal
+NUEx036,WBH,O5,orbitofrontal,orbitofrontal,frontal
+NUEx036,WBH,O6,orbitofrontal,orbitofrontal,frontal
+NUEx036,WBH,O7,orbitofrontal,orbitofrontal,frontal
+NUEx036,WBH,O8,orbitofrontal,orbitofrontal,frontal
+NUEx036,WBH,O9,orbitofrontal,orbitofrontal,frontal
+NUEx036,WBH,Y14,middlefrontal,middle frontal,frontal
+NUEx036,WBH,Y15,middlefrontal,middle frontal,frontal
+NUEx036,WBH,Y16,middlefrontal,middle frontal,frontal
+NUEx036,WBH,Y17,middlefrontal,middle frontal,frontal
+NUEx036,WBH,Y18,middlefrontal,middle frontal,frontal
+NUEx041,AA,AC10,middlefrontal,middle frontal,frontal
+NUEx041,AA,AC11,middlefrontal,middle frontal,frontal
+NUEx041,AA,AC12,middlefrontal,middle frontal,frontal
+NUEx041,AA,AC8,middlefrontal,middle frontal,frontal
+NUEx041,AA,AC9,middlefrontal,middle frontal,frontal
+NUEx041,AA,O1,orbitofrontal,orbitofrontal,frontal
+NUEx041,AA,O10,orbitofrontal,orbitofrontal,frontal
+NUEx041,AA,O11,IFG,IFG,frontal
+NUEx041,AA,O12,IFG,IFG,frontal
+NUEx041,AA,O13,IFG,IFG,frontal
+NUEx041,AA,O14,IFG,IFG,frontal
+NUEx041,AA,O15,IFG,IFG,frontal
+NUEx041,AA,O4,orbitofrontal,orbitofrontal,frontal
+NUEx041,AA,O5,orbitofrontal,orbitofrontal,frontal
+NUEx041,AA,O6,orbitofrontal,orbitofrontal,frontal
+NUEx041,AA,O7,orbitofrontal,orbitofrontal,frontal
+NUEx041,AA,O8,orbitofrontal,orbitofrontal,frontal
+NUEx041,AA,O9,orbitofrontal,orbitofrontal,frontal
+NUEx041,AA,Y14,middlefrontal,middle frontal,frontal
+NUEx041,AA,Y15,middlefrontal,middle frontal,frontal
+NUEx041,AA,Y16,middlefrontal,middle frontal,frontal
+NUEx041,AA,Y17,middlefrontal,middle frontal,frontal
+NUEx041,AA,Y18,middlefrontal,middle frontal,frontal
+NUEx042,EH,O1,orbitofrontal,orbitofrontal,frontal
+NUEx042,EH,O10,IFG,IFG,frontal
+NUEx042,EH,O11,IFG,IFG,frontal
+NUEx042,EH,O12,IFG,IFG,frontal
+NUEx042,EH,O13,IFG,IFG,frontal
+NUEx042,EH,O14,IFG,IFG,frontal
+NUEx042,EH,O3,orbitofrontal,orbitofrontal,frontal
+NUEx042,EH,O4,orbitofrontal,orbitofrontal,frontal
+NUEx042,EH,O5,orbitofrontal,orbitofrontal,frontal
+NUEx042,EH,O6,orbitofrontal,orbitofrontal,frontal
+NUEx042,EH,O7,orbitofrontal,orbitofrontal,frontal
+NUEx042,EH,O8,orbitofrontal,orbitofrontal,frontal
+NUEx042,EH,Y12,middlefrontal,middle frontal,frontal
+NUEx042,EH,Y13,middlefrontal,middle frontal,frontal
+NUEx042,EH,Y14,middlefrontal,middle frontal,frontal
+NUEx042,EH,Y15,middlefrontal,middle frontal,frontal
+NUEx042,EH,Y16,superiorfrontal,superior frontal,frontal
+NUEx042,EH,Y17,superiorfrontal,superior frontal,frontal
+NUEx042,EH,Y18,superiorfrontal,superior frontal,frontal
+NUEx044,AZ,AC11,middlefrontal,middle frontal,frontal
+NUEx044,AZ,AC12,IFG,IFG,frontal
+NUEx044,AZ,AC13,IFG,IFG,frontal
+NUEx044,AZ,AC14,IFG,IFG,frontal
+NUEx044,AZ,O1,orbitofrontal,orbitofrontal,frontal
+NUEx044,AZ,O12,IFG,IFG,frontal
+NUEx044,AZ,O13,IFG,IFG,frontal
+NUEx044,AZ,O14,IFG,IFG,frontal
+NUEx044,AZ,O2,orbitofrontal,orbitofrontal,frontal
+NUEx044,AZ,O3,orbitofrontal,orbitofrontal,frontal
+NUEx044,AZ,O4,orbitofrontal,orbitofrontal,frontal
+NUEx044,AZ,Y17,middlefrontal,middle frontal,frontal
+NUEx044,AZ,Y18,middlefrontal,middle frontal,frontal
+NUEx045,DR,AC10,middlefrontal,middle frontal,frontal
+NUEx045,DR,AC11,middlefrontal,middle frontal,frontal
+NUEx045,DR,AC12,middlefrontal,middle frontal,frontal
+NUEx045,DR,AC9,middlefrontal,middle frontal,frontal
+NUEx045,DR,O1,orbitofrontal,orbitofrontal,frontal
+NUEx045,DR,O10,IFG,IFG,frontal
+NUEx045,DR,O11,IFG,IFG,frontal
+NUEx045,DR,O12,IFG,IFG,frontal
+NUEx045,DR,O13,IFG,IFG,frontal
+NUEx045,DR,O14,IFG,IFG,frontal
+NUEx045,DR,O2,orbitofrontal,orbitofrontal,frontal
+NUEx045,DR,O8,orbitofrontal,orbitofrontal,frontal
+NUEx045,DR,O9,IFG,IFG,frontal
+NUEx045,DR,Y15,superiorfrontal,superior frontal,frontal
+NUEx045,DR,Y16,superiorfrontal,superior frontal,frontal
+NUEx045,DR,Y17,superiorfrontal,superior frontal,frontal
+NUEx045,DR,Y18,superiorfrontal,superior frontal,frontal
+NUEx045,DR,Z15,middlefrontal,middle frontal,frontal
+NUEx045,DR,Z16,middlefrontal,middle frontal,frontal
+NUEx045,DR,Z17,middlefrontal,middle frontal,frontal
+NUEx045,DR,Z18,middlefrontal,middle frontal,frontal
+NUEx047,KAW,O1,orbitofrontal,orbitofrontal,frontal
+NUEx047,KAW,O10,orbitofrontal,orbitofrontal,frontal
+NUEx047,KAW,O12,IFG,IFG,frontal
+NUEx047,KAW,O13,IFG,IFG,frontal
+NUEx047,KAW,O14,IFG,IFG,frontal
+NUEx047,KAW,O15,IFG,IFG,frontal
+NUEx047,KAW,O3,orbitofrontal,orbitofrontal,frontal
+NUEx047,KAW,O6,orbitofrontal,orbitofrontal,frontal
+NUEx047,KAW,O7,orbitofrontal,orbitofrontal,frontal
+NUEx047,KAW,O8,orbitofrontal,orbitofrontal,frontal
+NUEx047,KAW,O9,orbitofrontal,orbitofrontal,frontal
+NUEx047,KAW,Y11,IFG,IFG,frontal
+NUEx047,KAW,Y12,middlefrontal,middle frontal,frontal
+NUEx047,KAW,Y13,middlefrontal,middle frontal,frontal
+NUEx047,KAW,Y14,middlefrontal,middle frontal,frontal
+NUEx047,KAW,Y15,middlefrontal,middle frontal,frontal
+NUEx047,KAW,Y16,middlefrontal,middle frontal,frontal
+NUEx047,KAW,Y17,middlefrontal,middle frontal,frontal
+NUEx047,KAW,Y18,middlefrontal,middle frontal,frontal
+NUEx050,PV,O1,orbitofrontal,orbitofrontal,frontal
+NUEx050,PV,O11,orbitofrontal,orbitofrontal,frontal
+NUEx050,PV,O12,orbitofrontal,orbitofrontal,frontal
+NUEx050,PV,O13,IFG,IFG,frontal
+NUEx050,PV,O14,IFG,IFG,frontal
+NUEx050,PV,O15,IFG,IFG,frontal
+NUEx050,PV,O2,orbitofrontal,orbitofrontal,frontal
+NUEx050,PV,O3,orbitofrontal,orbitofrontal,frontal
+NUEx050,PV,O5,orbitofrontal,orbitofrontal,frontal
+NUEx050,PV,O6,orbitofrontal,orbitofrontal,frontal
+NUEx050,PV,O7,orbitofrontal,orbitofrontal,frontal
+NUEx050,PV,O8,orbitofrontal,orbitofrontal,frontal
+NUEx050,PV,O9,orbitofrontal,orbitofrontal,frontal
+NUEx050,PV,Y11,superiorfrontal,superior frontal,frontal
+NUEx050,PV,Y12,superiorfrontal,superior frontal,frontal
+NUEx050,PV,Y13,superiorfrontal,superior frontal,frontal
+NUEx051,SE,AC12,middlefrontal,middle frontal,frontal
+NUEx051,SE,F3,IFG,IFG,frontal
+NUEx051,SE,F5,IFG,IFG,frontal
+NUEx051,SE,F6,IFG,IFG,frontal
+NUEx051,SE,F7,IFG,IFG,frontal
+NUEx051,SE,F8,IFG,IFG,frontal
+NUEx051,SE,M1,superiorfrontal,superior frontal,frontal
+NUEx051,SE,M10,middlefrontal,middle frontal,frontal
+NUEx051,SE,M2,superiorfrontal,superior frontal,frontal
+NUEx051,SE,M3,superiorfrontal,superior frontal,frontal
+NUEx051,SE,M5,superiorfrontal,superior frontal,frontal
+NUEx051,SE,M6,superiorfrontal,superior frontal,frontal
+NUEx051,SE,M7,superiorfrontal,superior frontal,frontal
+NUEx051,SE,M8,superiorfrontal,superior frontal,frontal
+NUEx051,SE,M9,middlefrontal,middle frontal,frontal
+NUEx051,SE,N10,superiorfrontal,superior frontal,frontal
+NUEx051,SE,N11,superiorfrontal,superior frontal,frontal
+NUEx051,SE,N4,superiorfrontal,superior frontal,frontal
+NUEx051,SE,N5,superiorfrontal,superior frontal,frontal
+NUEx051,SE,N6,superiorfrontal,superior frontal,frontal
+NUEx051,SE,N7,superiorfrontal,superior frontal,frontal
+NUEx051,SE,N8,superiorfrontal,superior frontal,frontal
+NUEx051,SE,N9,superiorfrontal,superior frontal,frontal
+NUEx051,SE,O1,orbitofrontal,orbitofrontal,frontal
+NUEx051,SE,O11,IFG,IFG,frontal
+NUEx051,SE,O12,IFG,IFG,frontal
+NUEx051,SE,O13,IFG,IFG,frontal
+NUEx051,SE,O14,IFG,IFG,frontal
+NUEx051,SE,O2,orbitofrontal,orbitofrontal,frontal
+NUEx051,SE,O3,orbitofrontal,orbitofrontal,frontal
+NUEx051,SE,O4,orbitofrontal,orbitofrontal,frontal
+NUEx051,SE,O5,orbitofrontal,orbitofrontal,frontal
+NUEx051,SE,O6,orbitofrontal,orbitofrontal,frontal
+NUEx051,SE,O7,orbitofrontal,orbitofrontal,frontal
+NUEx051,SE,O8,orbitofrontal,orbitofrontal,frontal
+NUEx051,SE,O9,IFG,IFG,frontal
+NUEx051,SE,Q12,middlefrontal,middle frontal,frontal
+NUEx051,SE,Y10,superiorfrontal,superior frontal,frontal
+NUEx051,SE,Y11,superiorfrontal,superior frontal,frontal
+NUEx051,SE,Y12,superiorfrontal,superior frontal,frontal
+NUEx051,SE,Y13,superiorfrontal,superior frontal,frontal
+NUEx030,CP,A1,entorhinal,entorhinal,medial
+NUEx030,CP,A2,entorhinal,entorhinal,medial
+NUEx030,CP,A3,entorhinal,entorhinal,medial
+NUEx030,CP,B1,entorhinal,entorhinal,medial
+NUEx030,CP,B2,entorhinal,entorhinal,medial
+NUEx030,CP,B3,entorhinal,entorhinal,medial
+NUEx030,CP,C1,parahippocampal,parahippocampal,medial
+NUEx030,CP,C2,parahippocampal,parahippocampal,medial
+NUEx030,CP,C3,parahippocampal,parahippocampal,medial
+NUEx030,CP,D1,parahippocampal,parahippocampal,medial
+NUEx030,CP,D2,parahippocampal,parahippocampal,medial
+NUEx030,CP,D3,parahippocampal,parahippocampal,medial
+NUEx030,CP,Y7,insula,insula,medial
+NUEx030,CP,Y8,insula,insula,medial
+NUEx030,CP,Y9,insula,insula,medial
+NUEx031,RB,A1,entorhinal,entorhinal,medial
+NUEx031,RB,A2,entorhinal,entorhinal,medial
+NUEx031,RB,A3,entorhinal,entorhinal,medial
+NUEx031,RB,A4,insula,insula,medial
+NUEx031,RB,B1,entorhinal,entorhinal,medial
+NUEx031,RB,B2,entorhinal,entorhinal,medial
+NUEx031,RB,C1,parahippocampal,parahippocampal,medial
+NUEx031,RB,C2,parahippocampal,parahippocampal,medial
+NUEx031,RB,D1,parahippocampal,parahippocampal,medial
+NUEx031,RB,D2,parahippocampal,parahippocampal,medial
+NUEx031,RB,L1,insula,insula,medial
+NUEx031,RB,L2,insula,insula,medial
+NUEx031,RB,Y1,insula,insula,medial
+NUEx031,RB,Y2,insula,insula,medial
+NUEx031,RB,Y3,insula,insula,medial
+NUEx031,RB,Y4,insula,insula,medial
+NUEx031,RB,Y5,insula,insula,medial
+NUEx031,RB,Y8,insula,insula,medial
+NUEx031,RB,Y9,insula,insula,medial
+NUEx031,RB,Z1,insula,insula,medial
+NUEx031,RB,Z2,insula,insula,medial
+NUEx031,RB,Z4,insula,insula,medial
+NUEx031,RB,Z5,insula,insula,medial
+NUEx031,RB,Z6,insula,insula,medial
+NUEx032,EM,A1,entorhinal,entorhinal,medial
+NUEx032,EM,A2,entorhinal,entorhinal,medial
+NUEx032,EM,A3,entorhinal,entorhinal,medial
+NUEx032,EM,A4,entorhinal,entorhinal,medial
+NUEx032,EM,A5,entorhinal,entorhinal,medial
+NUEx032,EM,AC1,cingulate,cingulate,medial
+NUEx032,EM,B1,entorhinal,entorhinal,medial
+NUEx032,EM,B2,entorhinal,entorhinal,medial
+NUEx032,EM,B3,entorhinal,entorhinal,medial
+NUEx032,EM,B4,entorhinal,entorhinal,medial
+NUEx032,EM,D1,parahippocampal,parahippocampal,medial
+NUEx032,EM,D2,parahippocampal,parahippocampal,medial
+NUEx032,EM,J1,entorhinal,entorhinal,medial
+NUEx032,EM,J2,entorhinal,entorhinal,medial
+NUEx032,EM,S1,entorhinal,entorhinal,medial
+NUEx032,EM,Y1,insula,insula,medial
+NUEx032,EM,Y2,insula,insula,medial
+NUEx032,EM,Y3,insula,insula,medial
+NUEx032,EM,Y6,insula,insula,medial
+NUEx032,EM,Y7,insula,insula,medial
+NUEx032,EM,Y8,insula,insula,medial
+NUEx032,EM,Y9,insula,insula,medial
+NUEx033,AP,A1,entorhinal,entorhinal,medial
+NUEx033,AP,A2,entorhinal,entorhinal,medial
+NUEx033,AP,A3,entorhinal,entorhinal,medial
+NUEx033,AP,A4,insula,insula,medial
+NUEx033,AP,A5,insula,insula,medial
+NUEx033,AP,B1,entorhinal,entorhinal,medial
+NUEx033,AP,B2,entorhinal,entorhinal,medial
+NUEx033,AP,B3,entorhinal,entorhinal,medial
+NUEx033,AP,B4,entorhinal,entorhinal,medial
+NUEx033,AP,C1,parahippocampal,parahippocampal,medial
+NUEx033,AP,C2,parahippocampal,parahippocampal,medial
+NUEx033,AP,D1,parahippocampal,parahippocampal,medial
+NUEx033,AP,D2,parahippocampal,parahippocampal,medial
+NUEx033,AP,Y8,insula,insula,medial
+NUEx033,AP,Y9,insula,insula,medial
+NUEx033,AP,Z5,insula,insula,medial
+NUEx033,AP,Z6,insula,insula,medial
+NUEx033,AP,Z7,insula,insula,medial
+NUEx036,WBH,AC1,cingulate,cingulate,medial
+NUEx036,WBH,AC2,cingulate,cingulate,medial
+NUEx036,WBH,D1,parahippocampal,parahippocampal,medial
+NUEx036,WBH,D2,parahippocampal,parahippocampal,medial
+NUEx036,WBH,D3,parahippocampal,parahippocampal,medial
+NUEx036,WBH,J1,entorhinal,entorhinal,medial
+NUEx036,WBH,J2,entorhinal,entorhinal,medial
+NUEx036,WBH,PC1,cingulate,cingulate,medial
+NUEx036,WBH,PC2,cingulate,cingulate,medial
+NUEx036,WBH,PC3,precuneus,precuneus,medial
+NUEx036,WBH,PC4,precuneus,precuneus,medial
+NUEx036,WBH,S1,parahippocampal,parahippocampal,medial
+NUEx036,WBH,S2,parahippocampal,parahippocampal,medial
+NUEx036,WBH,U1,parahippocampal,parahippocampal,medial
+NUEx036,WBH,U2,parahippocampal,parahippocampal,medial
+NUEx036,WBH,U3,parahippocampal,parahippocampal,medial
+NUEx036,WBH,U4,parahippocampal,parahippocampal,medial
+NUEx036,WBH,Y1,insula,insula,medial
+NUEx036,WBH,Y2,insula,insula,medial
+NUEx036,WBH,Y3,insula,insula,medial
+NUEx036,WBH,Y4,insula,insula,medial
+NUEx036,WBH,Y5,insula,insula,medial
+NUEx036,WBH,Y6,insula,insula,medial
+NUEx036,WBH,Y7,insula,insula,medial
+NUEx036,WBH,Y8,insula,insula,medial
+NUEx036,WBH,Y9,insula,insula,medial
+NUEx038,LH,A1,entorhinal,entorhinal,medial
+NUEx038,LH,A2,entorhinal,entorhinal,medial
+NUEx038,LH,A3,entorhinal,entorhinal,medial
+NUEx038,LH,A4,entorhinal,entorhinal,medial
+NUEx038,LH,A5,entorhinal,entorhinal,medial
+NUEx038,LH,B1,entorhinal,entorhinal,medial
+NUEx038,LH,B2,parahippocampal,parahippocampal,medial
+NUEx038,LH,D1,parahippocampal,parahippocampal,medial
+NUEx038,LH,D2,parahippocampal,parahippocampal,medial
+NUEx038,LH,P1,precuneus,precuneus,medial
+NUEx038,LH,P2,precuneus,precuneus,medial
+NUEx038,LH,P3,precuneus,precuneus,medial
+NUEx038,LH,Q1,precuneus,precuneus,medial
+NUEx038,LH,Q2,precuneus,precuneus,medial
+NUEx038,LH,R1,precuneus,precuneus,medial
+NUEx038,LH,R2,precuneus,precuneus,medial
+NUEx038,LH,R3,precuneus,precuneus,medial
+NUEx038,LH,R4,precuneus,precuneus,medial
+NUEx038,LH,T1,parahippocampal,parahippocampal,medial
+NUEx038,LH,T2,parahippocampal,parahippocampal,medial
+NUEx038,LH,U2,precuneus,precuneus,medial
+NUEx038,LH,U3,precuneus,precuneus,medial
+NUEx038,LH,U4,precuneus,precuneus,medial
+NUEx038,LH,U5,precuneus,precuneus,medial
+NUEx038,LH,U6,precuneus,precuneus,medial
+NUEx038,LH,W1,cingulate,cingulate,medial
+NUEx041,AA,A1,entorhinal,entorhinal,medial
+NUEx041,AA,A2,entorhinal,entorhinal,medial
+NUEx041,AA,A3,entorhinal,entorhinal,medial
+NUEx041,AA,A4,entorhinal,entorhinal,medial
+NUEx041,AA,A5,insula,insula,medial
+NUEx041,AA,AC1,cingulate,cingulate,medial
+NUEx041,AA,AC2,cingulate,cingulate,medial
+NUEx041,AA,B1,parahippocampal,parahippocampal,medial
+NUEx041,AA,B2,parahippocampal,parahippocampal,medial
+NUEx041,AA,B3,parahippocampal,parahippocampal,medial
+NUEx041,AA,B4,parahippocampal,parahippocampal,medial
+NUEx041,AA,C1,parahippocampal,parahippocampal,medial
+NUEx041,AA,C2,parahippocampal,parahippocampal,medial
+NUEx041,AA,C3,parahippocampal,parahippocampal,medial
+NUEx041,AA,J1,entorhinal,entorhinal,medial
+NUEx041,AA,Y1,insula,insula,medial
+NUEx041,AA,Y2,insula,insula,medial
+NUEx041,AA,Y3,insula,insula,medial
+NUEx041,AA,Y4,insula,insula,medial
+NUEx041,AA,Y5,insula,insula,medial
+NUEx041,AA,Y6,insula,insula,medial
+NUEx041,AA,Y7,insula,insula,medial
+NUEx041,AA,Y8,insula,insula,medial
+NUEx041,AA,Y9,insula,insula,medial
+NUEx042,EH,A1,entorhinal,entorhinal,medial
+NUEx042,EH,A2,entorhinal,entorhinal,medial
+NUEx042,EH,B1,parahippocampal,parahippocampal,medial
+NUEx042,EH,B2,parahippocampal,parahippocampal,medial
+NUEx042,EH,C1,parahippocampal,parahippocampal,medial
+NUEx042,EH,C2,parahippocampal,parahippocampal,medial
+NUEx042,EH,C3,parahippocampal,parahippocampal,medial
+NUEx042,EH,J1,entorhinal,entorhinal,medial
+NUEx042,EH,J2,entorhinal,entorhinal,medial
+NUEx042,EH,T1,parahippocampal,parahippocampal,medial
+NUEx042,EH,T2,parahippocampal,parahippocampal,medial
+NUEx042,EH,U1,precuneus,precuneus,medial
+NUEx042,EH,U2,precuneus,precuneus,medial
+NUEx042,EH,U3,precuneus,precuneus,medial
+NUEx042,EH,U4,precuneus,precuneus,medial
+NUEx042,EH,V1,parahippocampal,parahippocampal,medial
+NUEx042,EH,V2,parahippocampal,parahippocampal,medial
+NUEx042,EH,V3,parahippocampal,parahippocampal,medial
+NUEx042,EH,W1,cingulate,cingulate,medial
+NUEx042,EH,Y1,insula,insula,medial
+NUEx042,EH,Y2,insula,insula,medial
+NUEx042,EH,Y3,insula,insula,medial
+NUEx042,EH,Y4,insula,insula,medial
+NUEx042,EH,Y5,insula,insula,medial
+NUEx042,EH,Y6,insula,insula,medial
+NUEx042,EH,Y7,insula,insula,medial
+NUEx042,EH,Y8,insula,insula,medial
+NUEx044,AZ,A1,entorhinal,entorhinal,medial
+NUEx044,AZ,A2,entorhinal,entorhinal,medial
+NUEx044,AZ,A3,entorhinal,entorhinal,medial
+NUEx044,AZ,A4,entorhinal,entorhinal,medial
+NUEx044,AZ,AC1,cingulate,cingulate,medial
+NUEx044,AZ,AC2,cingulate,cingulate,medial
+NUEx044,AZ,B1,entorhinal,entorhinal,medial
+NUEx044,AZ,B2,entorhinal,entorhinal,medial
+NUEx044,AZ,B3,entorhinal,entorhinal,medial
+NUEx044,AZ,B4,entorhinal,entorhinal,medial
+NUEx044,AZ,C1,parahippocampal,parahippocampal,medial
+NUEx044,AZ,C2,parahippocampal,parahippocampal,medial
+NUEx044,AZ,D1,parahippocampal,parahippocampal,medial
+NUEx044,AZ,D2,parahippocampal,parahippocampal,medial
+NUEx044,AZ,PC1,precuneus,precuneus,medial
+NUEx044,AZ,S1,parahippocampal,parahippocampal,medial
+NUEx044,AZ,S2,entorhinal,entorhinal,medial
+NUEx044,AZ,Y1,insula,insula,medial
+NUEx044,AZ,Y10,insula,insula,medial
+NUEx044,AZ,Y2,insula,insula,medial
+NUEx044,AZ,Y3,insula,insula,medial
+NUEx044,AZ,Y6,insula,insula,medial
+NUEx044,AZ,Y7,insula,insula,medial
+NUEx044,AZ,Y8,insula,insula,medial
+NUEx044,AZ,Y9,insula,insula,medial
+NUEx044,AZ,Z1,insula,insula,medial
+NUEx044,AZ,Z2,insula,insula,medial
+NUEx044,AZ,Z3,insula,insula,medial
+NUEx044,AZ,Z4,insula,insula,medial
+NUEx044,AZ,Z5,insula,insula,medial
+NUEx044,AZ,Z6,insula,insula,medial
+NUEx044,AZ,Z7,insula,insula,medial
+NUEx044,AZ,Z8,insula,insula,medial
+NUEx044,AZ,Z9,insula,insula,medial
+NUEx045,DR,A1,entorhinal,entorhinal,medial
+NUEx045,DR,A2,entorhinal,entorhinal,medial
+NUEx045,DR,A3,entorhinal,entorhinal,medial
+NUEx045,DR,A4,insula,insula,medial
+NUEx045,DR,AC1,cingulate,cingulate,medial
+NUEx045,DR,AC2,cingulate,cingulate,medial
+NUEx045,DR,B1,entorhinal,entorhinal,medial
+NUEx045,DR,B2,entorhinal,entorhinal,medial
+NUEx045,DR,B3,entorhinal,entorhinal,medial
+NUEx045,DR,D1,parahippocampal,parahippocampal,medial
+NUEx045,DR,D2,parahippocampal,parahippocampal,medial
+NUEx045,DR,D3,parahippocampal,parahippocampal,medial
+NUEx045,DR,J1,entorhinal,entorhinal,medial
+NUEx045,DR,S1,parahippocampal,parahippocampal,medial
+NUEx045,DR,S2,parahippocampal,parahippocampal,medial
+NUEx045,DR,S3,parahippocampal,parahippocampal,medial
+NUEx045,DR,W1,cingulate,cingulate,medial
+NUEx045,DR,W2,cingulate,cingulate,medial
+NUEx045,DR,Y1,insula,insula,medial
+NUEx045,DR,Y2,insula,insula,medial
+NUEx045,DR,Z1,insula,insula,medial
+NUEx045,DR,Z2,insula,insula,medial
+NUEx045,DR,Z3,insula,insula,medial
+NUEx045,DR,Z4,insula,insula,medial
+NUEx045,DR,Z5,insula,insula,medial
+NUEx045,DR,Z6,insula,insula,medial
+NUEx047,KAW,A1,entorhinal,entorhinal,medial
+NUEx047,KAW,A2,entorhinal,entorhinal,medial
+NUEx047,KAW,A3,entorhinal,entorhinal,medial
+NUEx047,KAW,A4,entorhinal,entorhinal,medial
+NUEx047,KAW,B1,entorhinal,entorhinal,medial
+NUEx047,KAW,B2,entorhinal,entorhinal,medial
+NUEx047,KAW,B3,entorhinal,entorhinal,medial
+NUEx047,KAW,B4,entorhinal,entorhinal,medial
+NUEx047,KAW,B5,insula,insula,medial
+NUEx047,KAW,B6,insula,insula,medial
+NUEx047,KAW,C1,parahippocampal,parahippocampal,medial
+NUEx047,KAW,D1,parahippocampal,parahippocampal,medial
+NUEx047,KAW,D2,parahippocampal,parahippocampal,medial
+NUEx047,KAW,D3,parahippocampal,parahippocampal,medial
+NUEx047,KAW,L3,insula,insula,medial
+NUEx047,KAW,S1,parahippocampal,parahippocampal,medial
+NUEx047,KAW,S3,entorhinal,entorhinal,medial
+NUEx047,KAW,T1,parahippocampal,parahippocampal,medial
+NUEx047,KAW,T2,parahippocampal,parahippocampal,medial
+NUEx047,KAW,Y1,insula,insula,medial
+NUEx047,KAW,Y2,insula,insula,medial
+NUEx047,KAW,Y3,insula,insula,medial
+NUEx047,KAW,Y5,insula,insula,medial
+NUEx047,KAW,Y6,insula,insula,medial
+NUEx047,KAW,Y7,insula,insula,medial
+NUEx047,KAW,Y8,insula,insula,medial
+NUEx050,PV,A1,entorhinal,entorhinal,medial
+NUEx050,PV,A2,entorhinal,entorhinal,medial
+NUEx050,PV,A3,entorhinal,entorhinal,medial
+NUEx050,PV,A4,entorhinal,entorhinal,medial
+NUEx050,PV,A5,insula,insula,medial
+NUEx050,PV,B1,entorhinal,entorhinal,medial
+NUEx050,PV,B2,entorhinal,entorhinal,medial
+NUEx050,PV,B3,parahippocampal,parahippocampal,medial
+NUEx050,PV,C1,parahippocampal,parahippocampal,medial
+NUEx050,PV,C2,parahippocampal,parahippocampal,medial
+NUEx050,PV,C3,parahippocampal,parahippocampal,medial
+NUEx050,PV,S1,parahippocampal,parahippocampal,medial
+NUEx050,PV,S2,parahippocampal,parahippocampal,medial
+NUEx050,PV,S3,parahippocampal,parahippocampal,medial
+NUEx050,PV,S4,parahippocampal,parahippocampal,medial
+NUEx050,PV,T1,parahippocampal,parahippocampal,medial
+NUEx050,PV,T2,parahippocampal,parahippocampal,medial
+NUEx050,PV,Y1,insula,insula,medial
+NUEx050,PV,Y2,insula,insula,medial
+NUEx050,PV,Y3,insula,insula,medial
+NUEx050,PV,Y5,insula,insula,medial
+NUEx051,SE,A1,entorhinal,entorhinal,medial
+NUEx051,SE,A2,entorhinal,entorhinal,medial
+NUEx051,SE,A3,entorhinal,entorhinal,medial
+NUEx051,SE,A4,entorhinal,entorhinal,medial
+NUEx051,SE,A5,insula,insula,medial
+NUEx051,SE,A6,insula,insula,medial
+NUEx051,SE,AC1,cingulate,cingulate,medial
+NUEx051,SE,B1,parahippocampal,parahippocampal,medial
+NUEx051,SE,B2,entorhinal,entorhinal,medial
+NUEx051,SE,B3,parahippocampal,parahippocampal,medial
+NUEx051,SE,C1,parahippocampal,parahippocampal,medial
+NUEx051,SE,C2,parahippocampal,parahippocampal,medial
+NUEx051,SE,F1,insula,insula,medial
+NUEx051,SE,F2,insula,insula,medial
+NUEx051,SE,L1,insula,insula,medial
+NUEx051,SE,N1,cingulate,cingulate,medial
+NUEx051,SE,N2,cingulate,cingulate,medial
+NUEx051,SE,N3,cingulate,cingulate,medial
+NUEx051,SE,Q1,cingulate,cingulate,medial
+NUEx051,SE,Q2,cingulate,cingulate,medial
+NUEx051,SE,Q3,cingulate,cingulate,medial
+NUEx051,SE,S1,entorhinal,entorhinal,medial
+NUEx051,SE,S2,entorhinal,entorhinal,medial
+NUEx051,SE,S3,entorhinal,entorhinal,medial
+NUEx051,SE,T1,parahippocampal,parahippocampal,medial
+NUEx051,SE,T2,parahippocampal,parahippocampal,medial
+NUEx051,SE,T3,parahippocampal,parahippocampal,medial
+NUEx051,SE,W1,cingulate,cingulate,medial
+NUEx051,SE,Y1,insula,insula,medial
+NUEx051,SE,Y2,insula,insula,medial
+NUEx051,SE,Y3,insula,insula,medial
+NUEx051,SE,Y4,insula,insula,medial
+NUEx051,SE,Y5,insula,insula,medial
+NUEx027,VB,B11,lingual,lingual,occipital
+NUEx027,VB,B12,lingual,lingual,occipital
+NUEx027,VB,B5,lingual,lingual,occipital
+NUEx027,VB,B6,lingual,lingual,occipital
+NUEx031,RB,V1,lingual,lingual,occipital
+NUEx031,RB,V2,lingual,lingual,occipital
+NUEx031,RB,V3,lingual,lingual,occipital
+NUEx038,LH,L1,lingual,lingual,occipital
+NUEx038,LH,L2,lingual,lingual,occipital
+NUEx038,LH,L3,lingual,lingual,occipital
+NUEx038,LH,L4,lingual,lingual,occipital
+NUEx038,LH,O1,cuneus,cuneus,occipital
+NUEx038,LH,O2,cuneus,cuneus,occipital
+NUEx038,LH,V1,pericalcarine,calcarine,occipital
+NUEx038,LH,V10,lateraloccipital,lateral occipital,occipital
+NUEx038,LH,V11,lateraloccipital,lateral occipital,occipital
+NUEx038,LH,V12,lateraloccipital,lateral occipital,occipital
+NUEx038,LH,V2,pericalcarine,calcarine,occipital
+NUEx038,LH,V3,pericalcarine,calcarine,occipital
+NUEx038,LH,V4,pericalcarine,calcarine,occipital
+NUEx038,LH,V5,pericalcarine,calcarine,occipital
+NUEx038,LH,V8,lateraloccipital,lateral occipital,occipital
+NUEx038,LH,V9,lateraloccipital,lateral occipital,occipital
+NUEx027,VB,C1,precentral,precentral,sensorimotor
+NUEx027,VB,C2,postcentral,postcentral,sensorimotor
+NUEx027,VB,C3,postcentral,postcentral,sensorimotor
+NUEx033,AP,P8,postcentral,postcentral,sensorimotor
+NUEx033,AP,P9,postcentral,postcentral,sensorimotor
+NUEx035,MM,A1,postcentral,postcentral,sensorimotor
+NUEx035,MM,A10,postcentral,postcentral,sensorimotor
+NUEx035,MM,A11,postcentral,postcentral,sensorimotor
+NUEx035,MM,A12,precentral,precentral,sensorimotor
+NUEx035,MM,A13,precentral,precentral,sensorimotor
+NUEx035,MM,A14,precentral,precentral,sensorimotor
+NUEx035,MM,A15,precentral,precentral,sensorimotor
+NUEx035,MM,A17,postcentral,postcentral,sensorimotor
+NUEx035,MM,A18,precentral,precentral,sensorimotor
+NUEx035,MM,A19,precentral,precentral,sensorimotor
+NUEx035,MM,A2,postcentral,postcentral,sensorimotor
+NUEx035,MM,A20,precentral,precentral,sensorimotor
+NUEx035,MM,A21,precentral,precentral,sensorimotor
+NUEx035,MM,A25,precentral,precentral,sensorimotor
+NUEx035,MM,A26,precentral,precentral,sensorimotor
+NUEx035,MM,A27,precentral,precentral,sensorimotor
+NUEx035,MM,A3,postcentral,postcentral,sensorimotor
+NUEx035,MM,A4,postcentral,postcentral,sensorimotor
+NUEx035,MM,A5,postcentral,postcentral,sensorimotor
+NUEx035,MM,A6,precentral,precentral,sensorimotor
+NUEx035,MM,A7,precentral,precentral,sensorimotor
+NUEx035,MM,A8,precentral,precentral,sensorimotor
+NUEx035,MM,A9,postcentral,postcentral,sensorimotor
+NUEx035,MM,B29,postcentral,postcentral,sensorimotor
+NUEx035,MM,B30,postcentral,postcentral,sensorimotor
+NUEx035,MM,B31,precentral,precentral,sensorimotor
+NUEx035,MM,B32,precentral,precentral,sensorimotor
+NUEx044,AZ,Z14,precentral,precentral,sensorimotor
+NUEx044,AZ,Z15,precentral,precentral,sensorimotor
+NUEx044,AZ,Z16,precentral,precentral,sensorimotor
+NUEx044,AZ,Z17,precentral,precentral,sensorimotor
+NUEx044,AZ,Z18,precentral,precentral,sensorimotor

@@ -29,9 +29,9 @@ Stages, if you want them separately:
 | `cli extract` | LeGUI `.mat` → `output/contacts_raw.parquet` | yes |
 | `cli crosscheck` | validates the lookup engine against LeGUI's own numbers | yes |
 | `cli label` | relocate + label + all CSVs + `run_manifest.json` | no |
-| `cli dk` | the Desikan–Killiany surface comparison — **secondary** | no (network once) |
+| `cli dk` | the Desikan–Killiany surface labels — a **peer**, not a secondary | no (network once) |
 | `cli figures` | cohort figures + per-participant native figures, both palettes | yes (surfaces) |
-| `cli repin [--scheme dk]` | recompute the named-region set (writes only with `--write`) | no |
+| `cli repin` | recompute the named-region set — one palette, both atlases | no |
 | `cli writeback [--target share]` | labels → `channels.pkl` (writes only with `--write`) | no |
 
 `--radius` sets the assignment sphere (default 3 mm); `--subdivision-axis y|z|pc1` sets how
@@ -167,13 +167,15 @@ is the validated path. Pooling across participants needs a common label **vocabu
 a common coordinate space — `lwNMM` gives everyone the identical 136 labels.
 
 MNI coordinates survive only to position the aggregate illustration figure.
-`output/nmm/native_vs_mni_labels.csv` keeps the per-contact comparison as a validation artifact.
+`output/three_condition_labels.csv` keeps the per-contact native / MNI / DK comparison, so
+space and atlas stay separable. (An older `nmm/native_vs_mni_labels.csv` was removed on
+2026-08-08: nothing had written it since the initial commit.)
 
 AnatMacro is queried alongside, also natively, as an independent second opinion.
 
 **Assignment.** Highest-occupancy grey-matter label within a 3 mm sphere. The sphere rather
 than the centre voxel because a depth contact often sits just off a gyral bank; the
-unmodified point label is kept alongside. `primary_prob` is the winner's share *of the grey
+unmodified point label is kept alongside. `nmm_prob` is the winner's share *of the grey
 matter in range*, not of the whole sphere — the latter would score a contact sitting cleanly
 in one gyrus at ~0.4 merely because the rest of its sphere is white matter.
 
@@ -203,7 +205,7 @@ while the palette colours by the native label, so the two agree by construction 
 position, with `displacement_mm`, `snap_method`, `snap_axis`, `label_before`, `label_after`.
 `output/nmm/relocation_log.csv` lists only the moved contacts, and `run_manifest.json` records
 the cap, step, radius, atlas paths and code version. Both label sets are carried forward —
-`primary_label_raw` (unmoved) and `primary_label` — because reporting one alone overstates
+`nmm_label_raw` (unmoved) and `nmm_label` — because reporting one alone overstates
 coverage.
 
 **Merging.** NMM is finer than the analysis needs in places — six separate orbital parcels,
@@ -234,13 +236,24 @@ Each contact carries its signed distance to that plane. MTG, STG, ITG, fusiform 
 parahippocampal gyrus are split; `--subdivision-axis pc1` is the sensitivity analysis (the
 temporal gyri run obliquely, which raw `y` ignores).
 
-## Desikan–Killiany on the fsaverage surface — a second opinion, not a second primary
+## Desikan–Killiany on the fsaverage surface — a peer, not a second primary
 
-`cli dk` adds a `dk_*` column family beside the NMM ones. **Nothing downstream of `label`
-depends on it.** `usage` stays NMM-defined, so the DK figures recolour exactly the contacts
-the NMM figures draw — which is what makes them comparable: a contact NMM calls MFG and DK
-calls precentral shows up as a colour change between two figures over the same dots, not as
-a different denominator.
+`cli dk` adds a `dk_*` column family beside the NMM ones. As of 2026-08-08 the two atlases
+are **peers**: each maps its own parcels into the shared ROI vocabulary in `roi.py`, then
+scopes and classifies itself from its own information. Neither is defined in terms of the
+other, `config.PRIMARY_ATLAS` is gone, and `analysis_set()` takes the atlas explicitly.
+
+The consequence is that **the two disagree about which contacts are in the analysis** — 643
+for NMM, 693 for DK, 627 in both, out of 1340 surgeon-kept. The DK figures no longer recolour
+exactly the dots the NMM figures draw. That is a loss of visual convenience and a gain in
+honesty: previously `usage` was NMM-defined, so "DK's coverage" was a statement about NMM's
+scope wearing DK's labels. The divergence is a result, and `nmm_vs_dk_scope.csv` names every
+contact in it.
+
+**Peers in design, not in evidence.** The NMM path reproduces LeGUI's independently-written
+MATLAB `ElecAtlasProbProj` exactly (1547/1547); nothing outside this project has computed DK
+labels for these electrodes. The two are not equally verified and must not be presented as
+though they were.
 
 Why add it at all: DK is the vocabulary most iEEG papers report in, and a parcellation
 computed a *different way* — on a folded surface rather than in a volume — is a stronger
@@ -303,7 +316,7 @@ recorded. Two differences worth stating:
   "nearest cortex" always succeeds, and since the insula is the deepest cortical sheet in
   the brain a deep white-matter contact would be labelled insula from 15–20 mm away.
 - `dk_prob` is a **vertex-count** fraction on a mesh whose density varies with folding.
-  `primary_prob` is a voxel-count fraction on a uniform grid. Not the same quantity; do not
+  `nmm_prob` is a voxel-count fraction on a uniform grid. Not the same quantity; do not
   compare them as numbers.
 
 Three distances are written per contact because they are the only quantitative handle on
@@ -460,7 +473,7 @@ project exists to replace.
 | value | meaning |
 |---|---|
 | `aMTG`, `supramarginal`, … | the legend name, when the contact is in the main analysis |
-| `other` | well-localised, outside the scope — or, for `dk_roi`, a DK label the DK figure greys |
+| `Right <roi>` | a right-hemisphere region. Left is the default and carries no prefix |
 | `white matter` | the atlas found no grey matter within the relocation cap |
 | `unassigned` | no localisation at all (EH's `W16`–`W18`) |
 
@@ -481,7 +494,7 @@ and in places cleaner and newer:
 
 | | share | `main/data/` |
 |---|---|---|
-| `*channels.pkl` | **25** | 21 |
+| `*channels.pkl` | 25 | **26** |
 | AA | `AA_picture_naming_…` + `AA_auditory_naming_…` | one untasked `AA_channels.pkl` |
 | AZ, LH, WBH | picture **+ auditory** | picture only |
 | LH picture | 108 rows | 109 — a duplicate `A1` the share does not have |
@@ -528,7 +541,7 @@ stage names who is missing what on every run and writes `nmm/writeback_log.csv`.
 ### What the column does not carry
 
 One label per contact per atlas, with no confidence attached. The quantities that qualify it
-— `primary_prob`, `dk_boundary_margin_mm`, `dk_dist_to_surface_mm`, the relocation flags —
+— `nmm_prob`, `dk_boundary_margin_mm`, `dk_dist_to_surface_mm`, the relocation flags —
 stay in `output/`. Anyone reading only `channels.pkl` sees a point estimate.
 
 ## Validation
@@ -569,7 +582,10 @@ be pooled:
 For the ECoG grids the tissue call is *undefined*, not wrong — a subdural contact sits
 outside the segmented volume. For sEEG the disagreement is real, and LeGUI's own segmentation
 contradicts LeGUI's own atlas lookup on those contacts. Kept in
-`output/nmm/tissue_discordance.csv` and coloured in `figures/nmm/05_cohort_tissue_discordance`.
+`output/tissue_discordance.csv` and coloured in `figures/nmm/05_cohort_tissue_discordance`.
+The table sits at the top of `output/` because it reads only `legui_type` and
+`surgeon_kept` — no atlas column enters it, so it would be byte-identical under either.
+The *figure* stays under `nmm/`: it draws that atlas's analysis set.
 
 A three-way white/reference/outside split is **not** recoverable: the exclusion lists are
 flat and untyped, and only AA's is annotated.
@@ -589,11 +605,13 @@ is built, so adding Destrieux later means a directory, not a rename.
 
 ```
 output/
-├── cohort.txt, run_manifest.json, contacts_*.parquet, _run.log
+├── cohort.txt, run_manifest.json, contacts_*.parquet, _run.log,
+│   tissue_discordance.csv, region_scope.csv, writeback_log.csv
 ├── nmm_vs_dk_crosstab.csv, nmm_vs_dk_anterior_posterior.csv,
-│   nmm_vs_dk_agreement.txt, three_condition_labels.csv       ← cross-atlas
-├── nmm/        the primary labels and everything derived from them
-├── dk/         the Desikan–Killiany surface comparison
+│   nmm_vs_dk_agreement.txt, nmm_vs_dk_scope.csv,
+│   three_condition_labels.csv                                ← cross-atlas, over the UNION
+├── nmm/        the native-space Neuromorphometrics labels     ┐ same six names,
+├── dk/         the fsaverage-surface Desikan–Killiany labels  ┘ plus six nmm-only
 └── figures/
     ├── 06_nmm_vs_dk_agreement.{png,pdf}                      ← cross-atlas
     ├── nmm/    00–05, patient_native/, source_data/
@@ -601,7 +619,18 @@ output/
 ```
 
 `cohort.txt` is at the top because it describes the participants, not the parcellation.
-`crosscheck_legui.csv` is in `nmm/` because LeGUI computed its numbers on NMM.
+`tissue_discordance.csv`, `region_scope.csv` and `writeback_log.csv` likewise: none of them
+would change if you swapped the atlas.
+
+**Every name in `dk/` also exists in `nmm/`.** The six nmm-only files are nmm-only *by
+construction*, not by rank, and each for a reason worth stating:
+
+| nmm-only file | why DK has no counterpart |
+|---|---|
+| `relocation_log.csv` | relocation is defined against NMM grey matter; DK labels the **unrelocated** coordinate on purpose, so it has no relocation to log |
+| `radius_sensitivity.csv` | the sphere-radius sweep is a volumetric parameter; the surface query has no equivalent |
+| `crosscheck_legui.csv` | LeGUI computed `ElecAtlasProbProj` on NMM; there is no outside DK number to check against |
+| `concordance_pairs / _agreement / _crosstab.csv` | the hand-assigned `primary_roi` strings are compared against the volumetric path |
 `05_cohort_tissue_discordance` is in `figures/nmm/` because both `analysis_set` and
 `legui_type` come from the NMM path; it has no DK counterpart.
 
@@ -614,14 +643,19 @@ output/
 | `nmm/roi_summary.csv` | one row per ROI: participants, contacts, median confidence, flags |
 | `nmm/subdivision_planes.csv` | **the a/p split plane used for each participant** |
 | `nmm/relocation_log.csv` | **only** the contacts whose position was altered |
-| `nmm/tissue_discordance.csv` | clinical vs LeGUI tissue call, split by modality |
-| `nmm/native_vs_mni_labels.csv` | per-contact native-vs-MNI comparison — validation only |
+| `tissue_discordance.csv` | clinical vs LeGUI tissue call, split by modality — no atlas enters it |
+| `region_scope.csv` | ROI → `in_analysis`, reason, counts — the companion to the pkl columns |
+| `writeback_log.csv` | one row per file written, keyed by `target`; merged, never overwritten |
 | `nmm/concordance_*.csv` | atlas vs hand-assigned labels — **backstage only** |
 | `nmm/crosscheck_legui.csv` | per-contact agreement with LeGUI's probabilities |
 | `nmm/usage_summary.csv` | **how every localised contact is classified**, per participant |
 | `nmm/radius_sensitivity.csv` | the primary label at 3, 5 and 10 mm |
-| `dk/surface_labels.csv` | per contact: DK label, the three mm quantities, agreement flags |
-| `dk/summary.csv` | one row per DK ROI, with median surface distance and boundary margin |
+| `dk/contacts_labeled.csv` | per contact: DK label, the three mm quantities, agreement flags |
+| `dk/roi_summary.csv` | one row per DK ROI, with median surface distance and boundary margin |
+| `dk/coverage.csv` | participants × ROI counts, over **DK's** analysis set |
+| `dk/usage_summary.csv` | how DK classifies every localised contact, per participant |
+| `dk/excluded_regions.csv` | what DK sets aside, in DK's words |
+| `nmm_vs_dk_scope.csv` | the 16 NMM-only and 66 DK-only contacts, with both verdicts |
 | `dk/subdivision_planes.csv` | DK's a/p planes — **one row per parcel**, not per participant |
 | `nmm_vs_dk_crosstab.csv` | NMM ROI × DK ROI counts — how the vocabularies map onto each other |
 | `nmm_vs_dk_anterior_posterior.csv` | does the a/p split transfer, per gyrus |
@@ -729,7 +763,6 @@ Because the cohort is still growing, re-pinning is a command rather than a hand-
 ```bash
 python -m electrode_labeling.cli repin                     # show what would change
 python -m electrode_labeling.cli repin --write             # actually pin it
-python -m electrode_labeling.cli repin --scheme dk --write # and the DK palette
 ```
 
 **`FAMILY_HUES` is shared between the two schemes**, which is the point: a region drawn blue

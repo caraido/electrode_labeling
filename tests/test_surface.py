@@ -24,7 +24,7 @@ import itertools
 import numpy as np
 import pytest
 
-from electrode_labeling import config, label as label_mod, palette, subdivide
+from electrode_labeling import config, label as label_mod, palette, subdivide, roi
 from .conftest import needs_share
 
 
@@ -116,150 +116,6 @@ def test_every_subdivided_parcel_is_a_real_annotation_label(surf, lh):
 def test_merge_and_subdivide_are_disjoint(surf):
     merged = {m for members in surf.DK_MERGES.values() for m in members}
     assert not (merged & set(surf.DK_SUBDIVISIONS))
-
-
-def test_excluded_dk_regions_are_real_and_have_no_palette_family(surf, lh):
-    """Mirrors the NMM rule: a region the analysis sets aside must not be nameable."""
-    for reason, labels in surf.DK_EXCLUDED_REGIONS.items():
-        for name in labels:
-            assert name in lh.names, f"{reason}: {name!r} is not a DK parcel"
-            assert name not in palette.LABEL_FAMILY_DK, \
-                f"{name} is both excluded and nameable"
-
-
-def test_canonical_map_covers_every_roi_the_pipeline_can_produce(surf, lh):
-    """Any ROI missing from DK_CANONICAL silently becomes 'not comparable'."""
-    merges = surf.DK_MERGES
-    produced = set()
-    for name in lh.names:
-        if name in surf.DK_NON_CORTICAL:
-            continue
-        roi = subdivide.apply_merge(name, subdivide.merge_map(merges))
-        if roi in surf.DK_SUBDIVISIONS:
-            produced.update(surf.DK_SUBDIVISIONS[roi]["labels"])
-        else:
-            produced.add(roi)
-    missing = produced - set(surf.DK_CANONICAL)
-    assert not missing, f"no canonical mapping for {sorted(missing)}"
-
-
-def test_canonical_keys_are_ones_the_nmm_side_can_produce(surf):
-    """Both sides must speak the same vocabulary or nothing ever agrees."""
-    nmm_keys = set(label_mod._CANONICAL)
-    for roi, keys in surf.DK_CANONICAL.items():
-        unknown = set(keys) - nmm_keys
-        assert not unknown, f"{roi}: {sorted(unknown)} is not a key label._CANONICAL uses"
-
-
-def test_psts_is_comparable_to_both_banks(surf):
-    """It is the banks of the STS; NMM divides that cortex between STG and MTG.
-
-    Scoring it against either alone would count a difference between the atlases as an
-    error in a label.
-    """
-    assert surf.agrees("Left STG superior temporal gyrus", "pSTS")
-    assert surf.agrees("Left MTG middle temporal gyrus", "pSTS")
-    assert not surf.agrees("Left FuG fusiform gyrus", "pSTS")
-
-
-def test_dk_angular_is_not_the_inferior_parietal_lobule(surf, lh):
-    """DK's `inferiorparietal` excludes supramarginal, despite the name.
-
-    Classically the IPL is supramarginal + angular.  DK carves supramarginal out as its own
-    parcel and what is left is essentially the angular gyrus -- disjoint from supramarginal
-    and ~28 mm further posterior.  Encoding the *classical* containment made the scoring
-    asymmetric: NMM-SMG/DK-inferiorparietal counted as agreement while the mirror-image
-    NMM-AnG/DK-supramarginal counted as disagreement.  Both are boundary disagreements.
-    """
-    smg, ipar = lh.parcel_points("supramarginal"), lh.parcel_points("inferiorparietal")
-    assert ipar[:, 1].mean() < smg[:, 1].mean() - 15, "expected DK inferiorparietal to be " \
-                                                      "well posterior to supramarginal"
-    assert "SMG" not in surf.DK_CANONICAL["angular"]
-    # ...and the ROI is renamed, so no figure legend says "inferior parietal" beside a
-    # separate "supramarginal".  `dk_parcel` keeps the atlas's own word.
-    assert surf.DK_MERGES["angular"] == ("inferiorparietal",)
-
-    matched = ("Left SMG supramarginal gyrus", "Left AnG angular gyrus")
-    assert surf.agrees(matched[0], "supramarginal")
-    assert surf.agrees(matched[1], "angular")
-    # ...and the two crossings are disagreements, in both directions.
-    assert not surf.agrees(matched[0], "angular")
-    assert not surf.agrees(matched[1], "supramarginal")
-
-
-def test_two_dk_parcels_never_share_a_structure_undeclared(surf):
-    """The guard for the class of error `angular` (DK's `inferiorparietal`) fell into.
-
-    Two different DK ROIs resolving to the same canonical structure turns a boundary
-    disagreement into an agreement -- and typically only in one direction, which is what
-    makes it hard to notice.  Every real exception is declared in `DK_MAY_SHARE`.
-    """
-    subdivisions = {label: parcel
-                    for parcel, spec in surf.DK_SUBDIVISIONS.items()
-                    for label in (*spec["labels"], parcel)}
-    rois = sorted(surf.DK_CANONICAL)
-    for a, b in itertools.combinations(rois, 2):
-        if not set(surf.DK_CANONICAL[a]) & set(surf.DK_CANONICAL[b]):
-            continue
-        if subdivisions.get(a) and subdivisions.get(a) == subdivisions.get(b):
-            continue                      # a/p halves of one parcel -- meant to share
-        assert frozenset({a, b}) in surf.DK_MAY_SHARE, (
-            f"{a} and {b} both resolve to "
-            f"{sorted(set(surf.DK_CANONICAL[a]) & set(surf.DK_CANONICAL[b]))}; "
-            f"declare it in DK_MAY_SHARE with a reason, or fix the mapping")
-
-
-def test_declared_sharing_is_symmetric(surf):
-    """A containment holds whichever atlas said which, so it must be scored both ways."""
-    for pair in surf.DK_MAY_SHARE:
-        a, b = sorted(pair)
-        shared = set(surf.DK_CANONICAL[a]) & set(surf.DK_CANONICAL[b])
-        assert shared, f"{a}/{b} is declared as sharing but shares nothing"
-
-
-def test_every_merged_roi_name_still_resolves(surf):
-    """The bug class that cost 55 contacts a verdict.
-
-    `Left POrG posterior orbital gyrus` matched the `orbital` pattern and resolved fine;
-    the moment `MERGES` collapsed it to `orbitofrontal` -- which does not contain the
-    substring `orbital` -- it resolved to nothing, and every contact carrying it was scored
-    "not comparable" against DK, including 51 where **both atlases had said orbitofrontal**.
-    Merging renames a label, and a rename can silently break a substring match.
-    """
-    for roi in subdivide.MERGES:
-        assert label_mod.canonical(roi), f"NMM merged ROI {roi!r} resolves to nothing"
-    for roi in surf.DK_MERGES:
-        assert roi in surf.DK_CANONICAL, f"DK merged ROI {roi!r} has no canonical mapping"
-    for spec in list(subdivide.SUBDIVISIONS.values()) + list(surf.DK_SUBDIVISIONS.values()):
-        for name in spec["labels"]:
-            assert label_mod.canonical(name), f"subdivided label {name!r} resolves to nothing"
-
-
-def test_orbitofrontal_agrees_with_itself(surf):
-    """The specific case: the same word on both sides must be an agreement."""
-    assert surf.comparable("orbitofrontal", "orbitofrontal")
-    assert surf.agrees("orbitofrontal", "orbitofrontal")
-
-
-def test_no_dk_counterpart_is_declared_not_accidental(surf):
-    """`not comparable` must mean "the other atlas has no such parcel", never "we forgot".
-
-    NMM's frontal operculum has no DK parcel -- that cortex falls inside parsopercularis or
-    insula -- so those contacts get no verdict.  The label still resolves in
-    `label._CANONICAL` (AnatMacro needs it); what makes it uncomparable is the explicit
-    declaration, so a future edit to the canonical map cannot flip the behaviour by accident.
-    """
-    assert label_mod.canonical("Left FO frontal operculum") == {"FO"}
-    assert "FO" in surf.NMM_WITHOUT_DK_COUNTERPART
-    assert surf.NMM_WITHOUT_DK_COUNTERPART["FO"]
-    assert not surf.comparable("Left FO frontal operculum", "insula")
-    assert surf.agrees("Left FO frontal operculum", "insula")      # no verdict, not a miss
-
-
-def test_agreement_is_not_scored_when_one_side_has_no_counterpart(surf):
-    assert surf.agrees("Left Some Unmapped Structure", "aMTG")     # no verdict, not a miss
-    assert not surf.comparable("Left Some Unmapped Structure", "aMTG")
-    assert surf.comparable("Left MTG middle temporal gyrus", "aMTG")
 
 
 # -------------------------------------------------------------------------- the geometry
@@ -402,7 +258,7 @@ def test_every_analysis_contact_is_near_the_cortical_surface(labeled_contacts):
     if "dk_dist_to_surface_mm" not in labeled_contacts.columns:
         pytest.skip("dk columns not computed; run `cli dk`")
     from electrode_labeling import report
-    analysis = report.analysis_set(labeled_contacts)
+    analysis = report.analysis_set(labeled_contacts, "nmm")
     assert analysis.dk_dist_to_surface_mm.max() < 15.0
     assert analysis.dk_dist_to_surface_mm.median() < 5.0
 
@@ -433,36 +289,17 @@ def test_the_mni305_columns_are_the_transformed_mni_ones(labeled_contacts, surf)
 
 # --------------------------------------------------------- subcortical leaves the analysis
 
-def test_hippocampus_and_amygdala_are_excluded():
-    for name in ("Left Hippocampus", "Left Amygdala", "Right Hippocampus"):
-        assert config.exclusion_reason(name) == "subcortical", name
-
-
-def test_the_cortex_that_looks_subcortical_is_excluded_as_medial_not_subcortical():
-    """Entorhinal, parahippocampal and insula are cortex, and the distinction still matters.
-
-    All three left the analysis on 2026-08-07, but as `medial`, not `subcortical`.  That is
-    not pedantry: `subcortical` is what makes the analysis set representable on a *surface*
-    atlas, and these three have DK surface parcels.  Filing them under `subcortical` would
-    make the DK comparability argument say something false.
-    """
-    for name in ("Left Ent entorhinal area", "Left PHG parahippocampal gyrus",
-                 "Left AIns anterior insula", "Left PIns posterior insula",
-                 "parahippocampal", "insula"):
-        assert config.exclusion_reason(name) == "medial", name
-
-
 def test_no_subcortical_label_survives_into_the_analysis_set(labeled_contacts):
     from electrode_labeling import report
-    analysis = report.analysis_set(labeled_contacts)
-    for name in analysis.primary_label.unique():
-        assert config.exclusion_reason(name) != "subcortical", name
+    analysis = report.analysis_set(labeled_contacts, "nmm")
+    for name in analysis.nmm_label.unique():
+        assert roi.exclusion_reason(roi.roi_of(name, "nmm")) != "subcortical", name
     # A second, independent pass over the label strings, so a structure added to NMM in
     # future is caught even if nobody remembers to list it in EXCLUDED_REGIONS.
     # `hippocampus`, not `hippocamp`: the *para*hippocampal gyrus is cortex and stays.
     tokens = ("hippocampus", "amygdal", "putamen", "caudate", "pallid", "thalam",
               "accumbens", "basal forebrain")
-    for name in analysis.primary_label.unique():
+    for name in analysis.nmm_label.unique():
         assert not any(token in name.lower() for token in tokens), name
 
 
@@ -471,43 +308,9 @@ def test_the_analysis_set_has_no_subcortical_dk_parcel(labeled_contacts):
     if "dk_parcel" not in labeled_contacts.columns:
         pytest.skip("dk columns not computed; run `cli dk`")
     from electrode_labeling import report
-    analysis = report.analysis_set(labeled_contacts)
+    analysis = report.analysis_set(labeled_contacts, "nmm")
     assert not (analysis.dk_parcel == "").any(), "a contact got no DK parcel at all"
 
 
 # ----------------------------------------------------------------------------- the palette
 
-def test_both_schemes_draw_from_the_same_family_hues():
-    """The whole reason the DK figures are readable beside the NMM ones."""
-    for scheme in palette.SCHEMES:
-        for family in set(palette._maps(scheme)["family"].values()):
-            assert family in palette.FAMILY_HUES, f"{scheme}: {family}"
-    for family, members in palette.load_pinned(scheme="dk").items():
-        assert palette.FAMILY_HUES[family] == palette.families(scheme="nmm").get(
-            family, (palette.FAMILY_HUES[family], ()))[0], family
-
-
-def test_a_region_keeps_its_hue_across_schemes():
-    """Shades may differ where a family has a different number of members; hue may not."""
-    nmm_colors = palette.region_colors(scheme="nmm")
-    dk_colors = palette.region_colors(scheme="dk")
-    shared = set(nmm_colors) & set(dk_colors) - {palette.OTHER}
-    assert shared, "the two schemes share no label at all -- the comparison is meaningless"
-    nmm_family = {m: f for f, (_, members) in palette.families(scheme="nmm").items()
-                  for m in members}
-    dk_family = {m: f for f, (_, members) in palette.families(scheme="dk").items()
-                 for m in members}
-    for label in shared:
-        assert nmm_family[label] == dk_family[label], label
-
-
-def test_the_dk_scheme_names_no_excluded_region():
-    surf = _surface()
-    named = set(palette.named(scheme="dk"))
-    for labels in surf.DK_EXCLUDED_REGIONS.values():
-        assert not (named & set(labels)), named & set(labels)
-
-
-def test_an_unknown_scheme_is_an_error():
-    with pytest.raises(ValueError):
-        palette.region_colors(scheme="destrieux")

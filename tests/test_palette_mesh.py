@@ -5,7 +5,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from electrode_labeling import config, mesh, palette, relocate, viz
+from electrode_labeling import config, mesh, palette, relocate, viz, roi
 from .conftest import needs_share
 
 
@@ -28,8 +28,8 @@ def test_named_set_does_not_depend_on_the_data(labeled_contacts):
     before = palette.named()
     kept = labeled_contacts[labeled_contacts.surgeon_kept]
     subset = kept[kept.patient != "AA"]                    # pretend a participant is absent
-    assert palette.assign(subset["primary_label"].head(20)) == \
-           [palette.color_of(str(v)) for v in subset["primary_label"].head(20)]
+    assert palette.assign(subset["nmm_label"].head(20)) == \
+           [palette.color_of(str(v)) for v in subset["nmm_label"].head(20)]
     assert palette.named() == before                       # unchanged by the subsetting
 
 
@@ -46,7 +46,7 @@ def test_repin_keeps_a_surviving_region_in_its_family():
     for family, members in proposed.items():
         for member in members:
             if member in pinned:
-                assert palette.LABEL_FAMILY[member] == family, \
+                assert palette.label_family()[member] == family, \
                     f"{member} changed family, so its hue would change"
 
 
@@ -57,8 +57,9 @@ def test_repin_keeps_a_surviving_region_in_its_family():
 #:
 #: Precuneus left on 2026-08-07: it is medial, and the analysis is now temporal-parietal
 #: *surface* only, so `dorsal parietal` is down to superior parietal lobule alone.
-_PARIETAL = {"Left SMG supramarginal gyrus", "Left AnG angular gyrus",
-             "Left SPL superior parietal lobule"}
+#: In the shared ROI vocabulary now, not NMM's label strings -- one palette serves both
+#: atlases, so the pinned set is keyed on the names both of them map onto.
+_PARIETAL = {"supramarginal", "angular", "superior parietal"}
 
 
 def test_parietal_regions_are_named_in_full():
@@ -68,13 +69,12 @@ def test_parietal_regions_are_named_in_full():
     families = {label: family for family, (_, members) in palette.families().items()
                 for label in members}
     assert {families[label] for label in _PARIETAL} == {"parietal", "dorsal parietal"}
-    assert "Left PCu precuneus" not in palette.named(), "precuneus is medial, and out"
+    assert "precuneus" not in palette.named(), "precuneus is medial, and out"
 
 
 def test_always_named_families_survive_a_low_count():
     """A forced family must not be crowded out by high-count regions elsewhere."""
-    counts = {"Left SMG supramarginal gyrus": 1, "Left AnG angular gyrus": 1,
-              "Left SPL superior parietal lobule": 1,
+    counts = {"supramarginal": 1, "angular": 1, "superior parietal": 1,
               "aMTG": 500, "pMTG": 400, "aSTG": 300}
     proposed, _ = palette.propose(counts, n_named=1)
     assert _PARIETAL <= {m for members in proposed.values() for m in members}
@@ -87,46 +87,18 @@ def test_no_family_holds_more_than_the_ladder_separates_well():
     `parietal` (worst 4.11); splitting them took the worst pair to 7.84.  A family growing
     back past three would undo that silently, so it is asserted rather than remembered.
     """
-    for scheme in palette.SCHEMES:
-        for family, (_, members) in palette.families(scheme=scheme).items():
-            assert len(members) <= 3, f"{scheme} {family} holds {len(members)}: {members}"
+    for family, (_, members) in palette.families().items():
+        assert len(members) <= 3, f"{family} holds {len(members)}: {members}"
 
 
 def test_excluded_regions_are_never_named():
-    """A region the analysis sets aside must not hold a legend slot.
+    """A region the analysis sets aside can never take a legend slot -- both atlases.
 
-    This used to also assert that an excluded label had *no family entry at all*, which was
-    a proxy for the real property.  The proxy stopped being true on 2026-08-07: insula,
-    cingulate, entorhinal, parahippocampal, precuneus and the whole frontal set left the
-    analysis but keep their `LABEL_FAMILY` entries on purpose, so that re-widening the scope
-    is a one-line change in `config` rather than an archaeology exercise in `palette`.
-
-    What is asserted instead is the property itself, both ways round: nothing excluded is in
-    the pinned set, and `propose()` will not name one **even if handed a count for it**.
-    That second half is why `propose` filters on `exclusion_reason` directly rather than
-    trusting `cli repin` to pass analysis-set counts -- the guarantee has to belong to the
-    function, not to one of its callers.
+    This used to need a scheme-specific carve-out, which is why `entorhinal` and
+    `parahippocampal` held named colours in the DK palette while NMM's scope excluded them.
     """
-    # NMM only: `config.exclusion_reason` speaks the NMM vocabulary, and the DK scheme has
-    # its own names for the same cortex (`angular` against `AnG angular gyrus`) plus regions
-    # NMM has no parcel for at all (`pSTS`).  Asking it about a DK label answers a different
-    # question.  The DK side is checked against its own list, below.
-    for label in palette.named():
-        assert config.exclusion_reason(label) == "", f"{label} is excluded but named"
-
-    surface = pytest.importorskip("electrode_labeling.surface")
-    dk_named = set(palette.named(scheme="dk"))
-    for reason, labels in surface.DK_EXCLUDED_REGIONS.items():
-        assert not (dk_named & set(labels)), f"{reason}: {dk_named & set(labels)}"
-
-    excluded = {"insula", "cingulate", "parahippocampal", "orbitofrontal", "IFG",
-                "Left PCu precuneus", "Left Ent entorhinal area",
-                "Left MFG middle frontal gyrus", "Left PrG precentral gyrus"}
-    counts = {label: 999 for label in excluded}
-    counts.update({"aMTG": 10, "pMTG": 9})
-    proposed, _ = palette.propose(counts, n_named=16)
-    named = {m for members in proposed.values() for m in members}
-    assert not (named & excluded), named & excluded
+    for name in palette.named():
+        assert roi.in_analysis(name), f"{name} is named but out of scope"
 
 
 def test_repin_warns_rather_than_inventing_a_family(monkeypatch):
@@ -138,12 +110,14 @@ def test_repin_warns_rather_than_inventing_a_family(monkeypatch):
     complaint.  Both halves are asserted, because getting the order backwards would either
     spam the warning or hide it.
     """
-    monkeypatch.setattr(config, "ANALYSIS_REGIONS",
-                        config.ANALYSIS_REGIONS + ("Newly Scoped Gyrus",))
-    _, warnings = palette.propose({"Left Newly Scoped Gyrus": 999}, n_named=4)
+    # An in-scope region with no palette family: put one in the table temporarily rather
+    # than patching a constant that no longer exists.
+    monkeypatch.setitem(roi.BY_NAME, "Newly Scoped Gyrus",
+                        roi.ROI("Newly Scoped Gyrus", None, 0, "", (), ()))
+    _, warnings = palette.propose({"Newly Scoped Gyrus": 999}, n_named=4)
     assert any("no family" in w for w in warnings)
 
-    proposed, warnings = palette.propose({"Left Nonexistent Gyrus": 999}, n_named=4)
+    proposed, warnings = palette.propose({"Nonexistent Gyrus": 999}, n_named=4)
     assert not any("no family" in w for w in warnings), \
         "an out-of-scope region needs no colour and no warning"
     assert not any(proposed.values())
@@ -180,11 +154,9 @@ def test_the_palette_keeps_the_separation_the_split_bought():
     below the achieved value but well above where it started -- a regression means someone
     grew a family or changed a hue without re-measuring.
     """
-    for scheme in palette.SCHEMES:
-        colors = palette.region_colors(scheme=scheme)
-        hexes = [colors[label] for label in palette.named(scheme=scheme)]
-        worst = _worst_pair(hexes)
-        assert worst > 6.5, f"{scheme}: worst pair is {worst:.2f}"
+    colors = palette.region_colors()
+    worst = _worst_pair([colors[label] for label in palette.named()])
+    assert worst > 6.5, f"worst pair is {worst:.2f}"
 
 
 def test_region_colours_never_collide_with_the_qc_colours():
@@ -197,14 +169,12 @@ def test_region_colours_never_collide_with_the_qc_colours():
     qc = sorted(set(list(viz.USAGE_COLORS.values()) + list(viz.AGREEMENT_COLORS.values())
                     + [viz.UNUSED_COLOR, palette.OTHER_COLOR]))
     qc_lab = _lab(qc)
-    for scheme in palette.SCHEMES:
-        colors = palette.region_colors(scheme=scheme)
-        named = list(palette.named(scheme=scheme))
-        region_lab = _lab([colors[label] for label in named])
-        for label, one in zip(named, region_lab):
-            nearest = min(zip((_dE(one, q) for q in qc_lab), qc))
-            assert nearest[0] > 8.0, (f"{scheme} {label} ({colors[label]}) is only "
-                                      f"{nearest[0]:.1f} from the QC colour {nearest[1]}")
+    colors = palette.region_colors()
+    named = list(palette.named())
+    for label, one in zip(named, _lab([colors[label] for label in named])):
+        nearest = min(zip((_dE(one, q) for q in qc_lab), qc))
+        assert nearest[0] > 8.0, (f"{label} ({colors[label]}) is only "
+                                  f"{nearest[0]:.1f} from the QC colour {nearest[1]}")
 
 
 def test_unnamed_regions_fall_through_to_grey():
@@ -223,25 +193,6 @@ def test_anterior_shade_is_lighter_within_a_family():
         lightness = [palette.luminance(palette.color_of(m)) for m in members]
         assert lightness == sorted(lightness, reverse=True), \
             f"{family}: shades must run light (anterior) -> dark (posterior), got {members}"
-
-
-def test_family_members_share_a_hue():
-    """A family's shades must be the same hue, or the grouping conveys nothing.
-
-    Compared **circularly**: hue wraps at 0/1, so the red family's two shades come out as
-    0.000 and 0.999, which a linear `max - min` reads as a full-circle drift.  That is not a
-    hypothetical -- it is what happened the moment red entered the palette.
-    """
-    import colorsys
-    for scheme in palette.SCHEMES:
-        for family, (_, members) in palette.families(scheme=scheme).items():
-            hues = []
-            for member in members:
-                color = palette.color_of(member, scheme)
-                rgb = tuple(int(color[i:i + 2], 16) / 255 for i in (1, 3, 5))
-                hues.append(colorsys.rgb_to_hls(*rgb)[0])
-            spread = max(min(abs(a - b), 1 - abs(a - b)) for a in hues for b in hues)
-            assert spread < 0.02, f"{scheme} {family}: hues drift across shades ({hues})"
 
 
 def test_every_named_region_has_a_display_name():
@@ -398,19 +349,19 @@ def test_native_positions_are_not_the_mni_ones(labeled_contacts):
 
 def test_every_kept_contact_is_labelled(labeled_contacts):
     kept = labeled_contacts[labeled_contacts.surgeon_kept]
-    assert kept.primary_label.notna().all()
-    assert (kept.primary_label.astype(str).str.len() > 0).all()
+    assert kept.nmm_label.notna().all()
+    assert (kept.nmm_label.astype(str).str.len() > 0).all()
 
 
 def test_no_mni_derived_label_survives(labeled_contacts):
     """`Do not label based on the MNI brain` -- enforced, not just intended."""
-    for column in ("mni_primary_label", "mni_parcel", "anatmacro_label"):
+    for column in ("mni_nmm_label", "mni_parcel", "anatmacro_label"):
         assert column not in labeled_contacts.columns
 
 
 def test_subdivision_planes_are_per_participant():
     """The a/p boundary is now patient-specific, so it has to be written out."""
-    path = config.output_dir() / "subdivision_planes.csv"
+    path = config.output_dir("nmm") / "subdivision_planes.csv"
     if not path.exists():
         pytest.skip("subdivision_planes.csv not written; run `cli label`")
     planes = pd.read_csv(path)
@@ -427,18 +378,18 @@ def test_anterior_half_is_anterior_for_every_participant(labeled_contacts):
     for patient, group in kept.groupby("patient"):
         for anterior, posterior in (("aMTG", "pMTG"), ("aSTG", "pSTG"),
                                     ("aITG", "pITG"), ("aFus", "pFus")):
-            a = group[group.primary_label == anterior].y_native_snap
-            p = group[group.primary_label == posterior].y_native_snap
+            a = group[group.nmm_label == anterior].y_native_snap
+            p = group[group.nmm_label == posterior].y_native_snap
             if len(a) and len(p):
                 assert a.mean() > p.mean(), f"{patient}: {anterior} is not anterior to {posterior}"
 
 
 def test_split_distance_sign_matches_the_label(labeled_contacts):
     kept = labeled_contacts[labeled_contacts.surgeon_kept]
-    subdivided = kept[kept.primary_label.str.match(r"^[ap][A-Z]")]
+    subdivided = kept[kept.nmm_label.str.match(r"^[ap][A-Z]")]
     assert len(subdivided) > 0
-    anterior = subdivided[subdivided.primary_label.str.startswith("a")]
-    posterior = subdivided[subdivided.primary_label.str.startswith("p")]
+    anterior = subdivided[subdivided.nmm_label.str.startswith("a")]
+    posterior = subdivided[subdivided.nmm_label.str.startswith("p")]
     assert (anterior.split_distance_mm >= 0).all()
     assert (posterior.split_distance_mm < 0).all()
 

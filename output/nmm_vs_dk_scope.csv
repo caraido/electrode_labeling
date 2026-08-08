@@ -1,0 +1,83 @@
+display_id,patient,contact,included_by,nmm_label,nmm_roi,dk_label,dk_roi,dk_dist_to_surface_mm,dk_boundary_margin_mm
+NUEx044,AZ,A5,dk,Left Amygdala,Amygdala,aFus,aFus,5.023397017470368,8.19638686483146
+NUEx030,CP,B4,dk,Left Hippocampus,Hippocampus,aFus,aFus,1.4412728897798694,7.280333447163053
+NUEx031,RB,B3,dk,Left Hippocampus,Hippocampus,aFus,aFus,0.18941904484698466,6.514655008198894
+NUEx031,RB,B4,dk,Left Hippocampus,Hippocampus,aFus,aFus,0.4188821630330625,6.917178999937707
+NUEx031,RB,D3,dk,Left Hippocampus,Hippocampus,aFus,aFus,1.4063701615159292,3.072233608174977
+NUEx033,AP,C3,dk,Left Hippocampus,Hippocampus,aFus,aFus,1.51509818903685,7.1181957372388425
+NUEx036,WBH,U5,dk,Left Hippocampus,Hippocampus,aFus,aFus,0.489250658192542,6.835335275069563
+NUEx038,LH,B3,dk,Left Hippocampus,Hippocampus,aFus,aFus,2.3561828512807548,7.478965341465793
+NUEx041,AA,C5,dk,Left Hippocampus,Hippocampus,aFus,aFus,0.3294750757912597,5.393725091928601
+NUEx042,EH,A6,dk,Left Hippocampus,Hippocampus,aFus,aFus,3.4439220340278003,6.4617812246096875
+NUEx042,EH,B3,dk,Left Hippocampus,Hippocampus,aFus,aFus,1.0199013432922532,7.359818427066188
+NUEx044,AZ,B5,dk,Left Hippocampus,Hippocampus,aFus,aFus,0.193072696949975,8.677922008722117
+NUEx044,AZ,C3,dk,Left Hippocampus,Hippocampus,aFus,aFus,0.4830635181248261,5.896283289911857
+NUEx044,AZ,C4,dk,Left Hippocampus,Hippocampus,aFus,aFus,1.2009060071954047,6.827724495729259
+NUEx044,AZ,C5,dk,Left Hippocampus,Hippocampus,aFus,aFus,4.185534347207695,6.55183466658245
+NUEx044,AZ,D3,dk,Left Hippocampus,Hippocampus,aFus,aFus,1.4176391485305535,3.450237825865667
+NUEx045,DR,B4,dk,Left Hippocampus,Hippocampus,aFus,aFus,1.152563494758656,8.845388038411507
+NUEx045,DR,B5,dk,Left Hippocampus,Hippocampus,aFus,aFus,1.6895899287428955,6.137769909326426
+NUEx045,DR,D4,dk,Left Hippocampus,Hippocampus,aFus,aFus,1.2067369335269584,4.3170335792577035
+NUEx047,KAW,C2,dk,Left Hippocampus,Hippocampus,aFus,aFus,0.7606766465515368,7.706299276924132
+NUEx047,KAW,C3,dk,Left Hippocampus,Hippocampus,aFus,aFus,0.4138317289309572,9.166047708211138
+NUEx050,PV,B4,dk,Left Hippocampus,Hippocampus,aFus,aFus,1.8295932409676545,7.7446229387855565
+NUEx050,PV,C5,dk,Left Hippocampus,Hippocampus,aFus,aFus,2.7355075294110645,7.176303696366309
+NUEx050,PV,C6,dk,Left Hippocampus,Hippocampus,aFus,aFus,5.414878048713796,7.935909457324443
+NUEx042,EH,J3,dk,Left Ent entorhinal area,entorhinal,aFus,aFus,5.869716254211527,5.902474353044753
+NUEx042,EH,J4,dk,Left Ent entorhinal area,entorhinal,aITG,aITG,7.176567353146955,7.435997643473883
+NUEx044,AZ,B6,dk,Left Hippocampus,Hippocampus,aSTG,aSTG,2.8426124414067173,7.093540567625772
+NUEx033,AP,A7,dk,Left PP planum polare,planum polare,aSTG,aSTG,5.837778616146474,6.772632294330469
+NUEx036,WBH,L1,dk,Left PP planum polare,planum polare,aSTG,aSTG,4.584056942110214,4.633467891069591
+NUEx036,WBH,L2,dk,Left PP planum polare,planum polare,aSTG,aSTG,0.8218571030173913,1.7531049758477224
+NUEx036,WBH,L3,dk,Left PP planum polare,planum polare,aSTG,aSTG,0.29572754326257733,4.2523330648729205
+NUEx036,WBH,L4,dk,Left PP planum polare,planum polare,aSTG,aSTG,0.9887888982786581,6.9879322681794225
+NUEx036,WBH,L5,dk,Left PP planum polare,planum polare,aSTG,aSTG,3.6806528069743116,10.56394833612037
+NUEx036,WBH,L7,dk,Left PP planum polare,planum polare,aSTG,aSTG,4.533406351787552,9.989852422353886
+NUEx041,AA,A6,dk,Left PP planum polare,planum polare,aSTG,aSTG,6.559158499988968,8.40687146909349
+NUEx042,EH,L1,dk,Left PP planum polare,planum polare,aSTG,aSTG,5.459871606129863,6.020813647029755
+NUEx042,EH,L2,dk,Left PP planum polare,planum polare,aSTG,aSTG,3.244475886864135,4.584669761905308
+NUEx044,AZ,L1,dk,Left PP planum polare,planum polare,aSTG,aSTG,4.603834082538803,5.464225343584234
+NUEx044,AZ,L2,dk,Left PP planum polare,planum polare,aSTG,aSTG,3.788581959500693,4.61162843372486
+NUEx038,LH,O10,dk,Left MOG middle occipital gyrus,middle occipital,angular,angular,1.2601361833213138,9.383521028400398
+NUEx038,LH,O11,dk,Left MOG middle occipital gyrus,middle occipital,angular,angular,3.351112257076523,9.389085893044566
+NUEx038,LH,O7,dk,Left MOG middle occipital gyrus,middle occipital,angular,angular,2.1153446165765164,4.534436912656577
+NUEx038,LH,O8,dk,Left MOG middle occipital gyrus,middle occipital,angular,angular,5.499325968791841,8.225052470871098
+NUEx038,LH,O9,dk,Left MOG middle occipital gyrus,middle occipital,angular,angular,1.6582841777437722,10.472054407130475
+NUEx038,LH,W8,dk,unassigned,unassigned,angular,angular,7.99653723688028,7.99653723688028
+NUEx031,RB,L5,dk,Left TTG transverse temporal gyrus,Heschl's,pSTG,pSTG,4.754713338177465,5.057940762964523
+NUEx047,KAW,L6,dk,Left TTG transverse temporal gyrus,Heschl's,pSTG,pSTG,2.296344356864707,2.354528491648236
+NUEx051,SE,L3,dk,Left TTG transverse temporal gyrus,Heschl's,pSTG,pSTG,2.48870312309056,2.692994093281348
+NUEx050,PV,L3,dk,Left PP planum polare,planum polare,pSTG,pSTG,3.886424165096746,4.6891468578983035
+NUEx051,SE,L2,dk,Left PP planum polare,planum polare,pSTG,pSTG,1.5853474630655986,2.3469168191586594
+NUEx033,AP,L4,dk,Left PT planum temporale,planum temporale,pSTG,pSTG,2.071862462941278,6.711931279040761
+NUEx036,WBH,W5,dk,Left PT planum temporale,planum temporale,pSTG,pSTG,0.5710123305539329,4.439581768632022
+NUEx036,WBH,W6,dk,Left PT planum temporale,planum temporale,pSTG,pSTG,0.5055627865520559,6.125514640695043
+NUEx036,WBH,W7,dk,Left PT planum temporale,planum temporale,pSTG,pSTG,0.7959972826268741,8.073561239256595
+NUEx036,WBH,W8,dk,Left PT planum temporale,planum temporale,pSTG,pSTG,3.1340882919702424,10.607634030507517
+NUEx045,DR,L3,dk,Left PT planum temporale,planum temporale,pSTG,pSTG,4.519851937507806,4.608118984722479
+NUEx045,DR,L4,dk,Left PT planum temporale,planum temporale,pSTG,pSTG,4.712687131681842,5.148377402534278
+NUEx045,DR,L5,dk,Left PT planum temporale,planum temporale,pSTG,pSTG,3.2781963801203826,4.121317270175267
+NUEx047,KAW,L7,dk,Left PT planum temporale,planum temporale,pSTG,pSTG,0.2845683909778478,0.5212787031562186
+NUEx047,KAW,L8,dk,Left PT planum temporale,planum temporale,pSTG,pSTG,0.8212911829829715,2.7425123402528904
+NUEx038,LH,Q3,dk,Left PCu precuneus,precuneus,superiorparietal,superior parietal,4.876190846127566,5.009956640955923
+NUEx038,LH,O5,dk,Left SOG superior occipital gyrus,superior occipital,superiorparietal,superior parietal,1.7763287132390075,4.031686643948899
+NUEx038,LH,O6,dk,Left SOG superior occipital gyrus,superior occipital,superiorparietal,superior parietal,1.3868481369042318,1.8616830737393077
+NUEx042,EH,W11,dk,Left PT planum temporale,planum temporale,supramarginal,supramarginal,6.934126193965722,7.4451580703087465
+NUEx042,EH,W12,dk,Left PT planum temporale,planum temporale,supramarginal,supramarginal,4.789850593967387,5.3499022474165265
+NUEx035,MM,B21,dk,Left PoG postcentral gyrus,postcentral,supramarginal,supramarginal,4.117571806924081,8.423492225108962
+NUEx032,EM,S1,nmm,aFus,aFus,entorhinal,entorhinal,1.7960356937463529,6.001213547831414
+NUEx044,AZ,S2,nmm,aFus,aFus,entorhinal,entorhinal,1.7607507844268229,1.917816607309518
+NUEx032,EM,J1,nmm,Left TMP temporal pole,temporal pole,entorhinal,entorhinal,0.8303373911643936,0.8303373911643936
+NUEx032,EM,J2,nmm,Left TMP temporal pole,temporal pole,entorhinal,entorhinal,3.359431118111086,3.359431118111086
+NUEx036,WBH,J1,nmm,Left TMP temporal pole,temporal pole,entorhinal,entorhinal,3.6363066421583334,3.9419281234711994
+NUEx036,WBH,J2,nmm,Left TMP temporal pole,temporal pole,entorhinal,entorhinal,5.9983103036826835,6.476483530372936
+NUEx041,AA,J1,nmm,Left TMP temporal pole,temporal pole,entorhinal,entorhinal,4.052148418076243,4.052148418076243
+NUEx031,RB,V3,nmm,pFus,pFus,lingual,lingual,0.8494860959781808,4.202520237343446
+NUEx030,CP,C3,nmm,aFus,aFus,parahippocampal,parahippocampal,0.2604678705797438,0.523476498627493
+NUEx036,WBH,S2,nmm,aFus,aFus,parahippocampal,parahippocampal,1.2988639202634997,1.7325636177756296
+NUEx041,AA,B4,nmm,aFus,aFus,parahippocampal,parahippocampal,0.22238739052027623,0.22238739052027623
+NUEx047,KAW,T2,nmm,aFus,aFus,parahippocampal,parahippocampal,0.6456348314288117,1.80426218725582
+NUEx050,PV,S4,nmm,aFus,aFus,parahippocampal,parahippocampal,1.7557585168407284,2.344856511939625
+NUEx042,EH,V3,nmm,pFus,pFus,parahippocampal,parahippocampal,0.7655839027866771,2.669610077415652
+NUEx050,PV,T2,nmm,pFus,pFus,parahippocampal,parahippocampal,1.4349415897063067,6.472876960484465
+NUEx035,MM,A1,nmm,Left SPL superior parietal lobule,superior parietal,postcentral,postcentral,5.191183276676596,8.515897990229572

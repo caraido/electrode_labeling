@@ -61,19 +61,17 @@ for a QC figure to borrow, so `viz.USAGE_COLORS` and `viz.AGREEMENT_COLORS` are 
 ramps -- which also makes them the only figures here that are genuinely colourblind-safe.
 A test asserts no region colour comes within ΔE 8 of a QC one.
 
-## Two schemes, one hue language
+## One palette, both atlases
 
-`scheme="nmm"` (the default) covers the primary native-space labels; `scheme="dk"` covers
-the fsaverage surface labels from :mod:`surface`.  What is shared is :data:`FAMILY_HUES`
-itself -- so a region drawn blue in the NMM figure is drawn blue in the DK one, and the two
-can be read side by side.  What differs is only which label strings belong to which family,
-because the two atlases spell things differently (`Left MFG middle frontal gyrus` against
-`middlefrontal`) and carve some regions differently.
+Both atlases map their parcels into the shared ROI vocabulary (:mod:`roi`) before anything
+is drawn, so there is one palette keyed on ROI names rather than one scheme per atlas.  A
+region is the same colour in both figure sets because it is the same entry, not because a
+test checks that two tables agree.
 
-Shades are not guaranteed to match across schemes: the ladder re-spreads with family size,
-so DK's three-member superior-temporal family (aSTG, pSTG, pSTS) lightens differently
-from NMM's two-member one.  That is the same behaviour a re-pin already has within a scheme,
-and it is why the hue -- not the shade -- is the thing that carries meaning.
+`FAMILY_HUES` is fixed in code; membership is data (`region_palette.json`) and is re-pinned
+with `cli repin`.  A region entering the named set joins its anatomical family and takes
+that family's hue, so a surviving region never changes hue -- only its shade can shift if
+the family gains a member.
 """
 from __future__ import annotations
 
@@ -81,13 +79,14 @@ import colorsys
 import json
 from pathlib import Path
 
+from . import roi as roi_mod
+
 #: grey for every region not named.  Reserved -- no family may resolve to grey.
 OTHER = "other"
 OTHER_COLOR = "#9a9a9a"
 
 _ROOT = Path(__file__).resolve().parents[1]
 PINNED_PATH = _ROOT / "region_palette.json"
-PINNED_PATH_DK = _ROOT / "region_palette_dk.json"
 
 #: family -> base hue.  **Fixed in code.**  Membership changes with the cohort; these do
 #: not, which is what keeps a surviving region's colour stable across a re-pin.
@@ -147,199 +146,38 @@ FAMILY_HUES: dict[str, str] = {
 #: aqua/cyan 12.7 and green/orange protan 3.2 as the binding constraints.  A sienna
 #: `#a0522d` looked plausible and would have been a deutan dE of 1.4 against green.
 
-#: Which family an atlas label belongs to, for the **NMM** vocabulary.  A label absent from
-#: this map can never be named -- it falls to `other` -- and ``repin`` *warns* rather than
-#: inventing a family, so a new region entering the top N is a deliberate decision, not a
-#: silent one.
-LABEL_FAMILY: dict[str, str] = {
-    # lateral temporal
-    "aMTG": "middle temporal", "pMTG": "middle temporal",
-    "Left MTG middle temporal gyrus": "middle temporal",
-    "aSTG": "superior temporal", "pSTG": "superior temporal",
-    "Left STG superior temporal gyrus": "superior temporal",
-    # planum polare/temporale and Heschl's are deliberately absent: they are in
-    # config.EXCLUDED_REGIONS, and a family entry would let a re-pin name an excluded
-    # region.  A test asserts the two sets stay disjoint.
-    "aITG": "inferior temporal", "pITG": "inferior temporal",
-    "Left ITG inferior temporal gyrus": "inferior temporal",
-    # ventral temporal
-    "aFus": "fusiform", "pFus": "fusiform",
-    "Left FuG fusiform gyrus": "fusiform",
-    # medial temporal.  Amygdala and hippocampus are deliberately absent: they are in
-    # config.EXCLUDED_REGIONS["subcortical"], and a family entry would let a re-pin name an
-    # excluded region.  A test asserts the two sets stay disjoint.  Entorhinal and
-    # parahippocampal are cortex and stay.
-    "Left Ent entorhinal area": "medial temporal",
-    # frontal -- the orbital parcels and the three IFG parts arrive already merged
-    # (subdivide.MERGES), so only the merged names appear here.
-    "orbitofrontal": "frontal",
-    "IFG": "frontal",
-    "Left MFG middle frontal gyrus": "dorsal frontal",
-    "Left SFG superior frontal gyrus": "dorsal frontal",
-    # cingulate and parahippocampal likewise arrive merged
-    "cingulate": "cingulate",
-    "parahippocampal": "medial temporal",
-    # poles / insula / parietal
-    "Left TMP temporal pole": "temporal pole",
-    "insula": "insula",
-    "Left SMG supramarginal gyrus": "parietal",
-    "Left AnG angular gyrus": "parietal",
-    "Left SPL superior parietal lobule": "dorsal parietal",
-    "Left PCu precuneus": "dorsal parietal",
-}
-
-#: Position within a family, anterior/ventral first -- and therefore lightest first.
+#: **One palette, keyed on the shared ROI vocabulary.**
 #:
-#: **Fixed in code, never derived from contact counts.**  Ordering by count would put
-#: whichever region happens to be largest at the light end, so `hippocampus` would take the
-#: pale shade and `amygdala` the base hue: anatomically backwards, and it churns the colours
-#: of surviving regions every time the cohort shifts.  With a fixed rank, a region entering
-#: a family slots into place and the members either side keep their shades wherever the
-#: ladder length allows.
-LABEL_ORDER: dict[str, int] = {
-    "aMTG": 0, "pMTG": 1, "Left MTG middle temporal gyrus": 2,
-    "aSTG": 0, "pSTG": 1, "Left STG superior temporal gyrus": 2,
-    "aITG": 0, "pITG": 1, "Left ITG inferior temporal gyrus": 2,
-    "aFus": 0, "pFus": 1, "Left FuG fusiform gyrus": 2,
-    # medial temporal, front to back
-    "Left Ent entorhinal area": 0, "parahippocampal": 1,
-    # frontal, ventral/anterior to dorsal/posterior
-    "orbitofrontal": 0, "IFG": 1,
-    "Left MFG middle frontal gyrus": 0, "Left SFG superior frontal gyrus": 1,
-    "Left TMP temporal pole": 0,
-    "insula": 0,
-    "cingulate": 0,
-    "Left SMG supramarginal gyrus": 0, "Left AnG angular gyrus": 1,
-    "Left SPL superior parietal lobule": 0, "Left PCu precuneus": 1,
-}
-
-#: Short names for the legend.  Pinned rather than parsed from the atlas string: NMM labels
-#: embed an abbreviation, and one of them is far too long for a legend.
-DISPLAY_NAME: dict[str, str] = {
-    "aMTG": "aMTG", "pMTG": "pMTG", "aSTG": "aSTG", "pSTG": "pSTG",
-    "aITG": "aITG", "pITG": "pITG", "aFus": "aFus", "pFus": "pFus",
-    "Left Ent entorhinal area": "entorhinal",
-    "orbitofrontal": "orbitofrontal",
-    "IFG": "IFG",
-    "cingulate": "cingulate",
-    "parahippocampal": "parahippocampal",
-    "insula": "insula",
-    "Left MFG middle frontal gyrus": "middle frontal",
-    "Left SFG superior frontal gyrus": "superior frontal",
-    "Left TMP temporal pole": "temporal pole",
-    "Left SMG supramarginal gyrus": "supramarginal",
-    "Left AnG angular gyrus": "angular",
-    "Left SPL superior parietal lobule": "superior parietal",
-    "Left PCu precuneus": "precuneus",
-    "Left PP planum polare": "planum polare",
-    "Left PT planum temporale": "planum temporale",
-    "Left TTG transverse temporal gyrus": "Heschl's",
-    OTHER: "other",
-}
-
-
-# ---------------------------------------------------- the DK (fsaverage surface) scheme
-
-#: DK's ROI vocabulary after :data:`surface.DK_MERGES` and :data:`surface.DK_SUBDIVISIONS`.
-#: The families are the same ten and take the same hues; only the label strings differ,
-#: because the two atlases spell and carve some regions differently.
+#: There used to be two schemes -- `LABEL_FAMILY` / `LABEL_ORDER` / `DISPLAY_NAME` for NMM
+#: and a parallel `*_DK` set -- because the two atlases spell the same regions differently
+#: (`Left SMG supramarginal gyrus` against `supramarginal`), and a test had to assert that a
+#: region drawn blue in one figure set was blue in the other.  Both atlases now map into
+#: :mod:`roi` before anything is drawn, so colour follows the ROI and the two figure sets
+#: agree by construction rather than by assertion.  The display name *is* the ROI name;
+#: there is nothing left to translate, and `region_palette_dk.json` is gone with the scheme.
 #:
-#: The regions DK carries that NMM does not are the interesting entries.  **`pSTS`** (DK's
-#: `bankssts`) is the banks of the posterior superior temporal sulcus -- NMM has no such
-#: parcel and divides that cortex between STG and MTG -- so it is named rather than folded
-#: into either, and joins the superior-temporal family.  Its appearance in a figure is a
-#: finding about the two atlases, not an artifact to hide.
-#:
-#: **`pSTS` and `pSTG` are one letter apart and two shades of the same green**, and they are
-#: neighbours on the brain.  That is the worst legibility pair in either scheme and the
-#: facet figure is the only reliable way to tell them apart; moving `pSTS` to another family
-#: would fix the shade at the cost of putting a superior-temporal region in a non-temporal
-#: hue, which is a worse lie.
-#:
-#: `precentral`, `postcentral`, `paracentral`, the occipital parcels and
-#: `transversetemporal` are deliberately absent, mirroring :data:`config.EXCLUDED_REGIONS`:
-#: a family entry would let a re-pin give a colour to a region the analysis sets aside.
-LABEL_FAMILY_DK: dict[str, str] = {
-    "aMTG": "middle temporal", "pMTG": "middle temporal",
-    "middletemporal": "middle temporal",
-    "aSTG": "superior temporal", "pSTG": "superior temporal",
-    "superiortemporal": "superior temporal",
-    "pSTS": "superior temporal",
-    "aITG": "inferior temporal", "pITG": "inferior temporal",
-    "inferiortemporal": "inferior temporal",
-    "aFus": "fusiform", "pFus": "fusiform", "fusiform": "fusiform",
-    "entorhinal": "medial temporal",
-    "parahippocampal": "medial temporal",
-    "orbitofrontal": "frontal",
-    "IFG": "frontal",
-    "middlefrontal": "dorsal frontal",
-    "superiorfrontal": "dorsal frontal",
-    "cingulate": "cingulate",
-    "temporalpole": "temporal pole",
-    "insula": "insula",
-    "supramarginal": "parietal",
-    "angular": "parietal",
-    "superiorparietal": "dorsal parietal",
-    "precuneus": "dorsal parietal",
-}
-
-#: Same rule as :data:`LABEL_ORDER`, and deliberately the same ranks where the two
-#: vocabularies correspond, so a region keeps its position in the ladder across schemes.
-LABEL_ORDER_DK: dict[str, int] = {
-    "aMTG": 0, "pMTG": 1, "middletemporal": 2,
-    "aSTG": 0, "pSTG": 1, "pSTS": 2, "superiortemporal": 3,
-    "aITG": 0, "pITG": 1, "inferiortemporal": 2,
-    "aFus": 0, "pFus": 1, "fusiform": 2,
-    "entorhinal": 0, "parahippocampal": 1,
-    "orbitofrontal": 0, "IFG": 1, "middlefrontal": 0, "superiorfrontal": 1,
-    "temporalpole": 0,
-    "insula": 0,
-    "cingulate": 0,
-    "supramarginal": 0, "angular": 1, "superiorparietal": 0, "precuneus": 1,
-}
-
-DISPLAY_NAME_DK: dict[str, str] = {
-    "aMTG": "aMTG", "pMTG": "pMTG", "aSTG": "aSTG", "pSTG": "pSTG",
-    "aITG": "aITG", "pITG": "pITG", "aFus": "aFus", "pFus": "pFus",
-    "pSTS": "pSTS",
-    "entorhinal": "entorhinal",
-    "parahippocampal": "parahippocampal",
-    "orbitofrontal": "orbitofrontal",
-    "IFG": "IFG",
-    "middlefrontal": "middle frontal",
-    "superiorfrontal": "superior frontal",
-    "cingulate": "cingulate",
-    "temporalpole": "temporal pole",
-    "insula": "insula",
-    "supramarginal": "supramarginal",
-    "angular": "angular",
-    "superiorparietal": "superior parietal",
-    "precuneus": "precuneus",
-    "transversetemporal": "Heschl's",
-    OTHER: "other",
-}
-
-#: The two schemes.  :data:`FAMILY_HUES` is **not** here on purpose -- it is shared, which
-#: is what makes the two figure sets readable together.
-SCHEMES = ("nmm", "dk")
-
-_SCHEME_MAPS = {
-    "nmm": dict(pinned=PINNED_PATH, family=LABEL_FAMILY,
-                order=LABEL_ORDER, display=DISPLAY_NAME),
-    "dk": dict(pinned=PINNED_PATH_DK, family=LABEL_FAMILY_DK,
-               order=LABEL_ORDER_DK, display=DISPLAY_NAME_DK),
-}
+#: Family and rank live on the ROI table, so adding a region colours it in both figure sets
+#: at once, and cannot colour it in only one.
 
 
-def _maps(scheme: str) -> dict:
-    try:
-        return _SCHEME_MAPS[scheme]
-    except KeyError:
-        raise ValueError(f"unknown palette scheme {scheme!r}; have {SCHEMES}") from None
+def label_family() -> dict[str, str]:
+    """ROI -> palette family.
+
+    A region with no family can never be named: it falls to `other`, and :func:`propose`
+    warns rather than inventing a family, so growing the palette stays deliberate.
+    """
+    return {r.name: r.family for r in roi_mod.ROIS_WITH_FAMILY}
 
 
-def label_family(scheme: str = "nmm") -> dict[str, str]:
-    return _maps(scheme)["family"]
+def label_order() -> dict[str, int]:
+    """Position within a family, anterior/ventral first and therefore lightest first.
+
+    **Fixed in code, never derived from contact counts.**  Ordering by count would put
+    whichever region happens to be largest at the light end -- anatomically backwards -- and
+    would churn the colours of surviving regions every time the cohort shifts.
+    """
+    return {r.name: r.order for r in roi_mod.ROIS_WITH_FAMILY}
+
 
 #: How far each member of a family is blended towards white, by family size.  The last
 #: member is always 0.0, i.e. exactly the base hue, so the *between-family* separations the
@@ -369,60 +207,69 @@ def _lighten(hex_color: str, amount: float) -> str:
 
 # ------------------------------------------------------------------------ the pinned set
 
-def load_pinned(path: Path | None = None, scheme: str = "nmm") -> dict[str, list[str]]:
+def load_pinned(path: Path | None = None) -> dict[str, list[str]]:
     """family -> ordered members, from the tracked JSON."""
-    path = path or _maps(scheme)["pinned"]
+    path = path or PINNED_PATH
     data = json.loads(path.read_text(encoding="utf-8"))
     return {f: list(members) for f, members in data["families"].items() if members}
 
 
 def families(path: Path | None = None,
-             scheme: str = "nmm") -> dict[str, tuple[str, tuple[str, ...]]]:
-    """family -> (base hue, ordered members).  Hues are shared across schemes."""
+             ) -> dict[str, tuple[str, tuple[str, ...]]]:
+    """family -> (base hue, ordered members)."""
     return {f: (FAMILY_HUES[f], tuple(m))
-            for f, m in load_pinned(path, scheme).items()}
+            for f, m in load_pinned(path).items()}
 
 
-def region_colors(path: Path | None = None, scheme: str = "nmm") -> dict[str, str]:
+def region_colors(path: Path | None = None) -> dict[str, str]:
     out: dict[str, str] = {}
-    for family, (base, members) in families(path, scheme).items():
+    for family, (base, members) in families(path).items():
         for member, amount in zip(members, _blend_for(family, len(members))):
             out[member] = _lighten(base, amount)
     out[OTHER] = OTHER_COLOR
     return out
 
 
-def named(path: Path | None = None, scheme: str = "nmm") -> tuple[str, ...]:
+def named(path: Path | None = None) -> tuple[str, ...]:
     """The pinned named set, in legend order."""
-    return tuple(m for _, members in families(path, scheme).values() for m in members)
+    return tuple(m for _, members in families(path).values() for m in members)
 
 
-def base_hues(path: Path | None = None, scheme: str = "nmm") -> tuple[str, ...]:
-    return tuple(base for base, _ in families(path, scheme).values())
+def base_hues(path: Path | None = None) -> tuple[str, ...]:
+    return tuple(base for base, _ in families(path).values())
 
 
-def color_of(label: str, scheme: str = "nmm") -> str:
-    return region_colors(scheme=scheme).get(label, OTHER_COLOR)
+def color_of(label: str) -> str:
+    return region_colors().get(label, OTHER_COLOR)
 
 
-def display(label: str, scheme: str = "nmm") -> str:
-    return _maps(scheme)["display"].get(label, label)
+def display(label: str) -> str:
+    """The legend name for an ROI.
+
+    Near-identity, and deliberately so: **ROI names are the display names.**  There used to
+    be a `DISPLAY_NAME` map per atlas translating `Left SMG supramarginal gyrus` and
+    `supramarginal` onto one legend entry; both atlases now arrive already speaking the
+    shared vocabulary, so there is nothing left to translate.  It stays a function because
+    the `other` sentinel still needs spelling out, and because the legend should keep one
+    place to change if a name ever needs shortening for a figure.
+    """
+    return "other" if str(label) == OTHER else str(label)
 
 
-def assign(labels, scheme: str = "nmm") -> list[str]:
+def assign(labels) -> list[str]:
     """Map atlas labels to colours; anything unnamed goes to the `other` grey."""
-    lookup = region_colors(scheme=scheme)
+    lookup = region_colors()
     return [lookup.get(str(label), OTHER_COLOR) for label in labels]
 
 
 def legend_entries(path: Path | None = None,
-                   scheme: str = "nmm") -> list[tuple[str, str, str]]:
+                   ) -> list[tuple[str, str, str]]:
     """`(family, display name, hex)` in legend order, ending with `other`."""
     entries = []
-    for family, (base, members) in families(path, scheme).items():
+    for family, (base, members) in families(path).items():
         for member, amount in zip(members, _blend_for(family, len(members))):
-            entries.append((family, display(member, scheme), _lighten(base, amount)))
-    entries.append(("", display(OTHER, scheme), OTHER_COLOR))
+            entries.append((family, display(member), _lighten(base, amount)))
+    entries.append(("", display(OTHER), OTHER_COLOR))
     return entries
 
 
@@ -434,9 +281,9 @@ def luminance(hex_color: str) -> float:
 
 # --------------------------------------------------------------------------- re-pinning
 
-def _order_within_family(members: list[str], scheme: str = "nmm") -> list[str]:
+def _order_within_family(members: list[str]) -> list[str]:
     """Anterior/ventral first, by the fixed rank in :data:`LABEL_ORDER`."""
-    order = _maps(scheme)["order"]
+    order = label_order()
     return sorted(members, key=lambda m: (order.get(m, 99), m))
 
 
@@ -456,11 +303,10 @@ ALWAYS_NAMED_FAMILIES: tuple[str, ...] = tuple(FAMILY_HUES)
 
 
 def propose(counts: dict[str, int], n_named: int = 16,
-            scheme: str = "nmm") -> tuple[dict[str, list[str]], list[str]]:
+            ) -> tuple[dict[str, list[str]], list[str]]:
     """Recompute the named set from contact counts.
 
-    Returns ``(families, warnings)``.  A region with no entry in the scheme's
-    :data:`LABEL_FAMILY` cannot be named -- it is reported as a warning rather than being
+    Returns ``(families, warnings)``.  A region with no family in :mod:`roi` cannot be named -- it is reported as a warning rather than being
     given an invented family, so growing the palette stays a decision someone makes on
     purpose.
 
@@ -470,21 +316,14 @@ def propose(counts: dict[str, int], n_named: int = 16,
     """
     from . import config
 
-    family_of = _maps(scheme)["family"]
-    # A region the analysis sets aside can never take a legend slot, and that is enforced
-    # here rather than assumed of the caller.  It used to rest on two softer things: that
-    # `cli repin` passes counts from the analysis set, and that an excluded region has no
-    # `LABEL_FAMILY` entry.  The first is a property of the caller, not of this function;
-    # the second stopped being true when the scope narrowed on 2026-08-07 and nine regions
-    # left the analysis while keeping their family entries, deliberately, so that widening
-    # the scope again is a one-line change in `config`.
-    #
-    # NMM vocabulary only: `exclusion_reason` does not speak DK's names, and the DK figures
-    # colour the NMM-defined analysis set, so a DK label outside the DK legend is greyed by
-    # `region_colors` rather than filtered here.
-    if scheme == "nmm":
-        counts = {label: n for label, n in counts.items()
-                  if not config.exclusion_reason(label)}
+    family_of = label_family()
+    # A region the analysis sets aside can never take a legend slot, enforced here rather
+    # than assumed of the caller.  It now applies to **both** atlases: the counts arrive
+    # already in the shared ROI vocabulary, so one test covers what used to need a
+    # scheme-specific carve-out ("`exclusion_reason` does not speak DK's names").  That
+    # carve-out is why `entorhinal` and `parahippocampal` held named colours in the DK
+    # palette while NMM's scope excluded them.
+    counts = {name: n for name, n in counts.items() if roi_mod.in_analysis(name)}
     ranked = sorted(counts.items(), key=lambda kv: -kv[1])
     chosen, warnings = [], []
 
@@ -504,7 +343,7 @@ def propose(counts: dict[str, int], n_named: int = 16,
             warnings.append(
                 f"family {family!r} has {len(members)} members but the shade ladder holds "
                 f"{max(_BLEND)}; keeping the largest and leaving grey: "
-                + ", ".join(f"{display(d, scheme)} ({counts[d]})" for d in dropped))
+                + ", ".join(f"{display(d)} ({counts[d]})" for d in dropped))
             members = members[:max(_BLEND)]
         forced.update(members)
     for label in sorted(forced, key=lambda x: -counts[x]):
@@ -526,7 +365,7 @@ def propose(counts: dict[str, int], n_named: int = 16,
     for family, label in chosen:
         grouped[family].append(label)
     for family, members in grouped.items():
-        grouped[family] = _order_within_family(members, scheme)
+        grouped[family] = _order_within_family(members)
         if len(members) > max(_BLEND):
             warnings.append(f"family {family!r} would hold {len(members)} members; the "
                             f"shade ladder only defines up to {max(_BLEND)}")
@@ -534,37 +373,36 @@ def propose(counts: dict[str, int], n_named: int = 16,
 
 
 def diff(new: dict[str, list[str]], path: Path | None = None,
-         scheme: str = "nmm") -> list[str]:
+         ) -> list[str]:
     """Human-readable description of what re-pinning would change."""
-    old = load_pinned(path, scheme)
+    old = load_pinned(path)
     old_named, new_named = set(sum(old.values(), [])), set(sum(new.values(), []))
     lines = []
     for label in sorted(new_named - old_named):
-        lines.append(f"  + {display(label, scheme)}  (enters the named set)")
+        lines.append(f"  + {display(label)}  (enters the named set)")
     for label in sorted(old_named - new_named):
-        lines.append(f"  - {display(label, scheme)}  (leaves, folds into grey)")
+        lines.append(f"  - {display(label)}  (leaves, folds into grey)")
 
-    old_colors = region_colors(path, scheme)
+    old_colors = region_colors(path)
     new_colors = {}
     for family, members in new.items():
         for member, amount in zip(members, _blend_for(family, len(members))):
             new_colors[member] = _lighten(FAMILY_HUES[family], amount)
     for label in sorted(old_named & new_named):
         if old_colors.get(label) != new_colors.get(label):
-            lines.append(f"  ~ {display(label, scheme)}  shade {old_colors.get(label)} -> "
+            lines.append(f"  ~ {display(label)}  shade {old_colors.get(label)} -> "
                          f"{new_colors.get(label)} (family membership changed)")
     return lines or ["  (no change)"]
 
 
-def write_pinned(new: dict[str, list[str]], path: Path | None = None,
-                 scheme: str = "nmm") -> Path:
-    path = path or _maps(scheme)["pinned"]
+def write_pinned(new: dict[str, list[str]], path: Path | None = None) -> Path:
+    path = path or PINNED_PATH
     payload = {
-        "_comment": f"Pinned named regions for the {scheme} coverage figures. Regenerate "
-                    f"with `python -m electrode_labeling.cli repin --scheme {scheme} "
-                    f"--write`; hues live in electrode_labeling/palette.py, are shared "
-                    f"between schemes, and do not change with the cohort.",
-        "scheme": scheme,
+        "_comment": "Pinned named regions for the coverage figures, in the shared ROI "
+                    "vocabulary -- ONE palette, used by both atlases, so a region is the "
+                    "same colour in the nmm and dk figure sets by construction. Regenerate "
+                    "with `python -m electrode_labeling.cli repin --write`; hues live in "
+                    "electrode_labeling/palette.py and do not change with the cohort.",
         "families": {f: list(m) for f, m in new.items()},
     }
     path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")

@@ -254,7 +254,7 @@ def planes_table(subdivisions: dict[str, Subdivision], patient: str,
         }
         if labelled is not None:
             for name in sub.labels:
-                row[f"n_{name}"] = int((labelled["primary_label"] == name).sum())
+                row[f"n_{name}"] = int((labelled["nmm_label"] == name).sum())
         rows.append(row)
     return pd.DataFrame(rows)
 

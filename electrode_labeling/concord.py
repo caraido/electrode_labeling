@@ -43,13 +43,13 @@ def join(contacts: pd.DataFrame) -> pd.DataFrame:
 
 def crosstab(contacts: pd.DataFrame) -> pd.DataFrame:
     merged = join(contacts)
-    return pd.crosstab(merged["manual_roi"], merged["primary_label"])
+    return pd.crosstab(merged["manual_roi"], merged["nmm_label"])
 
 
 def pairs(contacts: pd.DataFrame) -> pd.DataFrame:
     """Every (manual, atlas) pairing with its count, commonest first."""
     merged = join(contacts)
-    out = (merged.groupby(["manual_roi", "primary_label"])
+    out = (merged.groupby(["manual_roi", "nmm_label"])
                  .size().reset_index(name="n")
                  .sort_values(["manual_roi", "n"], ascending=[True, False]))
     totals = out.groupby("manual_roi")["n"].transform("sum")
@@ -66,7 +66,7 @@ def agreement(contacts: pd.DataFrame) -> pd.DataFrame:
     """
     p = pairs(contacts)
     top = p.sort_values("n", ascending=False).groupby("manual_roi").head(1)
-    return (top.rename(columns={"primary_label": "modal_atlas_label",
+    return (top.rename(columns={"nmm_label": "modal_atlas_label",
                                 "pct_of_manual": "pct_in_modal"})
                [["manual_roi", "modal_atlas_label", "n", "pct_in_modal"]]
                .merge(p.groupby("manual_roi")["n"].sum().rename("n_total"), on="manual_roi")
@@ -78,7 +78,7 @@ def agreement(contacts: pd.DataFrame) -> pd.DataFrame:
 
 def write_all(contacts: pd.DataFrame, outdir=None) -> dict[str, str]:
     """Concordance lives with the primary atlas: it is *those* labels against the hand ones."""
-    outdir = outdir or config.output_dir()
+    outdir = outdir or config.output_dir("nmm")
     outdir.mkdir(parents=True, exist_ok=True)
     written = {}
     for name, frame in [

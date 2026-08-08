@@ -23,7 +23,8 @@ import sys
 import pandas as pd
 
 from . import (concord, config, crosscheck as crosscheck_mod, label as label_mod,
-               legui, palette, relocate, report, subdivide, surface, viz, writeback)
+               legui, palette, relocate, report, roi, subdivide, surface, viz,
+               writeback)
 from .atlas import Atlas
 
 RAW = "contacts_raw.parquet"
@@ -58,16 +59,16 @@ def _manifest(contacts: pd.DataFrame, radius_mm: float, subdivision_axis: str) -
             "excluded_reason": config.EXCLUDED_REASON,
             "n_contacts_localised": int(len(contacts)),
             "n_contacts_surgeon_kept": int(len(kept)),
-            "n_contacts_analysis": int(len(report.analysis_set(contacts))),
+            "n_contacts_analysis": int(len(report.analysis_set(contacts, "nmm"))),
         },
         "excluded_regions": {
             "rule": "well-localised contacts set aside on anatomical grounds; flagged as "
                     "`analysis_excluded` in nmm/contacts_labeled.csv and listed in "
                     "nmm/excluded_regions.csv, never dropped from the table",
-            "regions": {r: list(v) for r, v in config.EXCLUDED_REGIONS.items()},
+            "regions": {r.name: r.reason for r in roi._TABLE if r.reason},
             "n_excluded": {
                 reason: int((kept.exclusion_reason == reason).sum())
-                for reason in config.EXCLUDED_REGIONS
+                for reason in sorted({r.reason for r in roi._TABLE if r.reason})
             } if "exclusion_reason" in kept.columns else {},
             "note": "lingual gyrus is counted as occipital (DK/NMM convention) though it "
                     "abuts fusiform; moving it is a one-line change in config",
@@ -158,7 +159,7 @@ def do_label(args) -> pd.DataFrame:
         contacts, radius_mm=args.radius, subdivision_axis=args.subdivision_axis,
         secondary_name=None if args.no_secondary else "AnatMacro")
     contacts.to_parquet(config.OUTPUT / LABELED)
-    primary = config.output_dir()
+    primary = config.output_dir("nmm")
     primary.mkdir(parents=True, exist_ok=True)
     planes.to_csv(primary / "subdivision_planes.csv", index=False)
 
@@ -167,7 +168,7 @@ def do_label(args) -> pd.DataFrame:
     # How much the choice of 3 mm actually matters.  Reported rather than asserted: a
     # radius is a free parameter, and a reader is entitled to see what moving it does.
     sweep.to_csv(primary / "radius_sensitivity.csv", index=False)
-    written[f"{config.PRIMARY_ATLAS}/radius_sensitivity.csv"] = \
+    written["nmm/radius_sensitivity.csv"] = \
         str(primary / "radius_sensitivity.csv")
     agreement = label_mod.radius_agreement(sweep)
     print("\nradius sensitivity (label agreement vs the 3 mm primary):")
@@ -181,16 +182,17 @@ def do_label(args) -> pd.DataFrame:
 
     kept = contacts[contacts.surgeon_kept]
     print(f"\n{report.cohort_note()}")
-    print(f"labels: {kept.primary_label.nunique()} distinct, "
-          f"{int((kept.primary_label == label_mod.UNASSIGNED).sum())} unassigned "
-          f"(was {int((kept.primary_label_raw == label_mod.UNASSIGNED).sum())} before relocation)")
+    print(f"labels: {kept.nmm_label.nunique()} distinct, "
+          f"{int((kept.nmm_label == label_mod.UNASSIGNED).sum())} unassigned "
+          f"(was {int((kept.nmm_label_raw == label_mod.UNASSIGNED).sum())} before relocation)")
     for name in sorted(written):
         print(f"  wrote {name}")
     print("  wrote run_manifest.json")
     return contacts
 
 
-#: The five label-dependent cohort figures, mirrored for both palette schemes.
+#: The five label-dependent cohort figures, drawn once per atlas -- each over that
+#: atlas's own analysis set, in the shared ROI colours.
 _COHORT_FIGURES = [
     ("used        ", viz.cohort_mni),
     ("unused      ", viz.cohort_unused),
@@ -209,7 +211,7 @@ def do_figures(args):
     print(f"tissue QC   : {viz.cohort_tissue_discordance(contacts)[0]}")
 
     angles = viz.all_patients_native(contacts)
-    outdir = config.figures_dir() / "patient_native"
+    outdir = config.figures_dir("nmm") / "patient_native"
     angles.to_csv(outdir / "view_angles.csv", index=False)
     print(f"per-participant: {len(angles)} figures -> {outdir}")
 
@@ -217,14 +219,14 @@ def do_figures(args):
         print("\nDesikan-Killiany mirror (secondary labels, same contacts):")
         dk_dir = config.figures_dir("dk")
         for label, fn in _COHORT_FIGURES:
-            print(f"  {label}: {fn(contacts, outdir=dk_dir, scheme='dk')[0]}")
+            print(f"  {label}: {fn(contacts, outdir=dk_dir, atlas='dk')[0]}")
         print(f"  agreement   : {viz.cohort_agreement(contacts)[0]}")
         # Same viewing angle per participant as the NMM panels, so the two are comparable
         # by eye; the angle maximises separation of the dots and does not depend on colour.
         views = {row.patient: (row.azim_deg, row.elev_deg)
                  for row in angles.itertuples()}
         dk_angles = viz.all_patients_native(contacts, outdir=dk_dir / "patient_native",
-                                            scheme="dk", views=views)
+                                            atlas="dk", views=views)
         (dk_dir / "patient_native").mkdir(parents=True, exist_ok=True)
         dk_angles.to_csv(dk_dir / "patient_native" / "view_angles.csv", index=False)
         print(f"  per-participant: {len(dk_angles)} figures -> {dk_dir / 'patient_native'}")
@@ -260,15 +262,34 @@ def do_writeback(args):
     print(writeback.summarise(written, coverage))
     print()
     print(written.to_string(index=False))
+    scope = writeback.region_scope(contacts)
+    nmm_scope = scope[scope.atlas == "nmm"]
+    print()
+    print(f"region scope: {len(nmm_scope)} NMM regions appear in `{writeback.NMM_COLUMN}`, "
+          f"of which {int((nmm_scope.in_analysis == True).sum())} are in the analysis. "  # noqa: E712
+          f"The label columns carry ALL of them; which are in scope is recorded in "
+          f"region_scope.csv, not baked into the pkl.")
+
     if args.write:
-        # Top level, not under an atlas: the log carries both atlases' columns and is about
-        # the write itself -- which files, where, how many rows -- not about a parcellation.
-        path = config.OUTPUT / f"writeback_log_{args.target}.csv"
-        written.to_csv(path, index=False)
+        # Top level, not under an atlas: these are about the write itself -- which files,
+        # where, how many rows -- and about a decision over the analysis, not about anything
+        # a parcellation produced.
+        #
+        # One log for all three targets, merged rather than overwritten: a `main` run must not
+        # erase the record that the share was written to.
+        path = writeback.LOG_PATH
+        writeback.merge_log(written, args.target).to_csv(path, index=False)
+        scope_path = config.OUTPUT / "region_scope.csv"
+        scope.to_csv(scope_path, index=False)
+        print(f"wrote {scope_path.relative_to(config.OUTPUT).as_posix()}")
         print(f"\nwrote {path.relative_to(config.OUTPUT).as_posix()}")
     elif args.target == "share":
         print(f"\n(nothing written -- re-run with --write. Every original stays exactly "
               f"as it is; each gets a sibling `*{writeback.NEW_SUFFIX}.pkl`.)")
+    elif args.target == "share-inplace":
+        print(f"\n(nothing written -- re-run with --write. This EDITS the shared tree that "
+              f"other analyses read; each original is copied to *.pkl{writeback.BACKUP_SUFFIX} "
+              f"first, and that backup is the only undo.)")
     else:
         print(f"\n(nothing written -- re-run with --write. Originals are backed up to "
               f"*.pkl{writeback.BACKUP_SUFFIX} on the first write and never overwritten.)")
@@ -279,7 +300,7 @@ def do_crosscheck(args):
     result = crosscheck_mod.compare(contacts)
     # Validates the NMM lookup specifically -- LeGUI computed its numbers on NMM -- so it
     # belongs with the primary atlas, not at the top of `output/`.
-    outdir = config.output_dir()
+    outdir = config.output_dir("nmm")
     outdir.mkdir(parents=True, exist_ok=True)
     result.to_csv(outdir / "crosscheck_legui.csv", index=False)
     print(crosscheck_mod.summarise(result))
@@ -292,35 +313,44 @@ def do_repin(args):
     follows the region, never its rank -- but the cohort is still growing, so it should not
     also be a hand-edit.
 
-    ``--scheme dk`` re-pins the fsaverage-surface palette instead.  Both schemes draw from
-    the same :data:`palette.FAMILY_HUES`, so a region keeps its hue across the two figure
-    sets; only which label strings belong to which family differs.
+    There is **one palette** now, keyed on the shared ROI vocabulary, so this re-pins the
+    colours both figure sets use.  A region cannot be named in one atlas's figures and grey
+    in the other, which `--scheme` used to allow.
     """
     contacts = pd.read_parquet(config.OUTPUT / LABELED)
     # Rank over the analysis set: a region excluded on anatomical grounds must not
     # influence which of the remaining regions get a colour, nor the coverage denominator.
-    kept = report.analysis_set(contacts)
-    column = "dk_label" if args.scheme == "dk" else "primary_label"
-    if column not in kept.columns:
-        raise SystemExit(f"{column} is not in {LABELED}; run `cli dk` first")
-    counts = kept[column].value_counts().to_dict()
+    # Ranked over **both** atlases' analysis sets, because one palette now serves both
+    # figure sets.  Ranking on either alone would let that atlas decide the other's colours,
+    # which is how `entorhinal` and `parahippocampal` came to hold named colours in the DK
+    # palette while NMM's scope excluded them.
+    counts: dict = {}
+    for atlas in config.ATLASES:
+        column = label_mod.ROI_COLUMN[atlas]
+        if column not in contacts.columns:
+            continue
+        subset = report.analysis_set(contacts, atlas)
+        for name, n in subset[column].value_counts().items():
+            counts[name] = max(counts.get(name, 0), int(n))
+    if not counts:
+        raise SystemExit(f"no ROI columns in {LABELED}; run `cli label` then `cli dk`")
+    kept = counts
 
-    proposed, warnings = palette.propose(counts, n_named=args.n_named, scheme=args.scheme)
-    print(f"[{args.scheme}] proposed {sum(len(m) for m in proposed.values())} named regions "
-          f"from {len(counts)} labels over {len(kept)} contacts\n")
-    for line in palette.diff(proposed, scheme=args.scheme):
+    proposed, warnings = palette.propose(counts, n_named=args.n_named)
+    print(f"proposed {sum(len(m) for m in proposed.values())} named regions "
+          f"from {len(counts)} ROIs across both atlases\n")
+    for line in palette.diff(proposed):
         print(line)
     if warnings:
         print("\nwarnings:")
         for w in warnings:
             print(f"  ! {w}")
 
-    covered = sum(counts.get(m, 0) for members in proposed.values() for m in members)
-    print(f"\nnamed regions cover {covered}/{len(kept)} contacts "
-          f"({covered / len(kept):.1%}); the rest are grey")
+    named = sum(len(m) for m in proposed.values())
+    print(f"\n{named} of {len(counts)} ROIs are named; the rest draw as grey")
 
     if args.write:
-        path = palette.write_pinned(proposed, scheme=args.scheme)
+        path = palette.write_pinned(proposed)
         print(f"\nwrote {path}")
     else:
         print("\n(nothing written -- re-run with --write to pin)")
@@ -360,9 +390,13 @@ def do_dk(args):
     dk_dir.mkdir(parents=True, exist_ok=True)
     written = {}
     for directory, name, frame in [
-        (dk_dir, "surface_labels.csv", surface.labels_table(contacts)),
-        (dk_dir, "summary.csv", surface.dk_summary(contacts)),
+        (dk_dir, "contacts_labeled.csv", surface.labels_table(contacts)),
+        (dk_dir, "roi_summary.csv", surface.dk_summary(contacts)),
+        (dk_dir, "coverage.csv", report.coverage(contacts, "dk")),
+        (dk_dir, "usage_summary.csv", report.usage_summary(contacts, "dk")),
         (dk_dir, "subdivision_planes.csv", surface.planes_table(axis=args.subdivision_axis)),
+        (dk_dir, "excluded_regions.csv", report.excluded_regions_table(contacts, "dk")),
+        (config.OUTPUT, "nmm_vs_dk_scope.csv", surface.scope_divergence(contacts)),
         (config.OUTPUT, "nmm_vs_dk_crosstab.csv", surface.crosstab(contacts)),
         (config.OUTPUT, "nmm_vs_dk_anterior_posterior.csv", surface.ap_agreement(contacts)),
         (config.OUTPUT, "three_condition_labels.csv", surface.three_condition_table(contacts)),
@@ -391,7 +425,7 @@ def do_dk(args):
 
 
 def _dk_manifest(contacts: pd.DataFrame, check: dict, args) -> dict:
-    analysis = report.analysis_set(contacts)
+    analysis = surface.comparison_set(contacts)
     comparable = analysis[analysis.dk_comparable]
     return {
         "role": "SECONDARY, comparison only. The primary label is the native-space NMM "
@@ -419,7 +453,7 @@ def _dk_manifest(contacts: pd.DataFrame, check: dict, args) -> dict:
             "radius_mm": args.radius,
             "max_dist_mm": surface.DK_MAX_DIST_MM,
             "prob_is": "a VERTEX-COUNT fraction on a mesh of non-uniform density -- not "
-                       "comparable as a number to NMM's voxel-count primary_prob",
+                       "comparable as a number to NMM's voxel-count nmm_prob",
         },
         "subdivision": {
             "rule": "same centroid split as NMM, but computed once on fsaverage rather "
@@ -484,10 +518,6 @@ def main(argv=None):
              "*.pkl.bak first. `share` writes NEW files (*_new.pkl) into the lab's shared "
              "pickled-data tree and modifies nothing there.")
     sub.choices["repin"].add_argument("--n-named", type=int, default=16)
-    sub.choices["repin"].add_argument(
-        "--scheme", default="nmm", choices=list(palette.SCHEMES),
-        help="which palette to re-pin: `nmm` (the primary labels) or `dk` (the "
-             "fsaverage-surface comparison). Both draw from the same FAMILY_HUES.")
     args = parser.parse_args(argv)
     args.func(args)
 

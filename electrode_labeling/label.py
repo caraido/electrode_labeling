@@ -25,8 +25,8 @@ unmodified point label is carried alongside, so the choice stays inspectable.
 
 Two label sets are always produced and both are written out:
 
-``primary_label_raw``   at the recorded coordinate, nothing moved.
-``primary_label``       after relocation (see :mod:`relocate`).
+``nmm_label_raw``   at the recorded coordinate, nothing moved.
+``nmm_label``       after relocation (see :mod:`relocate`).
 
 Reporting one without the other overstates coverage.  Relocation biases towards finding
 grey matter -- that is its purpose -- so the defensible presentation is the pair plus the
@@ -40,7 +40,7 @@ import re
 import numpy as np
 import pandas as pd
 
-from . import config, subdivide
+from . import config, roi as roi_mod, subdivide
 from .atlas import Atlas
 
 #: Written where no grey-matter label exists within the cap.  A real, reportable outcome:
@@ -61,19 +61,36 @@ ANALYSIS = "analysis"
 
 USAGE_ORDER = (ANALYSIS, CLINICAL_WHITE_MATTER, NO_GREY_LABEL, EXCLUDED_REGION)
 
+#: The column each atlas's usage is written to.  One taxonomy, computed **once per atlas**.
+USAGE_COLUMN = {"nmm": "usage_nmm", "dk": "usage_dk"}
 
-def _usage(frame: pd.DataFrame) -> pd.Series:
-    """Classify every contact.
+#: Where each atlas's ROI name lives.  These are the shared vocabulary (see :mod:`roi`), not
+#: the atlas's own words -- `nmm_label` and `dk_label` keep those.
+ROI_COLUMN = {"nmm": "nmm_roi", "dk": "dk_roi"}
 
-    Precedence matters.  A contact the surgeons excluded is *clinically* white matter
-    whatever the atlas later says about it, so that call comes first.  `no_grey_label`
-    ranks above `excluded_region` because it is not really an exclusion decision at all --
-    it is the atlas reporting white matter, and grouping it with well-localised regions we
-    chose to drop would blur two different facts.
+
+def usage_for(frame: pd.DataFrame, atlas: str) -> pd.Series:
+    """Classify every contact **for one atlas**, from that atlas's own information.
+
+    Four states, same taxonomy for both, and the precedence matters.  A contact the surgeons
+    excluded is *clinically* white matter whatever any atlas later says about it, so that
+    call comes first -- it is the one input that is genuinely shared, because it is a
+    clinical fact rather than a parcellation's opinion.  `no_grey_label` ranks above
+    `excluded_region` because it is not an exclusion decision at all: it is the atlas
+    reporting it has nothing to say, and grouping that with well-localised regions we chose
+    to drop would blur two different facts.
+
+    What `no_grey_label` *means* differs by atlas, and that is the point -- each says it in
+    its own terms.  For NMM: no grey matter within the relocation cap.  For DK: no cortex
+    within `surface.DK_MAX_DIST_MM`, which is why the DK label is empty.  Neither consults
+    the other; before this, DK had no usage of its own and every DK table was filtered by
+    NMM's.
     """
+    roi_column = ROI_COLUMN[atlas]
+    names = frame[roi_column].fillna("").astype(str)
     usage = pd.Series(ANALYSIS, index=frame.index, dtype=object)
-    usage[frame["exclusion_reason"] != ""] = EXCLUDED_REGION
-    usage[frame["primary_label"] == UNASSIGNED] = NO_GREY_LABEL
+    usage[[not roi_mod.in_analysis(n) for n in names]] = EXCLUDED_REGION
+    usage[names.isin(["", UNASSIGNED])] = NO_GREY_LABEL
     usage[~frame["surgeon_kept"].astype(bool)] = CLINICAL_WHITE_MATTER
     return usage
 
@@ -178,19 +195,26 @@ def label_contacts(contacts: pd.DataFrame, atlas: Atlas,
     raw_xyz = out[raw_columns].to_numpy(dtype=float)
     snap_xyz = out[snap_columns].to_numpy(dtype=float)
 
-    labels, probs, fractions, distances = _assign_block(atlas, raw_xyz, subs, radius_mm)
-    out["primary_label_raw"] = labels
-    out["primary_prob_raw"] = probs
+    # The split distance at the *unmoved* position is not carried: `split_distance_mm`
+    # qualifies the label that is reported, which is the post-relocation one below.
+    labels, probs, fractions, _ = _assign_block(atlas, raw_xyz, subs, radius_mm)
+    out["nmm_label_raw"] = labels
+    out["nmm_prob_raw"] = probs
     out["atlas_gray_frac_raw"] = fractions
 
     labels, probs, fractions, distances = _assign_block(atlas, snap_xyz, subs, radius_mm)
-    out["primary_label"] = labels
-    out["primary_prob"] = probs
+    out["nmm_label"] = labels
+    out["nmm_prob"] = probs
     out["atlas_gray_frac"] = fractions
     out["split_distance_mm"] = distances
 
-    out["point_label"] = [atlas.lookup_point(p) for p in raw_xyz]
+    out["nmm_parcel"] = [atlas.lookup_point(p) for p in raw_xyz]
     out["radius_mm"] = radius_mm
+
+    # NMM's own words -> the shared vocabulary.  `dk_roi` is produced the same way in
+    # `surface.label_dk`, from DK's map, with no reference to this column.
+    out["nmm_roi"] = [roi_mod.roi_of(v, "nmm") if v != UNASSIGNED else UNASSIGNED
+                      for v in out["nmm_label"]]
 
     # A second atlas is the only independent check available per contact: if NMM and
     # AnatMacro disagree about which gyrus this is, the contact is near a boundary
@@ -200,7 +224,7 @@ def label_contacts(contacts: pd.DataFrame, atlas: Atlas,
                   for p in snap_xyz]
         out["secondary_label"] = second
         out["atlas_disagree"] = [
-            bool(a and b and not _same_gyrus(a, b)) for a, b in zip(out["primary_label"], second)
+            bool(a and b and not _same_gyrus(a, b)) for a, b in zip(out["nmm_label"], second)
         ]
     else:
         out["atlas_disagree"] = False
@@ -213,13 +237,19 @@ def label_contacts(contacts: pd.DataFrame, atlas: Atlas,
     # Anatomical exclusions.  Flagged, never dropped: these are well-localised contacts set
     # aside on purpose, and a coverage number that omitted them without saying so would be
     # misleading.  Reports and figures filter on this; the table keeps every row.
-    out["exclusion_reason"] = [config.exclusion_reason(v) for v in out["primary_label"]]
+    #
+    # Asked of the **ROI**, not the atlas label: scope is a property of the region the
+    # analysis speaks about, and asking it of NMM's label string is what made it NMM's scope.
+    # `unassigned` is not out of scope -- the atlas found nothing, which is a different
+    # state -- so it is answered as "" and picked up by `usage_for` instead.
+    out["exclusion_reason"] = ["" if v == UNASSIGNED else roi_mod.exclusion_reason(v)
+                               for v in out["nmm_roi"]]
     out["analysis_excluded"] = out["exclusion_reason"] != ""
-    out["usage"] = _usage(out)
+    out[USAGE_COLUMN["nmm"]] = usage_for(out, "nmm")
 
-    out["flag_low_prob"] = out["primary_prob"] < config.MIN_WINNER_PROB
+    out["flag_low_prob"] = out["nmm_prob"] < config.MIN_WINNER_PROB
     out["flag_near_split"] = out["split_distance_mm"].abs() < config.MIN_SPLIT_DISTANCE_MM
-    out["flag_unassigned"] = out["primary_label"] == UNASSIGNED
+    out["flag_unassigned"] = out["nmm_label"] == UNASSIGNED
     out["flag_relocated"] = displacement > 0
     out["flag_capped"] = capped.astype(bool)
     out["flag_any"] = out[["flag_low_prob", "flag_near_split", "flag_unassigned",
@@ -264,7 +294,13 @@ _CANONICAL: dict[str, tuple[str, ...]] = {
     # cases where both atlases had said `orbitofrontal`.  A test now checks every merged name.
     "Orb":  ("orbital", "orbitofrontal"),
     "FO":   (r"\bfo\b", "frontal operculum"),
-    "Occ":  ("occipital", "calcarine", r"\bcalc\b", r"\bcun\b", "cuneus"),
+    # `cuneus` is anchored.  As a bare substring it also matched *pre*cuneus, so
+    # `Left PCu precuneus` resolved to {PCu, Occ} and DK's `cuneus` "agreed" with NMM's
+    # precuneus -- while the mirror pair correctly disagreed, which is the asymmetric false
+    # agreement `surface.DK_MAY_SHARE` exists to prevent, on the side no test was watching.
+    # `\bcuneus\b` fails inside `precuneus` (both neighbours are word characters) and still
+    # matches AnatMacro's `L Cuneus`; NMM's own `Cun cuneus` is covered by `\bcun\b` above.
+    "Occ":  ("occipital", "calcarine", r"\bcalc\b", r"\bcun\b", r"\bcuneus\b"),
     "Ling": ("lingual",),
 }
 

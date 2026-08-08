@@ -9,7 +9,7 @@ import re
 
 import pytest
 
-from electrode_labeling import config, legui
+from electrode_labeling import config, legui, roi
 from .conftest import needs_share
 
 #: Contacts per participant, as established when the pipeline was built.  Hard-coded on
@@ -68,7 +68,7 @@ def test_excluded_contacts_never_reach_the_analysis_and_are_reported(raw_contact
 def test_pv_right_hemisphere_shanks_are_the_only_bilateral_case(raw_contacts):
     """PV is the one participant with contacts on the right, and they are set aside.
 
-    Not a cosmetic exclusion: `palette.LABEL_FAMILY` and `subdivide.SUBDIVISIONS` are keyed
+    Not a cosmetic exclusion: `palette.label_family()` and `subdivide.SUBDIVISIONS` are keyed
     on `Left ...`, so a right-hemisphere parcel would skip anterior/posterior splitting and
     fall through to grey without erroring.  If this test is ever relaxed, those two maps have
     to be made hemisphere-agnostic first.
@@ -99,9 +99,9 @@ def test_every_manual_channel_is_localised(raw_contacts):
 
 
 def test_excluded_regions_have_reasons():
-    assert set(config.EXCLUDED_REGIONS) == {"sensorimotor", "occipital", "auditory_belt",
+    assert set(roi.EXCLUDED_BY_REASON) == {"sensorimotor", "occipital", "auditory_belt",
                                             "subcortical", "medial", "frontal"}
-    for reason, labels in config.EXCLUDED_REGIONS.items():
+    for reason, labels in roi.EXCLUDED_BY_REASON.items():
         assert labels, f"{reason} lists no regions"
 
 
@@ -113,9 +113,9 @@ def test_the_analysis_set_is_exactly_the_whitelist(labeled_contacts):
     supplementary-motor contacts had the whitelist not caught them first.
     """
     from electrode_labeling import report
-    analysis = report.analysis_set(labeled_contacts)
-    bare = {config.strip_hemisphere(v) for v in analysis.primary_label.unique()}
-    assert bare <= set(config.ANALYSIS_REGIONS), bare - set(config.ANALYSIS_REGIONS)
+    analysis = report.analysis_set(labeled_contacts, "nmm")
+    names = set(analysis.nmm_roi.unique())
+    assert names <= set(roi.IN_ANALYSIS), names - set(roi.IN_ANALYSIS)
 
 
 def test_an_unscoped_region_is_reported_not_silently_dropped(labeled_contacts):
@@ -127,10 +127,10 @@ def test_an_unscoped_region_is_reported_not_silently_dropped(labeled_contacts):
     somebody needs to look at and classify.
     """
     kept = labeled_contacts[labeled_contacts.surgeon_kept]
-    unscoped = kept[kept.exclusion_reason == config.UNSCOPED_REASON]
+    unscoped = kept[kept.exclusion_reason == roi.UNSCOPED]
     assert unscoped.empty, (
         "unclassified regions -- add each to EXCLUDED_REGIONS or ANALYSIS_REGIONS:\n"
-        + unscoped.primary_label.value_counts().to_string())
+        + unscoped.nmm_label.value_counts().to_string())
 
 
 def test_the_whitelist_decides_and_an_unknown_region_is_excluded():
@@ -141,56 +141,46 @@ def test_the_whitelist_decides_and_an_unknown_region_is_excluded():
     the analysis silently because nothing names them; the whitelist is what stops that, and
     the unknown region has to be *reported* rather than merely dropped.
     """
-    assert config.exclusion_reason("Left Nonexistent Gyrus") == config.UNSCOPED_REASON
-    for label in config.ANALYSIS_REGIONS:
-        assert config.exclusion_reason(label) == "", label
-        assert config.exclusion_reason("Left " + label) == "", label
+    assert roi.exclusion_reason(roi.roi_of("Left Nonexistent Gyrus", "nmm")) == roi.UNSCOPED
+    for label in roi.IN_ANALYSIS:
+        assert roi.exclusion_reason(roi.roi_of(label, "nmm")) == "", label
+        assert roi.exclusion_reason(roi.roi_of("Left " + label, "nmm")) == "", label
 
 
 def test_no_grey_matter_is_not_an_out_of_scope_region():
     """`unassigned` means the atlas found white matter -- a different state from `out of
     scope`, and the whitelist must not collapse the two."""
-    assert config.exclusion_reason(config.UNASSIGNED) == ""
-    assert config.exclusion_reason("") == ""
+    assert roi.exclusion_reason(roi.roi_of(config.UNASSIGNED, "nmm")) == ""
+    assert roi.exclusion_reason(roi.roi_of("", "nmm")) == ""
 
 
-def test_exclusion_matching_ignores_hemisphere():
-    """So a future right-hemisphere participant needs no edit to the list."""
-    for side in ("Left ", "Right "):
-        assert config.exclusion_reason(side + "PrG precentral gyrus") == "sensorimotor"
-        assert config.exclusion_reason(side + "LiG lingual gyrus") == "occipital"
-        assert config.exclusion_reason(side + "PCu precuneus") == "medial"
-        assert config.exclusion_reason(side + "MFG middle frontal gyrus") == "frontal"
-    assert config.exclusion_reason("Left MTG middle temporal gyrus") == ""
-    assert config.exclusion_reason("aFus") == ""
+def test_left_is_the_default_side_and_right_is_marked():
+    """**Left carries no prefix; a right-hemisphere region is written `Right <roi>`.**
 
-
-def test_the_scope_is_temporal_parietal_surface():
-    """The decision of 2026-08-07, asserted rather than remembered.
-
-    Medial and deep structure, frontal, occipital, auditory belt and sensorimotor are all
-    out; lateral/ventral temporal and lateral parietal are in.  Fusiform, temporal pole and
-    superior parietal lobule were the three borderline calls and all three are IN.
+    The cohort is left-only, so a bare name means left.  Marking the right side rather than
+    merging it is what keeps the one bilateral participant's contacts out of a left region's
+    counts -- a `Right ...` name is not in the table, so it is excluded and *visibly* so.
+    Supporting the right hemisphere means adding those regions deliberately.
     """
-    for label, reason in [
-        ("insula", "medial"), ("cingulate", "medial"), ("parahippocampal", "medial"),
-        ("Left Ent entorhinal area", "medial"), ("Left PCu precuneus", "medial"),
-        ("orbitofrontal", "frontal"), ("IFG", "frontal"),
-        ("Left SFG superior frontal gyrus", "frontal"),
-        ("Left FO frontal operculum", "frontal"),
-    ]:
-        assert config.exclusion_reason(label) == reason, label
-    for label in ("aFus", "pFus", "Left TMP temporal pole",
-                  "Left SPL superior parietal lobule", "Left AnG angular gyrus",
-                  "Left SMG supramarginal gyrus"):
-        assert config.exclusion_reason(label) == "", label
+    for label, reason in (("PrG precentral gyrus", "sensorimotor"),
+                          ("LiG lingual gyrus", "occipital"),
+                          ("PCu precuneus", "medial")):
+        left = roi.roi_of("Left " + label, "nmm")
+        assert roi.exclusion_reason(left) == reason, label
+        assert not left.startswith(roi.RIGHT_PREFIX)
+
+        right = roi.roi_of("Right " + label, "nmm")
+        assert right == roi.RIGHT_PREFIX + left, right
+        assert roi.exclusion_reason(right) == roi.UNSCOPED
+        assert not roi.in_analysis(right)
 
 
 def test_fusiform_is_never_excluded_as_occipital():
     """The occipital list abuts fusiform, which the paper is about.  Guard the boundary."""
-    for label in ("Left FuG fusiform gyrus", "aFus", "pFus",
-                  "Left ITG inferior temporal gyrus", "pITG"):
-        assert config.exclusion_reason(label) == "", label
+    # The subdivided names, which is what `nmm_label` actually carries -- an unsplit
+    # parent has no anterior/posterior call and deliberately maps to no ROI.
+    for label in ("aFus", "pFus", "aITG", "pITG"):
+        assert roi.exclusion_reason(roi.roi_of(label, "nmm")) == "", label
 
 
 def test_excluded_contacts_are_flagged_not_dropped(labeled_contacts):
@@ -199,25 +189,25 @@ def test_excluded_contacts_are_flagged_not_dropped(labeled_contacts):
     assert len(excluded) > 0
     # still present in the table, with a reason
     assert (excluded.exclusion_reason != "").all()
-    assert set(excluded.exclusion_reason) <= set(config.EXCLUDED_REGIONS) | {
-        config.UNSCOPED_REASON}
+    assert set(excluded.exclusion_reason) <= set(roi.EXCLUDED_BY_REASON) | {
+        roi.UNSCOPED}
     # and the flag agrees with the label, not with anything else
     for _, row in excluded.iterrows():
-        assert config.exclusion_reason(row.primary_label) == row.exclusion_reason
+        assert roi.exclusion_reason(roi.roi_of(row.nmm_label, "nmm")) == row.exclusion_reason
 
 
 def test_analysis_set_drops_exactly_the_excluded(labeled_contacts):
     from electrode_labeling import label as label_mod, report
     kept = labeled_contacts[labeled_contacts.surgeon_kept]
-    analysis = report.analysis_set(labeled_contacts)
+    analysis = report.analysis_set(labeled_contacts, "nmm")
     # Surgeon-kept minus the excluded regions minus the ones with no grey label at all --
     # the last group is small but real, and lumping it in with the regions we chose to
     # drop would blur two different facts.
-    unassigned = int((kept.primary_label == label_mod.UNASSIGNED).sum())
+    unassigned = int((kept.nmm_label == label_mod.UNASSIGNED).sum())
     assert len(analysis) == len(kept) - int(kept.analysis_excluded.sum()) - unassigned
     assert not analysis.analysis_excluded.any()
-    for label in analysis.primary_label.unique():
-        assert config.exclusion_reason(label) == "", f"{label} survived into the analysis set"
+    for label in analysis.nmm_label.unique():
+        assert roi.exclusion_reason(roi.roi_of(label, "nmm")) == "", f"{label} survived into the analysis set"
 
 
 def test_merge_members_are_real_atlas_labels():
@@ -260,11 +250,13 @@ def test_every_merged_roi_is_classified_one_way_or_the_other():
     the exclusion list, which is exactly the silent-miss this catches.
     """
     from electrode_labeling import subdivide
-    for roi in subdivide.MERGES:
-        reason = config.exclusion_reason(roi)
-        assert reason != config.UNSCOPED_REASON, \
-            f"merged ROI {roi!r} is unclassified -- add the merged name to " \
-            f"EXCLUDED_REGIONS or ANALYSIS_REGIONS, not just the parcels it came from"
+    # `merged`, not `roi` -- a loop variable of that name shadows the module and turns every
+    # call below into an attribute lookup on a string.
+    for merged in subdivide.MERGES:
+        reason = roi.exclusion_reason(roi.roi_of(merged, "nmm"))
+        assert reason != roi.UNSCOPED, \
+            f"merged ROI {merged!r} is unclassified -- add the merged name to the roi table, " \
+            f"not just the parcels it came from"
 
 
 def test_every_subdivided_label_is_in_scope():
@@ -272,7 +264,7 @@ def test_every_subdivided_label_is_in_scope():
     from electrode_labeling import subdivide
     for spec in subdivide.SUBDIVISIONS.values():
         for label in spec["labels"]:
-            assert config.exclusion_reason(label) == "", label
+            assert roi.exclusion_reason(roi.roi_of(label, "nmm")) == "", label
 
 
 def test_deep_grey_nuclei_leave_the_analysis():
@@ -291,55 +283,57 @@ def test_deep_grey_nuclei_leave_the_analysis():
     """
     for label in ("Left Hippocampus", "Left Amygdala", "Left Putamen",
                   "Left Caudate", "Left Thalamus Proper", "Left Basal Forebrain"):
-        assert config.exclusion_reason(label) == "subcortical", label
+        assert roi.exclusion_reason(roi.roi_of(label, "nmm")) == "subcortical", label
     # Entorhinal and parahippocampal are cortex, so they are not `subcortical` -- but as of
     # 2026-08-07 they are `medial`, and out of the analysis for that reason instead.  The
     # distinction is worth keeping: it is why they still get a real atlas label rather than
     # falling through to `unassigned`.
-    for label in ("Left Ent entorhinal area", "Left PHG parahippocampal gyrus"):
-        assert config.exclusion_reason(label) == "medial", label
+    # `parahippocampal` is the merged name; `subdivide.MERGES` collapses the parcel
+    # before `roi_of` ever sees it, which is the order the pipeline runs in.
+    for label in ("Left Ent entorhinal area", "parahippocampal"):
+        assert roi.exclusion_reason(roi.roi_of(label, "nmm")) == "medial", label
 
 
 def test_auditory_belt_is_excluded():
     for label in ("Left PP planum polare", "Left PT planum temporale",
                   "Left TTG transverse temporal gyrus"):
-        assert config.exclusion_reason(label) == "auditory_belt", label
+        assert roi.exclusion_reason(roi.roi_of(label, "nmm")) == "auditory_belt", label
 
 
 # ------------------------------------------------------------------ the usage taxonomy
 
 def test_usage_takes_exactly_the_four_values(labeled_contacts):
     from electrode_labeling import label as label_mod
-    assert set(labeled_contacts.usage) <= set(label_mod.USAGE_ORDER)
-    assert labeled_contacts.usage.notna().all()
+    assert set(labeled_contacts['usage_nmm']) <= set(label_mod.USAGE_ORDER)
+    assert labeled_contacts['usage_nmm'].notna().all()
 
 
 def test_usage_partitions_every_localised_contact(labeled_contacts):
     from electrode_labeling import label as label_mod
-    counts = labeled_contacts.usage.value_counts()
+    counts = labeled_contacts['usage_nmm'].value_counts()
     assert counts.sum() == len(labeled_contacts)
     # and the states mean what they say
     for state in label_mod.USAGE_ORDER:
-        subset = labeled_contacts[labeled_contacts.usage == state]
+        subset = labeled_contacts[labeled_contacts['usage_nmm'] == state]
         if state == label_mod.CLINICAL_WHITE_MATTER:
             assert not subset.surgeon_kept.any()
         else:
             assert subset.surgeon_kept.all(), state
-    assert (labeled_contacts[labeled_contacts.usage == label_mod.NO_GREY_LABEL]
-            .primary_label == label_mod.UNASSIGNED).all()
-    assert (labeled_contacts[labeled_contacts.usage == label_mod.EXCLUDED_REGION]
+    assert (labeled_contacts[labeled_contacts['usage_nmm'] == label_mod.NO_GREY_LABEL]
+            .nmm_label == label_mod.UNASSIGNED).all()
+    assert (labeled_contacts[labeled_contacts['usage_nmm'] == label_mod.EXCLUDED_REGION]
             .exclusion_reason != "").all()
 
 
 def test_analysis_set_is_exactly_the_analysis_usage(labeled_contacts):
     from electrode_labeling import label as label_mod, report
-    analysis = report.analysis_set(labeled_contacts)
-    assert (analysis.usage == label_mod.ANALYSIS).all()
-    assert len(analysis) == int((labeled_contacts.usage == label_mod.ANALYSIS).sum())
+    analysis = report.analysis_set(labeled_contacts, "nmm")
+    assert (analysis['usage_nmm'] == label_mod.ANALYSIS).all()
+    assert len(analysis) == int((labeled_contacts['usage_nmm'] == label_mod.ANALYSIS).sum())
     # nothing in the analysis set is excluded, unassigned, or clinically white matter
     assert analysis.surgeon_kept.all()
     assert (analysis.exclusion_reason == "").all()
-    assert (analysis.primary_label != label_mod.UNASSIGNED).all()
+    assert (analysis.nmm_label != label_mod.UNASSIGNED).all()
 
 
 def test_coordinates_are_left_hemisphere_and_finite(raw_contacts):
