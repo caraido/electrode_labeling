@@ -2,8 +2,8 @@
 
 Two sources, one representation:
 
-* **MNI** -- an isosurface of the NMM atlas volume with cerebellum, brainstem and
-  background removed.  Built from the atlas the labels themselves come from, so the mesh
+* **MNI** -- an isosurface of the NMM atlas volume with cerebellum, brainstem, ventricles
+  and background removed.  Built from the atlas the labels themselves come from, so the mesh
   is in exactly the coordinate space of `ElecXYZMNIProj` and nothing is resampled.
   Excluding the cerebellum is not cosmetic: in the inferior view it would sit directly over
   the ventral-temporal contacts, which is where this cohort's fusiform coverage is.
@@ -138,29 +138,84 @@ def _cached(name: str, build):
     return vertices, faces, normals
 
 
-def mni_surface(grid_mm: float = 2.2):
-    """Cerebrum-only MNI surface, from the NMM atlas volume."""
+def mni_surface(grid_mm: float = 1.5):
+    """Cerebrum-only MNI surface, from the NMM atlas volume.
+
+    **Rebuilt for gyral detail, which the previous version destroyed.**  It smoothed four
+    times in a row -- `binary_closing(iterations=2)`, a 1.2 sigma Gaussian, 2.2 mm vertex
+    clustering whose representative is a cluster centroid, then six Laplacian passes -- and
+    the result was a shell with no sulci but the Sylvian fissure.  Two contacts on opposite
+    banks of a sulcus sat on one smooth bulge.
+
+    What actually fixed it, in order of effect:
+
+    * **No `binary_closing`.**  It added 6,586 voxels, and what it filled was sulcal space --
+      it welded opposite banks together.  It existed to seal pinholes, and `binary_fill_holes`
+      already does that without closing sulci.
+    * **One Laplacian pass, not six**, and 1.5 mm clustering rather than 2.2 mm.
+    * The Gaussian stays, at 1.0: marching cubes on an unsmoothed label volume gives a
+      visibly faceted, voxel-staircased surface.  The goal is to remove staircasing, not
+      anatomy.
+
+    **The source stays NMM (1.5 mm), and that was measured, not assumed.**  The 1 mm atlases
+    LeGUI also ships were tried first, on the reasoning that 3.4x the sampling would buy
+    detail for free.  It does the opposite.  `Anat.nii` cannot even be masked -- 40 of the 140
+    label values present in it, including the six largest, are absent from `Anat.txt`.
+    `AnatMacro.nii` names all 116 of its labels, but both 1 mm volumes are drawn slice by
+    slice and their outer boundary steps in z: rendered with *no decimation at all* the result
+    is covered in horizontal terraces, so the artifact is in the atlas, not in this pipeline.
+    NMM at 1.5 mm has no terracing and gives cleaner sulci at a fifth of the faces.
+    """
     def build():
         atlas = Atlas.legui("NMM")
+        # Ventricles join the list for a specific reason.  The 4th ventricle sits between
+        # brainstem and cerebellum, so once those are removed it is no longer enclosed by
+        # anything and survives as a bare stalk hanging 7 mm below the temporal lobe -- a
+        # visible spur in every previous figure.  Dropping ventricles outright is safe
+        # because `binary_fill_holes` restores the ones that *are* interior: of 431,894
+        # voxels only 292 change, which are exactly the exterior 4th-ventricle ones.
         excluded = {i for i, name in atlas.lut.items()
                     if any(token in name.lower()
-                           for token in ("cerebell", "brain stem", "brainstem", "vessel"))}
+                           for token in ("cerebell", "brain stem", "brainstem", "vessel",
+                                         "ventricle"))}
         mask = (atlas.data > 0) & ~np.isin(atlas.data,
                                            np.fromiter(excluded, dtype=atlas.data.dtype))
-        mask = ndimage.binary_closing(mask, iterations=2)
+        # Removing the cerebellum is not cosmetic: in the inferior view it sits directly over
+        # the ventral-temporal contacts, which is where this cohort's fusiform coverage is.
         mask = ndimage.binary_fill_holes(mask)
-        vertices, faces = surface_from_volume(mask.astype(float), atlas.affine)
+        mask = _largest_component(mask)
+        vertices, faces = surface_from_volume(mask.astype(float), atlas.affine,
+                                              smooth_sigma=1.0)
         vertices, faces = decimate(vertices, faces, grid_mm)
-        return laplacian_smooth(vertices, faces), faces
+        return laplacian_smooth(vertices, faces, iterations=1), faces
 
-    return _cached("mni_cerebrum", build)
+    return _cached(f"mni_cerebrum_d{grid_mm:g}", build)
 
 
-def patient_surface(patient: str, grid_mm: float = 2.2):
-    """One participant's own brain surface, in native space."""
+def _largest_component(mask: np.ndarray) -> np.ndarray:
+    """Keep only the biggest connected blob, as LeGUI's own `LeG_genSurfaces` does.
+
+    Belt and braces rather than the fix: excluding the ventricles already leaves a single
+    component.  This is here so that a future change to the exclusion list cannot silently
+    reintroduce a floating fragment.
+    """
+    labelled, count = ndimage.label(mask)
+    if count <= 1:
+        return mask
+    sizes = np.bincount(labelled.ravel())
+    sizes[0] = 0
+    return labelled == sizes.argmax()
+
+
+def patient_surface(patient: str, grid_mm: float = 1.2):
+    """One participant's own brain surface, in native space.
+
+    Starts from LeGUI's `BrainSurfRaw`, which is already a real surface with real gyri, so
+    this only needs the decimation and relaxation kept light enough not to iron them out.
+    """
     def build():
         vertices, faces = legui.read_surfaces(config.surfaces(patient))
         vertices, faces = decimate(vertices, faces, grid_mm)
-        return laplacian_smooth(vertices, faces, iterations=4), faces
+        return laplacian_smooth(vertices, faces, iterations=1), faces
 
-    return _cached(f"native_{patient}", build)
+    return _cached(f"native_{patient}_d{grid_mm:g}", build)

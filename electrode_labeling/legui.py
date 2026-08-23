@@ -251,8 +251,14 @@ def extract(patients: list[str] | None = None) -> pd.DataFrame:
 
     After this stage nothing downstream needs the share mounted, except the
     per-patient figure, which needs ``Surfaces.mat``.
+
+    Defaults to :func:`config.imaged_patients` -- **everyone with imaging, retired
+    participants included** -- not to the reported cohort.  A retired participant is not
+    reported, but its `channels.pkl` columns are still refreshed by `writeback`, and a
+    participant absent from this frame can never be labelled at all.  Reporting and figures
+    narrow to `config.patients()` at their own entry points (`report.reported`).
     """
-    patients = patients or config.patients()
+    patients = patients or config.imaged_patients()
     frames = []
     for patient in patients:
         df = read_channel_map(config.channel_map(patient), patient)

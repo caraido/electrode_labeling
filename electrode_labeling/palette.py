@@ -135,6 +135,18 @@ FAMILY_HUES: dict[str, str] = {
     "parietal":          "#eb6834",
     "dorsal parietal":   "#7f5539",
     "cingulate":         "#9b30b5",
+    # Added 2026-08-23 for `frontal operculum`, the one `tpfm` region with no family.  Chosen
+    # by search rather than by eye: 21.07 dE from every other colour in the palette and from
+    # the reserved QC greys, so adding it leaves the worst pair exactly where it was (7.84,
+    # pSTG/pSTS).  Folding the region into `frontal` instead would have cost 7.84 -> 5.36.
+    "operculum":         "#928024",
+    # Added 2026-08-23 for `precuneus`, which would otherwise have joined `dorsal parietal`
+    # and pushed `superior parietal` off #7f5539.  Chosen by the same search: 23.02 dE from
+    # every other colour in the palette and from the reserved QC greys, L 44 so it reads as
+    # a dot on the light translucent brain, and the worst pair stays exactly where it was
+    # (7.84, pSTG/pSTS).  Its nearest neighbours are pSTS (23.0) and parahippocampal (23.7),
+    # neither adjacent to precuneus on the brain.
+    "medial parietal":   "#00746a",
 }
 #: `dorsal frontal` takes the red the palette never had room for, and `dorsal parietal` a
 #: brown.  Brown was rejected once before for failing a chroma floor -- it reads as grey, and
@@ -262,14 +274,30 @@ def assign(labels) -> list[str]:
     return [lookup.get(str(label), OTHER_COLOR) for label in labels]
 
 
-def legend_entries(path: Path | None = None,
+def legend_entries(path: Path | None = None, regions=None, include_other: bool = True,
                    ) -> list[tuple[str, str, str]]:
-    """`(family, display name, hex)` in legend order, ending with `other`."""
+    """`(family, display name, hex)` in legend order, ending with `other`.
+
+    `regions` is what the figure actually drew.  Pass it and the legend is restricted to
+    those; pass ``None`` and every pinned region is listed.
+
+    **This is where "a figure never names a region it did not draw" is enforced.**  It used
+    to be enforced at pin time, by refusing to pin anything outside the analysis -- which
+    worked only as long as every figure used the same scope, and broke the moment a `tpfm`
+    figure needed frontal colours.  A figure knows what it plotted; the pinned file cannot.
+
+    Shades are computed from each family's **full** pinned membership, so restricting the
+    legend never recolours a region: a region keeps the same colour whether or not its
+    family siblings were drawn.
+    """
+    wanted = None if regions is None else {str(r) for r in regions}
     entries = []
     for family, (base, members) in families(path).items():
         for member, amount in zip(members, _blend_for(family, len(members))):
-            entries.append((family, display(member), _lighten(base, amount)))
-    entries.append(("", display(OTHER), OTHER_COLOR))
+            if wanted is None or member in wanted:
+                entries.append((family, display(member), _lighten(base, amount)))
+    if include_other:
+        entries.append(("", display(OTHER), OTHER_COLOR))
     return entries
 
 
@@ -317,13 +345,18 @@ def propose(counts: dict[str, int], n_named: int = 16,
     from . import config
 
     family_of = label_family()
-    # A region the analysis sets aside can never take a legend slot, enforced here rather
-    # than assumed of the caller.  It now applies to **both** atlases: the counts arrive
+    # A region no supported scope can select can never take a legend slot, enforced here
+    # rather than assumed of the caller.  It applies to **both** atlases: the counts arrive
     # already in the shared ROI vocabulary, so one test covers what used to need a
-    # scheme-specific carve-out ("`exclusion_reason` does not speak DK's names").  That
-    # carve-out is why `entorhinal` and `parahippocampal` held named colours in the DK
-    # palette while NMM's scope excluded them.
-    counts = {name: n for name, n in counts.items() if roi_mod.in_analysis(name)}
+    # scheme-specific carve-out ("`exclusion_reason` does not speak DK's names").
+    #
+    # The gate is `PALETTE_SCOPE` (23) and **not** `in_analysis` (18).  Narrowing it to the
+    # analysis left `tpfm` figures drawing their frontal regions in the reserved `other`
+    # grey -- the scope included them and the palette had nothing to offer.  What keeps a
+    # figure from *naming* a region it never drew is `legend_entries(regions=...)`, checked
+    # at draw time against what was actually plotted.
+    scope = frozenset(roi_mod.PALETTE_SCOPE)
+    counts = {name: n for name, n in counts.items() if name in scope}
     ranked = sorted(counts.items(), key=lambda kv: -kv[1])
     chosen, warnings = [], []
 

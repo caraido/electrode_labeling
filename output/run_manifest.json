@@ -1,7 +1,24 @@
 {
   "cohort": {
-    "n_participants": 15,
+    "n_participants": 14,
     "participants": [
+      "VB",
+      "RB",
+      "EM",
+      "AP",
+      "MM",
+      "WBH",
+      "LH",
+      "AA",
+      "EH",
+      "DR",
+      "KAW",
+      "AZ",
+      "SE",
+      "PV"
+    ],
+    "n_imaged": 15,
+    "imaged_participants": [
       "VB",
       "CP",
       "RB",
@@ -18,6 +35,9 @@
       "SE",
       "PV"
     ],
+    "retired": {
+      "CP": "retired 2026-08-12 by group consensus; not reported (main/AGENTS.md)"
+    },
     "deferred": {},
     "excluded_contacts": {
       "EH": [
@@ -50,16 +70,11 @@
     },
     "n_contacts_localised": 2025,
     "n_contacts_surgeon_kept": 1340,
-    "n_contacts_analysis": 643
+    "n_contacts_analysis": 809
   },
   "excluded_regions": {
     "rule": "well-localised contacts set aside on anatomical grounds; flagged as `analysis_excluded` in nmm/contacts_labeled.csv and listed in nmm/excluded_regions.csv, never dropped from the table",
     "regions": {
-      "precuneus": "medial",
-      "insula": "medial",
-      "cingulate": "medial",
-      "entorhinal": "medial",
-      "parahippocampal": "medial",
       "orbitofrontal": "frontal",
       "IFG": "frontal",
       "middle frontal": "frontal",
@@ -92,7 +107,6 @@
     "n_excluded": {
       "auditory_belt": 36,
       "frontal": 257,
-      "medial": 166,
       "occipital": 29,
       "sensorimotor": 44,
       "subcortical": 162
@@ -171,7 +185,7 @@
     }
   },
   "provenance": {
-    "git_commit": "9c2e9ef5f0b1842ac10f62a085b3592cfa98e69e",
+    "git_commit": "974dc0d7218b58c9bff4f888afed1f5cc9737d49",
     "python": "3.9.25",
     "pandas": "2.3.3"
   },
@@ -254,13 +268,13 @@
       "matrices_are_inverses_max_abs_error": 4.5009999999998974e-05
     },
     "agreement": {
-      "n_analysis": 709,
-      "n_comparable": 631,
-      "n_agree": 442,
-      "rate": 0.7005,
-      "n_far_from_surface": 105,
+      "n_analysis": 948,
+      "n_comparable": 734,
+      "n_agree": 542,
+      "rate": 0.7384,
+      "n_far_from_surface": 163,
       "n_unrepresentable": 0,
-      "boundary_margin_mm_median": 5.783
+      "boundary_margin_mm_median": 5.641
     },
     "validation_limitation": "there is no equivalent of the LeGUI cross-check here. The NMM path reproduces LeGUI's own MATLAB ElecAtlasProbProj exactly (1547/1547); this path rests on the transform-direction check, ground-truth coordinates, and internal consistency. The two labellings are not equally verified."
   }

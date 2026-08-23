@@ -207,8 +207,33 @@ UNSCOPED_REASON = _roi.UNSCOPED
 ECOG_PATIENTS = frozenset({"MM", "VB"})
 
 
+#: Participants whose data exists and is labelled, but whose results are **not reported**.
+#:
+#: Mirrors `main/utils/config.py`'s `RETIRED_PATIENTS`, and mirrors its reasoning: the roster
+#: above is the historical record and a name is never deleted from it, because that would
+#: erase the fact that the participant was ever enrolled.  The reported cohort is *derived*.
+#:
+#: **Retired means not reported, not unlabelled**, and that distinction is load-bearing here:
+#: `writeback` still refreshes a retired participant's `channels.pkl` columns, which it could
+#: not do if the name were removed from `PATIENT_IMAGING`.  A retired participant is not a
+#: deleted one -- its data lives in `main/data_archive/` and its runs are kept.
+RETIRED: dict[str, str] = {
+    "CP": "retired 2026-08-12 by group consensus; not reported (main/AGENTS.md)",
+}
+
+
 def patients() -> list[str]:
-    """Participants processed this round, in cohort order."""
+    """The **reported** cohort, in roster order -- retired participants dropped."""
+    return [p for p in imaged_patients() if p not in RETIRED]
+
+
+def imaged_patients() -> list[str]:
+    """Everyone with usable imaging, retired participants **included**.
+
+    Use this only where a retired participant still needs processing rather than reporting --
+    `writeback`, which keeps their pkl label columns current.  Everything that counts,
+    tabulates or draws wants :func:`patients`.
+    """
     return [p for p, v in PATIENT_IMAGING.items() if v is not None]
 
 
@@ -235,12 +260,20 @@ def channels_pkl(patient: str) -> Path:
     and picture naming is the one every participant has.  AA is the lone participant
     whose file carries no task segment (`AA_channels.pkl`), so a glob of
     `*_picture_naming_channels.pkl` silently drops it.
+
+    A retired participant's tree is moved to `main/data_archive/<PAT>/`, so that is searched
+    too -- second, never first.  Retired means *not reported*, not *not labelled*: CP's
+    `channels.pkl` columns are still refreshed by `writeback`, and a participant whose
+    hand-labelled table cannot be found cannot be labelled at all.
     """
-    cands = sorted((MAIN / "data" / patient).glob(f"{patient}_*channels.pkl"))
-    if not cands:
-        raise FileNotFoundError(f"no *channels.pkl for {patient} under {MAIN / 'data' / patient}")
-    picture = [p for p in cands if "picture" in p.name]
-    return (picture or cands)[0]
+    roots = [MAIN / "data" / patient, MAIN / "data_archive" / patient]
+    for root in roots:
+        cands = sorted(root.glob(f"{patient}_*channels.pkl"))
+        if cands:
+            picture = [p for p in cands if "picture" in p.name]
+            return (picture or cands)[0]
+    raise FileNotFoundError(
+        f"no *channels.pkl for {patient} under any of {[str(r) for r in roots]}")
 
 
 # ---------------------------------------------------------------- atlases on disk

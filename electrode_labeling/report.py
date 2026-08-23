@@ -47,6 +47,22 @@ def participants() -> pd.DataFrame:
     return pd.DataFrame(rows).rename(columns={"initials": "patient"})
 
 
+def reported(contacts: pd.DataFrame) -> pd.DataFrame:
+    """Narrow a labelled frame to the **reported** cohort.
+
+    The parquet deliberately holds every participant with imaging, retired ones included --
+    `writeback` refreshes their `channels.pkl` columns, so their labels have to exist (see
+    `legui.extract`).  Nothing that is reported or drawn may show them, so every table and
+    figure entry point passes its input through here first.
+
+    Kept as one function rather than a filter repeated at each call site: this is the single
+    place where "not reported" is enforced, and a retired participant leaking into a figure
+    is exactly the kind of error that is invisible until someone counts the panels.
+    """
+    keep = set(config.patients())
+    return contacts[contacts["patient"].isin(keep)].copy()
+
+
 def with_display_id(contacts: pd.DataFrame) -> pd.DataFrame:
     mapping = participants().set_index("patient")["display_id"]
     out = contacts.copy()
@@ -207,10 +223,13 @@ def excluded_regions_table(contacts: pd.DataFrame, atlas: str) -> pd.DataFrame:
 
 
 def cohort_note() -> str:
-    """The sentence every report needs so no reader infers a 13-participant cohort.
+    """The sentence every report needs so no reader infers the wrong cohort.
 
     Names the excluded contacts too: they are real recorded channels that simply have no
     localisation, and a coverage number that omits them without saying so is misleading.
+    A **retired** participant is named as well -- its data still exists and is still
+    labelled, and a reader comparing this N against an older figure deserves to be told
+    which name left rather than left to diff two lists.
     """
     included = ", ".join(config.patients())
     excluded = "; ".join(
@@ -223,6 +242,10 @@ def cohort_note() -> str:
     if config.DEFERRED:
         note += (" Deferred: "
                  + "; ".join(f"{p} ({why})" for p, why in config.DEFERRED.items()) + ".")
+    if config.RETIRED:
+        note += (" Retired and not reported: "
+                 + "; ".join(f"{p} ({why})" for p, why in config.RETIRED.items())
+                 + ". Their data is still labelled and their pkl columns kept current.")
     if excluded:
         note += f" Recorded but unlocalised, so excluded: {excluded}."
     # Grouped from the ROI table rather than a second list kept in step by hand.  The scope
@@ -264,6 +287,7 @@ def write_all(contacts: pd.DataFrame, outdir=None) -> dict[str, str]:
     """
     outdir = outdir or config.output_dir("nmm")
     outdir.mkdir(parents=True, exist_ok=True)
+    contacts = reported(contacts)
     written = {}
     for name, frame in [
         ("contacts_labeled.csv", contacts_table(contacts)),

@@ -57,7 +57,12 @@ def compare_patient(contacts: pd.DataFrame, patient: str, atlas_name: str = "NMM
 def compare(contacts: pd.DataFrame, atlas_name: str = "NMM",
             normalise: str = "sphere") -> pd.DataFrame:
     return pd.concat(
-        [compare_patient(contacts, p, atlas_name, normalise) for p in config.patients()],
+        # Every participant whose labels are *written*, not just those reported: this is
+        # the check that the labels are right, and `writeback` puts a retired
+        # participant's labels on the lab share too.  The `patient` column is kept so the
+        # table can be narrowed to the reported cohort by anyone who needs that.
+        [compare_patient(contacts, p, atlas_name, normalise)
+         for p in config.imaged_patients()],
         ignore_index=True,
     )
 

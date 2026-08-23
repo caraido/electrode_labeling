@@ -45,11 +45,11 @@ reported result.
   electrodes, so that path rests on `transform_check()`, ground-truth coordinates and
   internal consistency. Do not present the two labellings as equally verified.
 - **The two analysis sets differ, and that is a result.** Each atlas applies the shared
-  whitelist through its own map, so they disagree about membership: 643 contacts for NMM,
-  693 for DK, 627 in both, out of 1340 surgeon-kept. Cross-atlas artifacts run over the
-  **union** (709) with `in_nmm_analysis` / `in_dk_analysis` flags, never over one atlas's
+  whitelist through its own map, so they disagree about membership: 742 contacts for NMM,
+  940 for DK, 734 in both, out of 1246 surgeon-kept. Cross-atlas artifacts run over the
+  **union** (948) with `in_nmm_analysis` / `in_dk_analysis` flags, never over one atlas's
   set — running the comparison over NMM's would show DK only where NMM already agreed it
-  belonged. `nmm_vs_dk_scope.csv` names the 16 NMM-only and 66 DK-only contacts. Every N
+  belonged. `nmm_vs_dk_scope.csv` names every one-sided contact. Every N
   must say which set it came from.
 - **`main/` is read-only from here, with exactly two authorised exceptions.** Do not modify
   `main/` source as a side effect of work here; wiring these labels into
@@ -61,8 +61,11 @@ reported result.
   - `main/figures_for_paper/participants.json` gains a row when a participant enters the
     cohort. It is the single source of truth for `display_id` and plotting colour, and a
     participant cannot appear in a figure without one.
-- **The scope is a whitelist, and it lives in `roi.py`.** `roi.IN_ANALYSIS` — 13 ROIs in the
-  shared vocabulary — decides what is in the analysis, for **both** atlases; each `roi.ROI`
+- **The scope is a whitelist, and it lives in `roi.py`.** `roi.IN_ANALYSIS` — 18 ROIs in the
+  shared vocabulary since the 2026-08-23 `tp` -> `tpm` widening — decides what is in the
+  analysis, for **both** atlases. `roi.PALETTE_SCOPE` (23) is a different thing and must not
+  be confused with it: it is what the *palette* pins, deliberately wider so a `tpfm` figure
+  has real colours. Each `roi.ROI`
   row carries the `reason` it was dropped. A region in neither is excluded and reported as
   `not_temporal_parietal`. Do not invert this into a pure blacklist: a new participant can
   carry parcels nobody has hit before, and under a blacklist those enter the analysis
@@ -102,10 +105,17 @@ reported result.
   *comparison* between two atlases belongs to neither, so it stays at the top too. Names
   inside an atlas directory carry no atlas prefix — the directory already does. Adding a
   third atlas must be a new directory, not a rename of the other two.
-- **Never report a bare "all patients".** The cohort is **15** and `config.DEFERRED` is
-  empty — AZ, SE and PV joined on 2026-08-07. The deferral machinery stays for the next
-  participant who arrives incomplete. EH's three unlocalised contacts, PV's sixteen
-  right-hemisphere ones, and the regions excluded on anatomical grounds must be named
+- **Never report a bare "all patients", and never use one cohort number for both jobs.**
+  `config.patients()` is the **reported** cohort (**14**); `config.imaged_patients()` is
+  everyone with imaging (**15**). CP is the difference: retired 2026-08-12 by group consensus,
+  not reported, but still labelled — `writeback` keeps its `channels.pkl` columns current on
+  the lab share, and a participant deleted from `PATIENT_IMAGING` could never be labelled at
+  all. So **the labelling stages (`legui.extract`, relocate, `label_native`, `crosscheck`) run
+  over `imaged_patients()`, and everything reported or drawn passes through
+  `report.reported()` first.** Adding a stage means choosing which side of that line it is on.
+  `config.DEFERRED` is empty — AZ, SE and PV joined on 2026-08-07; the deferral machinery
+  stays for the next participant who arrives incomplete. EH's three unlocalised contacts, PV's
+  sixteen right-hemisphere ones, and the regions excluded on anatomical grounds must be named
   wherever an N is stated. `report.cohort_note()` assembles all of it — use it rather than
   writing an N by hand, and state **which atlas's** analysis set any count came from.
 - **Participant initials never ship.** `AA`, `WBH` … are internal keys. Figures, captions and
@@ -367,11 +377,36 @@ a surviving region never changes hue; only its shade can shift if the family gai
 A region with no entry in `palette.LABEL_FAMILY` cannot be named — `repin` warns instead of
 inventing a family, so growing the palette stays a decision someone makes on purpose.
 
+**The pinned set is `roi.PALETTE_SCOPE` (23), not `roi.IN_ANALYSIS` (18), and the two must not
+be conflated.** Pinning only the analysis meant a `tpfm` figure drew its five frontal regions
+in the reserved `other` grey — the scope said "include these" and the palette had nothing to
+offer. Widening it costs nothing measurable: the worst CIEDE2000 pair is 7.84 (`pSTG`/`pSTS`)
+at 13, 18 and 23 regions alike. What stops a figure *naming* a region it did not draw is now
+`palette.legend_entries(regions=...)`, called by the figure with what it actually plotted —
+the guarantee moved from pin time to draw time on purpose, because pin time could only guess
+which scope a future figure would use. `viz._drawn_regions` mirrors `viz._region_colors`
+exactly, so the legend cannot disagree with the dots. This is visible in the output: the NMM
+cohort figure lists 17 regions and the DK one 18, differing by `pSTS`, which NMM has no parcel
+for.
+
+Regions outside every scope — occipital, sensorimotor, auditory belt, subcortical — stay
+unpinnable, and a test asserts it in both directions.
+
 The palette is **not** colourblind-safe and must never be described as if it were — a brain
 scatter is an all-pairs form and no 22-category palette clears the floors. Two things carry
 the difference instead, and both must survive any redesign: confusable hues are assigned to
 anatomically *distant* families, and the facet figure plus the coverage tables give a
 colour-free route to the same information.
+
+**Adding a region to an existing family re-runs the shade ladder and can move a colour that
+was already published.** This is the trap the 2026-08-23 re-pin hit: `precuneus` joining
+`dorsal parietal` beside `superior parietal` pushed the latter off `#7f5539` — onto precuneus,
+so a region would have inherited the exact colour a *different* region had in every prior
+figure. Precuneus was given its own family instead (`medial parietal`, `#00746a`, chosen by
+search: 23.02 ΔE from every other colour and from the reserved greys, L 44 so it reads as a
+dot on a light brain). All 13 original hexes came through the re-pin byte-identical, and that
+was checked rather than assumed. Prefer a new hue over a new family member whenever an
+existing colour would otherwise shift.
 
 **A family holds at most three members, and that — not the choice of hues — is what sets the
 worst pair.** Measured with CIEDE2000: four-member `frontal` and `parietal` families put all
@@ -420,10 +455,12 @@ excluded them. Do not reintroduce a per-atlas palette.
 4. Relocation: displacement collinear with the shank axis, never over the cap, `label_before`
    non-cortical and `label_after` cortical, idempotent on re-run.
 5. Subdivision: a parcel's halves partition it exactly; centroid y of `a*` > `p*`.
-6. **The ROI map is a re-expression, not a re-scoping.** NMM's analysis set is 643 and the
-   surgeon-kept count 1340; both are asserted. Mapping NMM's parcels into the shared
-   vocabulary was 1:1, so any change to either number is a bug in `roi._TABLE`, not a
-   result. DK's 693 is asserted for the same reason — to catch a silent scope change.
+6. **The ROI map is a re-expression, not a re-scoping.** Over the reported cohort NMM's
+   analysis set is 742 and the surgeon-kept count 1246; both are asserted, alongside the
+   labelling-frame totals (1340 kept / 2025 localised over 15 participants) so neither can
+   drift unnoticed. Mapping NMM's parcels into the shared vocabulary was 1:1, so any change
+   to either number is a bug in `roi._TABLE`, not a result. DK's 940 is asserted for the same
+   reason — to catch a silent scope change.
 7. Symmetry: agreement and comparability are the same in both directions; no atlas label
    maps to two ROIs; a right-hemisphere region never merges into its left counterpart and
    never enters the analysis.

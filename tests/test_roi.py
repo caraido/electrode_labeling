@@ -52,11 +52,48 @@ def test_every_roi_is_expressible_by_at_least_one_atlas():
         assert entry.atlases, f"{entry.name} has no atlas label on either side"
 
 
-def test_the_whitelist_is_the_thirteen_temporal_parietal_rois():
-    """Pinned, because widening the scope must be a deliberate edit rather than a drift."""
-    assert set(roi.IN_ANALYSIS) == {
-        "aMTG", "pMTG", "aSTG", "pSTG", "pSTS", "aITG", "pITG", "aFus", "pFus",
-        "temporal pole", "supramarginal", "angular", "superior parietal",
+#: The 13 regions the analysis held before 2026-08-23, when its scope was `tp`.  Kept as a
+#: name so the widening test below can say *which* five arrived rather than just counting.
+TP_THIRTEEN = {
+    "aMTG", "pMTG", "aSTG", "pSTG", "pSTS", "aITG", "pITG", "aFus", "pFus",
+    "temporal pole", "supramarginal", "angular", "superior parietal",
+}
+
+
+def test_the_whitelist_is_the_eighteen_tpm_rois():
+    """Pinned, because widening the scope must be a deliberate edit rather than a drift.
+
+    Widened from 13 to 18 on 2026-08-23: the analysis moved from `tp` to `tpm`, adding the
+    medial and deep cortex.  Spelled out as `tp` plus the five so a future diff shows what
+    changed rather than one opaque set swapping for another.
+    """
+    assert set(roi.IN_ANALYSIS) == TP_THIRTEEN | {
+        "entorhinal", "parahippocampal", "precuneus", "insula", "cingulate",
+    }
+    assert len(roi.IN_ANALYSIS) == 18
+
+
+def test_the_palette_scope_is_wider_than_the_analysis():
+    """The palette pins 23; the analysis is 18.  They are deliberately different sets.
+
+    Conflating them is the bug this pins in both directions: pinning only the analysis left
+    `tpfm` figures drawing frontal regions in the reserved `other` grey, while letting the
+    palette scope leak into `in_analysis` would silently put frontal contacts in the
+    analysis.
+    """
+    assert set(roi.PALETTE_SCOPE) == set(roi.IN_ANALYSIS) | {
+        "orbitofrontal", "IFG", "middle frontal", "superior frontal", "frontal operculum",
+    }
+    assert len(roi.PALETTE_SCOPE) == 23
+    assert not any(roi.in_analysis(r) for r in roi.EXCLUDED_BY_REASON[roi.FRONTAL])
+
+
+def test_medial_is_no_longer_an_exclusion_reason():
+    """`tpm` empties the group.  `main/utils/roi_scopes.py` guards on this and must be
+    reworked in the same change -- it raises at import while `MEDIAL` is in its guard."""
+    assert roi.MEDIAL not in roi.EXCLUDED_BY_REASON
+    assert set(roi.EXCLUDED_BY_REASON) == {
+        "auditory_belt", "frontal", "occipital", "sensorimotor", "subcortical",
     }
 
 
@@ -196,17 +233,47 @@ def test_one_palette_serves_both_atlases():
         assert name in families, f"{name} is in the analysis but has no palette family"
 
 
-def test_no_excluded_region_can_take_a_legend_slot():
-    """A region the analysis sets aside must never be given a colour.
+def test_no_unscoped_region_can_take_a_legend_slot():
+    """A region **no supported scope** can select must never be given a colour.
+
+    The gate is `PALETTE_SCOPE` (23), not `in_analysis` (18): frontal regions are pinned on
+    purpose so `tpfm` figures have colours for them, and what stops a `tp`/`tpm` figure
+    *naming* one is `legend_entries(regions=...)` at draw time.  Occipital, sensorimotor,
+    auditory-belt and subcortical regions belong to no scope and must stay unpinnable.
 
     It used to rest on a scheme-specific carve-out -- `exclusion_reason` did not speak DK's
     names, so the filter ran for NMM only, which is why `entorhinal` and `parahippocampal`
     held named colours in the DK palette while NMM's scope excluded them.
     """
     proposed, _ = palette.propose({r.name: 100 for r in roi._TABLE})
-    for members in proposed.values():
-        for name in members:
-            assert roi.in_analysis(name), f"{name} is out of scope but was named"
+    named = {name for members in proposed.values() for name in members}
+    for name in named:
+        assert name in set(roi.PALETTE_SCOPE), f"{name} is in no scope but was named"
+    for reason in ("occipital", "sensorimotor", "auditory_belt", "subcortical"):
+        for name in roi.EXCLUDED_BY_REASON[reason]:
+            assert name not in named, f"{name} is {reason} but took a legend slot"
+
+
+def test_a_tp_figure_never_names_the_frontal_regions_it_did_not_draw():
+    """The guarantee that moved from pin time to draw time.
+
+    The palette pins 23 regions, so the legend must be filtered by what the figure actually
+    plotted -- otherwise widening the palette silently adds frontal entries to every figure.
+    """
+    drawn = {"aMTG", "pSTG", "angular"}
+    listed = {name for _, name, _ in palette.legend_entries(regions=drawn)}
+    for frontal in roi.EXCLUDED_BY_REASON[roi.FRONTAL]:
+        assert palette.display(frontal) not in listed
+    assert {palette.display(d) for d in drawn} <= listed
+
+
+def test_restricting_the_legend_does_not_recolour_a_region():
+    """Shades come from full pinned family membership, so drawing one sibling of a family
+    must give it the same colour as drawing all of them."""
+    full = {name: color for _, name, color in palette.legend_entries()}
+    partial = dict((name, color) for _, name, color
+                   in palette.legend_entries(regions={"pSTG"}))
+    assert partial[palette.display("pSTG")] == full[palette.display("pSTG")]
 
 
 def test_an_unmapped_region_can_never_be_named():
@@ -231,8 +298,9 @@ def test_usage_is_computed_from_each_atlas_own_column():
     frame = _frame([
         # NMM has nothing to say; DK names a real, in-scope region.
         {"surgeon_kept": True, "nmm_roi": label_mod.UNASSIGNED, "dk_roi": "aMTG"},
-        # in scope for NMM, out of scope for DK
-        {"surgeon_kept": True, "nmm_roi": "aFus", "dk_roi": "parahippocampal"},
+        # in scope for NMM, out of scope for DK.  `superior frontal` rather than
+        # `parahippocampal`, which moved *into* the analysis when the scope became `tpm`.
+        {"surgeon_kept": True, "nmm_roi": "aFus", "dk_roi": "superior frontal"},
         # the surgeons' call outranks both
         {"surgeon_kept": False, "nmm_roi": "aMTG", "dk_roi": "aMTG"},
     ])

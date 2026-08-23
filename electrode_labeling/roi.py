@@ -124,17 +124,34 @@ _TABLE: tuple[ROI, ...] = (
     ROI("superior parietal", "dorsal parietal", 0, "",
         ("Left SPL superior parietal lobule",), ("superiorparietal",)),
 
-    # ------------------------------------------------------------- medial and deep cortex
-    # Grouped the way the meeting grouped it.  Insula is here because that is where the
-    # decision put it, though anatomically it is deep and opercular rather than medial --
-    # recorded as decided rather than quietly reclassified.
-    ROI("precuneus", "dorsal parietal", 1, MEDIAL, ("Left PCu precuneus",), ("precuneus",)),
-    ROI("insula", "insula", 0, MEDIAL, ("insula",), ("insula",)),
-    ROI("cingulate", "cingulate", 0, MEDIAL, ("cingulate",), ("cingulate",)),
-    ROI("entorhinal", "medial temporal", 0, MEDIAL,
+    # ------------------------------------------- medial and deep cortex, added 2026-08-23
+    # Moved into the analysis when the scope went from `tp` (13) to `tpm` (18).  Grouped the
+    # way the meeting grouped it: insula is filed here because that is where the decision
+    # put it, though anatomically it is deep and opercular rather than medial -- recorded as
+    # decided rather than quietly reclassified.
+    #
+    # **This is where the two atlases stop being exact peers, and it is measured, not
+    # assumed.**  DK has no subcortical parcels, so contacts NMM calls hippocampus, amygdala
+    # or putamen land on the nearest cortex -- overwhelmingly `entorhinal`,
+    # `parahippocampal` and `insula`.  Of the 307 contacts DK puts in these five regions,
+    # 127 (41%) are ones NMM excludes as subcortical.  A DK-gated `tpm` analysis therefore
+    # contains them while the NMM-gated one does not; the two arms no longer differ only in
+    # the gate.  Reported per contact by `nmm_vs_dk_scope.csv`, never silently pooled.
+    ROI("entorhinal", "medial temporal", 0, "",
         ("Left Ent entorhinal area",), ("entorhinal",)),
-    ROI("parahippocampal", "medial temporal", 1, MEDIAL,
+    ROI("parahippocampal", "medial temporal", 1, "",
         ("parahippocampal",), ("parahippocampal",)),
+    # Its own family, **not** `dorsal parietal` beside `superior parietal`.  Anatomy allows
+    # either -- both are superior parietal cortex -- but the palette's rule is one hue per
+    # gyrus family, and precuneus is on the medial surface while SPL is on the dorsolateral
+    # convexity.  The deciding factor was measured: joining `dorsal parietal` made it a
+    # two-member family, which re-ran the shade ladder and moved `superior parietal` from
+    # #7f5539 to #b59c8c -- with precuneus then taking #7f5539, i.e. inheriting the exact
+    # colour a different region had in every previous figure.  A new hue leaves all 13
+    # original colours byte-identical.
+    ROI("precuneus", "medial parietal", 0, "", ("Left PCu precuneus",), ("precuneus",)),
+    ROI("insula", "insula", 0, "", ("insula",), ("insula",)),
+    ROI("cingulate", "cingulate", 0, "", ("cingulate",), ("cingulate",)),
 
     # ---------------------------------------------------------------------------- frontal
     ROI("orbitofrontal", "frontal", 0, FRONTAL, ("orbitofrontal",), ("orbitofrontal",)),
@@ -145,7 +162,10 @@ _TABLE: tuple[ROI, ...] = (
         ("Left SFG superior frontal gyrus",), ("superiorfrontal",)),
     # DK has no frontal-operculum parcel: that cortex falls inside `parsopercularis` or
     # `insula` depending on where the contact sits.  Declared, not omitted.
-    ROI("frontal operculum", None, 0, FRONTAL, ("Left FO frontal operculum",), ()),
+    # Its own family rather than a third `frontal` member: joining `frontal` would drop the
+    # palette's worst pair from 7.84 to 5.36 and re-shade orbitofrontal and IFG, whereas a
+    # 13th hue leaves every existing colour untouched.  Only reachable under `tpfm`.
+    ROI("frontal operculum", "operculum", 0, FRONTAL, ("Left FO frontal operculum",), ()),
 
     # ----------------------------------------------------------------------- sensorimotor
     ROI("precentral", None, 0, SENSORIMOTOR, ("Left PrG precentral gyrus",), ("precentral",)),
@@ -212,9 +232,25 @@ EXCLUDED_BY_REASON: dict[str, tuple[str, ...]] = {
     for reason in dict.fromkeys(r.reason for r in _TABLE if r.reason)
 }
 
-#: In-analysis ROI names, in table order.  **The whitelist.**  13 regions: the lateral and
-#: ventral temporal lobe plus lateral parietal cortex, and nothing else.
+#: In-analysis ROI names, in table order.  **The whitelist.**  18 regions: the lateral and
+#: ventral temporal lobe, lateral parietal cortex, and the medial and deep cortex that
+#: joined on 2026-08-23 when the scope moved from `tp` (13) to `tpm`.
 IN_ANALYSIS: tuple[str, ...] = tuple(r.name for r in _TABLE if r.in_analysis)
+
+#: Every region **any** supported scope can select: the analysis plus the frontal regions
+#: `tpfm` adds.  23 names.
+#:
+#: This is what the palette pins, and it is deliberately wider than :data:`IN_ANALYSIS`.
+#: Pinning only the analysis meant a figure drawn at `tpfm` rendered its frontal regions as
+#: the reserved `other` grey -- the scope said "include these" and the palette had no colour
+#: to offer.  Pinning the wider set costs nothing measurable: the worst CIEDE2000 pair in the
+#: palette is 7.84 (`pSTG`/`pSTS`) at 13, 18 and 23 regions alike.
+#:
+#: What stops a figure naming a region it never drew is no longer this set -- it is
+#: `palette.legend_entries(regions=...)`, which the figure calls with what it actually
+#: plotted.  That check moved from pin time to draw time on purpose: pin time could only ever
+#: guess which scope a future figure would use.
+PALETTE_SCOPE: tuple[str, ...] = IN_ANALYSIS + EXCLUDED_BY_REASON.get(FRONTAL, ())
 
 
 #: Marks a region on the non-default side.  Left is the default and unprefixed.

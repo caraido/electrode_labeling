@@ -69,7 +69,16 @@ def test_parietal_regions_are_named_in_full():
     families = {label: family for family, (_, members) in palette.families().items()
                 for label in members}
     assert {families[label] for label in _PARIETAL} == {"parietal", "dorsal parietal"}
-    assert "precuneus" not in palette.named(), "precuneus is medial, and out"
+
+    # `precuneus` entered the analysis on 2026-08-23 (`tp` -> `tpm`) and is named, but in
+    # its **own** family.  Putting it in `dorsal parietal` beside `superior parietal` was
+    # tried and rejected on measurement: it made that a two-member family, which re-ran the
+    # shade ladder and moved `superior parietal` off #7f5539 -- onto precuneus.  Asserting
+    # the family here is what stops that being re-introduced by a later re-pin.
+    assert "precuneus" in palette.named()
+    assert families["precuneus"] == "medial parietal"
+    assert families["superior parietal"] == "dorsal parietal"
+    assert palette.color_of("superior parietal") == "#7f5539"
 
 
 def test_always_named_families_survive_a_low_count():
@@ -91,14 +100,30 @@ def test_no_family_holds_more_than_the_ladder_separates_well():
         assert len(members) <= 3, f"{family} holds {len(members)}: {members}"
 
 
-def test_excluded_regions_are_never_named():
-    """A region the analysis sets aside can never take a legend slot -- both atlases.
+def test_only_regions_some_scope_can_select_are_named():
+    """A region **no supported scope** can select can never take a legend slot.
+
+    The pinned set is `PALETTE_SCOPE` (23), deliberately wider than the analysis (18): a
+    `tpfm` figure needs colours for its frontal regions, and pinning only the analysis left
+    them drawing as the reserved `other` grey.  Occipital, sensorimotor, auditory-belt and
+    subcortical regions belong to no scope and stay unpinnable.
 
     This used to need a scheme-specific carve-out, which is why `entorhinal` and
     `parahippocampal` held named colours in the DK palette while NMM's scope excluded them.
     """
+    scope = set(roi.PALETTE_SCOPE)
     for name in palette.named():
-        assert roi.in_analysis(name), f"{name} is named but out of scope"
+        assert name in scope, f"{name} is named but in no scope"
+    for reason in ("occipital", "sensorimotor", "auditory_belt", "subcortical"):
+        for name in roi.EXCLUDED_BY_REASON[reason]:
+            assert name not in palette.named(), f"{name} is {reason} but named"
+
+
+def test_every_palette_scope_region_has_a_real_colour():
+    """`tpfm` must not fall back to grey anywhere -- the reason the pinned set was widened."""
+    for name in roi.PALETTE_SCOPE:
+        color = palette.color_of(name)
+        assert color != palette.OTHER_COLOR, f"{name} resolves to the reserved grey"
 
 
 def test_repin_warns_rather_than_inventing_a_family(monkeypatch):
@@ -114,6 +139,10 @@ def test_repin_warns_rather_than_inventing_a_family(monkeypatch):
     # than patching a constant that no longer exists.
     monkeypatch.setitem(roi.BY_NAME, "Newly Scoped Gyrus",
                         roi.ROI("Newly Scoped Gyrus", None, 0, "", (), ()))
+    # `propose` gates on `PALETTE_SCOPE`, which is a precomputed tuple -- adding to
+    # `BY_NAME` alone leaves the probe out of scope and silently dropped.
+    monkeypatch.setattr(roi, "PALETTE_SCOPE",
+                        roi.PALETTE_SCOPE + ("Newly Scoped Gyrus",))
     _, warnings = palette.propose({"Newly Scoped Gyrus": 999}, n_named=4)
     assert any("no family" in w for w in warnings)
 
@@ -365,7 +394,9 @@ def test_subdivision_planes_are_per_participant():
     if not path.exists():
         pytest.skip("subdivision_planes.csv not written; run `cli label`")
     planes = pd.read_csv(path)
-    assert set(planes.patient) == set(config.patients())
+    # The labelling frame, not the reported cohort: a retired participant is still
+    # labelled so `writeback` can refresh its pkl columns.
+    assert set(planes.patient) == set(config.imaged_patients())
     # Two participants must not share a centroid: that would mean the plane was not
     # actually rebuilt from their own anatomy.
     for parcel, group in planes.groupby("parcel"):

@@ -381,6 +381,22 @@ def _region_colors(df: pd.DataFrame, atlas: str = "nmm") -> list[str]:
             for label, usage in zip(df[column], df[label_mod.USAGE_COLUMN[atlas]])]
 
 
+def _drawn_regions(df: pd.DataFrame, atlas: str = "nmm") -> set[str]:
+    """The named regions this figure actually gives a colour to.
+
+    Mirrors :func:`_region_colors` exactly -- a contact is drawn in its region's colour
+    only when the atlas' `usage` column says the analysis uses it -- so the legend cannot
+    disagree with the dots.  Passed to `palette.legend_entries(regions=...)`, which is
+    where "a figure never names a region it did not draw" is now enforced.  The palette
+    pins the widest supported scope (23), so without this a `tp`/`tpm` figure would list
+    frontal regions it never plotted.
+    """
+    column = _label_column(df, atlas)
+    usage = label_mod.USAGE_COLUMN[atlas]
+    rows = df if usage not in df.columns else df[df[usage] == label_mod.ANALYSIS]
+    return set(rows[column]) & set(palette.named())
+
+
 def cohort_unused(contacts: pd.DataFrame, outdir=None, atlas: str = "nmm"):
     """The contacts the analysis does *not* use, coloured by why.
 
@@ -459,7 +475,8 @@ def cohort_all(contacts: pd.DataFrame, outdir=None, atlas: str = "nmm"):
         ax.set_title(view["title"], fontsize=9, pad=4)
 
     n_used = int((df[usage_column] == label_mod.ANALYSIS).sum())
-    _region_legend(fig, n_other_regions=None, unused_swatch=True, atlas=atlas)
+    _region_legend(fig, n_other_regions=None, unused_swatch=True, atlas=atlas,
+                   regions=_drawn_regions(df, atlas))
     fig.text(0.012, 0.965,
              f"all {len(df)} localised contacts — {n_used} used, {len(df) - n_used} not",
              ha="left", fontsize=9)
@@ -491,7 +508,7 @@ def cohort_mni(contacts: pd.DataFrame, outdir=None, atlas: str = "nmm"):
     n_unnamed = int((~df[column].isin(named)).sum())
     n_other_regions = df.loc[~df[column].isin(named), column].nunique()
     _region_legend(fig, n_other_regions=n_other_regions, n_other_contacts=n_unnamed,
-                   atlas=atlas)
+                   atlas=atlas, regions=_drawn_regions(df, atlas))
     fig.text(0.012, 0.965, f"{len(df)} contacts, {df.display_id.nunique()} participants",
              ha="left", fontsize=9)
     _source_data(df, outdir, "00_cohort_used", atlas=atlas)
@@ -500,15 +517,18 @@ def cohort_mni(contacts: pd.DataFrame, outdir=None, atlas: str = "nmm"):
 
 def _region_legend(fig, ncol: int = 6, n_other_regions: int | None = None,
                    n_other_contacts: int | None = None, unused_swatch: bool = False,
-                   atlas: str = "nmm"):
+                   atlas: str = "nmm", regions=None):
     """Legend grouped by hue family, with the shading rule stated.
 
     The `other` counts are computed from what was actually plotted rather than written
     into the caption: the named set is re-pinnable and the cohort is growing, so a
     hard-coded number goes stale silently.
+
+    `regions` is what the figure drew -- see :func:`_drawn_regions`.  It is not optional in
+    practice: the pinned palette covers 23 regions and no single figure draws them all.
     """
     handles, labels = [], []
-    for _, name, color in palette.legend_entries():
+    for _, name, color in palette.legend_entries(regions=regions):
         handles.append(plt.Line2D([], [], marker="o", ls="", markersize=5.5,
                                   markerfacecolor=color, markeredgecolor="white",
                                   markeredgewidth=0.4))

@@ -119,8 +119,11 @@ def task_coverage(target: str = "main") -> pd.DataFrame:
     A participant with no auditory file is not an error and not something to synthesise; it
     is a fact about what was recorded, and the caller is told rather than left to notice.
     """
+    # `imaged_patients()`, not `patients()`: a retired participant is not reported but its
+    # pkl label columns are still kept current, which is the whole reason `config.RETIRED`
+    # derives the cohort instead of deleting the name from the roster.
     rows = []
-    for patient in config.patients():
+    for patient in config.imaged_patients():
         names = [f.name for f in channels_files(patient, target)]
         rows.append({
             "patient": patient,
@@ -234,7 +237,7 @@ def write_patient(contacts: pd.DataFrame, patient: str, dry_run: bool = False,
 def write_all(contacts: pd.DataFrame, dry_run: bool = False,
               target: str = "main") -> pd.DataFrame:
     rows = []
-    for patient in config.patients():
+    for patient in config.imaged_patients():
         rows.extend(write_patient(contacts, patient, dry_run=dry_run, target=target))
     return pd.DataFrame(rows)
 

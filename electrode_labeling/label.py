@@ -140,7 +140,9 @@ def label_native(contacts: pd.DataFrame, radius_mm: float = config.RADIUS_MM,
     re-opening twelve ~230 MB volumes from the share to answer one question is not worth it.
     """
     frames, planes, sweeps = [], [], []
-    for patient in config.patients():
+    # Everyone imaged, not the reported cohort: `writeback` refreshes a retired
+    # participant's pkl columns, so its labels have to exist.  See `legui.extract`.
+    for patient in config.imaged_patients():
         atlas = Atlas.patient_native(patient, "NMM")
         subs = subdivide.build_all(atlas, axis_override=subdivision_axis)
         secondary = (Atlas.patient_native(patient, secondary_name)

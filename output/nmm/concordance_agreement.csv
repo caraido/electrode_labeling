@@ -1,19 +1,19 @@
 manual_roi,modal_atlas_label,n,pct_in_modal,n_total,n_distinct_atlas_labels
-ant depth,orbitofrontal,50,18.3,273,15
-frontal,Left MFG middle frontal gyrus,83,32.7,254,13
-aMTG,aMTG,108,59.3,182,10
-pMTG,pMTG,47,39.2,120,10
-post depth,Left Hippocampus,43,44.3,97,14
-pSTG,aSTG,22,32.8,67,9
+ant depth,orbitofrontal,48,18.3,263,15
+frontal,Left MFG middle frontal gyrus,76,32.5,234,13
+aMTG,aMTG,101,60.5,167,10
+pMTG,aMTG,42,38.5,109,10
+post depth,Left Hippocampus,40,43.0,93,13
+pSTG,aSTG,22,39.3,56,9
 IPL,Left SMG supramarginal gyrus,36,67.9,53,5
-aITG,aITG,20,41.7,48,5
-pFus,pFus,30,71.4,42,4
-pITG,pITG,21,51.2,41,5
+aITG,aITG,18,39.1,46,5
+pFus,pFus,28,71.8,39,4
+pITG,pITG,19,51.4,37,5
 aSTG,aSTG,20,62.5,32,6
-aPHG,aFus,15,55.6,27,4
-aFus,aFus,11,47.8,23,4
+aPHG,aFus,13,56.5,23,4
 pPHG,parahippocampal,9,39.1,23,5
-occipital,Left MOG middle occipital gyrus,5,23.8,21,6
-temporooccipital,pMTG,8,44.4,18,4
+aFus,aFus,9,45.0,20,4
+occipital,Left Calc calcarine cortex,5,26.3,19,5
+temporooccipital,pMTG,8,61.5,13,4
 SPL,Left SPL superior parietal lobule,11,91.7,12,2
 postcentral,Left PoG postcentral gyrus,7,87.5,8,2

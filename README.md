@@ -48,7 +48,14 @@ share skip rather than fail when it is not mounted).
 
 ## Cohort
 
-**15 participants, 1340 surgeon-kept contacts, 2025 localised.** All left-hemisphere.
+**14 reported participants, 1246 surgeon-kept contacts, 1876 localised.** All left-hemisphere.
+
+**Two cohorts, deliberately.** CP was retired on 2026-08-12 by group consensus and is not
+reported, but it *is* still labelled: `writeback` refreshes its `channels.pkl` columns on the
+lab share, and a participant deleted from the roster could never be labelled at all. So
+`config.imaged_patients()` is 15 and `config.patients()` is 14, the labelling stages run over
+the first and everything reported passes through `report.reported()` first. The parquet holds
+all 15 — 2025 localised, 1340 surgeon-kept — and CP is the difference: 149 and 94.
 
 AZ, SE and PV joined on 2026-08-07 once the last three coregistrations landed, so nobody is
 deferred any more; `config.DEFERRED` is empty and the machinery around it is kept for the
@@ -80,17 +87,27 @@ Exclusions are listed by name with a reason, and every coverage report names the
 check still raises for anything else missing — it exists to stop analysis channels vanishing
 unnoticed, and a named exclusion is the opposite of unnoticed.
 
-### Scope: temporal-parietal surface only
+### Scope: temporal-parietal surface plus medial and deep cortex
 
-**Decided 2026-08-07.** The main analysis covers the lateral and ventral temporal lobe plus
-lateral parietal cortex, and nothing else. The analysis set is **643 of 1340 surgeon-kept
-contacts**, in twelve ROIs:
+**Decided 2026-08-07, widened 2026-08-23** from 13 ROIs (`tp`) to 18 (`tpm`): the five medial
+and deep regions — entorhinal, parahippocampal, precuneus, insula, cingulate — joined the
+analysis. The analysis set is **742 of 1246 surgeon-kept contacts** under NMM, in 17 of the 18
+ROIs (NMM has no `pSTS` parcel):
 
 | | ROIs | n |
 |---|---|---|
-| lateral temporal | aMTG 174, pMTG 76, aSTG 56, pSTG 31, aITG 40, pITG 41 | 418 |
-| ventral temporal | aFus 39, pFus 39, temporal pole 76 | 154 |
-| lateral parietal | supramarginal 43, angular 16, superior parietal 12 | 71 |
+| lateral temporal | aMTG 163, pMTG 68, aSTG 56, pSTG 20, aITG 35, pITG 34 | 376 |
+| ventral temporal | aFus 34, pFus 33, temporal pole 69 | 136 |
+| medial / deep | entorhinal 24, parahippocampal 27, insula 59, cingulate 30 | 140 |
+| parietal | supramarginal 43, angular 16, superior parietal 12, precuneus 19 | 90 |
+
+**Widening to `tpm` is where the two atlases stop being exact peers, and that is measured, not
+assumed.** DK has no subcortical parcels, so contacts NMM calls hippocampus, amygdala or
+putamen land on the nearest cortex — overwhelmingly entorhinal, parahippocampal and insula. Of
+the 307 contacts DK puts in these five regions, **127 (41%) are ones NMM excludes as
+subcortical** (hippocampus 70, amygdala 37, putamen 19). A DK-gated analysis therefore
+contains them while the NMM-gated one does not; the two arms no longer differ only in the
+gate. Every such contact is named in `nmm_vs_dk_scope.csv` and none is silently pooled.
 
 Fusiform, temporal pole and superior parietal lobule were the three borderline calls; all
 three are **in**. Everything set aside, over surgeon-kept contacts:
@@ -243,8 +260,8 @@ are **peers**: each maps its own parcels into the shared ROI vocabulary in `roi.
 scopes and classifies itself from its own information. Neither is defined in terms of the
 other, `config.PRIMARY_ATLAS` is gone, and `analysis_set()` takes the atlas explicitly.
 
-The consequence is that **the two disagree about which contacts are in the analysis** — 643
-for NMM, 693 for DK, 627 in both, out of 1340 surgeon-kept. The DK figures no longer recolour
+The consequence is that **the two disagree about which contacts are in the analysis** — 742
+for NMM, 940 for DK, 734 in both, out of 1246 surgeon-kept. The DK figures no longer recolour
 exactly the dots the NMM figures draw. That is a loss of visual convenience and a gain in
 honesty: previously `usage` was NMM-defined, so "DK's coverage" was a statement about NMM's
 scope wearing DK's labels. The divergence is a result, and `nmm_vs_dk_scope.csv` names every
@@ -527,11 +544,12 @@ It runs **dry by default**, like `repin`; `--write` is required. Rules 1 and 2 a
 
 ### Task coverage — reported, not worked around
 
-21 files across 15 participants, 1360 distinct channels, 643 in the main analysis.
+**25 files across 15 participants on the share**, 1360 distinct channels; **24 across 14 in
+`main/data`**, which has no CP tree — `main` archived it to `data_archive/CP/` on 2026-08-12.
 
-- **Six participants have both tasks**: CP, DR, KAW, PV, RB, SE. Their channel order is
-  identical between the two files, so both take the same columns.
-- **Nine have picture naming only**: AP, AZ, EH, EM, LH, MM, VB, WBH — there is no auditory
+- **Ten participants have both tasks** on the share: AA, AZ, CP, DR, KAW, LH, PV, RB, SE, WBH.
+  Their channel order is identical between the two files, so both take the same columns.
+- **Five have picture naming only**: AP, EH, EM, MM, VB — there is no auditory
   `channels.pkl` to write.
 - **AA has a single untasked `AA_channels.pkl`**, which applies to both tasks.
 
@@ -719,13 +737,37 @@ headlight (direction = view direction), the material is diffuse-only, and each p
 the back-facing shell, then the contacts, then the front-facing shell at α 0.2, so contacts
 read as being *inside* the head.
 
-The MNI surface is an isosurface of the **NMM atlas volume** with cerebellum and brainstem
-removed, not a generic template: it is the same volume the labels come from, so it is in
-exactly the coordinate space of the contacts and nothing is resampled. Borrowing fsaverage
-would put the brain in MNI305 and the contacts in MNI152. Removing the cerebellum is not
-cosmetic either — in the inferior view it would sit directly over the ventral-temporal
+The MNI surface is an isosurface of the **NMM atlas volume** with cerebellum, brainstem and
+ventricles removed, not a generic template: it is the same volume the labels come from, so it
+is in exactly the coordinate space of the contacts and nothing is resampled. Borrowing
+fsaverage would put the brain in MNI305 and the contacts in MNI152. Removing the cerebellum is
+not cosmetic either — in the inferior view it would sit directly over the ventral-temporal
 contacts, which is where the fusiform coverage is. Per-participant figures use that
 participant's own `BrainSurfRaw`.
+
+**Rebuilt 2026-08-23 because it had no gyri.** The old chain smoothed four times over —
+`binary_closing(iterations=2)`, a 1.2 σ Gaussian, 2.2 mm vertex clustering whose
+representative is a cluster centroid, then six Laplacian passes — and produced a shell with no
+sulcus but the Sylvian fissure, so two contacts on opposite banks sat on one smooth bulge.
+`binary_closing` was the main culprit: it added 6 586 voxels and what it filled was sulcal
+space, welding opposite banks together. It is gone (`binary_fill_holes` seals pinholes without
+that), the Gaussian is 1.0, clustering 1.5 mm, and one Laplacian pass. 41 927 vertices /
+83 860 faces, built in 1.0 s.
+
+Ventricles joined the exclusion list in the same change, for a specific reason: the 4th
+ventricle sits between brainstem and cerebellum, so once those are removed it is no longer
+enclosed and survives as a bare stalk hanging 7 mm below the temporal lobe — a visible spur in
+every earlier figure. Dropping ventricles outright is safe because `binary_fill_holes` restores
+the ones that *are* interior: of 431 894 voxels only 292 change.
+
+**The 1 mm atlases LeGUI also ships were tried first and are worse, which is measured, not
+assumed.** `Anat.nii` cannot be masked at all — 40 of the 140 label values present in it,
+including the six largest at ~98k voxels each, have no entry in `Anat.txt`. `AnatMacro.nii`
+names all 116 of its labels and has a lobe column, but both 1 mm volumes are drawn slice by
+slice and their outer boundary steps in *z*: rendered with **no decimation whatsoever** the
+result is covered in horizontal terraces, so the artifact is in the atlas rather than in this
+pipeline. NMM at 1.5 mm has no terracing and gives cleaner sulci at a fifth of the faces. The
+source resolution was never the problem.
 
 Each shell is composited **once, as an image**. Drawing ~36k translucent triangles directly
 does not work: every interior edge is covered by two antialiased polygons, so alpha

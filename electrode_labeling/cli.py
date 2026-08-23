@@ -54,6 +54,11 @@ def _manifest(contacts: pd.DataFrame, radius_mm: float, subdivision_axis: str) -
         "cohort": {
             "n_participants": len(config.patients()),
             "participants": config.patients(),
+            # Recorded so the manifest explains the gap between the reported cohort and the
+            # participants the parquet and the pkl write-back actually cover.
+            "n_imaged": len(config.imaged_patients()),
+            "imaged_participants": config.imaged_patients(),
+            "retired": dict(config.RETIRED),
             "deferred": config.DEFERRED,
             "excluded_contacts": {p: list(c) for p, c in config.EXCLUDED_CONTACTS.items()},
             "excluded_reason": config.EXCLUDED_REASON,
@@ -134,7 +139,8 @@ def do_extract(args) -> pd.DataFrame:
     # share open -- the per-participant atlases sit beside the ChannelMap files.
     print("relocating in native space (per-participant warped atlas)...")
     contacts = pd.concat(
-        [relocate.relocate_native(contacts, patient) for patient in config.patients()],
+        [relocate.relocate_native(contacts, patient)
+         for patient in config.imaged_patients()],
         ignore_index=True)
 
     config.OUTPUT.mkdir(parents=True, exist_ok=True)
@@ -203,7 +209,9 @@ _COHORT_FIGURES = [
 
 
 def do_figures(args):
-    contacts = pd.read_parquet(config.OUTPUT / LABELED)
+    # Reported cohort only.  The parquet holds every imaged participant so `writeback` can
+    # refresh a retired one's pkl columns; nothing drawn may show them.
+    contacts = report.reported(pd.read_parquet(config.OUTPUT / LABELED))
 
     for label, fn in _COHORT_FIGURES:
         print(f"{label}: {fn(contacts)[0]}")
@@ -324,12 +332,19 @@ def do_repin(args):
     # figure sets.  Ranking on either alone would let that atlas decide the other's colours,
     # which is how `entorhinal` and `parahippocampal` came to hold named colours in the DK
     # palette while NMM's scope excluded them.
+    #
+    # Counted over `roi.PALETTE_SCOPE` (23) rather than the analysis set (18), because the
+    # palette must carry a colour for every region *any* supported scope can select -- a
+    # `tpfm` figure drew its frontal regions in the reserved `other` grey while the pinned
+    # set stopped at the analysis.  What keeps a narrower figure from *naming* a region it
+    # did not draw is `palette.legend_entries(regions=...)`, at draw time.
+    scope = frozenset(roi.PALETTE_SCOPE)
     counts: dict = {}
     for atlas in config.ATLASES:
         column = label_mod.ROI_COLUMN[atlas]
         if column not in contacts.columns:
             continue
-        subset = report.analysis_set(contacts, atlas)
+        subset = contacts[contacts[column].isin(scope)]
         for name, n in subset[column].value_counts().items():
             counts[name] = max(counts.get(name, 0), int(n))
     if not counts:
@@ -383,6 +398,10 @@ def do_dk(args):
                                subdivision_axis=args.subdivision_axis)
     contacts.to_parquet(config.OUTPUT / LABELED)
 
+    # The parquet keeps every imaged participant -- `writeback` refreshes a retired one's
+    # `dk_roi` column too -- but everything *reported* below is the reported cohort only.
+    shown = report.reported(contacts)
+
     # Laid out by atlas, mirroring `output/figures/`: what DK alone produces goes in
     # `output/dk/` under the same names the NMM tables use, and a comparison between the two
     # belongs to neither so it stays at the top level.
@@ -390,22 +409,22 @@ def do_dk(args):
     dk_dir.mkdir(parents=True, exist_ok=True)
     written = {}
     for directory, name, frame in [
-        (dk_dir, "contacts_labeled.csv", surface.labels_table(contacts)),
-        (dk_dir, "roi_summary.csv", surface.dk_summary(contacts)),
-        (dk_dir, "coverage.csv", report.coverage(contacts, "dk")),
-        (dk_dir, "usage_summary.csv", report.usage_summary(contacts, "dk")),
+        (dk_dir, "contacts_labeled.csv", surface.labels_table(shown)),
+        (dk_dir, "roi_summary.csv", surface.dk_summary(shown)),
+        (dk_dir, "coverage.csv", report.coverage(shown, "dk")),
+        (dk_dir, "usage_summary.csv", report.usage_summary(shown, "dk")),
         (dk_dir, "subdivision_planes.csv", surface.planes_table(axis=args.subdivision_axis)),
-        (dk_dir, "excluded_regions.csv", report.excluded_regions_table(contacts, "dk")),
-        (config.OUTPUT, "nmm_vs_dk_scope.csv", surface.scope_divergence(contacts)),
-        (config.OUTPUT, "nmm_vs_dk_crosstab.csv", surface.crosstab(contacts)),
-        (config.OUTPUT, "nmm_vs_dk_anterior_posterior.csv", surface.ap_agreement(contacts)),
-        (config.OUTPUT, "three_condition_labels.csv", surface.three_condition_table(contacts)),
+        (dk_dir, "excluded_regions.csv", report.excluded_regions_table(shown, "dk")),
+        (config.OUTPUT, "nmm_vs_dk_scope.csv", surface.scope_divergence(shown)),
+        (config.OUTPUT, "nmm_vs_dk_crosstab.csv", surface.crosstab(shown)),
+        (config.OUTPUT, "nmm_vs_dk_anterior_posterior.csv", surface.ap_agreement(shown)),
+        (config.OUTPUT, "three_condition_labels.csv", surface.three_condition_table(shown)),
     ]:
         path = directory / name
         frame.to_csv(path, index=False)
         written[path.relative_to(config.OUTPUT).as_posix()] = str(path)
 
-    summary = surface.agreement_summary(contacts)
+    summary = surface.agreement_summary(shown)
     agreement_path = config.OUTPUT / "nmm_vs_dk_agreement.txt"
     agreement_path.write_text(summary + "\n", encoding="utf-8")
     written["nmm_vs_dk_agreement.txt"] = str(agreement_path)
@@ -413,7 +432,7 @@ def do_dk(args):
     manifest_path = config.OUTPUT / "run_manifest.json"
     if manifest_path.exists():
         manifest = json.loads(manifest_path.read_text())
-        manifest["dk_surface"] = _dk_manifest(contacts, check, args)
+        manifest["dk_surface"] = _dk_manifest(shown, check, args)
         manifest_path.write_text(json.dumps(manifest, indent=2), encoding="utf-8")
 
     print()

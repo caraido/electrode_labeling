@@ -24,15 +24,36 @@ EXPECTED_KEPT = {
 EXPECTED_TOTAL_KEPT = 1340
 EXPECTED_TOTAL_LOCALISED = 2025
 
+#: The same two totals over the **reported** cohort -- the 14 participants, CP dropped.
+#:
+#: Both pairs are asserted because they answer different questions and only one of them is
+#: ever quoted.  The pair above is the labelling frame: every participant with imaging,
+#: retired included, which is what the parquet holds and what `writeback` writes columns
+#: for.  This pair is what a caption may say.  Keeping only the first would let the reported
+#: N drift with no test failing; keeping only the second would hide a participant silently
+#: dropping out of the labelling.
+EXPECTED_REPORTED_KEPT = 1246
+EXPECTED_REPORTED_LOCALISED = 1876
 
-def test_cohort_is_fifteen():
-    """AZ, SE and PV joined on 2026-08-07, so nobody is deferred any more.
 
-    The deferral machinery still has to work -- the next incomplete participant belongs in
-    `DEFERRED` rather than being quietly left out -- so it is exercised on a fake key.
+def test_the_reported_cohort_is_fourteen_of_fifteen_imaged():
+    """CP was retired on 2026-08-12 by group consensus, so it is imaged but not reported.
+
+    The two lists are deliberately different, and the difference is exactly CP.  Retired
+    means *not reported*, not *not labelled*: `writeback` still refreshes CP's
+    `channels.pkl` columns, which is why the name is derived out of the roster rather than
+    deleted from it -- a participant absent from `PATIENT_IMAGING` could never be labelled.
+
+    AZ, SE and PV joined on 2026-08-07, so nobody is deferred any more.  The deferral
+    machinery still has to work -- the next incomplete participant belongs in `DEFERRED`
+    rather than being quietly left out -- so it is exercised on a fake key.
     """
-    assert config.patients() == ["VB", "CP", "RB", "EM", "AP", "MM", "WBH", "LH",
+    assert config.imaged_patients() == ["VB", "CP", "RB", "EM", "AP", "MM", "WBH", "LH",
+                                        "AA", "EH", "DR", "KAW", "AZ", "SE", "PV"]
+    assert config.patients() == ["VB", "RB", "EM", "AP", "MM", "WBH", "LH",
                                  "AA", "EH", "DR", "KAW", "AZ", "SE", "PV"]
+    assert set(config.imaged_patients()) - set(config.patients()) == {"CP"}
+    assert set(config.RETIRED) == {"CP"}
     assert config.DEFERRED == {}
     assert all(v is not None for v in config.PATIENT_IMAGING.values())
     with pytest.raises(KeyError):
@@ -90,6 +111,35 @@ def test_totals(raw_contacts):
     assert len(raw_contacts) == EXPECTED_TOTAL_LOCALISED
 
 
+def test_reported_totals_exclude_the_retired_participant(raw_contacts):
+    """The numbers a caption may quote, pinned separately from the labelling frame.
+
+    The gap is exactly CP: 149 localised, 94 surgeon-kept.
+    """
+    from electrode_labeling import report
+
+    shown = report.reported(raw_contacts)
+    assert sorted(shown.patient.unique()) == sorted(config.patients())
+    assert len(shown) == EXPECTED_REPORTED_LOCALISED
+    assert int(shown.surgeon_kept.sum()) == EXPECTED_REPORTED_KEPT
+
+    cp = raw_contacts[raw_contacts.patient == "CP"]
+    assert len(cp) == EXPECTED_TOTAL_LOCALISED - EXPECTED_REPORTED_LOCALISED == 149
+    assert int(cp.surgeon_kept.sum()) == EXPECTED_TOTAL_KEPT - EXPECTED_REPORTED_KEPT == 94
+
+
+def test_the_retired_participant_is_still_labelled(labeled_contacts):
+    """The property that makes `writeback` able to refresh CP's pkl columns.
+
+    If CP ever falls out of the labelling frame this fails here rather than silently
+    leaving a stale atlas column on the lab share.
+    """
+    cp = labeled_contacts[labeled_contacts.patient == "CP"]
+    assert len(cp) == 149
+    for column in ("nmm_roi", "dk_roi"):
+        assert cp[column].notna().all(), f"CP has missing {column}"
+
+
 def test_every_manual_channel_is_localised(raw_contacts):
     """The join must not drop an analysis channel."""
     for patient in config.patients():
@@ -99,8 +149,10 @@ def test_every_manual_channel_is_localised(raw_contacts):
 
 
 def test_excluded_regions_have_reasons():
+    # `medial` is gone: those five regions entered the analysis on 2026-08-23 when the
+    # scope moved from `tp` to `tpm`, which empties the group.
     assert set(roi.EXCLUDED_BY_REASON) == {"sensorimotor", "occipital", "auditory_belt",
-                                            "subcortical", "medial", "frontal"}
+                                            "subcortical", "frontal"}
     for reason, labels in roi.EXCLUDED_BY_REASON.items():
         assert labels, f"{reason} lists no regions"
 
@@ -164,7 +216,7 @@ def test_left_is_the_default_side_and_right_is_marked():
     """
     for label, reason in (("PrG precentral gyrus", "sensorimotor"),
                           ("LiG lingual gyrus", "occipital"),
-                          ("PCu precuneus", "medial")):
+                          ("MFG middle frontal gyrus", "frontal")):
         left = roi.roi_of("Left " + label, "nmm")
         assert roi.exclusion_reason(left) == reason, label
         assert not left.startswith(roi.RIGHT_PREFIX)
@@ -284,14 +336,17 @@ def test_deep_grey_nuclei_leave_the_analysis():
     for label in ("Left Hippocampus", "Left Amygdala", "Left Putamen",
                   "Left Caudate", "Left Thalamus Proper", "Left Basal Forebrain"):
         assert roi.exclusion_reason(roi.roi_of(label, "nmm")) == "subcortical", label
-    # Entorhinal and parahippocampal are cortex, so they are not `subcortical` -- but as of
-    # 2026-08-07 they are `medial`, and out of the analysis for that reason instead.  The
-    # distinction is worth keeping: it is why they still get a real atlas label rather than
-    # falling through to `unassigned`.
+    # Entorhinal and parahippocampal are cortex, so they were never `subcortical`.  They
+    # were `medial` until 2026-08-23 and are now **in the analysis** -- the scope moved from
+    # `tp` to `tpm`.  Keeping them here, asserted the other way round, is the point: it is
+    # the line that fails if someone folds them back into the subcortical list, which would
+    # be wrong for a different reason than it was before.
     # `parahippocampal` is the merged name; `subdivide.MERGES` collapses the parcel
     # before `roi_of` ever sees it, which is the order the pipeline runs in.
     for label in ("Left Ent entorhinal area", "parahippocampal"):
-        assert roi.exclusion_reason(roi.roi_of(label, "nmm")) == "medial", label
+        name = roi.roi_of(label, "nmm")
+        assert roi.exclusion_reason(name) == "", label
+        assert roi.in_analysis(name), label
 
 
 def test_auditory_belt_is_excluded():

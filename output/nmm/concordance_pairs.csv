@@ -6,119 +6,117 @@ IPL,Left PoG postcentral gyrus,2,3.8
 IPL,Left SPL superior parietal lobule,1,1.9
 SPL,Left SPL superior parietal lobule,11,91.7
 SPL,Left PCu precuneus,1,8.3
-aFus,aFus,11,47.8
-aFus,aITG,6,26.1
-aFus,parahippocampal,4,17.4
-aFus,pITG,2,8.7
-aITG,aITG,20,41.7
-aITG,Left TMP temporal pole,17,35.4
-aITG,aMTG,9,18.8
-aITG,aFus,1,2.1
-aITG,pITG,1,2.1
-aMTG,aMTG,108,59.3
-aMTG,Left TMP temporal pole,47,25.8
-aMTG,aITG,9,4.9
-aMTG,aSTG,7,3.8
-aMTG,Left Ent entorhinal area,5,2.7
-aMTG,Left PP planum polare,2,1.1
-aMTG,Left Hippocampus,1,0.5
-aMTG,aFus,1,0.5
-aMTG,pMTG,1,0.5
-aMTG,pSTG,1,0.5
-aPHG,aFus,15,55.6
-aPHG,parahippocampal,9,33.3
-aPHG,aITG,2,7.4
-aPHG,Left Hippocampus,1,3.7
+aFus,aFus,9,45.0
+aFus,aITG,5,25.0
+aFus,parahippocampal,4,20.0
+aFus,pITG,2,10.0
+aITG,aITG,18,39.1
+aITG,Left TMP temporal pole,17,37.0
+aITG,aMTG,9,19.6
+aITG,aFus,1,2.2
+aITG,pITG,1,2.2
+aMTG,aMTG,101,60.5
+aMTG,Left TMP temporal pole,40,24.0
+aMTG,aITG,8,4.8
+aMTG,aSTG,7,4.2
+aMTG,Left Ent entorhinal area,5,3.0
+aMTG,Left PP planum polare,2,1.2
+aMTG,Left Hippocampus,1,0.6
+aMTG,aFus,1,0.6
+aMTG,pMTG,1,0.6
+aMTG,pSTG,1,0.6
+aPHG,aFus,13,56.5
+aPHG,parahippocampal,7,30.4
+aPHG,aITG,2,8.7
+aPHG,Left Hippocampus,1,4.3
 aSTG,aSTG,20,62.5
 aSTG,Left PP planum polare,6,18.8
 aSTG,aMTG,3,9.4
 aSTG,Left CO central operculum,1,3.1
 aSTG,Left PrG precentral gyrus,1,3.1
 aSTG,Left TMP temporal pole,1,3.1
-ant depth,Left Hippocampus,50,18.3
-ant depth,orbitofrontal,50,18.3
-ant depth,insula,45,16.5
-ant depth,Left Amygdala,39,14.3
-ant depth,Left Ent entorhinal area,22,8.1
-ant depth,cingulate,17,6.2
-ant depth,Left Putamen,16,5.9
-ant depth,Left TMP temporal pole,11,4.0
-ant depth,aFus,6,2.2
+ant depth,orbitofrontal,48,18.3
+ant depth,Left Hippocampus,46,17.5
+ant depth,insula,45,17.1
+ant depth,Left Amygdala,39,14.8
+ant depth,Left Ent entorhinal area,19,7.2
+ant depth,cingulate,17,6.5
+ant depth,Left Putamen,16,6.1
+ant depth,Left TMP temporal pole,11,4.2
+ant depth,aFus,5,1.9
 ant depth,Left FO frontal operculum,4,1.5
 ant depth,Left PP planum polare,4,1.5
 ant depth,parahippocampal,4,1.5
 ant depth,Left SMC supplementary motor cortex,3,1.1
 ant depth,Left Basal Forebrain,1,0.4
 ant depth,aITG,1,0.4
-frontal,Left MFG middle frontal gyrus,83,32.7
-frontal,IFG,52,20.5
-frontal,Left SFG superior frontal gyrus,29,11.4
-frontal,orbitofrontal,28,11.0
-frontal,Left PrG precentral gyrus,19,7.5
-frontal,insula,16,6.3
-frontal,Left FO frontal operculum,7,2.8
-frontal,Left Putamen,7,2.8
-frontal,Left PoG postcentral gyrus,4,1.6
-frontal,Left SMC supplementary motor cortex,3,1.2
-frontal,cingulate,3,1.2
-frontal,Left CO central operculum,2,0.8
+frontal,Left MFG middle frontal gyrus,76,32.5
+frontal,IFG,49,20.9
+frontal,Left SFG superior frontal gyrus,29,12.4
+frontal,orbitofrontal,21,9.0
+frontal,Left PrG precentral gyrus,19,8.1
+frontal,insula,14,6.0
+frontal,Left FO frontal operculum,7,3.0
+frontal,Left Putamen,6,2.6
+frontal,Left PoG postcentral gyrus,4,1.7
+frontal,Left SMC supplementary motor cortex,3,1.3
+frontal,cingulate,3,1.3
+frontal,Left CO central operculum,2,0.9
 frontal,unassigned,1,0.4
-occipital,Left Calc calcarine cortex,5,23.8
-occipital,Left IOG inferior occipital gyrus,5,23.8
-occipital,Left MOG middle occipital gyrus,5,23.8
-occipital,Left Cun cuneus,2,9.5
-occipital,Left SOG superior occipital gyrus,2,9.5
-occipital,pFus,2,9.5
-pFus,pFus,30,71.4
-pFus,pITG,7,16.7
-pFus,parahippocampal,3,7.1
-pFus,Left LiG lingual gyrus,2,4.8
-pITG,pITG,21,51.2
-pITG,pMTG,14,34.1
-pITG,aMTG,3,7.3
-pITG,Left LiG lingual gyrus,2,4.9
-pITG,pFus,1,2.4
-pMTG,pMTG,47,39.2
-pMTG,aMTG,46,38.3
-pMTG,aSTG,6,5.0
-pMTG,pSTG,6,5.0
-pMTG,Left AnG angular gyrus,4,3.3
-pMTG,Left MFG middle frontal gyrus,3,2.5
-pMTG,pITG,3,2.5
-pMTG,Left SMG supramarginal gyrus,2,1.7
-pMTG,aITG,2,1.7
-pMTG,Left SFG superior frontal gyrus,1,0.8
+occipital,Left Calc calcarine cortex,5,26.3
+occipital,Left IOG inferior occipital gyrus,5,26.3
+occipital,Left MOG middle occipital gyrus,5,26.3
+occipital,Left Cun cuneus,2,10.5
+occipital,Left SOG superior occipital gyrus,2,10.5
+pFus,pFus,28,71.8
+pFus,pITG,6,15.4
+pFus,parahippocampal,3,7.7
+pFus,Left LiG lingual gyrus,2,5.1
+pITG,pITG,19,51.4
+pITG,pMTG,12,32.4
+pITG,aMTG,3,8.1
+pITG,Left LiG lingual gyrus,2,5.4
+pITG,pFus,1,2.7
+pMTG,aMTG,42,38.5
+pMTG,pMTG,41,37.6
+pMTG,aSTG,6,5.5
+pMTG,pSTG,6,5.5
+pMTG,Left AnG angular gyrus,4,3.7
+pMTG,Left MFG middle frontal gyrus,3,2.8
+pMTG,pITG,3,2.8
+pMTG,Left SMG supramarginal gyrus,2,1.8
+pMTG,Left SFG superior frontal gyrus,1,0.9
+pMTG,aITG,1,0.9
 pPHG,parahippocampal,9,39.1
 pPHG,Left Hippocampus,5,21.7
 pPHG,aFus,5,21.7
 pPHG,pFus,2,8.7
 pPHG,pITG,2,8.7
-pSTG,aSTG,22,32.8
-pSTG,pSTG,19,28.4
-pSTG,Left PT planum temporale,10,14.9
-pSTG,pMTG,5,7.5
-pSTG,Left SMG supramarginal gyrus,4,6.0
-pSTG,aMTG,3,4.5
-pSTG,Left TTG transverse temporal gyrus,2,3.0
-pSTG,Left PP planum polare,1,1.5
-pSTG,Left PoG postcentral gyrus,1,1.5
-post depth,Left Hippocampus,43,44.3
-post depth,Left PCu precuneus,18,18.6
-post depth,cingulate,10,10.3
-post depth,Left PP planum polare,7,7.2
-post depth,Left LiG lingual gyrus,4,4.1
-post depth,Left AnG angular gyrus,3,3.1
-post depth,Left PT planum temporale,2,2.1
-post depth,Left TTG transverse temporal gyrus,2,2.1
-post depth,aMTG,2,2.1
-post depth,unassigned,2,2.1
-post depth,Left SMG supramarginal gyrus,1,1.0
-post depth,aSTG,1,1.0
-post depth,pFus,1,1.0
-post depth,pMTG,1,1.0
+pSTG,aSTG,22,39.3
+pSTG,Left PT planum temporale,10,17.9
+pSTG,pSTG,8,14.3
+pSTG,pMTG,5,8.9
+pSTG,Left SMG supramarginal gyrus,4,7.1
+pSTG,aMTG,3,5.4
+pSTG,Left TTG transverse temporal gyrus,2,3.6
+pSTG,Left PP planum polare,1,1.8
+pSTG,Left PoG postcentral gyrus,1,1.8
+post depth,Left Hippocampus,40,43.0
+post depth,Left PCu precuneus,18,19.4
+post depth,cingulate,10,10.8
+post depth,Left PP planum polare,7,7.5
+post depth,Left LiG lingual gyrus,4,4.3
+post depth,Left AnG angular gyrus,3,3.2
+post depth,Left PT planum temporale,2,2.2
+post depth,Left TTG transverse temporal gyrus,2,2.2
+post depth,aMTG,2,2.2
+post depth,unassigned,2,2.2
+post depth,Left SMG supramarginal gyrus,1,1.1
+post depth,aSTG,1,1.1
+post depth,pMTG,1,1.1
 postcentral,Left PoG postcentral gyrus,7,87.5
 postcentral,Left PrG precentral gyrus,1,12.5
-temporooccipital,pMTG,8,44.4
-temporooccipital,pITG,5,27.8
-temporooccipital,pFus,3,16.7
-temporooccipital,Left LiG lingual gyrus,2,11.1
+temporooccipital,pMTG,8,61.5
+temporooccipital,Left LiG lingual gyrus,2,15.4
+temporooccipital,pFus,2,15.4
+temporooccipital,pITG,1,7.7

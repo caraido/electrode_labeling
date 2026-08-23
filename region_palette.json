@@ -18,8 +18,23 @@
       "aFus",
       "pFus"
     ],
+    "medial temporal": [
+      "entorhinal",
+      "parahippocampal"
+    ],
+    "frontal": [
+      "orbitofrontal",
+      "IFG"
+    ],
+    "dorsal frontal": [
+      "middle frontal",
+      "superior frontal"
+    ],
     "temporal pole": [
       "temporal pole"
+    ],
+    "insula": [
+      "insula"
     ],
     "parietal": [
       "supramarginal",
@@ -27,6 +42,15 @@
     ],
     "dorsal parietal": [
       "superior parietal"
+    ],
+    "cingulate": [
+      "cingulate"
+    ],
+    "operculum": [
+      "frontal operculum"
+    ],
+    "medial parietal": [
+      "precuneus"
     ]
   }
 }

@@ -331,7 +331,10 @@ def test_task_coverage_names_who_is_missing_a_task():
     """Reported, never worked around -- a missing auditory file is a fact about the
     recording, not something to synthesise."""
     coverage = writeback.task_coverage()
-    assert set(coverage.patient) == set(config.patients())
+    # `imaged_patients()`, not `patients()`: write-back covers the retired participant too
+    # -- retired means not reported, not that its pkl columns go stale.
+    assert set(coverage.patient) == set(config.imaged_patients())
+    assert "CP" in set(coverage.patient)
     assert coverage.picture_naming.sum() + coverage.untasked.sum() >= len(coverage) - 1
     # AA is the one participant whose file carries no task segment
     assert bool(coverage.loc[coverage.patient == "AA", "untasked"].iloc[0])

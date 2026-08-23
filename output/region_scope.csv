@@ -1,5 +1,8 @@
 atlas,region,in_analysis,exclusion_reason,n_localised,n_contacts
 dk,aMTG,True,,233,159
+dk,insula,True,,161,110
+dk,entorhinal,True,,98,86
+dk,parahippocampal,True,,93,82
 dk,aFus,True,,126,73
 dk,pMTG,True,,92,68
 dk,pSTG,True,,108,66
@@ -9,19 +12,16 @@ dk,supramarginal,True,,63,53
 dk,pITG,True,,65,49
 dk,pFus,True,,42,31
 dk,temporal pole,True,,33,26
+dk,cingulate,True,,35,23
+dk,precuneus,True,,41,21
 dk,angular,True,,44,19
 dk,pSTS,True,,28,19
 dk,superior parietal,True,,21,14
-dk,insula,False,medial,161,110
 dk,middle frontal,False,frontal,147,87
-dk,entorhinal,False,medial,98,86
-dk,parahippocampal,False,medial,93,82
 dk,orbitofrontal,False,frontal,113,78
 dk,IFG,False,frontal,87,62
 dk,superior frontal,False,frontal,53,32
-dk,cingulate,False,medial,35,23
 dk,precentral,False,sensorimotor,23,22
-dk,precuneus,False,medial,41,21
 dk,postcentral,False,sensorimotor,21,15
 dk,lingual,False,occipital,11,11
 dk,lateral occipital,False,occipital,8,5
@@ -31,6 +31,7 @@ dk,Heschl's,False,auditory_belt,2,1
 nmm,aMTG,True,,252,174
 nmm,temporal pole,True,,111,76
 nmm,pMTG,True,,102,76
+nmm,insula,True,,70,61
 nmm,aSTG,True,,75,56
 nmm,supramarginal,True,,55,43
 nmm,pITG,True,,59,41
@@ -38,22 +39,21 @@ nmm,aITG,True,,72,40
 nmm,aFus,True,,52,39
 nmm,pFus,True,,51,39
 nmm,pSTG,True,,51,31
+nmm,cingulate,True,,59,30
+nmm,parahippocampal,True,,35,29
+nmm,entorhinal,True,,33,27
+nmm,precuneus,True,,31,19
 nmm,angular,True,,22,16
 nmm,superior parietal,True,,12,12
 nmm,Hippocampus,False,subcortical,138,100
 nmm,middle frontal,False,frontal,132,86
 nmm,orbitofrontal,False,frontal,108,78
-nmm,insula,False,medial,70,61
 nmm,IFG,False,frontal,66,52
 nmm,Amygdala,False,subcortical,42,38
-nmm,cingulate,False,medial,59,30
 nmm,superior frontal,False,frontal,40,30
-nmm,parahippocampal,False,medial,35,29
-nmm,entorhinal,False,medial,33,27
 nmm,Putamen,False,subcortical,44,23
 nmm,precentral,False,sensorimotor,22,21
 nmm,planum polare,False,auditory_belt,38,20
-nmm,precuneus,False,medial,31,19
 nmm,postcentral,False,sensorimotor,22,14
 nmm,planum temporale,False,auditory_belt,23,12
 nmm,frontal operculum,False,frontal,30,11

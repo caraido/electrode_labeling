@@ -12,7 +12,7 @@ from __future__ import annotations
 
 import pandas as pd
 
-from . import config
+from . import config, report
 
 #: The manual vocabulary spells one region two ways.  Normalise before pooling or CP's
 #: five contacts split into a phantom parcel that exists in no other participant.
@@ -80,6 +80,7 @@ def write_all(contacts: pd.DataFrame, outdir=None) -> dict[str, str]:
     """Concordance lives with the primary atlas: it is *those* labels against the hand ones."""
     outdir = outdir or config.output_dir("nmm")
     outdir.mkdir(parents=True, exist_ok=True)
+    contacts = report.reported(contacts)
     written = {}
     for name, frame in [
         ("concordance_pairs.csv", pairs(contacts)),
